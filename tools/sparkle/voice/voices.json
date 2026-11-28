@@ -36,6 +36,7 @@
   "default": "",
   "opti": "robot"
  },
- "leo": "u9kBnBpH3bCKSdL7a34X",
+ "leo": "2M8sfMv1t4KO4fxA9oFP",
+ "_voice_move_note": "28 Nov 2026: the ElevenLabs workspace the connector reaches lost the designed cast. Leonardo was re-added and is the SAME designed voice (its preview still points at the old id u9kBnBpH3bCKSdL7a34X) under a new workspace id 2M8sfMv1t4KO4fxA9oFP, so 4.11.04 matches the clips live in 11.01-11.03. secondary_man (was EvqbdCtmQVi46OVEHwYm) still does not resolve; Bethany is re-adding it. Existing clips are keyed by the line text, not the voice id, so nothing already recorded is affected.",
  "_classical_note": "Classical-guide windows (Unit 11 on): the unit guide has its own voice (leo = Leonardo, Bethany approved 5 Nov 2026); the guide's helper (bern = Bernardo) uses secondary_man. Narration ({narr}) and the student's replies stay silent."
 }
