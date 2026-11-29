@@ -39,5 +39,8 @@
  "leo": "2M8sfMv1t4KO4fxA9oFP",
  "_voice_move_note": "28 Nov 2026: the ElevenLabs workspace the connector reaches lost the designed cast. Leonardo was re-added and is the SAME designed voice (its preview still points at the old id u9kBnBpH3bCKSdL7a34X) under a new workspace id 2M8sfMv1t4KO4fxA9oFP, so 4.11.04 matches the clips live in 11.01-11.03. secondary_man (was EvqbdCtmQVi46OVEHwYm) still does not resolve; Bethany is re-adding it. Existing clips are keyed by the line text, not the voice id, so nothing already recorded is affected.",
  "_classical_note": "Classical-guide windows (Unit 11 on): the unit guide has its own voice (leo = Leonardo, Bethany approved 5 Nov 2026); the guide's helper (bern = Bernardo) uses secondary_man. Narration ({narr}) and the student's replies stay silent.",
- "_secondary_man_1105": "29 Nov 2026: EvqbdCtmQVi46OVEHwYm never resolved in the new workspace; Bethany: choose another voice. secondary_man (Bernardo) is now Matthew - Calm & Friendly OHTb6pS7IPDeOWabH4zT. Existing clips keyed by text are unaffected."
+ "_secondary_man_1105": "29 Nov 2026: EvqbdCtmQVi46OVEHwYm never resolved in the new workspace; Bethany: choose another voice. secondary_man (Bernardo) is now Matthew - Calm & Friendly OHTb6pS7IPDeOWabH4zT. Existing clips keyed by text are unaffected.",
+ "sim": "f4WHi2drAY1SA5MBiG0R",
+ "joost": "i1SCfu9gk40FOFi562G6",
+ "_unit12_note": "29 Nov 2026: Unit 12 (decimals) guide Simon Stevin = sim (own custom voice, Bethany). His apprentice Joost = joost (own custom voice, NOT secondary_man). Claire video umwdC76NumBsGtudno3p."
 }

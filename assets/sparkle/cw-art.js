@@ -107,6 +107,35 @@ function salai(breath,blink,talk){return mk(26,44,function(c){var cx=13,b=breath
   if(blink){R('#d1a47c',cx-2,8+b,1,1,c);R('#d1a47c',cx+2,8+b,1,1,c);}else{R('#2b2118',cx-2,8+b,1,1,c);R('#2b2118',cx+2,8+b,1,1,c);}
   R('#d1a47c',cx,9+b,1,2,c);R(talk?'#6a2a20':'#b06a50',cx-1,11+b,3,talk?2:1,c);},true);}
 
+/* Simon Stevin, Flemish engineer (Bruges 1548 - 1620); here at the Leiden water-works, ~1585, in dark scholar's robe,
+   white ruff, flat cap and grey beard. He wrote De Thiende ("The Tenth"), which showed any measure split into ten. */
+function sim(breath,blink,talk){return mk(30,56,function(c){var cx=15,b=breath?1:0;
+  R('#2a2420',cx-4,44,3,9,c);R('#2a2420',cx+1,44,3,9,c);R('#17120f',cx-5,52,4,2,c);R('#17120f',cx+1,52,4,2,c);
+  for(var y=22;y<46;y++){var hw=6+Math.floor((y-22)/7),yy=y+(y<32?b:0);R('#3a342c',cx-hw,yy,hw*2+1,1,c);R('#2a251f',cx+hw-2,yy,2,1,c);R('#4a4238',cx-hw,yy,1,1,c);}
+  R('#2a251f',cx,30,1,14,c);R('#7a5a2a',cx-3,30,7,2,c);
+  R('#3a342c',cx-10,24+b,3,15,c);R('#2a251f',cx-10,24+b,1,14,c);R('#e8c6a0',cx-10,37+b,3,3,c);
+  R('#3a342c',cx+7,24+b,3,13,c);R('#e8c6a0',cx+7,35+b,3,3,c);
+  R('#f2efe6',cx-6,18+b,13,4,c);R('#d8d4c8',cx-6,21+b,13,1,c);R('#f8f6ef',cx-5,18+b,11,1,c);
+  R('#e8c6a0',cx-4,6+b,9,10,c);R('#d2ad82',cx+4,7+b,1,7,c);
+  for(var by=12;by<18;by++){var bw=4-Math.floor((by-12)/3);R('#cac4b7',cx-bw,by+b,bw*2+1,1,c);}
+  R('#cac4b7',cx-4,11+b,3,2,c);R('#cac4b7',cx+2,11+b,3,2,c);
+  if(blink){R('#d2ad82',cx-2,9+b,1,1,c);R('#d2ad82',cx+2,9+b,1,1,c);}else{R('#2b2118',cx-2,9+b,1,1,c);R('#2b2118',cx+2,9+b,1,1,c);R('#fff',cx-2,9+b,1,1,c);}
+  R(talk?'#6a2a20':'#9a6a50',cx-1,13+b,3,talk?2:1,c);
+  R('#241f1a',cx-6,3+b,13,4,c);R('#17120f',cx-6,6+b,13,1,c);R('#352e26',cx-5,2+b,11,1,c);
+},true);}
+/* Joost, Stevin's young apprentice at the water-works: soft brown cap, teal tunic. */
+function joost(breath,blink,talk){return mk(26,44,function(c){var cx=13,b=breath?1:0;
+  R('#5a4a3a',cx-3,34,3,7,c);R('#5a4a3a',cx+1,34,3,7,c);R('#2a1c14',cx-4,40,4,2,c);R('#2a1c14',cx+1,40,4,2,c);
+  for(var y=15;y<35;y++){var hw=5+Math.floor((y-15)/8),yy=y+(y<25?b:0);R('#2f6d78',cx-hw,yy,hw*2+1,1,c);R('#244f57',cx+hw-1,yy,2,1,c);R('#3f8a96',cx-hw,yy,1,1,c);}
+  R('#4a2e1a',cx-6,26,13,2,c);
+  R('#244f57',cx-8,17+b,3,11,c);R('#e8b98f',cx-8,28+b,3,3,c);R('#244f57',cx+6,17+b,3,11,c);R('#e8b98f',cx+6,28+b,3,3,c);
+  R('#f4efe2',cx-2,15+b,5,2,c);
+  R('#ebc29a',cx-4,5+b,9,10,c);R('#d1a47c',cx+4,6+b,1,8,c);
+  R('#6b4a2a',cx-5,2+b,11,4,c);R('#8a6a3a',cx-5,2+b,11,1,c);R('#5a3a1f',cx-5,5+b,11,1,c);R('#6b4a2a',cx+4,3+b,3,3,c);
+  if(blink){R('#d1a47c',cx-2,9+b,1,1,c);R('#d1a47c',cx+2,9+b,1,1,c);}else{R('#2b2118',cx-2,9+b,1,1,c);R('#2b2118',cx+2,9+b,1,1,c);}
+  R('#d1a47c',cx,10+b,1,2,c);R(talk?'#6a2a20':'#b06a50',cx-1,12+b,3,talk?2:1,c);
+},true);}
+
 /* the Math Crew: the year-long companions who visit each unit's guide with the student. Same people as Pixel Quest,
    drawn in the 16-bit style; outfit colors match their card colors (Atlas light blue, Felix green, Hazel yellow, Cora orange). */
 var CREW={
@@ -137,7 +166,7 @@ var PQLOOK={atlas:{skin:['#EBC09A','#CF9A6F'],hair:['#5A3A22','#3E2716'],style:'
   cora:{skin:['#C98E5E','#A86E42'],hair:['#2A1D18','#160E0A'],style:'puffs',shirt:'#E07B39',acc:'glasses',frame:'#5B2E10'}},SHEETS={};
 function pqKid(who){return function(breath){if(!window.PQART)return kid(who)(breath);var sh=SHEETS[who]||(SHEETS[who]=PQART.buildChar(PQLOOK[who]));
   return mk(32,41,function(c){c.imageSmoothingEnabled=false;c.drawImage(sh,0,0,16,20,0,breath?1:0,32,40);},false);};}
-var DRAW={leo:leo,bern:bern,salai:salai,atlas:pqKid('atlas'),felix:pqKid('felix'),hazel:pqKid('hazel'),cora:pqKid('cora')},CACHE={};
+var DRAW={leo:leo,bern:bern,salai:salai,sim:sim,joost:joost,atlas:pqKid('atlas'),felix:pqKid('felix'),hazel:pqKid('hazel'),cora:pqKid('cora')},CACHE={};
 function person(who,breath,blink,talk){var k=who+(+!!breath)+(+!!blink)+(+!!talk);return CACHE[k]||(CACHE[k]=DRAW[who](breath,blink,talk));}
 /* a head-and-shoulders portrait into a small canvas (dialogue box, page tips) */
 function portrait(cnv,who,talk){var p=cnv.getContext('2d');p.imageSmoothingEnabled=false;var S=cnv.width;p.clearRect(0,0,S,S);
@@ -226,8 +255,26 @@ function court(){return mk(W,H,function(c){
   R('#5a3a22',240,82,42,30,c);R('#2f3a30',243,85,36,24,c);R('#e4dcc4',250,90,16,8,c);R('#9fb79a',250,102,12,1,c);
 },false);}
 
+
+/* the Leiden water-works: a canal lock, a windmill on the far bank, a brick quay, ~1585 (4.12.01) */
+function leiden(){return mk(W,H,function(c){
+  for(var y=0;y<60;y++)R(y<20?'#a9cbe0':y<40?'#c0dbea':'#d8ebf0',0,y,W,1,c);
+  dith('#c0dbea','#d8ebf0',0,38,W,3,c);
+  [[30,10,22],[210,8,26],[130,6,16]].forEach(function(q){R('#eef5f8',q[0],q[1],q[2],4,c);R('#eef5f8',q[0]+3,q[1]-3,q[2]-7,3,c);R('#d8e8ee',q[0],q[1]+4,q[2],1,c);});
+  R('#7a5a3a',250,30,6,28,c);R('#8a6a46',250,30,2,28,c);R('#5a3f28',247,26,12,6,c);
+  for(var sgn=-1;sgn<=1;sgn+=2)for(var a=0;a<15;a++){R('#6b4a2a',253+sgn*a,22+a,1,1,c);R('#6b4a2a',253+sgn*a,37-a,1,1,c);}
+  [[0,46,30],[34,44,26],[64,47,24],[120,45,28],[160,47,22],[292,45,28]].forEach(function(r){R('#9a6b4a',r[0],r[1]-10,r[2],10,c);R('#7a5133',r[0],r[1]-10,r[2],2,c);for(var st=0;st<r[2];st+=6)R('#b48a5a',r[0]+st,r[1]-12,3,2,c);});
+  R('#b07a52',0,56,W,20,c);
+  for(var row=0;row<3;row++){var yy=58+row*6,off=(row%2)*10;for(var bx=-10+off;bx<W;bx+=20){R('#c08a60',bx,yy,18,5,c);R('#9a6440',bx,yy+4,18,1,c);}}
+  R('#caa07a',0,54,W,3,c);
+  for(var wy=76;wy<H;wy++){R(wy<120?'#2f7f9a':wy<150?'#2a6f87':'#245f74',0,wy,W,1,c);}
+  for(var rp=0;rp<80;rp++){var rx=(rp*53)%W,ry=84+((rp*29)%80);R('rgba(255,255,255,.12)',rx,ry,6,1,c);}
+  R('#4a3420',250,60,30,70,c);R('#5f4428',252,62,26,66,c);for(var dk=0;dk<4;dk++)R('#3a2816',255+dk*6,64,1,62,c);R('#2a1c10',250,60,30,3,c);
+  R('#8a8f93',96,118,80,10,c);R('#a3a8ac',96,118,80,2,c);R('#6f7478',96,126,80,2,c);
+},false);}
+
 var ROOMS={};
-function room(name){return ROOMS[name]||(ROOMS[name]=({workshop:workshop,garden:garden,court:court})[name]());}
+function room(name){return ROOMS[name]||(ROOMS[name]=({workshop:workshop,garden:garden,court:court,leiden:leiden})[name]());}
 return {W:W,H:H,R:R,mk:mk,room:room,bench:bench,person:person,portrait:portrait,
-  heights:{leo:56,bern:50,salai:44,atlas:41,felix:41,hazel:41,cora:41},names:{leo:'Leonardo',bern:'Bernardo',salai:'Salaì',atlas:'Atlas',felix:'Felix',hazel:'Hazel',cora:'Cora'},colors:{leo:'#9e4552',bern:'#2f5d4a',salai:'#2e5480',atlas:'#1F8FB4',felix:'#1E8C5A',hazel:'#B08A0A',cora:'#C2601F'}};
+  heights:{leo:56,bern:50,salai:44,sim:56,joost:44,atlas:41,felix:41,hazel:41,cora:41},names:{leo:'Leonardo',bern:'Bernardo',salai:'Salaì',sim:'Simon Stevin',joost:'Joost',atlas:'Atlas',felix:'Felix',hazel:'Hazel',cora:'Cora'},colors:{leo:'#9e4552',bern:'#2f5d4a',salai:'#2e5480',sim:'#1A6B8E',joost:'#2f6d78',atlas:'#1F8FB4',felix:'#1E8C5A',hazel:'#B08A0A',cora:'#C2601F'}};
 })();

@@ -1893,3 +1893,107 @@ function perimeterWalker(root,cfg){
 }
 K.perimeterWalker=perimeterWalker;
 })(OAOKit);
+
+
+/* ═══════════ TENTHS STRIP (Unit 12 · decimals) ═══════════
+   A 1-by-10 strip (the canal water-gauge laid flat): one whole rod split into ten equal parts.
+   Shade parts (tap or drag) or read a level that is already shaded; the readout shows the fraction (n/10)
+   and the decimal (0.n). Mixed values (level > 1) show full rods to the left of the working strip.
+   cfg = { key, level (tenths-of-a-rod as a number, e.g. 0.6, 1.2), mode:'shade'|'read',
+           unit:'rod', todo, askDecimal:true (shade mode: also type the decimal), claim (read mode: a wrong note to fix),
+           onDone }  — one tool, lesson-agnostic. */
+(function(K){
+'use strict';
+var snd=K._snd, ls=K._ls, lsSet=K._lsSet, reduce=K._reduce;
+function $(s,r){return (r||document).querySelector(s);} function $$(s,r){return [].slice.call((r||document).querySelectorAll(s));}
+var BLUE='#1A6B8E', SKY='#55C8E8', TINT='#D6F2FB', NAVY='#0E2A4A', EDGE='#9fb9c8';
+function fracHTML(n,d){return '<span class="ts-frac"><span class="ts-num">'+n+'</span><span class="ts-bar"></span><span class="ts-den">'+d+'</span></span>';}
+function decStr(whole,t){return whole>0?(whole+'.'+t):('0.'+t);}
+
+function tenthsStrip(root,cfg){
+  var key=cfg.key, mode=cfg.mode||'shade', unit=cfg.unit||'rod';
+  var tgt=Math.round((cfg.level||0)*10), whole=Math.floor(tgt/10), tgtT=tgt%10;
+  var st=ls(key,null)||{sh:(mode==='read'?tgtT:0), done:false, dec:'', wr:'', tr:'', step:0};
+  root.classList.add('ok-tool');
+  // one-time styles (scoped, injected once)
+  if(!document.getElementById('ts-style')){var sEl=document.createElement('style');sEl.id='ts-style';
+    sEl.textContent='.ts-wrap{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0 2px}'
+    +'.ts-rod{display:flex;border:2px solid '+NAVY+';border-radius:6px;overflow:hidden;box-shadow:0 1px 4px rgba(14,42,74,.12)}'
+    +'.ts-full .ts-cell{background:'+SKY+'}'
+    +'.ts-cell{width:30px;height:46px;border-right:1px solid '+EDGE+';background:#fff;position:relative}'
+    +'.ts-cell:last-child{border-right:0}.ts-work .ts-cell{cursor:pointer}'
+    +'.ts-cell.on{background:'+SKY+'}.ts-cell.on.lvl{background:'+BLUE+'}'
+    +'.ts-cap{font-size:12px;font-weight:800;color:'+BLUE+';text-align:center;margin-top:2px}'
+    +'.ts-read{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:'+TINT+';border:2px solid #Bfe6f4;border-radius:12px;padding:10px 14px;margin:8px 0}'
+    +'.ts-frac{display:inline-flex;flex-direction:column;align-items:center;font-weight:900;color:'+NAVY+';line-height:1}'
+    +'.ts-num,.ts-den{padding:0 4px}.ts-bar{height:2px;width:100%;background:'+NAVY+';margin:1px 0}'
+    +'.ts-eq{font-size:22px;font-weight:900;color:'+BLUE+'}.ts-dec{font-size:26px;font-weight:900;color:'+NAVY+'}'
+    +'.ts-ask{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0}'
+    +'.ts-ask input{width:66px;padding:7px 8px;border:2px solid #Bfe6f4;border-radius:8px;font:800 16px Nunito,sans-serif;text-align:center}'
+    +'.ts-ask .ok-btn{margin:0}.ts-fb{font-weight:900;margin-left:4px}.ts-wholes{display:flex;gap:6px;align-items:center}'
+    +'.ts-whole{display:flex;border:2px solid '+NAVY+';border-radius:6px;overflow:hidden;opacity:.95}'
+    +'.ts-whole .ts-cell{width:12px;height:46px;background:'+BLUE+';border-right:1px solid rgba(255,255,255,.35)}';
+    document.head.appendChild(sEl);}
+  root.innerHTML='<p class="ok-do" aria-live="polite">'+(cfg.todo||'')+'</p>'
+    +(cfg.claim?'<div class="ts-claim" style="background:#FFF0E6;border:2px solid #F5C8A0;border-radius:10px;padding:10px 12px;margin:6px 0;font-weight:800;color:#7a4a1a">📋 '+cfg.claim+'</div>':'')
+    +'<div class="ts-wrap"></div><div class="ts-read" aria-live="polite"></div><div class="ts-asks"></div>'
+    +'<div class="ok-msg" aria-live="polite"></div>'
+    +(mode==='shade'?'<div class="ok-row"><button class="ok-btn ts-clear" type="button">↺ Start over</button></div>':'');
+  var wrap=$('.ts-wrap',root), readEl=$('.ts-read',root), asks=$('.ts-asks',root), msg=$('.ok-msg',root);
+  function say(t,k){msg.className='ok-msg'+(k?' '+k:'');msg.textContent=t||'';}
+  function save(){lsSet(key,st);}
+  function wholesHTML(n){if(n<=0)return '';var cells='';for(var c=0;c<10;c++)cells+='<span class="ts-cell"></span>';
+    var one='<span class="ts-whole" title="one whole '+unit+'">'+cells+'</span>';var out='';for(var i=0;i<n;i++)out+=one;return '<div class="ts-wholes">'+out+'<span style="font-weight:900;color:'+BLUE+';font-size:20px">+</span></div>';}
+  function strip(cls,n){var cells='';for(var c=0;c<10;c++)cells+='<span class="ts-cell'+(c<n?' on lvl':'')+'" data-c="'+c+'"></span>';return '<span class="ts-rod '+cls+'">'+cells+'</span>';}
+  function draw(){
+    var sh=(mode==='read')?tgtT:st.sh;
+    wrap.innerHTML=wholesHTML(whole)+'<div><div>'+strip('ts-work',sh)+'</div><div class="ts-cap">0'+'&nbsp;'.repeat(0)+'<span style="float:right">1 '+unit+'</span>bed &nbsp; full</div></div>';
+    readEl.innerHTML='<span>'+fracHTML(sh,10)+'</span><span class="ts-eq">=</span><span class="ts-dec">'+decStr(whole,sh)+'</span>'
+      +'<span style="font-weight:800;color:'+BLUE+'">'+(whole>0?(whole+' whole and '):'')+sh+' tenths</span>';
+    if(mode==='shade'){
+      $$('.ts-work .ts-cell',root).forEach(function(cell){
+        cell.setAttribute('role','button');cell.tabIndex=0;cell.setAttribute('aria-label','part '+(+cell.dataset.c+1)+' of 10');
+        function set(){var c=+cell.dataset.c; st.sh=(st.sh===c+1)?c:c+1; snd.click&&snd.click(); save(); draw(); checkShade();}
+        cell.onclick=set; cell.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();set();}};
+      });
+      // drag across to shade
+      var rod=$('.ts-work',root);
+      rod.addEventListener('pointermove',function(e){if(e.buttons!==1)return;var t=document.elementFromPoint(e.clientX,e.clientY);if(t&&t.classList&&t.classList.contains('ts-cell')&&t.dataset.c!=null){var c=+t.dataset.c;if(st.sh!==c+1){st.sh=c+1;save();draw();checkShade();}}});
+    }
+    wrap.querySelector('.ts-rod').setAttribute('aria-label','A strip of one '+unit+' in ten equal parts, '+sh+' shaded'+(whole>0?', with '+whole+' full '+unit+(whole>1?'s':'')+' before it':''));
+  }
+  function askRow(id,label,ans,unitTxt,onok){
+    var row=document.createElement('div');row.className='ts-ask';
+    row.innerHTML='<label>'+label+' <input inputmode="decimal" autocomplete="off" aria-label="'+label.replace(/<[^>]+>/g,'')+'"> '+(unitTxt||'')+'</label><button class="ok-btn" type="button">Check</button><span class="ts-fb" aria-live="polite"></span>';
+    var inp=row.querySelector('input'),fb=row.querySelector('.ts-fb'),solved=false;
+    function ok(){solved=true;inp.disabled=true;fb.textContent='✓';fb.style.color='#1E8C5A';row.querySelector('button').disabled=true;if(st.ans==null)st.ans={};st.ans[id]=inp.value;save();onok&&onok();}
+    if(st.ans&&st.ans[id]!=null&&norm(st.ans[id])===norm(ans)){inp.value=st.ans[id];ok();}
+    row.querySelector('button').onclick=function(){if(solved)return;if(!inp.value.trim()){fb.textContent='Type a number';fb.style.color='#b23';return;}
+      if(norm(inp.value)===norm(ans)){ok();}else{fb.textContent='✗';fb.style.color='#b23';say(cfg.hint||'Count the shaded parts out of ten, then write it after the dot.','hint');}};
+    asks.appendChild(row);return {ok:function(){return solved;}};
+  }
+  function norm(v){return String(v).replace(/\s|,/g,'').replace(/^\./,'0.').replace(/\/10$/,'').toLowerCase();}
+  var finished=false;
+  function finish(){if(finished||st.done&&finished)return;finished=true;st.done=true;save();snd.done&&snd.done();say('Done!','good');if(cfg.onDone)cfg.onDone(root);}
+  function checkShade(){if(st.sh===tgtT){ if(!cfg.askDecimal){ if(!st.done)finish(); } else { showDecAsk(); } say(st.sh===tgtT?'That is '+st.sh+' tenths. '+decStr(whole,st.sh):'','good'); } }
+  var decShown=false;
+  function showDecAsk(){if(decShown)return;decShown=true;asks.innerHTML='';
+    askRow('dec','Write the water level as a decimal:', decStr(whole,tgtT), unit, function(){finish();});
+    if(st.done)finish();}
+  // build asks for read mode
+  if(mode==='read'){
+    var need=[];
+    if(whole>0)need.push(askRow('wr','Whole '+unit+'s:', String(whole),'',done));
+    need.push(askRow('nr','Shaded parts (the numerator over 10):', String(tgtT),'/ 10',done));
+    need.push(askRow('dc','Write it as a decimal:', decStr(whole,tgtT), unit, done));
+    function done(){if(need.every(function(r){return r.ok();}))finish();}
+    if(st.done)finish();
+  }
+  if(mode==='shade'){ var cl=$('.ts-clear',root); if(cl)cl.onclick=function(){st.sh=0;st.done=false;finished=false;decShown=false;save();asks.innerHTML='';say('');draw();};
+    if(st.done&&cfg.askDecimal){showDecAsk();} if(st.sh===tgtT&&!cfg.askDecimal&&st.done)finished=true; }
+  draw();
+  if(mode==='shade')checkShade();
+  return {state:st};
+}
+K.tenthsStrip=tenthsStrip;
+})(OAOKit);

@@ -1,0 +1,37 @@
+{
+ "lesson": "12.01",
+ "grade": 4,
+ "prefix": "g4math-12-01",
+ "manifestKey": "g4math-12-01",
+ "title": "Tenths, Part 1",
+ "other": [],
+ "pics": {},
+ "redo": [],
+ "slots": {
+  "learn": {
+   "label": "Lesson · the main video: read a tenth off the gauge, then past one whole (produced: Claire + Stevin)",
+   "title": "Read the Gauge: Tenths as a Fraction and a Decimal",
+   "length": "about 2 min",
+   "want": true,
+   "produced": true,
+   "where": "Lesson tab, Learn it station, top",
+   "parts": [
+    {
+     "label": "The gauge",
+     "tag": "TENTHS",
+     "title": "One rod, ten parts",
+     "col": "#1A6B8E",
+     "body": "Shade to the water, write the fraction and the decimal."
+    },
+    {
+     "label": "Past one whole",
+     "tag": "PAST 1",
+     "title": "One rod and two tenths",
+     "col": "#2a6f87",
+     "body": "Whole rods before the dot, tenths after it."
+    }
+   ],
+   "script": "[Stevin] Goedemorgen. The water came up in the night, and the gate cannot open until we know how high it stands. The staff in the lock is split into ten. Could you read the water before a single bolt is drawn?\n\n[ON SCREEN: The gauge]\nThe lock at the water-works. In the night, the water came up. Before Joost opens the gate, he has to know how high it stands. Let's read the staff in the water.\n\nThe staff is one whole rod, from the bed to the full mark at the top. It is split into ten equal parts. Each part is one tenth of the rod.\n\nWatch the water. It covers two of the ten parts. Two parts out of ten. We write that as a fraction: two over ten. Two tenths.\n\nNow the decimal. Tenths sit just after the dot. Two tenths is zero point two. Say it: zero point two. The same water, written a shorter way.\n\nCount with me, part by part. One tenth, two tenths. The water stops at the second mark. Two tenths. Zero point two.\n\n[ON SCREEN: Past one whole]\nNow the water rises. It climbs past the top of the staff and starts a second rod. It covers one whole rod, and two more parts of the next. That is one whole and two tenths.\n\nWe write the whole rod first, then the dot, then the tenths: one point two. The whole rods go before the dot. The tenths go after it.\n\nSo, to read the staff: count how many of the ten parts the water fills. Write it over ten for the fraction. Then write the tenths just after the dot for the decimal. Any length, split into ten, can be read this way.\n\n[Stevin] One rod, ten parts, and the water read to a tenth. That is my whole little book, in one morning's work. Goed gedaan. Your turn first: the water stands at one whole rod and six tenths. Read it as a decimal."
+  }
+ }
+}

@@ -80,6 +80,13 @@ var ART = {
   }); },
   /* the silver lyre Leonardo made, shaped like a horse's head, which he brought to the Sforza court in Milan.
      Vasari records that he made it and played it; here it is a small keepsake on the page. */
+  /* Simon Stevin's brass rod, notched into ten equal parts: the tenths made into a thing you can hold. */
+  rod: function () { return mkc(10, 40, function (p) {
+    var br='#b9892f', lit='#e6bd55', dk='#7a5a18';
+    R(br,3,2,4,36,p);R(lit,3,2,1,36,p);R(dk,6,2,1,36,p);
+    for(var n=0;n<=10;n++){var y=3+Math.round(n*3.3);R(dk,2,y,6,1,p);R(lit,2,y,1,1,p);}
+    R('#8a6a2a',2,0,6,3,p);R('#8a6a2a',2,37,6,3,p);R('#e6bd55',2,0,6,1,p);
+  }); },
   lyre: function () { return mkc(28, 36, function (p) {
     var sil = '#c7ccd4', lit = '#e6e9ee', dark = '#8f949c', str = '#d9c98a', wood = '#6b4a2a';
     R(sil, 8, 24, 12, 9, p); R(lit, 8, 24, 12, 2, p); R(dark, 8, 31, 12, 2, p); R(dark, 8, 24, 1, 9, p); R(lit, 19, 24, 1, 9, p);

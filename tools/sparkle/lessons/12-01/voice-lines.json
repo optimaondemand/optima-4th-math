@@ -1,0 +1,124 @@
+{
+ "sim": {
+  "voice_id": "f4WHi2drAY1SA5MBiG0R",
+  "lines": [
+   {
+    "who": "sim",
+    "t": "Goedemorgen! That means good morning. Down to the lock today. The water came up in the night.",
+    "key": "34c289e4"
+   },
+   {
+    "who": "sim",
+    "t": "Ten equal parts, bed to full. One whole rod, cut into ten. Each part is one tenth.",
+    "key": "44ef7572"
+   },
+   {
+    "who": "sim",
+    "t": "Six of the ten parts. We can write that two ways: a fraction, six tenths, and a decimal.",
+    "key": "b00231b5"
+   },
+   {
+    "who": "sim",
+    "t": "Maybe. More than five of the ten parts are under.",
+    "key": "c1a785dd"
+   },
+   {
+    "who": "sim",
+    "t": "Maybe. Five parts would be exactly half the staff.",
+    "key": "568d5024"
+   },
+   {
+    "who": "sim",
+    "t": "Maybe. Let's count the parts and see.",
+    "key": "f99c6831"
+   },
+   {
+    "who": "sim",
+    "t": "Good. Reading it carefully is the way to be sure.",
+    "key": "7c12c2e4"
+   },
+   {
+    "who": "sim",
+    "t": "Let's read the staff together.",
+    "key": "e0c645a0"
+   },
+   {
+    "who": "sim",
+    "t": "Six rods would be far over your head. The whole staff is one rod, split into ten.",
+    "key": "8fdb317c"
+   },
+   {
+    "who": "sim",
+    "t": "Six marks of ten. Each mark is one tenth, not a whole rod. Six tenths of one rod.",
+    "key": "4c046b6d"
+   },
+   {
+    "who": "sim",
+    "t": "Let's fix the log together.",
+    "key": "94d55fd9"
+   },
+   {
+    "who": "sim",
+    "t": "And every one is part of a single rod. The whole never changed, only how many tenths the water filled.",
+    "key": "aaf20c97"
+   },
+   {
+    "who": "sim",
+    "t": "The fraction says six of ten parts. The decimal says the same, in the tenths place. One reading, two ways to write it.",
+    "key": "f5e2a08c"
+   },
+   {
+    "who": "sim",
+    "t": "You have read tenths off the staff all morning. That is what my little book is about: any measure, split into ten. Goed gedaan.",
+    "key": "d8139dd5"
+   },
+   {
+    "who": "sim",
+    "t": "That tall staff stands in the water, from the bed to the full mark.",
+    "key": "a8725cfc"
+   },
+   {
+    "who": "sim",
+    "t": "The gate holds the canal back. It cannot open until we know the water.",
+    "key": "07105f7c"
+   }
+  ],
+  "prompt": "Goedemorgen! That means good morning. Down to the lock today. The water came up in the night. <break time=\"1.5s\" /> Ten equal parts, bed to full. One whole rod, cut into ten. Each part is one tenth. <break time=\"1.5s\" /> Six of the ten parts. We can write that two ways: a fraction, six tenths, and a decimal. <break time=\"1.5s\" /> Maybe. More than five of the ten parts are under. <break time=\"1.5s\" /> Maybe. Five parts would be exactly half the staff. <break time=\"1.5s\" /> Maybe. Let's count the parts and see. <break time=\"1.5s\" /> Good. Reading it carefully is the way to be sure. <break time=\"1.5s\" /> Let's read the staff together. <break time=\"1.5s\" /> Six rods would be far over your head. The whole staff is one rod, split into ten. <break time=\"1.5s\" /> Six marks of ten. Each mark is one tenth, not a whole rod. Six tenths of one rod. <break time=\"1.5s\" /> Let's fix the log together. <break time=\"1.5s\" /> And every one is part of a single rod. The whole never changed, only how many tenths the water filled. <break time=\"1.5s\" /> The fraction says six of ten parts. The decimal says the same, in the tenths place. One reading, two ways to write it. <break time=\"1.5s\" /> You have read tenths off the staff all morning. That is what my little book is about: any measure, split into ten. Goed gedaan. <break time=\"1.5s\" /> That tall staff stands in the water, from the bed to the full mark. <break time=\"1.5s\" /> The gate holds the canal back. It cannot open until we know the water."
+ },
+ "joost": {
+  "voice_id": "i1SCfu9gk40FOFi562G6",
+  "lines": [
+   {
+    "who": "joost",
+    "t": "Master Stevin! How high does the water stand? The marks are so close together.",
+    "key": "a360f657"
+   },
+   {
+    "who": "joost",
+    "t": "So if the water is at the sixth mark, is that six?",
+    "key": "3e9112f6"
+   },
+   {
+    "who": "joost",
+    "t": "Master, I wrote the water in the log. The staff read the sixth mark, so, six rods!",
+    "key": "184fe424"
+   },
+   {
+    "who": "joost",
+    "t": "But I counted six marks!",
+    "key": "949d4f9b"
+   },
+   {
+    "who": "joost",
+    "t": "Done! Every reading in the log, a fraction and a decimal, side by side.",
+    "key": "9c81cfe7"
+   },
+   {
+    "who": "joost",
+    "t": "How can the same reading be a fraction and a decimal?",
+    "key": "84029803"
+   }
+  ],
+  "prompt": "Master Stevin! How high does the water stand? The marks are so close together. <break time=\"1.5s\" /> So if the water is at the sixth mark, is that six? <break time=\"1.5s\" /> Master, I wrote the water in the log. The staff read the sixth mark, so, six rods! <break time=\"1.5s\" /> But I counted six marks! <break time=\"1.5s\" /> Done! Every reading in the log, a fraction and a decimal, side by side. <break time=\"1.5s\" /> How can the same reading be a fraction and a decimal?"
+ }
+}
