@@ -391,7 +391,8 @@ window.OAOM_DATA = (function () {
         '3.13.01': [T('tiles', {}, 'Cover a shape with square tiles and count them to find its area. Try a shape that is not a rectangle, too.', 'Count the squares that cover the shape.')],
         '3.13.02': [T('tiles', { cols: 6, rows: 4, unit: 'cm' }, 'Each square is 1 square centimeter. Cover a shape, then say its area with the unit. Try the same area as a different shape.', 'Say the number and the unit: square centimeters.')],
         '3.13.03': [T('tiles', {}, 'Build a rectangle of square tiles, then multiply the rows by the squares in each row to find its area. Try finding a missing side, too.', 'Count one row, count the rows, and multiply.')],
-        '3.13.04': [T('tiles', {}, 'Build an L-shape or T-shape, then split it into rectangles, find each area, and add. Try whole-minus-missing too.', 'Split it into rectangles, find each area, and add.')]
+        '3.13.04': [T('tiles', {}, 'Build an L-shape or T-shape, then split it into rectangles, find each area, and add. Try whole-minus-missing too.', 'Split it into rectangles, find each area, and add.')],
+        '3.13.05': [T('tiles', {}, 'Lay square tiles to build a shape, then walk the edges and count the units all the way around to find the perimeter.', 'Count the units all the way around the edge.')]
       } },
 
     /* ═════════ GRADE 4 ═════════ */
@@ -635,6 +636,7 @@ window.OAOM_DATA = (function () {
     '3.13.02': [T('tiles', { cols: 6, rows: 4, unit: 'cm' }, 'Each square is 1 square centimeter. Cover a shape, then say its area with the unit. Try the same area as a different shape.', 'Say the number and the unit: square centimeters.')],
     '3.13.03': [T('tiles', {}, 'Build a rectangle of square tiles, then multiply the rows by the squares in each row to find its area. Try finding a missing side, too.', 'Count one row, count the rows, and multiply.')],
     '3.13.04': [T('tiles', {}, 'Build an L-shape or T-shape, then split it into rectangles, find each area, and add. Try whole-minus-missing too.', 'Split it into rectangles, find each area, and add.')],
+    '3.13.05': [T('tiles', {}, 'Lay square tiles to build a shape, then walk the edges and count the units all the way around to find the perimeter.', 'Count the units all the way around the edge.')],
     '4.01.01': [T('discs', { hi: 5, lo: 0, c: {} }, 'Build 230,406 with discs.', 'Read the thousands period, then the ones period.')],
     '4.06.01': [T('fbars', { bm: 'build', d: [6], bt: [] }, 'Use sixth tiles to make the same amount as 2 thirds.', 'Build it, then line it up against thirds.')],
     '4.07.01': [T('fbars', { bm: 'build', d: [8], bt: [] }, 'Build 3 eighths, then add 4 more eighths.')],
