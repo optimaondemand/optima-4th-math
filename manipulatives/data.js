@@ -389,7 +389,8 @@ window.OAOM_DATA = (function () {
         '3.12.06': [T('geoboard', { n: 11, bands: [{ p: [[1, 1], [6, 1], [6, 4], [1, 4]], k: 1, c: 0 }] }, 'Change the rectangle into a different quadrilateral. What changed?'), T('setsquare', { mode: 'move', sel: 's45' }, 'Check each corner of a 4-sided shape. How many square corners does it have?')],
         '3.12.07': [T('compass', { r: 3 }, 'Open the compass to 3 cm and draw a circle. Then open it wider and draw another one around the same needle point.', 'Practice on screen, then with the safety compass.'), T('geoboard', { n: 11 }, 'Make half a shape on one side of a line of pins, then build the other half so both halves match.')],
         '3.13.01': [T('tiles', {}, 'Cover a shape with square tiles and count them to find its area. Try a shape that is not a rectangle, too.', 'Count the squares that cover the shape.')],
-        '3.13.02': [T('tiles', { cols: 6, rows: 4, unit: 'cm' }, 'Each square is 1 square centimeter. Cover a shape, then say its area with the unit. Try the same area as a different shape.', 'Say the number and the unit: square centimeters.')]
+        '3.13.02': [T('tiles', { cols: 6, rows: 4, unit: 'cm' }, 'Each square is 1 square centimeter. Cover a shape, then say its area with the unit. Try the same area as a different shape.', 'Say the number and the unit: square centimeters.')],
+        '3.13.03': [T('tiles', {}, 'Build a rectangle of square tiles, then multiply the rows by the squares in each row to find its area. Try finding a missing side, too.', 'Count one row, count the rows, and multiply.')]
       } },
 
     /* ═════════ GRADE 4 ═════════ */
@@ -631,6 +632,7 @@ window.OAOM_DATA = (function () {
     '3.12.07': [T('compass', { r: 3 }, 'Open the compass to 3 cm and draw a circle. Then open it wider and draw another one around the same needle point.', 'Practice on screen, then with the safety compass.'), T('geoboard', { n: 11 }, 'Make half a shape on one side of a line of pins, then build the other half so both halves match.')],
     '3.13.01': [T('tiles', {}, 'Cover a shape with square tiles and count them to find its area. Try a shape that is not a rectangle, too.', 'Count the squares that cover the shape.')],
     '3.13.02': [T('tiles', { cols: 6, rows: 4, unit: 'cm' }, 'Each square is 1 square centimeter. Cover a shape, then say its area with the unit. Try the same area as a different shape.', 'Say the number and the unit: square centimeters.')],
+    '3.13.03': [T('tiles', {}, 'Build a rectangle of square tiles, then multiply the rows by the squares in each row to find its area. Try finding a missing side, too.', 'Count one row, count the rows, and multiply.')],
     '4.01.01': [T('discs', { hi: 5, lo: 0, c: {} }, 'Build 230,406 with discs.', 'Read the thousands period, then the ones period.')],
     '4.06.01': [T('fbars', { bm: 'build', d: [6], bt: [] }, 'Use sixth tiles to make the same amount as 2 thirds.', 'Build it, then line it up against thirds.')],
     '4.07.01': [T('fbars', { bm: 'build', d: [8], bt: [] }, 'Build 3 eighths, then add 4 more eighths.')],
