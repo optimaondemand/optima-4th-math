@@ -1,0 +1,119 @@
+{
+ "leo": {
+  "voice_id": "2M8sfMv1t4KO4fxA9oFP",
+  "lines": [
+   {
+    "who": "leo",
+    "t": "Buongiorno! Out here with me today. The Duke wants a garden.",
+    "key": "b07f075e"
+   },
+   {
+    "who": "leo",
+    "t": "The same fence, bent two different ways. One is long and thin. One is almost a square.",
+    "key": "343c2c6f"
+   },
+   {
+    "who": "leo",
+    "t": "Maybe. It does stretch a long way.",
+    "key": "5d15f866"
+   },
+   {
+    "who": "leo",
+    "t": "Maybe. It does look fatter.",
+    "key": "c4e21d5c"
+   },
+   {
+    "who": "leo",
+    "t": "That would be tidy. Let's see if it is true.",
+    "key": "2afbb6c2"
+   },
+   {
+    "who": "leo",
+    "t": "Good. \"Not sure yet\" is a fine place to start.",
+    "key": "7fbc106d"
+   },
+   {
+    "who": "leo",
+    "t": "First, the plan along the wall. Thirty feet of fencing, and the long side is eleven.",
+    "key": "bea06cee"
+   },
+   {
+    "who": "leo",
+    "t": "Let's find out how long the short side has to be.",
+    "key": "af02fb91"
+   },
+   {
+    "who": "leo",
+    "t": "You halved the fencing. I can see why. Half of forty-eight is twenty-four.",
+    "key": "8c9bf223"
+   },
+   {
+    "who": "leo",
+    "t": "Walk it with me. One side, two sides, three sides…",
+    "key": "37376ece"
+   },
+   {
+    "who": "leo",
+    "t": "I think I see it. Do you?",
+    "key": "5f62a36a"
+   },
+   {
+    "who": "leo",
+    "t": "Because you walked every side once. That is all a perimeter is.",
+    "key": "d8b81815"
+   },
+   {
+    "who": "leo",
+    "t": "A shape that bends. Some of its sides will have no number on them at all. That is next time.",
+    "key": "bf2ae599"
+   },
+   {
+    "who": "leo",
+    "t": "The Duke's wall. The garden runs right along it.",
+    "key": "27fbc49b"
+   },
+   {
+    "who": "leo",
+    "t": "That long side is 11 feet. The gardener measured it twice.",
+    "key": "b735978d"
+   },
+   {
+    "who": "leo",
+    "t": "Thirty feet of fencing. Not one foot more.",
+    "key": "21a82fba"
+   }
+  ],
+  "prompt": "Buongiorno! Out here with me today. The Duke wants a garden. <break time=\"1.5s\" /> The same fence, bent two different ways. One is long and thin. One is almost a square. <break time=\"1.5s\" /> Maybe. It does stretch a long way. <break time=\"1.5s\" /> Maybe. It does look fatter. <break time=\"1.5s\" /> That would be tidy. Let's see if it is true. <break time=\"1.5s\" /> Good. \"Not sure yet\" is a fine place to start. <break time=\"1.5s\" /> First, the plan along the wall. Thirty feet of fencing, and the long side is eleven. <break time=\"1.5s\" /> Let's find out how long the short side has to be. <break time=\"1.5s\" /> You halved the fencing. I can see why. Half of forty-eight is twenty-four. <break time=\"1.5s\" /> Walk it with me. One side, two sides, three sides... <break time=\"1.5s\" /> I think I see it. Do you? <break time=\"1.5s\" /> Because you walked every side once. That is all a perimeter is. <break time=\"1.5s\" /> A shape that bends. Some of its sides will have no number on them at all. That is next time. <break time=\"1.5s\" /> The Duke's wall. The garden runs right along it. <break time=\"1.5s\" /> That long side is 11 feet. The gardener measured it twice. <break time=\"1.5s\" /> Thirty feet of fencing. Not one foot more."
+ },
+ "bern": {
+  "voice_id": "OHTb6pS7IPDeOWabH4zT",
+  "lines": [
+   {
+    "who": "bern",
+    "t": "Master Leonardo! The gardener drew two plans. Both use every foot of the fencing.",
+    "key": "1d0fbdb1"
+   },
+   {
+    "who": "bern",
+    "t": "Master Leonardo, I worked out the bay tree bed. It is a square.",
+    "key": "7a2ff1b4"
+   },
+   {
+    "who": "bern",
+    "t": "And a square is a square! So every side is twenty-four.",
+    "key": "bc31078c"
+   },
+   {
+    "who": "bern",
+    "t": "Done! Every rail used, and the fence meets itself at the corner.",
+    "key": "8710cb2e"
+   },
+   {
+    "who": "bern",
+    "t": "Another letter came while we worked.",
+    "key": "9d3c6352"
+   }
+  ],
+  "prompt": "Master Leonardo! The gardener drew two plans. Both use every foot of the fencing. <break time=\"1.5s\" /> Master Leonardo, I worked out the bay tree bed. It is a square. <break time=\"1.5s\" /> And a square is a square! So every side is twenty-four. <break time=\"1.5s\" /> Done! Every rail used, and the fence meets itself at the corner. <break time=\"1.5s\" /> Another letter came while we worked."
+ }
+}
