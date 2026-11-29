@@ -393,7 +393,8 @@ window.OAOM_DATA = (function () {
         '3.13.03': [T('tiles', {}, 'Build a rectangle of square tiles, then multiply the rows by the squares in each row to find its area. Try finding a missing side, too.', 'Count one row, count the rows, and multiply.')],
         '3.13.04': [T('tiles', {}, 'Build an L-shape or T-shape, then split it into rectangles, find each area, and add. Try whole-minus-missing too.', 'Split it into rectangles, find each area, and add.')],
         '3.13.05': [T('tiles', {}, 'Lay square tiles to build a shape, then walk the edges and count the units all the way around to find the perimeter.', 'Count the units all the way around the edge.')],
-        '3.13.06': [T('tiles', {}, 'Build a rectangle of square tiles, then find its perimeter the fast way: double the length, double the width, and add. Try a missing side when you know the perimeter.', 'Double the length, double the width, and add.')]
+        '3.13.06': [T('tiles', {}, 'Build a rectangle of square tiles, then find its perimeter the fast way: double the length, double the width, and add. Try a missing side when you know the perimeter.', 'Double the length, double the width, and add.')],
+        '3.13.07': [T('tiles', {}, 'Resize a rectangle and watch the area and perimeter. Keep the border the same and the squarest shape holds the most tiles; keep the tiles the same and the skinniest needs the most border.', 'Record a few shapes, then compare the area and perimeter columns.')]
       } },
 
     /* ═════════ GRADE 4 ═════════ */
@@ -639,6 +640,7 @@ window.OAOM_DATA = (function () {
     '3.13.04': [T('tiles', {}, 'Build an L-shape or T-shape, then split it into rectangles, find each area, and add. Try whole-minus-missing too.', 'Split it into rectangles, find each area, and add.')],
     '3.13.05': [T('tiles', {}, 'Lay square tiles to build a shape, then walk the edges and count the units all the way around to find the perimeter.', 'Count the units all the way around the edge.')],
     '3.13.06': [T('tiles', {}, 'Build a rectangle of square tiles, then find its perimeter the fast way: double the length, double the width, and add. Try a missing side when you know the perimeter.', 'Double the length, double the width, and add.')],
+    '3.13.07': [T('tiles', {}, 'Resize a rectangle and watch the area and perimeter. Keep the border the same and the squarest shape holds the most tiles; keep the tiles the same and the skinniest needs the most border.', 'Record a few shapes, then compare the area and perimeter columns.')],
     '4.01.01': [T('discs', { hi: 5, lo: 0, c: {} }, 'Build 230,406 with discs.', 'Read the thousands period, then the ones period.')],
     '4.06.01': [T('fbars', { bm: 'build', d: [6], bt: [] }, 'Use sixth tiles to make the same amount as 2 thirds.', 'Build it, then line it up against thirds.')],
     '4.07.01': [T('fbars', { bm: 'build', d: [8], bt: [] }, 'Build 3 eighths, then add 4 more eighths.')],
