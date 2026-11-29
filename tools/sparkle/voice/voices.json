@@ -17,7 +17,7 @@
   "item-sack"
  ],
  "_secondary_note": "secondary_man was b0BlLcowQPmtf6a9cuP5 (Matt) until 2 Nov 2026; the new ElevenLabs account has no Matt, so Bethany picked EvqbdCtmQVi46OVEHwYm. Mo, Gus and Hank keep their old clips. secondary_woman was vjcrpGpR31efFHsvJ0ym until 2 Nov 2026; Bethany designed yvlUFE2awMFG2s720MSk (Amy, Rosa, Mabel keep old clips). Felix, Cora, Smudge got new designed voices 2 Nov 2026 too.",
- "secondary_man": "EvqbdCtmQVi46OVEHwYm",
+ "secondary_man": "OHTb6pS7IPDeOWabH4zT",
  "secondary_woman": "yvlUFE2awMFG2s720MSk",
  "_cast": {
   "mo": "secondary_man",
@@ -38,5 +38,6 @@
  },
  "leo": "2M8sfMv1t4KO4fxA9oFP",
  "_voice_move_note": "28 Nov 2026: the ElevenLabs workspace the connector reaches lost the designed cast. Leonardo was re-added and is the SAME designed voice (its preview still points at the old id u9kBnBpH3bCKSdL7a34X) under a new workspace id 2M8sfMv1t4KO4fxA9oFP, so 4.11.04 matches the clips live in 11.01-11.03. secondary_man (was EvqbdCtmQVi46OVEHwYm) still does not resolve; Bethany is re-adding it. Existing clips are keyed by the line text, not the voice id, so nothing already recorded is affected.",
- "_classical_note": "Classical-guide windows (Unit 11 on): the unit guide has its own voice (leo = Leonardo, Bethany approved 5 Nov 2026); the guide's helper (bern = Bernardo) uses secondary_man. Narration ({narr}) and the student's replies stay silent."
+ "_classical_note": "Classical-guide windows (Unit 11 on): the unit guide has its own voice (leo = Leonardo, Bethany approved 5 Nov 2026); the guide's helper (bern = Bernardo) uses secondary_man. Narration ({narr}) and the student's replies stay silent.",
+ "_secondary_man_1105": "29 Nov 2026: EvqbdCtmQVi46OVEHwYm never resolved in the new workspace; Bethany: choose another voice. secondary_man (Bernardo) is now Matthew - Calm & Friendly OHTb6pS7IPDeOWabH4zT. Existing clips keyed by text are unaffected."
 }

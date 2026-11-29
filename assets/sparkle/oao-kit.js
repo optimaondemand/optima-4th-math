@@ -1704,3 +1704,192 @@ function fenceBuilder(root,cfg){
 }
 K.fenceBuilder=fenceBuilder;
 })(OAOKit);
+
+
+/* ─────────────────────────────────────────────────────────────────────────
+   Perimeter Walker (OAOKit.perimeterWalker) — Lesson 4.11.05, composite perimeter.
+   An L-shape: a bounding rectangle (bw × bh) with ONE corner notch (notch.w × notch.h),
+   the corner where the old well sits. Drawn to scale on graph paper, dimension lines
+   OUTSIDE the shape, a "?" on a side that carries no number — the same look as the
+   Shape Cutter and the Fence Builder.
+     mode 'walk'  (M1): find the two missing sides by subtraction, walk every side once,
+                        then add all six sides.
+     mode 'slide' (M2): slide the two cut sides out to the bounding rectangle. The ground
+                        inside changes, but the perimeter does not.
+   The notch is top-right. Perimeter is always 2 × (bw + bh), the same as the rectangle
+   that boxes it — that is the whole point of the slide. ───────────────────────────── */
+(function(K){
+var snd=K._snd,ls=K._ls,lsSet=K._lsSet;
+var NS='http://www.w3.org/2000/svg',NAVY='#0E1C42',GRID='#E1E5EE',RUST='#9E4552',GRASS='#EAF6EC',
+    NEW='#FFF1BF',NEW_D='#B98A00',WELL='#5B7BA6',GOLD='#F2B705',GOLD_D='#B98A00',FONT='Nunito,Arial,sans-serif';
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function num(v){var t=String(v==null?'':v).replace(/[,\s]/g,'');return t===''||isNaN(+t)?null:+t;}
+function S(tag,a,p){var e=document.createElementNS(NS,tag);for(var k in a){if(k==='text')e.textContent=a[k];else e.setAttribute(k,a[k]);}if(p)p.appendChild(e);return e;}
+
+function perimeterWalker(root,cfg){
+  var U=cfg.unit||{s:'',one:'unit',many:'units'},us=U.s,mode=cfg.mode||'walk',NAME=cfg.name||'pen';
+  var bw=cfg.bw,bh=cfg.bh,nw=cfg.notch.w,nh=cfg.notch.h,wellName=cfg.wellName||'well';
+  var nx0=bw-nw;                                   /* notch top-right */
+  function inNotch(x,y){return x>=nx0&&x<bw&&y>=0&&y<nh;}
+  function inShape(x,y){return x>=0&&y>=0&&x<bw&&y<bh&&!inNotch(x,y);}
+  var topP=bw-nw,rightP=bh-nh,PERIM=2*(bw+bh),AREA=bw*bh-nw*nh,BAREA=bw*bh;
+  var st=ls(cfg.key,null)||{a:{},ok:{},walked:{},slid:false,done:false};
+  st.a=st.a||{};st.ok=st.ok||{};st.walked=st.walked||{};
+  function save(){lsSet(cfg.key,st);}
+
+  /* the six sides, clockwise from the top-left corner, with length and whether its number is known */
+  var SIDES=[
+    {id:'top',   len:topP,  seg:[0,0,topP,0],     known:function(){return !!st.ok.a;}},
+    {id:'cutv',  len:nh,    seg:[topP,0,topP,nh],  known:function(){return true;}},
+    {id:'cuth',  len:nw,    seg:[topP,nh,bw,nh],   known:function(){return true;}},
+    {id:'right', len:rightP,seg:[bw,nh,bw,bh],     known:function(){return !!st.ok.b;}},
+    {id:'bottom',len:bw,    seg:[bw,bh,0,bh],      known:function(){return true;}},
+    {id:'left',  len:bh,    seg:[0,bh,0,0],        known:function(){return true;}}];
+  function allWalked(){return SIDES.every(function(s){return st.walked[s.id];});}
+  function walkSum(){return SIDES.filter(function(s){return st.walked[s.id];}).map(function(s){return s.len;});}
+
+  root.classList.add('ok-tool','pw');
+  root.innerHTML=(cfg.todo?'<p class="ok-do">'+cfg.todo+'</p>':'')
+    +'<div class="pw-wrap"><svg class="pw-svg" tabindex="0" role="application" aria-label="'+esc(ariaText())+'"></svg></div>'
+    +'<div class="ok-sym pw-sym" aria-live="polite"></div>'
+    +'<div class="ok-row pw-row"></div>'
+    +'<div class="ag-asks pw-asks"></div>'
+    +'<div class="ok-msg" aria-live="polite"></div>';
+  var svg=root.querySelector('.pw-svg'),sym=root.querySelector('.pw-sym'),row=root.querySelector('.pw-row'),
+      asksEl=root.querySelector('.pw-asks'),msg=root.querySelector('.ok-msg');
+  function say(t,k){msg.className='ok-msg'+(k?' '+k:'');msg.innerHTML=t||'';}
+  function ariaText(){return 'An L-shaped '+NAME+' on grid paper, '+bw+' '+U.many+' along the bottom and '+bh+' up the side, with a '+nw+' by '+nh+' corner cut away for the '+wellName+'. Two sides carry no number.';}
+
+  var z=28,ML=58,MT=44,MR=58,MB=36;
+  function render(){
+    var slid=mode==='slide'&&st.slid;
+    var avail=Math.max(260,(root.clientWidth||640)-8);
+    z=Math.max(14,Math.min(cfg.cell||30,Math.floor((avail-ML-MR)/bw)));
+    var Wd=ML+bw*z+MR,Ht=MT+bh*z+MB;
+    svg.setAttribute('viewBox','0 0 '+Wd+' '+Ht);svg.setAttribute('width',Wd);svg.style.maxWidth='100%';
+    while(svg.firstChild)svg.removeChild(svg.firstChild);
+    S('defs',{},svg).innerHTML='<marker id="pwA'+cfg.key+'" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="'+NAVY+'"/></marker>';
+    var X=function(u){return ML+u*z;},Y=function(u){return MT+u*z;},x,y;
+    for(y=0;y<=bh;y++)S('line',{x1:X(0),y1:Y(y),x2:X(bw),y2:Y(y),stroke:GRID,'stroke-width':1},svg);
+    for(x=0;x<=bw;x++)S('line',{x1:X(x),y1:Y(0),x2:X(x),y2:Y(bh),stroke:GRID,'stroke-width':1},svg);
+    for(y=0;y<bh;y++)for(x=0;x<bw;x++){
+      if(inShape(x,y))S('rect',{x:X(x),y:Y(y),width:z,height:z,fill:GRASS,stroke:'none',style:'pointer-events:none'},svg);
+      else if(slid)S('rect',{x:X(x),y:Y(y),width:z,height:z,fill:NEW,stroke:'none',style:'pointer-events:none'},svg);}
+    outline(slid?function(a,b){return a>=0&&b>=0&&a<bw&&b<bh;}:inShape,NAVY,3,X,Y);
+    if(slid){
+      outline(inNotch,NEW_D,2,X,Y,'5 4');
+      S('line',{x1:X(topP),y1:Y(0)-11,x2:X(bw),y2:Y(0)-11,stroke:NEW_D,'stroke-width':2,'marker-end':'url(#pwA'+cfg.key+')',style:'pointer-events:none'},svg);
+      S('line',{x1:X(bw)+11,y1:Y(nh),x2:X(bw)+11,y2:Y(bh),stroke:NEW_D,'stroke-width':2,'marker-end':'url(#pwA'+cfg.key+')',style:'pointer-events:none'},svg);
+    } else {
+      /* the well sits in the cut corner */
+      if(nw>=2&&nh>=2){var wx=X(nx0)+nw*z/2,wy=Y(0)+nh*z/2;
+        S('circle',{cx:wx,cy:wy,r:Math.min(nw*z,nh*z)/2-4,fill:'#DCE7F3',stroke:WELL,'stroke-width':2,style:'pointer-events:none'},svg);
+        S('text',{x:wx,y:wy+4,'text-anchor':'middle','font-size':Math.max(8,Math.min(11,nw*z/(wellName.length*0.62))),'font-weight':800,fill:'#2C4A73','font-family':FONT,style:'pointer-events:none',text:wellName},svg);}
+    }
+    /* walked sides in gold on top of the outline */
+    if(!slid)SIDES.forEach(function(s){if(st.walked[s.id])
+      S('line',{x1:X(s.seg[0]),y1:Y(s.seg[1]),x2:X(s.seg[2]),y2:Y(s.seg[3]),stroke:GOLD,'stroke-width':6,'stroke-linecap':'round',opacity:0.75,style:'pointer-events:none'},svg);});
+    /* dimension lines OUTSIDE */
+    var mk='url(#pwA'+cfg.key+')';
+    function dimH(x1,x2,yu,text,above,col){col=col||NAVY;var yy=Y(yu)+(above?-18:18);
+      S('line',{x1:X(x1),y1:yy,x2:X(x2),y2:yy,stroke:col,'stroke-width':1.6,'marker-start':mk,'marker-end':mk},svg);
+      var tw=String(text).length*8+10,cx=X((x1+x2)/2);
+      S('rect',{x:cx-tw/2,y:yy-11,width:tw,height:21,rx:4,fill:'#fff'},svg);
+      S('text',{x:cx,y:yy+5,'text-anchor':'middle','font-size':14,'font-weight':800,fill:col,'font-family':FONT,text:text},svg);}
+    function dimV(y1,y2,xu,text,left,col){col=col||NAVY;var xx=X(xu)+(left?-18:18);
+      S('line',{x1:xx,y1:Y(y1),x2:xx,y2:Y(y2),stroke:col,'stroke-width':1.6,'marker-start':mk,'marker-end':mk},svg);
+      var cy=Y((y1+y2)/2),tw=String(text).length*8+10;
+      S('rect',{x:xx-tw/2,y:cy-11,width:tw,height:21,rx:4,fill:'#fff'},svg);
+      S('text',{x:xx,y:cy+5,'text-anchor':'middle','font-size':14,'font-weight':800,fill:col,'font-family':FONT,text:text},svg);}
+    if(slid){dimH(0,bw,0,bw+' '+us,true);dimV(0,bh,bw,bh+' '+us,false);}
+    else{
+      dimH(0,bw,bh,bw+' '+us,false);                 /* bottom, given */
+      dimV(0,bh,0,bh+' '+us,true);                   /* left, given */
+      dimH(topP,bw,0,nw+' '+us,true,WELL);           /* notch width, given */
+      dimV(0,nh,bw,nh+' '+us,false,WELL);            /* notch height, given */
+      dimH(0,topP,0,(st.ok.a?topP+' '+us:'?'),true,st.ok.a?NAVY:RUST);   /* missing top */
+      dimV(nh,bh,bw,(st.ok.b?rightP+' '+us:'?'),false,st.ok.b?NAVY:RUST); /* missing right */
+    }
+    /* clickable side hit-areas (walk mode) */
+    if(mode==='walk'&&!slid)SIDES.forEach(function(s){
+      var hx=Math.min(s.seg[0],s.seg[2]),hy=Math.min(s.seg[1],s.seg[3]),horiz=s.seg[1]===s.seg[3];
+      S('rect',{x:horiz?X(hx):X(hx)-8,y:horiz?Y(hy)-8:Y(hy),width:horiz?Math.abs(s.seg[2]-s.seg[0])*z:16,height:horiz?16:Math.abs(s.seg[3]-s.seg[1])*z,
+        fill:'transparent','data-side':s.id,class:'pw-hit',style:'cursor:pointer'},svg);});
+    /* running tally */
+    if(slid)sym.innerHTML='One whole rectangle, '+bw+' by '+bh+'. The fence is the same all the way around.';
+    else{var w=walkSum();
+      sym.innerHTML=mode==='walk'
+        ? (w.length?'Walked: '+w.join(' + ')+(allWalked()?' = <b>'+w.reduce(function(a,b){return a+b;},0)+'</b> '+us:''):'Tap each side to walk it. Find a "?" side first.')
+        : 'The '+NAME+' bends around the '+wellName+'. Slide the cut sides out to see the rectangle.';}
+  }
+  function outline(test,col,wd,X,Y,dash){var x,y;for(y=-1;y<=bh;y++)for(x=-1;x<=bw;x++){if(!test(x,y))continue;
+    if(!test(x,y-1))S('line',{x1:X(x),y1:Y(y),x2:X(x+1),y2:Y(y),stroke:col,'stroke-width':wd,'stroke-linecap':'square','stroke-dasharray':dash||'',style:'pointer-events:none'},svg);
+    if(!test(x,y+1))S('line',{x1:X(x),y1:Y(y+1),x2:X(x+1),y2:Y(y+1),stroke:col,'stroke-width':wd,'stroke-linecap':'square','stroke-dasharray':dash||'',style:'pointer-events:none'},svg);
+    if(!test(x-1,y))S('line',{x1:X(x),y1:Y(y),x2:X(x),y2:Y(y+1),stroke:col,'stroke-width':wd,'stroke-linecap':'square','stroke-dasharray':dash||'',style:'pointer-events:none'},svg);
+    if(!test(x+1,y))S('line',{x1:X(x+1),y1:Y(y),x2:X(x+1),y2:Y(y+1),stroke:col,'stroke-width':wd,'stroke-linecap':'square','stroke-dasharray':dash||'',style:'pointer-events:none'},svg);}}
+
+  /* ── asks ─────────────────────────────────────────────────────────────── */
+  function mkForm(id,q,answer,opts){opts=opts||{};
+    if(asksEl.querySelector('[data-id="'+id+'"]'))return;
+    var f=document.createElement('form');f.className='ag-ask pw-ask';f.dataset.id=id;
+    f.innerHTML='<label>'+q+' <input type="text" inputmode="numeric" autocomplete="off" aria-label="'+esc(String(q).replace(/<[^>]+>/g,''))+'" value="'+esc(st.a[id]||'')+'"> <span class="ag-u">'+esc(us)+'</span></label> <button class="ok-btn" type="submit">Check</button><span class="ag-fb" aria-live="polite"></span>';
+    asksEl.appendChild(f);
+    var inp=f.querySelector('input'),fb=f.querySelector('.ag-fb');
+    function mark(){f.classList.add('ok');inp.disabled=true;fb.textContent='✓';}
+    if(st.ok[id])mark();
+    f.onsubmit=function(e){e.preventDefault();if(st.ok[id])return;var v=num(inp.value);st.a[id]=inp.value;save();
+      if(v==null){fb.textContent='';say('Type a number.','hint');return;}
+      if(v===answer){st.ok[id]=1;save();mark();snd.done();say(opts.right||'','good');if(opts.onRight)opts.onRight();render();flow();return;}
+      var m=(opts.mistakes||[]).filter(function(x){return [].concat(x.v).indexOf(v)>=0;})[0];
+      snd.no();fb.textContent='✗';say(m?m.text:(opts.hint||'Not yet. Look at the drawing again.'),'hint');};
+    return f;}
+
+  function flow(){
+    if(mode==='slide'){
+      if(!st.slid){ensureSlideBtn();return;}
+      mkForm('r','The '+NAME+' is now one whole rectangle, '+bw+' by '+bh+'. The fence around it: '+bw+' + '+bh+' doubled =',PERIM,
+        {hint:'Add '+bw+' and '+bh+', then double it.',
+         mistakes:[{v:BAREA,text:'That is '+bw+' × '+bh+', the ground inside, in square '+us+'. The fence is the distance around the edge.'},
+                   {v:bw+bh,text:'That is one long side and one short side. A rectangle has two of each: double it.'}]});
+      if(st.ok.r)finish();return;}
+    mkForm('a','The top has no number. The whole top is '+bw+', and '+nw+' is cut away for the '+wellName+'. '+bw+' − '+nw+' =',topP,
+      {hint:'Take the cut away from the whole top: '+bw+' − '+nw+'.',
+       mistakes:[{v:bw+nw,text:'The corner is cut OUT, so the top is shorter. Subtract: '+bw+' − '+nw+'.'}]});
+    if(!st.ok.a)return;
+    mkForm('b','The side by the '+wellName+' has no number. '+bh+' − '+nh+' =',rightP,
+      {hint:'Take the cut away from the whole side: '+bh+' − '+nh+'.',
+       mistakes:[{v:bh+nh,text:'The corner is cut OUT, so that side is shorter. Subtract: '+bh+' − '+nh+'.'}]});
+    if(!st.ok.b)return;
+    mkForm('p','Now add all six sides. The fence all the way around the '+NAME+' =',PERIM,
+      {hint:'Add them in order: '+bw+' + '+bh+' + '+topP+' + '+nh+' + '+nw+' + '+rightP+'.',
+       mistakes:[{v:BAREA,text:'That is '+bw+' × '+bh+', the ground inside with no corner cut. The fence goes around the edge: add the sides.'},
+                 {v:AREA,text:'That is the ground inside the '+NAME+', in square '+us+'. The fence is a length: add the six sides.'},
+                 {v:PERIM-nw-nh,text:'You left out the two short sides by the '+wellName+'. They still count. Add all six.'}]});
+    if(st.ok.p)finish();}
+
+  function ensureSlideBtn(){if(row.querySelector('.pw-slide'))return;
+    var b=document.createElement('button');b.type='button';b.className='ok-btn pw-slide';b.textContent='▶ Slide the cut sides out';
+    row.appendChild(b);b.onclick=function(){st.slid=1;save();if(snd.split)snd.split();b.remove();render();
+      say('The two cut sides slid out to the corner. Now it is a whole rectangle — but look, the fence did not move.','good');flow();};}
+
+  function finish(){if(st.done)return;st.done=1;save();snd.done();
+    var dt=cfg.doneText||(mode==='slide'
+      ? 'Same fence: '+PERIM+' '+us+'. The ground inside grew from '+AREA+' to '+BAREA+' square '+us+', but the fence did not change. Moving the sides out keeps the perimeter.'
+      : 'The fence is '+PERIM+' '+us+' all the way around the '+NAME+'. The two short sides by the '+wellName+' counted too.');
+    say(dt,'good');if(cfg.onDone)cfg.onDone(root);}
+
+  /* ── walking (click a side) ───────────────────────────────────────────── */
+  function walk(id){var s;for(var i=0;i<SIDES.length;i++)if(SIDES[i].id===id)s=SIDES[i];if(!s)return;
+    if(!s.known()){snd.no();say('That side has no number yet. Find it first in the boxes below.','hint');return;}
+    st.walked[id]=!st.walked[id];save();snd.click&&snd.click();render();
+    if(allWalked())say('You walked every side once. That is the perimeter: add them up.','good');}
+  svg.addEventListener('pointerdown',function(e){var t=document.elementFromPoint(e.clientX,e.clientY);
+    t=t&&t.closest&&t.closest('.pw-hit');if(t&&svg.contains(t)){e.preventDefault();walk(t.getAttribute('data-side'));}});
+
+  var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(render,120);});
+  render();flow();
+  if(st.done)finish();
+  return {state:st,render:render,perimeter:PERIM};
+}
+K.perimeterWalker=perimeterWalker;
+})(OAOKit);

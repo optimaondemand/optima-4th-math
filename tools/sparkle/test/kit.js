@@ -148,6 +148,19 @@ await p.click('#d-ch summary');await p.fill('#d-ch input','12');await p.click('#
  // a slot is tapped straight on the picture, not only with the side buttons
  await p.click(F+' .ok-reset');await p.click(F+' .fb-hit[data-s="t"][data-i="2"]');
  ok(/Rails used: 3/.test(await p.textContent(F+' .fb-sym')),'fence builder: tapping the third slot lays 3 rails');}
+// perimeter walker: walk (find missing sides, add all six), slide (out to the bounding rectangle)
+{const msgOf=r=>p.evaluate(x=>{const m=document.querySelectorAll(x+' .ok-msg');return m[m.length-1].textContent;},r);
+ const PW='#d-pww';await p.$eval(PW,e=>e.scrollIntoView({block:'center'}));
+ await p.click(PW+' .pw-hit[data-side="top"]');ok(/no number yet/.test(await msgOf(PW)),'perimeter walker: a "?" side cannot be walked until it is found');
+ const A=async(id,v)=>{const f=PW+' .pw-ask[data-id="'+id+'"]';await p.fill(f+' input',String(v));await p.click(f+' button');await p.waitForTimeout(40);};
+ await A('a',13);ok(/cut OUT|subtract/i.test(await msgOf(PW)),'perimeter walker: adding instead of subtracting the cut gets a hint');
+ await A('a',7);await A('b',3);ok(await p.$$eval(PW+' .pw-ask.ok',x=>x.length)===2,'perimeter walker: 10-3=7 and 5-2=3 found');
+ await A('p',50);ok(/ground inside/.test(await msgOf(PW)),'perimeter walker: the area total gets the edge hint');
+ await A('p',30);ok(await p.$$eval(PW+' .pw-ask.ok',x=>x.length)===3,'perimeter walker: all six sides add to 30');
+ const PS='#d-pws';await p.$eval(PS,e=>e.scrollIntoView({block:'center'}));
+ await p.click(PS+' .pw-slide');ok(!!(await p.$(PS+' .pw-ask[data-id="r"]')),'perimeter walker: slide reveals the bounding-rectangle question');
+ await p.fill(PS+' .pw-ask[data-id="r"] input','30');await p.click(PS+' .pw-ask[data-id="r"] button');
+ ok(/Same fence|keeps the perimeter/.test(await msgOf(PS)),'perimeter walker: the slide shows the perimeter does not change');}
 await p.screenshot({path:path.join(H.REPO,'tools/sparkle/out/kit-1150.png'),fullPage:true});
 await p.setViewportSize({width:390,height:844});await p.waitForTimeout(300);ok(await p.evaluate(()=>document.documentElement.scrollWidth)<=390,'kit: no sideways scroll at 390');
 await p.screenshot({path:path.join(H.REPO,'tools/sparkle/out/kit-390.png'),fullPage:true});

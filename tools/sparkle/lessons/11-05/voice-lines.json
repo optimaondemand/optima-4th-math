@@ -1,0 +1,124 @@
+{
+ "leo": {
+  "voice_id": "2M8sfMv1t4KO4fxA9oFP",
+  "lines": [
+   {
+    "who": "leo",
+    "t": "Buongiorno! Down to the lower yard today. The Duke's hounds need a pen of their own.",
+    "key": "587c53b0"
+   },
+   {
+    "who": "leo",
+    "t": "So the fence turns a corner around the old well. A bite taken out of one corner of the pen.",
+    "key": "33a7d97f"
+   },
+   {
+    "who": "leo",
+    "t": "Two new little sides appear where we cut the corner.",
+    "key": "8f34b715"
+   },
+   {
+    "who": "leo",
+    "t": "Maybe. There are two extra sides now.",
+    "key": "fa54d007"
+   },
+   {
+    "who": "leo",
+    "t": "Maybe. Let's see if that can be true.",
+    "key": "551182b8"
+   },
+   {
+    "who": "leo",
+    "t": "Maybe. The pen is a little smaller inside.",
+    "key": "24cc3e3c"
+   },
+   {
+    "who": "leo",
+    "t": "Good. \"Not sure yet\" is a fine place to start.",
+    "key": "7fbc106d"
+   },
+   {
+    "who": "leo",
+    "t": "Let's walk every side and find out.",
+    "key": "35729d83"
+   },
+   {
+    "who": "leo",
+    "t": "Seventy. You multiplied the two sides. That gives the ground inside the pen, not the fence around it.",
+    "key": "cd94aea0"
+   },
+   {
+    "who": "leo",
+    "t": "The fence walks the edge. The ground fills the middle.",
+    "key": "c37b2949"
+   },
+   {
+    "who": "leo",
+    "t": "And the pen bends around the well, so two sides are missing from your note. Let's fix it together.",
+    "key": "8a9e90e8"
+   },
+   {
+    "who": "leo",
+    "t": "And it used the same fence as a full rectangle pen. The corner we cut for the well cost us nothing.",
+    "key": "2061877e"
+   },
+   {
+    "who": "leo",
+    "t": "The sides we moved in along the top, we moved down along the side. The walk around is just as long.",
+    "key": "296cfeaa"
+   },
+   {
+    "who": "leo",
+    "t": "You have measured ground and edge all through this garden now. That is area, and that is perimeter. Ben fatto.",
+    "key": "411b2b14"
+   },
+   {
+    "who": "leo",
+    "t": "That is the old well. The hounds' pen has to bend around it.",
+    "key": "eebe56c8"
+   },
+   {
+    "who": "leo",
+    "t": "The fence follows the stakes, all the way around.",
+    "key": "859aaf77"
+   }
+  ],
+  "prompt": "Buongiorno! Down to the lower yard today. The Duke's hounds need a pen of their own. <break time=\"1.5s\" /> So the fence turns a corner around the old well. A bite taken out of one corner of the pen. <break time=\"1.5s\" /> Two new little sides appear where we cut the corner. <break time=\"1.5s\" /> Maybe. There are two extra sides now. <break time=\"1.5s\" /> Maybe. Let's see if that can be true. <break time=\"1.5s\" /> Maybe. The pen is a little smaller inside. <break time=\"1.5s\" /> Good. \"Not sure yet\" is a fine place to start. <break time=\"1.5s\" /> Let's walk every side and find out. <break time=\"1.5s\" /> Seventy. You multiplied the two sides. That gives the ground inside the pen, not the fence around it. <break time=\"1.5s\" /> The fence walks the edge. The ground fills the middle. <break time=\"1.5s\" /> And the pen bends around the well, so two sides are missing from your note. Let's fix it together. <break time=\"1.5s\" /> And it used the same fence as a full rectangle pen. The corner we cut for the well cost us nothing. <break time=\"1.5s\" /> The sides we moved in along the top, we moved down along the side. The walk around is just as long. <break time=\"1.5s\" /> You have measured ground and edge all through this garden now. That is area, and that is perimeter. Ben fatto. <break time=\"1.5s\" /> That is the old well. The hounds' pen has to bend around it. <break time=\"1.5s\" /> The fence follows the stakes, all the way around."
+ },
+ "bern": {
+  "voice_id": "OHTb6pS7IPDeOWabH4zT",
+  "lines": [
+   {
+    "who": "bern",
+    "t": "Master Leonardo! The pen cannot be a plain rectangle. The old well sits right in one corner.",
+    "key": "1c5db218"
+   },
+   {
+    "who": "bern",
+    "t": "So I just leave a square gap for the well?",
+    "key": "6844d3e5"
+   },
+   {
+    "who": "bern",
+    "t": "Master, I found the fence for the kennel boy's L-pen. Ten by seven. Seventy feet!",
+    "key": "efd57018"
+   },
+   {
+    "who": "bern",
+    "t": "But I want the fence, not the ground!",
+    "key": "63be0554"
+   },
+   {
+    "who": "bern",
+    "t": "Done! The fence bends right around the well, and it closed up at the end.",
+    "key": "c5417a65"
+   },
+   {
+    "who": "bern",
+    "t": "How can less ground need the same fence?",
+    "key": "9b3a0317"
+   }
+  ],
+  "prompt": "Master Leonardo! The pen cannot be a plain rectangle. The old well sits right in one corner. <break time=\"1.5s\" /> So I just leave a square gap for the well? <break time=\"1.5s\" /> Master, I found the fence for the kennel boy's L-pen. Ten by seven. Seventy feet! <break time=\"1.5s\" /> But I want the fence, not the ground! <break time=\"1.5s\" /> Done! The fence bends right around the well, and it closed up at the end. <break time=\"1.5s\" /> How can less ground need the same fence?"
+ }
+}

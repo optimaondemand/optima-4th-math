@@ -196,8 +196,38 @@ function garden(){return mk(W,H,function(c){
   R('#6b4a2a',62,132,2,20,c);R('#9aa0a4',59,150,8,5,c);R('#b6bcc0',59,150,8,1,c);
 },false);}
 
+
+/* ───────── the lower courtyard with the old well and the kennels, Milan 1495 (4.11.05) ───────── */
+function court(){return mk(W,H,function(c){
+  for(var y=0;y<46;y++)R(y<16?'#9ec4dd':y<32?'#b4d3e4':'#cde3ea',0,y,W,1,c);
+  dith('#b4d3e4','#cde3ea',0,30,W,3,c);
+  [[40,10,20],[200,8,24],[128,6,16]].forEach(function(q){R('#e7f1f4',q[0],q[1],q[2],4,c);R('#e7f1f4',q[0]+3,q[1]-3,q[2]-7,3,c);R('#d2e3e9',q[0],q[1]+4,q[2],1,c);});
+  [[10,20,20],[40,26,16],[266,24,18]].forEach(function(t){R('#9aa3ae',t[0],46-t[1],t[2],t[1],c);R('#aab3bd',t[0],46-t[1],2,t[1],c);R('#7f8894',t[0]+t[2]-2,46-t[1],2,t[1],c);for(var m=0;m<t[2];m+=5){R('#9aa3ae',t[0]+m,46-t[1]-3,3,3,c);}});
+  R('#b9ae99',0,46,W,70,c);
+  for(var row=0;row<8;row++){var yy=50+row*8,off=(row%2)*13;for(var bx=-13+off;bx<W;bx+=26){R('#c3b8a2',bx,yy,24,6,c);R('#aa9f8a',bx,yy+5,24,1,c);R('#aa9f8a',bx+23,yy,1,6,c);}}
+  R('#cfc5b0',0,44,W,4,c);R('#9a907c',0,47,W,1,c);
+  [30,110,250].forEach(function(ix){for(var k=0;k<6;k++){R(k%2?'#4f7a4a':'#5f8c56',ix+((k*3)%7),44+k*3,5,4,c);R('#6f9c62',ix+((k*3)%7),44+k*3,2,2,c);}});
+  R('#6b5a46',286,44,34,86,c);
+  for(var a=0;a<=12;a++){var hw=Math.round(Math.sqrt(Math.max(0,144-(12-a)*(12-a))));R('#6b5a46',303-hw,36+a,hw*2+2,1,c);R('#8a7a63',303-hw+2,40+a,hw*2-2,1,c);}
+  R('#5a3a22',289,52,28,78,c);R('#7a5133',289,52,28,2,c);for(var dk=0;dk<5;dk++)R('#4a2e1a',292+dk*5,54,1,76,c);R('#c9a56b',312,92,3,3,c);
+  for(var gy=116;gy<H;gy++)R(((gy-116)>>3)%2?'#8f8a80':'#857f74',0,gy,W,1,c);
+  for(var cob=0;cob<150;cob++){var sx=(cob*47)%W,sy=118+((cob*23)%60);R(cob%3?'#9b968c':'#aba69b',sx,sy,4,2,c);R('#726c62',sx,sy+2,4,1,c);}
+  var wx=198,wy=94;
+  R('#6b4a2a',wx+2,wy-24,3,24,c);R('#6b4a2a',wx+27,wy-24,3,24,c);
+  R('#7a5133',wx-3,wy-29,38,5,c);R('#5a3a22',wx-3,wy-25,38,2,c);
+  R('#9a9186',wx,wy,32,22,c);R('#b0a89c',wx,wy,32,3,c);R('#7d756a',wx,wy+19,32,3,c);
+  for(var sb=0;sb<4;sb++)R('#857d72',wx+3+sb*8,wy+3,1,16,c);
+  R('#2f4a52',wx+4,wy+4,24,13,c);R('#3f6470',wx+6,wy+5,7,3,c);
+  R('#5a3a22',20,82,50,16,c);R('#7a5133',20,82,50,3,c);
+  R('#6b4a2a',24,96,42,22,c);for(var kp=0;kp<42;kp+=5)R('#5a3a22',24+kp,99,1,19,c);R('#8a6a4a',24,96,42,2,c);
+  R('#1f1a17',38,104,16,14,c);R('#120f0d',40,106,12,12,c);
+  for(var sx2=104;sx2<=170;sx2+=11){R('#8a6a4a',sx2,120,2,10,c);R('#a3835f',sx2,120,1,10,c);}
+  R('#e4dcc4',104,122,68,1,c);
+  R('#5a3a22',240,82,42,30,c);R('#2f3a30',243,85,36,24,c);R('#e4dcc4',250,90,16,8,c);R('#9fb79a',250,102,12,1,c);
+},false);}
+
 var ROOMS={};
-function room(name){return ROOMS[name]||(ROOMS[name]=({workshop:workshop,garden:garden})[name]());}
+function room(name){return ROOMS[name]||(ROOMS[name]=({workshop:workshop,garden:garden,court:court})[name]());}
 return {W:W,H:H,R:R,mk:mk,room:room,bench:bench,person:person,portrait:portrait,
   heights:{leo:56,bern:50,salai:44,atlas:41,felix:41,hazel:41,cora:41},names:{leo:'Leonardo',bern:'Bernardo',salai:'Salaì',atlas:'Atlas',felix:'Felix',hazel:'Hazel',cora:'Cora'},colors:{leo:'#9e4552',bern:'#2f5d4a',salai:'#2e5480',atlas:'#1F8FB4',felix:'#1E8C5A',hazel:'#B08A0A',cora:'#C2601F'}};
 })();

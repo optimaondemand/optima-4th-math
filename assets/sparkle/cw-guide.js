@@ -78,6 +78,21 @@ var ART = {
     for (var a = 0; a < 16; a++) { var x = 25 + Math.round(4 * Math.cos(a / 16 * 6.283)), y = 15 + Math.round(4 * Math.sin(a / 16 * 6.283)); R('#6b4f35', x, y, 1, 1, p); }
     R('#6b4f35', 25, 15, 1, 1, p);
   }); },
+  /* the silver lyre Leonardo made, shaped like a horse's head, which he brought to the Sforza court in Milan.
+     Vasari records that he made it and played it; here it is a small keepsake on the page. */
+  lyre: function () { return mkc(28, 36, function (p) {
+    var sil = '#c7ccd4', lit = '#e6e9ee', dark = '#8f949c', str = '#d9c98a', wood = '#6b4a2a';
+    R(sil, 8, 24, 12, 9, p); R(lit, 8, 24, 12, 2, p); R(dark, 8, 31, 12, 2, p); R(dark, 8, 24, 1, 9, p); R(lit, 19, 24, 1, 9, p);
+    R('#5a606a', 11, 27, 6, 3, p);
+    for (var y = 5; y < 24; y++) { var sp = Math.round(3 + (24 - y) * 0.42);
+      R(sil, 13 - sp, y, 2, 1, p); R(lit, 13 - sp, y, 1, 1, p);
+      R(sil, 12 + sp, y, 2, 1, p); R(dark, 13 + sp, y, 1, 1, p); }
+    R(sil, 18, 2, 7, 6, p); R(lit, 18, 2, 7, 1, p); R(sil, 24, 4, 3, 3, p);
+    R('#3a3f47', 24, 4, 1, 1, p);
+    R(sil, 18, 0, 2, 3, p); R(sil, 21, 0, 2, 3, p);
+    R(wood, 6, 6, 16, 2, p); R('#8a6a4a', 6, 6, 16, 1, p);
+    for (var sx = 9; sx <= 17; sx += 2) R(str, sx, 8, 1, 16, p);
+  }); },
   /* the Duke's great horse: the full-size CLAY model Leonardo built for the bronze monument.
      It was standing in Milan in 1495; the bronze was taken for cannon and the statue was never cast. */
   horse: function () { return mkc(40, 36, function (p) {

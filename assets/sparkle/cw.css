@@ -437,3 +437,12 @@ body.cw-page .pq-write .pq-chip:not(.on)::before{content:"• "}
 /* a short aside inside a rules card: the same idea written the short way (4.11.04) */
 .cw-aside{margin:10px 0 2px;padding:9px 12px;background:#F4F7FB;border-left:4px solid #3A6B9A;border-radius:0 8px 8px 0;font:600 15px Nunito,Arial,sans-serif;color:#2A3A58}
 .cw-aside b{color:#0E1C42}
+
+/* Perimeter Walker (4.11.05 composite perimeter) */
+.pw-wrap{overflow-x:auto;padding:4px 0}
+.pw-svg{display:block;margin:0 auto;touch-action:manipulation;user-select:none;-webkit-user-select:none;cursor:default}
+.pw-svg:focus-visible{outline:3px solid #2F6FDE;outline-offset:3px}
+.pw-row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0 2px}
+.pw-asks{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+.pw-hit{fill:transparent}
+.pw-hit:hover{fill:rgba(242,183,5,.18)}

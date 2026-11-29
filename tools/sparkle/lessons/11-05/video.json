@@ -1,0 +1,37 @@
+{
+ "lesson": "11.05",
+ "grade": 4,
+ "prefix": "g4math-11-05",
+ "manifestKey": "g4math-11-05",
+ "title": "Perimeter, Part 2",
+ "other": [],
+ "pics": {},
+ "redo": [],
+ "slots": {
+  "learn": {
+   "label": "Lesson · the main video: walk a shape that bends, then slide the sides out (produced: Claire + Leonardo)",
+   "title": "Walk a Shape That Bends: Perimeter of Composite Figures",
+   "length": "about 2 min",
+   "want": true,
+   "produced": true,
+   "where": "Lesson tab, Learn it station, top",
+   "parts": [
+    {
+     "label": "The hound pen",
+     "tag": "WALK",
+     "title": "10 ft by 5 ft, a 3 by 2 corner",
+     "col": "#3A6B9A",
+     "body": "Find the two missing sides, then add all six."
+    },
+    {
+     "label": "Slide it out",
+     "tag": "SLIDE",
+     "title": "Out to the 10 by 5 rectangle",
+     "col": "#9E4552",
+     "body": "The area changes, but the perimeter does not."
+    }
+   ],
+   "script": "[Leonardo] The Duke's hounds need a pen, and the old well sits right in the corner of it. The fence must bend around the well, so some of its sides carry no number at all. Could you tell him how much fence to buy before a single post goes in?\n\n[ON SCREEN: The hound pen]\nThe Duke's hound pen bends around the old well, so it is not a plain rectangle. A corner is cut out. Let's find the fence around it.\n\nHere is the pen, drawn to scale. It is shaped like an L. Walk the edge with me.\n\nThe bottom is 10 feet, the left side 5 feet. But two sides carry no number.\n\nThe whole top would be 10, but 3 feet is cut away, so the top is 10 minus 3, which is 7.\n\nThe side by the well would be 5, but 2 is cut away, so it is 5 minus 2, which is 3.\n\nAdd every side once: 10 plus 5 plus 7 plus 2 plus 3 plus 3 is 30 feet. Do not skip the two short sides.\n\n[ON SCREEN: Slide it out]\nA quicker way: slide the two cut sides out to the corner. Now it is one whole rectangle, 10 by 5.\n\nThe ground inside got bigger, but the fence is the same. 10 plus 5 is 15, doubled is 30. Move the sides out, and the area changes, but the perimeter does not.\n\nWatch the units. 10 times 5 is 50 square feet, the ground inside. That is not the fence. The fence is 30 feet, a length.\n\nSo: find each missing side, then add every side once. Or slide the sides out to the rectangle around it, where the fence is just as long.\n\n[Leonardo] The same fence as a full pen, and a corner kept for the well. Ben fatto. Your turn first: a pen 8 feet by 5 feet, with a 2 by 2 corner cut for a tree. Find the fence all the way around."
+  }
+ }
+}
