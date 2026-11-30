@@ -1997,3 +1997,354 @@ function tenthsStrip(root,cfg){
 }
 K.tenthsStrip=tenthsStrip;
 })(OAOKit);
+
+
+/* ═══════════ HUNDREDTHS BOARD (Unit 12 · decimals) ═══════════
+   One whole, drawn as the Unit 12 gauge rod stacked ten deep: 10 columns x 10 rows.
+   One column = one tenth and is EXACTLY as wide as a tenths-strip cell (30 px), so a tenth looks the
+   same everywhere in the unit. One small square = one hundredth. A column that fills completely turns
+   the deeper blue the rod uses for a whole tenth.
+   The board never writes the fraction or the decimal: it shows only what a student can see and count
+   (how many squares, how many full columns). The student types every number.
+   cfg = { key, level (0.47, 1.07 ...), mode:'shade'|'read'|'cut', unit:'rod', todo, claim,
+           askFraction:true, askDecimal:true, cuts:[2,4,5,10,20,25,50] (cut mode), onDone } */
+(function(K){
+'use strict';
+var snd=K._snd, ls=K._ls, lsSet=K._lsSet;
+function $(s,r){return (r||document).querySelector(s);} function $$(s,r){return [].slice.call((r||document).querySelectorAll(s));}
+var BLUE='#1A6B8E', SKY='#55C8E8', TINT='#D6F2FB', NAVY='#0E2A4A', EDGE='#9fb9c8';
+function norm(v){return String(v).replace(/\s|,/g,'').replace(/^\./,'0.').replace(/\/100$/,'').replace(/\/10$/,'').toLowerCase();}
+function decStr(whole,h){var t=Math.floor(h/10),o=h%10;return (whole||0)+'.'+t+o;}
+
+function hundredthsBoard(root,cfg){
+  var key=cfg.key, mode=cfg.mode||'shade', unit=cfg.unit||'rod';
+  var tgt=Math.round((cfg.level||0)*100), whole=Math.floor(tgt/100), tgtH=tgt%100;
+  var st=ls(key,null)||{sh:(mode==='read'?tgtH:0), cut:0, done:false, ans:{}};
+  if(st.ans==null)st.ans={};
+  root.classList.add('ok-tool');
+  if(!document.getElementById('hb-style')){var sEl=document.createElement('style');sEl.id='hb-style';
+    sEl.textContent='.hb-wrap{display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap;margin:6px 0 2px}'
+    +'.hb-board{display:grid;grid-template-columns:repeat(10,30px);border:2px solid '+NAVY+';border-radius:6px;overflow:hidden;box-shadow:0 1px 4px rgba(14,42,74,.12);touch-action:none}'
+    +'.hb-sq{width:30px;height:30px;background:#fff;border-right:1px solid '+EDGE+';border-bottom:1px solid '+EDGE+';position:relative}'
+    +'.hb-work .hb-sq{cursor:pointer}.hb-sq.on{background:'+SKY+'}.hb-sq.col{background:'+BLUE+'}'
+    +'.hb-sq.cutr{border-bottom:2px solid #9e4552}.hb-sq.cutc{border-right:2px solid #9e4552}'
+    +'.hb-cap{font-size:12px;font-weight:800;color:'+BLUE+';text-align:center;margin-top:3px}'
+    +'.hb-wholes{display:flex;gap:6px;align-items:center}'
+    +'.hb-whole{display:grid;grid-template-columns:repeat(10,7px);border:2px solid '+NAVY+';border-radius:4px;overflow:hidden}'
+    +'.hb-whole span{width:7px;height:7px;background:'+BLUE+'}'
+    +'.hb-count{background:'+TINT+';border:2px solid #Bfe6f4;border-radius:12px;padding:10px 14px;margin:8px 0;font-weight:800;color:'+NAVY+';line-height:1.5}'
+    +'.hb-count b{color:'+BLUE+'}'
+    +'.hb-ask{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0}'
+    +'.hb-ask input{width:74px;padding:7px 8px;border:2px solid #Bfe6f4;border-radius:8px;font:800 16px Nunito,sans-serif;text-align:center}'
+    +'.hb-ask .ok-btn{margin:0}.hb-fb{font-weight:900;margin-left:4px}'
+    +'.hb-cuts{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}'
+    +'.hb-cut{border:2px solid #Bfe6f4;background:#fff;border-radius:10px;padding:6px 12px;font:800 14px Nunito,sans-serif;color:'+NAVY+';cursor:pointer}'
+    +'.hb-cut.on{background:#FFF0E6;border-color:#9e4552;color:#9e4552}'
+    +'@media(max-width:400px){.hb-board{grid-template-columns:repeat(10,28px)}.hb-sq{width:28px;height:28px}}';
+    document.head.appendChild(sEl);}
+  root.innerHTML='<p class="ok-do" aria-live="polite">'+(cfg.todo||'')+'</p>'
+    +(cfg.claim?'<div class="hb-claim" style="background:#FFF0E6;border:2px solid #F5C8A0;border-radius:10px;padding:10px 12px;margin:6px 0;font-weight:800;color:#7a4a1a">📋 '+cfg.claim+'</div>':'')
+    +(mode==='cut'?'<div class="hb-cuts"></div>':'')
+    +'<div class="hb-wrap"></div><div class="hb-count" aria-live="polite"></div><div class="hb-asks"></div>'
+    +'<div class="ok-msg" aria-live="polite"></div>'
+    +(mode!=='read'?'<div class="ok-row"><button class="ok-btn hb-clear" type="button">↺ Start over</button></div>':'');
+  var wrap=$('.hb-wrap',root), countEl=$('.hb-count',root), asks=$('.hb-asks',root), msg=$('.ok-msg',root);
+  function say(t,k){msg.className='ok-msg'+(k?' '+k:'');msg.textContent=t||'';}
+  function save(){lsSet(key,st);}
+  function shaded(){return mode==='read'?tgtH:st.sh;}
+  /* squares are shaded column by column, top to bottom: square i sits in column (i/10), row (i%10) */
+  function idxOf(col,row){return col*10+row;}
+  function wholesHTML(n){if(n<=0)return '';var sq='';for(var i=0;i<100;i++)sq+='<span></span>';
+    var one='<span class="hb-whole" title="one whole '+unit+'">'+sq+'</span>',out='';
+    for(var k=0;k<n;k++)out+=one;
+    return '<div class="hb-wholes">'+out+'<span style="font-weight:900;color:'+BLUE+';font-size:20px">+</span></div>';}
+  function cutClasses(i){
+    if(!st.cut)return '';
+    var per=100/st.cut, g=Math.floor(i/per), last=(i+1)%per===0;
+    if(!last)return '';
+    /* a cut line after the last square of each group */
+    return (per%10===0)?' cutc':' cutr';}
+  function draw(){
+    var sh=shaded(), sq='';
+    for(var c=0;c<10;c++){for(var r=0;r<10;r++){
+      var i=idxOf(c,r), on=i<sh, full=(sh>=(c+1)*10);
+      sq+='<span class="hb-sq'+(on?(full?' on col':' on'):'')+cutClasses(i)+'" data-i="'+i+'" style="grid-column:'+(c+1)+';grid-row:'+(r+1)+'"></span>';}}
+    wrap.innerHTML=wholesHTML(whole)+'<div><div class="hb-board '+(mode==='read'?'':'hb-work')+'" role="group" aria-label="One whole '+unit+' in one hundred equal squares, '+sh+' shaded">'+sq+'</div>'
+      +'<div class="hb-cap">one whole '+unit+' &nbsp;·&nbsp; 10 columns of 10</div></div>';
+    var cols=Math.floor(sh/10), extra=sh%10;
+    countEl.innerHTML='<b>'+sh+'</b> small squares shaded'+(whole>0?' (and '+whole+' whole '+unit+(whole>1?'s':'')+' beside it)':'')
+      +'<br><b>'+cols+'</b> full column'+(cols===1?'':'s')+' and <b>'+extra+'</b> more square'+(extra===1?'':'s')
+      +(st.cut?'<br>cut into <b>'+st.cut+'</b> equal groups':'');
+    if(mode!=='read'){
+      $$('.hb-work .hb-sq',root).forEach(function(sqEl){
+        sqEl.setAttribute('role','button');sqEl.tabIndex=-1;
+        sqEl.setAttribute('aria-label','square '+(+sqEl.dataset.i+1)+' of 100');
+        function set(){var i=+sqEl.dataset.i; st.sh=(st.sh===i+1)?i:i+1; snd.click&&snd.click(); save(); draw(); check();}
+        sqEl.onclick=set;});
+      var bd=$('.hb-board',root);
+      bd.tabIndex=0;
+      bd.onkeydown=function(e){
+        if(e.key==='ArrowRight'||e.key==='ArrowUp'){st.sh=Math.min(100,st.sh+1);}
+        else if(e.key==='ArrowLeft'||e.key==='ArrowDown'){st.sh=Math.max(0,st.sh-1);}
+        else if(e.key==='PageUp'){st.sh=Math.min(100,st.sh+10);}
+        else if(e.key==='PageDown'){st.sh=Math.max(0,st.sh-10);}
+        else return;
+        e.preventDefault();save();draw();check();};
+      bd.addEventListener('pointermove',function(e){if(e.buttons!==1)return;
+        var t=document.elementFromPoint(e.clientX,e.clientY);
+        if(t&&t.classList&&t.classList.contains('hb-sq')&&t.dataset.i!=null){var i=+t.dataset.i;if(st.sh!==i+1){st.sh=i+1;save();draw();check();}}});
+    }
+  }
+  function askRow(id,label,ans,unitTxt,onok,hint){
+    var row=document.createElement('div');row.className='hb-ask';
+    row.innerHTML='<label>'+label+' <input inputmode="decimal" autocomplete="off" aria-label="'+label.replace(/<[^>]+>/g,'')+'"> '+(unitTxt||'')+'</label><button class="ok-btn" type="button">Check</button><span class="hb-fb" aria-live="polite"></span>';
+    var inp=row.querySelector('input'),fb=row.querySelector('.hb-fb'),solved=false;
+    function ok(){solved=true;inp.disabled=true;fb.textContent='✓';fb.style.color='#1E8C5A';row.querySelector('button').disabled=true;st.ans[id]=inp.value;save();onok&&onok();}
+    if(st.ans[id]!=null&&norm(st.ans[id])===norm(ans)){inp.value=st.ans[id];ok();}
+    row.querySelector('button').onclick=function(){if(solved)return;
+      if(!inp.value.trim()){fb.textContent='Type a number';fb.style.color='#b23';return;}
+      if(norm(inp.value)===norm(ans)){ok();}
+      else{fb.textContent='✗';fb.style.color='#b23';say(hint||cfg.hint||'Count the shaded squares. Ten of them fill one column.','hint');}};
+    asks.appendChild(row);return {ok:function(){return solved;}};
+  }
+  var finished=false;
+  function finish(){if(finished)return;finished=true;st.done=true;save();snd.done&&snd.done();say('Done!','good');if(cfg.onDone)cfg.onDone(root);}
+  var built=false, need=[];
+  function buildAsks(){
+    if(built)return;built=true;asks.innerHTML='';need=[];
+    function all(){if(need.every(function(r){return r.ok();}))finish();}
+    if(whole>0)need.push(askRow('wr','Whole '+unit+'s:',String(whole),'',all,'Count the full boards beside the working board.'));
+    if(cfg.askFraction!==false)need.push(askRow('nr','Shaded squares (the numerator over 100):',String(tgtH),'/ 100',all,'Count the shaded squares: full columns are ten each.'));
+    if(cfg.askDecimal!==false)need.push(askRow('dc','Write it as a decimal:',decStr(whole,tgtH),unit,all,'Tenths go first after the dot, then hundredths. Full columns are tenths.'));
+    all();
+  }
+  function check(){
+    if(mode==='read')return;
+    if(st.sh===tgtH){say('That is '+st.sh+' squares: '+Math.floor(st.sh/10)+' full column'+(Math.floor(st.sh/10)===1?'':'s')+' and '+(st.sh%10)+' more.','good');buildAsks();}
+    else if(st.done){buildAsks();}
+  }
+  if(mode==='cut'){
+    var cuts=cfg.cuts||[2,4,5,10,20,25,50], cw=$('.hb-cuts',root);
+    cw.innerHTML='<span style="font-weight:800;color:'+NAVY+';align-self:center">Cut the board into equal groups:</span>'
+      +cuts.map(function(n){return '<button type="button" class="hb-cut'+(st.cut===n?' on':'')+'" data-n="'+n+'">'+n+' groups</button>';}).join('')
+      +'<button type="button" class="hb-cut hb-nocut" data-n="0">no cut</button>';
+    $$('.hb-cut',cw).forEach(function(b){b.onclick=function(){
+      var n=+b.dataset.n; st.cut=n; save();
+      $$('.hb-cut',cw).forEach(function(x){x.classList.toggle('on',+x.dataset.n===n&&n>0);});
+      draw();
+      if(n>0){var per=100/n, sh=shaded();
+        if(sh%per!==0)say('That cut splits the shaded part in the middle. Try a cut where whole groups are shaded.','hint');
+        else say('Every group is '+per+' squares. '+(sh/per)+' of the '+n+' groups are shaded.','good');}
+      cutCheck();};});
+  }
+  function cutCheck(){
+    if(!cfg.cutAsk)return;
+    var per=st.cut?100/st.cut:0, sh=shaded();
+    if(st.cut===cfg.cutAsk.groups&&sh%per===0&&!built){built=true;asks.innerHTML='';need=[];
+      function all(){if(need.every(function(r){return r.ok();}))finish();}
+      need.push(askRow('cg','Shaded groups:',String(sh/per),'of '+st.cut,all,'Count the groups that are completely shaded.'));
+      if(cfg.cutAsk.ask)cfg.cutAsk.ask.forEach(function(q,i){need.push(askRow('q'+i,q.q,q.a,q.u||'',all,q.hint));});
+      all();}
+  }
+  var cl=$('.hb-clear',root);
+  if(cl)cl.onclick=function(){st.sh=0;st.cut=0;st.done=false;st.ans={};finished=false;built=false;save();asks.innerHTML='';say('');
+    $$('.hb-cut',root).forEach(function(x){x.classList.remove('on');});draw();};
+  draw();
+  if(mode==='read'){buildAsks();}
+  else if(st.done||st.sh===tgtH){check();cutCheck();}
+  return {state:st};
+}
+K.hundredthsBoard=hundredthsBoard;
+})(OAOKit);
+
+
+/* ═══════════ TENTHS LINE (Unit 12 · decimals) ═══════════
+   Stevin's measuring line: one whole stretch cut into ten equal parts, each part exactly as wide as a
+   tenths-strip cell (30 px), so a tenth is the same size on the rod, the board and the line all unit long.
+   Only the two ends carry a number; the student counts the ticks. The line never writes the answer.
+   cfg = { key, from (the left end, e.g. 0, 1, 6.2), scale (0.1 default, 0.01 for a zoomed tenth),
+           mode:'read'|'place'|'compare'|'round', marks:[{id,label,at,fixed}], todo, claim,
+           compare:{a,b} (compare mode) · round:{at, to:'tenth'|'whole', answer} (round mode), onDone } */
+(function(K){
+'use strict';
+var snd=K._snd, ls=K._ls, lsSet=K._lsSet;
+function $(s,r){return (r||document).querySelector(s);} function $$(s,r){return [].slice.call((r||document).querySelectorAll(s));}
+var BLUE='#1A6B8E', SKY='#55C8E8', TINT='#D6F2FB', NAVY='#0E2A4A', EDGE='#9fb9c8', RED='#9e4552';
+function norm(v){return String(v).replace(/\s|,/g,'').replace(/^\./,'0.').toLowerCase();}
+function round2(v){return Math.round(v*1000)/1000;}
+
+function tenthsLine(root,cfg){
+  var key=cfg.key, mode=cfg.mode||'read', scale=cfg.scale||0.1, from=cfg.from||0, SEG=30;
+  function val(i){return round2(from+i*scale);}
+  function txt(v){var s=String(round2(v));return s.indexOf('.')<0?s:s;}
+  var st=ls(key,null)||{pos:{}, stake:[], half:null, pick:null, done:false, ans:{}};
+  if(!st.ans)st.ans={}; if(!st.pos)st.pos={}; if(!st.stake)st.stake=[];
+  var marks=(cfg.marks||[]).slice();
+  root.classList.add('ok-tool');
+  if(!document.getElementById('tl-style')){var sEl=document.createElement('style');sEl.id='tl-style';
+    sEl.textContent='.tl-wrap{margin:14px 0 2px;overflow-x:auto}'
+    +'.tl-rail{position:relative;width:300px;height:92px;margin:0 16px 0 16px;touch-action:none}'
+    +'.tl-bar{position:absolute;left:0;right:0;top:46px;height:4px;background:'+NAVY+';border-radius:2px}'
+    +'.tl-tick{position:absolute;top:38px;width:2px;height:20px;background:'+EDGE+'}'
+    +'.tl-tick.end{top:32px;height:32px;width:3px;background:'+NAVY+'}'
+    +'.tl-tick.half{background:'+RED+';height:28px;top:34px;width:3px}'
+    +'.tl-tick.stake{background:'+BLUE+';height:30px;top:33px;width:3px}'
+    +'.tl-hit{position:absolute;top:30px;width:18px;height:40px;margin-left:-9px;cursor:pointer;background:transparent;border:0;padding:0}'
+    +'.tl-hit:focus-visible{outline:2px solid '+BLUE+'}'
+    +'.tl-end{position:absolute;top:70px;transform:translateX(-50%);font:800 13px Nunito,sans-serif;color:'+NAVY+';white-space:nowrap}'
+    +'.tl-pin{position:absolute;top:6px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;cursor:grab;touch-action:none}'
+    +'.tl-pin.fixed{cursor:default}.tl-pin:active{cursor:grabbing}'
+    +'.tl-pin b{display:flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:'+BLUE+';color:#fff;font:900 14px Nunito,sans-serif}'
+    +'.tl-pin i{display:block;width:3px;height:22px;background:'+BLUE+'}'
+    +'.tl-pin.b b{background:'+RED+'}.tl-pin.b i{background:'+RED+'}'
+    +'.tl-note{background:'+TINT+';border:2px solid #Bfe6f4;border-radius:12px;padding:10px 14px;margin:10px 0;font-weight:800;color:'+NAVY+';line-height:1.5}'
+    +'.tl-ask{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0}'
+    +'.tl-ask input{width:80px;padding:7px 8px;border:2px solid #Bfe6f4;border-radius:8px;font:800 16px Nunito,sans-serif;text-align:center}'
+    +'.tl-ask .ok-btn{margin:0}.tl-fb{font-weight:900;margin-left:4px}'
+    +'.tl-ops{display:flex;gap:8px;margin:8px 0}'
+    +'.tl-op{border:2px solid #Bfe6f4;background:#fff;border-radius:10px;padding:6px 18px;font:900 18px Nunito,sans-serif;color:'+NAVY+';cursor:pointer}'
+    +'.tl-op.on{background:#E3F8ED;border-color:#2DB87A}';
+    document.head.appendChild(sEl);}
+  root.innerHTML='<p class="ok-do" aria-live="polite">'+(cfg.todo||'')+'</p>'
+    +(cfg.claim?'<div class="tl-claim" style="background:#FFF0E6;border:2px solid #F5C8A0;border-radius:10px;padding:10px 12px;margin:6px 0;font-weight:800;color:#7a4a1a">📋 '+cfg.claim+'</div>':'')
+    +'<div class="tl-wrap"><div class="tl-rail"></div></div>'
+    +'<div class="tl-note" aria-live="polite"></div><div class="tl-steps"></div><div class="tl-asks"></div>'
+    +'<div class="ok-msg" aria-live="polite"></div>'
+    +(mode==='read'?'':'<div class="ok-row"><button class="ok-btn tl-clear" type="button">↺ Start over</button></div>');
+  var rail=$('.tl-rail',root), note=$('.tl-note',root), steps=$('.tl-steps',root), asks=$('.tl-asks',root), msg=$('.ok-msg',root);
+  function say(t,k){msg.className='ok-msg'+(k?' '+k:'');msg.textContent=t||'';}
+  function save(){lsSet(key,st);}
+  function x(i){return i*SEG;}
+  function nearest(px){return Math.max(0,Math.min(10,Math.round(px/SEG)));}
+
+  function draw(){
+    var h='<div class="tl-bar"></div>';
+    for(var i=0;i<=10;i++){
+      var cls='tl-tick'+(i===0||i===10?' end':'');
+      if(st.half===i)cls+=' half';
+      if(st.stake.indexOf(i)>=0)cls+=' stake';
+      h+='<div class="'+cls+'" style="left:'+(x(i)-1)+'px"></div>';
+      if(i===0||i===10)h+='<span class="tl-end" style="left:'+x(i)+'px">'+txt(val(i))+'</span>';
+      if(mode==='round')h+='<button type="button" class="tl-hit" data-i="'+i+'" aria-label="the tick '+i+' steps from the left end"></button>';
+    }
+    marks.forEach(function(m){
+      var at=(st.pos[m.id]!=null)?st.pos[m.id]:(m.fixed?Math.round((m.at-from)/scale):0);
+      h+='<div class="tl-pin'+(m.id==='b'?' b':'')+(m.fixed?' fixed':'')+'" data-id="'+m.id+'" tabindex="0" role="slider" '
+        +'aria-valuemin="'+val(0)+'" aria-valuemax="'+val(10)+'" aria-valuenow="'+val(at)+'" aria-label="'+(m.label||'mark')+'" '
+        +'style="left:'+x(at)+'px"><b>'+(m.label||'●')+'</b><i></i></div>';});
+    rail.innerHTML=h;
+    if(mode==='round')$$('.tl-hit',rail).forEach(function(b){b.onclick=function(){hit(+b.dataset.i);};});
+    marks.forEach(function(m){
+      if(m.fixed)return;
+      var el=$('.tl-pin[data-id="'+m.id+'"]',rail);
+      function moveTo(i){st.pos[m.id]=Math.max(0,Math.min(10,i));save();draw();stepNote();}
+      el.onpointerdown=function(e){e.preventDefault();el.setPointerCapture(e.pointerId);
+        el.onpointermove=function(ev){var r=rail.getBoundingClientRect();moveTo(nearest(ev.clientX-r.left));};
+        el.onpointerup=function(){el.onpointermove=null;el.onpointerup=null;snd.click&&snd.click();check();};};
+      el.onkeydown=function(e){var cur=st.pos[m.id]||0;
+        if(e.key==='ArrowRight'){moveTo(cur+1);}else if(e.key==='ArrowLeft'){moveTo(cur-1);}else return;
+        e.preventDefault();check();};});
+    stepNote();
+  }
+  function stepNote(){
+    var bits=[];
+    marks.forEach(function(m){
+      var at=(st.pos[m.id]!=null)?st.pos[m.id]:(m.fixed?Math.round((m.at-from)/scale):0);
+      bits.push('Mark <b>'+(m.label||'●')+'</b> sits <b>'+at+'</b> step'+(at===1?'':'s')+' past '+txt(val(0)));});
+    if(st.stake.length)bits.push('Neighbours staked: <b>'+st.stake.length+'</b> of 2');
+    if(st.half!=null)bits.push('Halfway marked at the <b>'+st.half+'</b>th step');
+    note.innerHTML=bits.join('<br>')+'<br>Each step is one '+(scale===0.1?'tenth':'hundredth')+'. Ten steps make the whole stretch from '+txt(val(0))+' to '+txt(val(10))+'.';
+  }
+  function hit(i){
+    if(st.stake.length<2){
+      if(st.stake.indexOf(i)>=0){st.stake.splice(st.stake.indexOf(i),1);}else{st.stake.push(i);}
+      save();draw();
+      if(st.stake.length===2)checkRound();
+      return;}
+    st.half=(st.half===i)?null:i;save();draw();checkRound();
+  }
+  function askRow(id,label,ans,unitTxt,onok,hint){
+    var row=document.createElement('div');row.className='tl-ask';
+    row.innerHTML='<label>'+label+' <input inputmode="decimal" autocomplete="off" aria-label="'+label.replace(/<[^>]+>/g,'')+'"> '+(unitTxt||'')+'</label><button class="ok-btn" type="button">Check</button><span class="tl-fb" aria-live="polite"></span>';
+    var inp=row.querySelector('input'),fb=row.querySelector('.tl-fb'),solved=false;
+    function ok(){solved=true;inp.disabled=true;fb.textContent='✓';fb.style.color='#1E8C5A';row.querySelector('button').disabled=true;st.ans[id]=inp.value;save();onok&&onok();}
+    if(st.ans[id]!=null&&norm(st.ans[id])===norm(ans)){inp.value=st.ans[id];ok();}
+    row.querySelector('button').onclick=function(){if(solved)return;
+      if(!inp.value.trim()){fb.textContent='Type a number';fb.style.color='#b23';return;}
+      if(norm(inp.value)===norm(ans)){ok();}else{fb.textContent='✗';fb.style.color='#b23';say(hint||cfg.hint||'Count the steps from the left end. Each step is one '+(scale===0.1?'tenth':'hundredth')+'.','hint');}};
+    asks.appendChild(row);return {ok:function(){return solved;}};
+  }
+  var finished=false, built=false, need=[];
+  function finish(){if(finished)return;finished=true;st.done=true;save();snd.done&&snd.done();say('Done!','good');if(cfg.onDone)cfg.onDone(root);}
+  function all(){if(need.every(function(r){return r.ok();}))finish();}
+
+  function buildRead(){
+    if(built)return;built=true;asks.innerHTML='';need=[];
+    (cfg.marks||[]).forEach(function(m){
+      need.push(askRow('r'+m.id,'Mark '+(m.label||'')+' is at:',String(round2(m.at)),cfg.unit||'',all,
+        'Count the steps from '+txt(val(0))+'. Each step is one '+(scale===0.1?'tenth':'hundredth')+'.'));});
+    all();
+  }
+  function checkPlace(){
+    var okAll=marks.every(function(m){
+      var at=st.pos[m.id]; return at!=null&&Math.abs(val(at)-m.at)<1e-9;});
+    if(okAll){say('Every mark is on its tick.','good');
+      if(cfg.thenAsk&&!built){built=true;asks.innerHTML='';need=[];
+        cfg.thenAsk.forEach(function(q,i){need.push(askRow('p'+i,q.q,q.a,q.u||'',all,q.hint));});all();}
+      else if(!cfg.thenAsk)finish();}
+    else say('');
+  }
+  function checkCompare(){
+    var a=marks[0],b=marks[1];
+    var okA=st.pos[a.id]!=null&&Math.abs(val(st.pos[a.id])-a.at)<1e-9;
+    var okB=st.pos[b.id]!=null&&Math.abs(val(st.pos[b.id])-b.at)<1e-9;
+    if(!(okA&&okB)){steps.innerHTML='';built=false;return;}
+    if(built)return;built=true;
+    say('Both marks are placed. Now look: which one is further to the right?','good');
+    steps.innerHTML='<p style="font-weight:800;margin:6px 0">Pick the sign that makes <b>'+txt(a.at)+' ___ '+txt(b.at)+'</b> true:</p>'
+      +'<div class="tl-ops"><button type="button" class="tl-op" data-op="&gt;">&gt;</button>'
+      +'<button type="button" class="tl-op" data-op="&lt;">&lt;</button>'
+      +'<button type="button" class="tl-op" data-op="=">=</button></div>';
+    var want=a.at>b.at?'&gt;':(a.at<b.at?'&lt;':'=');
+    $$('.tl-op',steps).forEach(function(bt){bt.onclick=function(){
+      if(bt.dataset.op===want){$$('.tl-op',steps).forEach(function(x){x.disabled=true;});bt.classList.add('on');snd.ok&&snd.ok();
+        asks.innerHTML='';need=[];
+        if(cfg.thenAsk)cfg.thenAsk.forEach(function(q,i){need.push(askRow('c'+i,q.q,q.a,q.u||'',all,q.hint));});
+        all();if(!cfg.thenAsk)finish();}
+      else{say('Look at the line again: the mark further to the right is the greater number.','hint');snd.no&&snd.no();}};});
+  }
+  function checkRound(){
+    var R=cfg.round||{}, at=Math.round((R.at-from)/scale);
+    if(st.stake.length<2)  {say('Stake the two ticks the mark sits between.','hint');return;}
+    var lo=Math.min(st.stake[0],st.stake[1]), hi=Math.max(st.stake[0],st.stake[1]);
+    if(!(lo<=at&&at<=hi&&hi-lo===(R.span||10))){say('Those are not the two neighbours. One tick goes below the mark and one above it, a whole '+(R.unitName||'step')+' apart.','hint');return;}
+    if(st.half==null){say('Good. Now mark the halfway tick between them.','hint');return;}
+    if(st.half!==(lo+hi)/2){say('Not halfway. Count the same number of steps from each neighbour.','hint');return;}
+    if(built)return;built=true;say('Neighbours staked and halfway marked. Now decide.','good');
+    steps.innerHTML='<p style="font-weight:800;margin:6px 0">Is the mark before the halfway tick, after it, or exactly on it?</p>'
+      +'<div class="tl-ops"><button type="button" class="tl-op" data-s="under">before</button>'
+      +'<button type="button" class="tl-op" data-s="on">exactly on it</button>'
+      +'<button type="button" class="tl-op" data-s="over">after</button></div>';
+    var want=at<st.half?'under':(at>st.half?'over':'on');
+    $$('.tl-op',steps).forEach(function(bt){bt.onclick=function(){
+      if(bt.dataset.s===want){$$('.tl-op',steps).forEach(function(x){x.disabled=true;});bt.classList.add('on');
+        asks.innerHTML='';need=[];
+        need.push(askRow('rd','Rounded to the nearest '+(R.to||'tenth')+':',String(R.answer),cfg.unit||'',all,
+          want==='under'?'Before halfway: it is nearer the neighbour below.':'Halfway or past it: it goes to the neighbour above.'));
+        all();}
+      else{say('Compare the mark with the red halfway tick on the line.','hint');snd.no&&snd.no();}};});
+  }
+  function check(){
+    if(mode==='place')checkPlace();
+    else if(mode==='compare')checkCompare();
+    else if(mode==='round')checkRound();
+  }
+  var tlc=$('.tl-clear',root);
+  if(tlc)tlc.onclick=function(){st={pos:{},stake:[],half:null,pick:null,done:false,ans:{}};finished=false;built=false;
+    save();asks.innerHTML='';steps.innerHTML='';say('');draw();};
+  draw();
+  if(mode==='read')buildRead(); else check();
+  return {state:st};
+}
+K.tenthsLine=tenthsLine;
+})(OAOKit);

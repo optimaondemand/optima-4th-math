@@ -123,6 +123,20 @@ P.draw=function(){var g=this.g,t=Win.t||0,self=this;
       for(q=0;q<=n;q++){ty=Math.round(o.y+q*st);R(g,'#3f2716',o.x,ty,o.w,1);if(q%5===0)R(g,'#3f2716',o.x-2,ty,o.w+4,1);}
       R(g,'#9fd3de',o.x-3,Math.round(wl),o.w+6,1);R(g,'#5f9fb4',o.x-3,Math.round(wl)+1,o.w+6,1);
       R(g,'#b9892f',o.x-1,o.y-4,o.w+2,4);R(g,'#e6bd55',o.x-1,o.y-4,o.w+2,1);return;}
+    /* the hundredths board (4.12.03+): one whole cut into a hundred equal squares, o.shaded of them filled.
+       A column that fills completely turns the deeper blue the rod uses for a whole tenth: ten hundredths make one tenth. */
+    if(o.kind==='board'){var cs=o.cell||5,sh=o.shaded||0,bc,br,bi,full;
+      R(g,'#3f2716',o.x-1,o.y-1,cs*10+2,cs*10+2);R(g,'#fbf6ea',o.x,o.y,cs*10,cs*10);
+      for(bc=0;bc<10;bc++){full=sh>=(bc+1)*10;
+        for(br=0;br<10;br++){bi=bc*10+br;if(bi<sh)R(g,full?'#2f6f8c':'#6fc6e2',o.x+bc*cs,o.y+br*cs,cs,cs);}}
+      for(bi=0;bi<=10;bi++){R(g,'#a8916a',o.x+bi*cs,o.y,1,cs*10);R(g,'#a8916a',o.x,o.y+bi*cs,cs*10,1);}
+      return;}
+    /* the measuring line (4.12.02+): one stretch cut into ten equal steps, a marker o.at steps from the left */
+    if(o.kind==='line'){var ls=o.w/10,li,lx;
+      R(g,'#3f2716',o.x,o.y+8,o.w,2);
+      for(li=0;li<=10;li++){lx=Math.round(o.x+li*ls);R(g,'#3f2716',lx,o.y+(li%10===0?2:5),1,(li%10===0?14:8));}
+      if(o.at!=null){lx=Math.round(o.x+o.at*ls);R(g,'#9e4552',lx-1,o.y-4,3,14);R(g,'#c96a78',lx-1,o.y-4,3,2);}
+      return;}
     if(o.kind==='stack'){for(var sy=o.y+o.h-3;sy>=o.y;sy-=3){R(g,'#7a3f22',o.x,sy,o.w,3);R(g,'#c4703f',o.x,sy,o.w,2);R(g,'#de8b55',o.x,sy,o.w,1);}return;}
     R(g,'#3f2716',o.x-1,o.y-1,o.w+2,o.h+2);R(g,'#8a5a32',o.x,o.y,o.w,o.h);R(g,'#fbf6ea',o.x+1,o.y+1,o.w-2,o.h-2);
     if(self.splitOn[k]&&o.split){for(var y=o.y;y<o.y+o.h;y+=2)R(g,'#9e4552',o.x+o.split.at,y,1,1);}});

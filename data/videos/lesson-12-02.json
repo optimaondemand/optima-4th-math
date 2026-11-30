@@ -1,0 +1,37 @@
+{
+ "lesson": "12.02",
+ "grade": 4,
+ "prefix": "g4math-12-02",
+ "manifestKey": "g4math-12-02",
+ "title": "Tenths, Part 2",
+ "other": [],
+ "pics": {},
+ "redo": [],
+ "slots": {
+  "learn": {
+   "label": "Lesson · the main video: ones and tenths in one number, on the measuring line (produced: Claire + Stevin)",
+   "title": "Ones and Tenths: One Number, Two Parts",
+   "length": "about 2 min",
+   "want": true,
+   "produced": true,
+   "where": "Lesson tab, Learn it station, top",
+   "parts": [
+    {
+     "label": "On the line",
+     "tag": "PAST 3",
+     "title": "Three whole rods and two steps",
+     "col": "#1A6B8E",
+     "body": "Count the wholes, then the steps."
+    },
+    {
+     "label": "Take it apart",
+     "tag": "3 + 0.2",
+     "title": "The same number, in pieces",
+     "col": "#2a6f87",
+     "body": "Ones before the dot, tenths after it."
+    }
+   ],
+   "script": "[Stevin] Goedemorgen. My line is unrolled along the dike, and the stake is almost never on a whole mark. It stands somewhere past one. Could you write down exactly where, before the city clerk asks?\n\n[ON SCREEN: On the line]\nHere is the measuring line. The marks 3 and 4 are one whole rod apart, and that rod is cut into ten equal steps.\n\nThe stake stands past the 3 mark. Watch the counting. One step, two steps. The stake is two steps past 3.\n\nSo there are two things to write: the whole rods already passed, and the steps into the next one. Three whole rods. Two tenths.\n\nWe write the whole rods first, then the dot, then the tenths: three point two. The whole rods go before the dot. The tenths go after it.\n\n[ON SCREEN: Take it apart]\nThree point two can come apart again. Three ones, and two tenths. Three plus zero point two is three point two.\n\nWatch out for this one. If we wrote three point zero two, the zero would sit in the tenths place, and a zero there says no tenths at all. The two must stand right after the dot.\n\nNow a shorter measure. One whole rod, and two more steps. One whole and two tenths: one point two. Count every tenth instead, and you get ten tenths in the whole rod and two more: twelve tenths. Twelve tenths and one point two are the same length of line.\n\nSo, to write a measure that runs past a whole: count the whole units and write them before the dot. Count the tenths left over and write them right after it.\n\n[Stevin] Whole units before the dot, tenths after. Your turn first: the stake is past six whole rods and two steps more. Write that one down for me."
+  }
+ }
+}
