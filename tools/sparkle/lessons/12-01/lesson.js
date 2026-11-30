@@ -12,10 +12,10 @@ var CW_DATA = {
     gauge:{title:'The Rising Water', sub:'A gauge split into ten', play:'Step down to the lock',
       alt:'A canal lock at the Leiden water-works, early light. A tall measuring staff stands in the water, marked from the bed to a full mark. A windmill turns on the far bank. Joost waits at the gate wheel with a wet rope.',
       people:['sim'],
-      objects:[{id:'gauge',kind:'plot',x:112,y:112,w:48,h:14,name:'the measuring staff'}],
+      objects:[{id:'gauge',kind:'staff',x:130,y:48,w:10,h:70,parts:10,level:6,name:'the measuring staff'}],
       exploreText:'Click the 2 things that glow gold to look up close.',
       spots:[
-        {id:'staff',label:'The measuring staff',x:118,y:92,w:36,h:30,zoom:1.6,
+        {id:'staff',label:'The measuring staff',x:122,y:46,w:26,h:78,zoom:1.6,
          card:'<b class="h">The measuring staff</b>It stands in the water, from the bed to the full mark. The space between is split into ten equal parts.',
          lines:['That tall staff stands in the water, from the bed to the full mark.']},
         {id:'gate',label:'The lock gate',x:250,y:70,w:34,h:52,zoom:1.4,
@@ -45,7 +45,7 @@ var CW_DATA = {
     note:{title:'Joost\'s Log', sub:'Six rods of water?', play:'Back to the lock',
       alt:'Joost holds a log book beside the measuring staff in the lock, the water partway up it. Stevin looks over his shoulder.',
       people:['sim','joost'],
-      objects:[{id:'gauge',kind:'plot',x:112,y:112,w:48,h:14,name:'the measuring staff'}],
+      objects:[{id:'gauge',kind:'staff',x:130,y:48,w:10,h:70,parts:10,level:6,name:'the measuring staff'}],
       script:[
         {w:'joost',t:'Master, I wrote the water in the log. The staff read the sixth mark, so, six rods!'},
         {card:'<b class="h">Joost\'s log</b><span class="hand">Water level: 6 rods.<br>— Joost</span>'},
@@ -61,7 +61,7 @@ var CW_DATA = {
     wrap:{title:'The Log Is Written', sub:'A fraction and a decimal, side by side', play:'Back to the lock',
       alt:'Stevin and Joost beside the full log book at the lock in the evening light, every water reading written as a fraction and a decimal.',
       people:['sim','joost'],
-      objects:[{id:'gauge',kind:'plot',x:112,y:112,w:48,h:14,name:'the measuring staff'}],
+      objects:[{id:'gauge',kind:'staff',x:130,y:48,w:10,h:70,parts:10,level:6,name:'the measuring staff'}],
       script:[
         {w:'joost',t:'Done! Every reading in the log, a fraction and a decimal, side by side.'},
         {w:'sim',t:'And every one is part of a single rod. The whole never changed, only how many tenths the water filled.'},
@@ -72,8 +72,8 @@ var CW_DATA = {
       end:{lead:'📜 Tenths, read',task:'You read tenths off a scale split into ten, as a fraction over ten and as a decimal. Next you keep going past ten tenths.',
         go:{tab:'assignment',sel:'#mk-next',label:'See what\'s next ↓'}}}
   },
-  /* the guide on the lift: a tip for the part of the page you are on, and a question to ask him. Hints, never answers. */
-  guide:{who:'sim',name:'Simon Stevin',role:'Engineer and writer',ride:'lift',
+  /* the guide on his water gauge: a tip for the part of the page you are on, and a question to ask him. Hints, never answers. */
+  guide:{who:'sim',name:'Simon Stevin',role:'Engineer and writer',ride:'gauge',
     hello:'Goedemorgen! That means good morning. I am up here if you need me.',
     top:'Goedemorgen!',bottom:'Goed gedaan! Well done!',
     decor:[{at:0.45,kind:'rod',say:'My brass rod, notched into ten equal parts. I carry it everywhere: any length, split into ten.'}],

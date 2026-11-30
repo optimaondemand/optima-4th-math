@@ -43,8 +43,11 @@ var CWGUIDE = (function () {
 'use strict';
 var G, root, rail, man, cv, ctx, pop, panel, btn, wall, deco = [], reduce = false;
 var prog = 0, _u = 0, shown = 0, lastY = 0, lastT = 0, frame = 0, ft = 0, blink = 0, spot = null, seenSpot = {}, once = {}, popT = 0, flap = 0, compact = false;
-var RAIL_W = 51, MAN_H = 90, TOP = 0, BOT = 0, PAD = 6, PANEL_MIN = 70;
-function padTop() { return G && G.ride === 'lift' ? 38 : PAD; }
+var RAIL_W = 51, GAUGE_W = 69, MAN_H = 90, TOP = 0, BOT = 0, PAD = 6, PANEL_MIN = 70;
+function padTop() { return G && G.ride === 'lift' ? 38 : (G && G.ride === 'gauge' ? 16 : PAD); }
+/* the water gauge needs a wider lane than the ladder: the staff stands beside him, not behind him */
+function railW() { return G && G.ride === 'gauge' ? GAUGE_W : RAIL_W; }
+function manLeft() { return G && G.ride === 'gauge' ? GAUGE_W - RAIL_W : 0; }
 
 function R(c, x, y, w, h, p) { p.fillStyle = c; p.fillRect(x | 0, y | 0, w | 0, h | 0); }
 function mkc(w, h, fn) { return CWART.mk(w, h, fn, true); }
@@ -148,7 +151,7 @@ var still = 0;
 function drawMan() {
   var who = G.who || 'leo';
   ctx.clearRect(0, 0, 34, 60);
-  if (still < 260 && !reduce) { ctx.drawImage(backView(frame), 0, 0); return; }
+  if (still < 260 && !reduce && G.ride !== 'gauge') { ctx.drawImage(backView(frame), 0, 0); return; }
   var s = CWART.person(who, 0, blink > 0, popT > 0); ctx.drawImage(s, 2, 2);   /* facing the reader */
   if (G.idle === 'none') return;
   /* waiting to be clicked: he writes in his notebook (Bethany, 3 Nov 2026). Every few seconds he lifts the quill and looks up. */
@@ -175,6 +178,34 @@ function drawWheel() {
   for (k = 0; k < 4; k++) { var b = wheelA + k * Math.PI / 2; for (var t = 1; t < r; t++) R('#a07a48', Math.round(cx - 0.5 + t * Math.cos(b)), Math.round(cy - 0.5 + t * Math.sin(b)), 1, 1, p); }
   R('#3f2716', cx - 1, cy - 1, 2, 2, p);
 }
+/* ── Stevin's water gauge (4.12.01) ──
+   A measuring staff beside the lesson, marked in TEN equal parts from the bed to the full mark, and the canal
+   below it. He floats on the water: the level falls as the student reads down the page, and every tenth below
+   the water line fills gold, so his ride IS the lesson's tenths model. Drawn at 1.5x like the rest of the art. */
+var gaugeCv = null;
+function drawGauge() {
+  if (!gaugeCv) return;
+  var Hc = Math.max(60, Math.round(railH() / 1.5)), p = gaugeCv.getContext('2d');
+  if (gaugeCv.height !== Hc) gaugeCv.height = Hc;
+  p.imageSmoothingEnabled = false; p.clearRect(0, 0, 46, Hc);
+  var hi = (padTop() + MAN_H - 12) / 1.5,              /* the water line with him at the top: the full mark */
+      lo = (railH() - PAD - 12) / 1.5,                 /* the water line with him at the bottom: the bed */
+      ln = (manY() + MAN_H - 12) / 1.5, i, y0, y1, fy, ty;
+  if (lo - hi < 20) return;
+  R('#3b6f80', 0, ln, 46, Hc - ln, p);                                                   /* the canal */
+  R('#4f8798', 0, ln, 46, 3, p); R('#9fd3de', 0, ln, 46, 1, p);
+  for (var w = ln + 8; w < Hc; w += 11) R('#4f8798', (w % 22 < 11 ? 3 : 24), w, 15, 1, p);   /* ripples */
+  R('#5c4026', 4, hi - 10, 11, Hc - (hi - 10), p); R('#7d5c38', 4, hi - 10, 1, Hc - (hi - 10), p); R('#3f2a16', 14, hi - 10, 1, Hc - (hi - 10), p);
+  R('#f1e6cc', 6, hi - 7, 8, Hc - (hi - 7), p);                                          /* the painted face */
+  var step = (lo - hi) / 10;
+  for (i = 0; i < 10; i++) {                                                             /* every tenth below the water fills */
+    y1 = lo - i * step; y0 = y1 - step; fy = Math.max(y0, Math.min(y1, ln));
+    if (y1 - fy > 0.5) { R('#d9a832', 6, fy, 8, y1 - fy, p); R('#f0c64f', 6, fy, 8, 1, p); }
+  }
+  for (i = 0; i <= 10; i++) { ty = Math.round(lo - i * step); R('#3f2a16', 3, ty, 13, 1, p); if (i % 5 === 0) R('#3f2a16', 1, ty, 17, 1, p); }
+  R('#b9892f', 3, hi - 11, 13, 4, p); R('#e6bd55', 3, hi - 11, 13, 1, p);                /* brass cap on the full mark */
+}
+
 /* a close-up face that fills its box (head and beard only), for the help card and the Ask button */
 function face(cnv, talk) {
   var who = G.who || 'leo', sp = CWART.person(who, 0, 0, !!talk), p = cnv.getContext('2d');
@@ -198,6 +229,10 @@ function build() {
     wheelCv = document.createElement('canvas'); wheelCv.width = 34; wheelCv.height = 22; wheelCv.className = 'cwg-wheel'; wheelCv.setAttribute('aria-hidden', 'true'); rail.appendChild(wheelCv);
     ropes = [el('<div class="cwg-rope l" aria-hidden="true"></div>'), el('<div class="cwg-rope r" aria-hidden="true"></div>')]; ropes.forEach(function (r) { rail.appendChild(r); });
     drawWheel();
+  } else if (G.ride === 'gauge') {
+    root.classList.add('cwg-gauge');
+    gaugeCv = document.createElement('canvas'); gaugeCv.width = 46; gaugeCv.height = 400;
+    gaugeCv.className = 'cwg-staff'; gaugeCv.setAttribute('aria-hidden', 'true'); rail.appendChild(gaugeCv);
   }
   man = el('<button type="button" class="cwg-man" aria-haspopup="dialog" aria-expanded="false"></button>');
   man.setAttribute('aria-label', 'Ask ' + (G.name || 'the guide') + ' for help');
@@ -248,8 +283,9 @@ function close() { panel.hidden = true; man.setAttribute('aria-expanded', 'false
 /* In Canvas the lesson fills almost the whole frame, so the side margin is thin. When the margin is too thin
    for him, the page makes a lane for him right beside the lesson (the lesson gets a little narrower);
    only on small screens does he become the round "Ask" button. */
-var LANE = RAIL_W + 26;
+function lane() { return railW() + 26; }
 function layout() {
+  var LANE = lane(); document.documentElement.style.setProperty('--cwg-lane', LANE + 'px');
   var de = document.documentElement, host = document.querySelector('.tab-panel'), box = host ? host.parentElement : null;
   de.classList.remove('cwg-lane');
   var gutter = innerWidth - (box ? box.getBoundingClientRect().right : innerWidth);
@@ -257,12 +293,12 @@ function layout() {
   if (!compact && gutter < LANE && innerWidth < 1100) compact = true;
   if (!compact && gutter < LANE) { de.classList.add('cwg-lane'); gutter = innerWidth - (box ? box.getBoundingClientRect().right : innerWidth); }
   root.classList.toggle('cwg-compact', compact);
-  if (!compact) rail.style.right = Math.max(4, Math.min(gutter - RAIL_W - 12, Math.round((gutter - RAIL_W) / 2))) + 'px';   /* close to the lesson */
+  if (!compact) rail.style.right = Math.max(4, Math.min(gutter - railW() - 12, Math.round((gutter - railW()) / 2))) + 'px';   /* close to the lesson */
   if (wall && !compact) {                     /* hang each keepsake on the page, in the lift's lane: at its section (d.sel) or part way down (d.at) */
     var rr = rail.getBoundingClientRect(), docH = document.documentElement.scrollHeight, tabEl = document.querySelector('.tab-panel.active') || document.body;
     deco.forEach(function (o) {
       var e = o.d.sel && tabEl.querySelector(o.d.sel), y = e && e.offsetParent ? e.getBoundingClientRect().top + scrollY : Math.round((o.d.at || 0.5) * docH);
-      o.c.style.left = Math.round(rr.left + scrollX + RAIL_W / 2 - o.c.offsetWidth / 2) + 'px'; o.c.style.top = Math.round(y) + 'px';
+      o.c.style.left = Math.round(rr.left + scrollX + manLeft() + RAIL_W / 2 - o.c.offsetWidth / 2) + 'px'; o.c.style.top = Math.round(y) + 'px';
     });
   }
   place();
@@ -274,11 +310,12 @@ function place() {
   var y = manY();
   man.style.top = y + 'px'; pop.style.top = (y - 4) + 'px';
   ropes.forEach(function (r) { r.style.height = Math.max(0, y + MAN_H - 8 - 7) + 'px'; });
+  if (gaugeCv) drawGauge();
   if (compact && tallF()) { var vb = OAOFrame.vis(); btn.style.top = (vb.bottom - (btn.offsetHeight || 70) - 12) + 'px'; } else btn.style.top = '';
   if (!panel.hidden) {
     if (compact && tallF()) { var v = OAOFrame.vis(), bh = btn.offsetHeight || 70; panel.style.right = ''; panel.style.top = Math.max(v.top + 10, v.bottom - bh - 24 - panel.offsetHeight) + 'px'; }
     else if (compact) { panel.style.top = ''; panel.style.right = ''; }
-    else { panel.style.top = Math.min(innerHeight - panel.offsetHeight - 10, Math.max(PANEL_MIN, TOP + y - 10)) + 'px'; panel.style.right = (parseInt(rail.style.right, 10) + RAIL_W + 10) + 'px'; }
+    else { panel.style.top = Math.min(innerHeight - panel.offsetHeight - 10, Math.max(PANEL_MIN, TOP + y - 10)) + 'px'; panel.style.right = (parseInt(rail.style.right, 10) + railW() + 10) + 'px'; }
   }
 }
 

@@ -280,9 +280,15 @@ body.pq-clean .cwg{display:none}
 .cwg-rope{position:absolute;top:7px;width:3px;background:repeating-linear-gradient(180deg,#b08a55 0 3px,#8a6a3f 3px 5px)}
 .cwg-rope.l{left:1px}.cwg-rope.r{right:0}
 .cwg-lift .cwg-man::after{content:"";position:absolute;left:-2px;right:-2px;bottom:2px;height:7px;background:linear-gradient(#8c6a3f,#6b4a2a);border:1px solid #3f2716;border-radius:2px}
+/* ── the water gauge (4.12.01): a measuring staff split into ten, and Stevin on a float on the canal ── */
+.cwg-gauge .cwg-rail{width:69px;background:none;box-shadow:none}
+.cwg-staff{position:absolute;left:0;top:0;width:69px;height:100%;image-rendering:pixelated;image-rendering:crisp-edges}
+.cwg-gauge .cwg-man{left:18px}
+.cwg-gauge .cwg-pop{right:calc(100% - 12px)}
+.cwg-gauge .cwg-man::after{content:"";position:absolute;left:-8px;right:-3px;bottom:3px;height:8px;background:linear-gradient(#a97f4a,#74502c);border:1px solid #3f2716;border-radius:5px;box-shadow:0 3px 0 rgba(159,211,222,.5)}
 
 /* a lane beside the lesson for the guide when the side margin is thin (Canvas) */
-html.cwg-lane body{padding-right:77px;box-sizing:border-box}
+html.cwg-lane body{padding-right:var(--cwg-lane,77px);box-sizing:border-box}
 body.pq-clean{padding-right:0!important}
 @media print{html.cwg-lane body{padding-right:0}}
 /* tip buttons wear their Crew member's color, softly */
