@@ -513,7 +513,9 @@ window.OAOM_DATA = (function () {
       L: {
         '4.12.01': [T('decgrid', { m: 't', c: 2 }, 'Shade 1 and 3 tenths.')],
         '4.12.02': [T('numberline', { a: 2, b: 3, parts: 10, mode: 'dec', lab: 'ends' }, 'Put a dot on 2.6.')],
+        '4.12.04': [T('discs', { hi: 0, lo: -2, c: {} }, 'Build 2.83 with discs. Add 1 hundredth at a time up to 2.91. When 10 hundredths pile up, trade them for 1 tenth.', 'Ten hundredths make one tenth. Is the number 2.9 or 2.09? Count the discs in each column.')],
         '4.12.05': [T('fbars', { d: [2, 4, 5, 10], lab: 1 }, 'Line up 1 fifth with tenths. How many tenths match?')],
+        '4.12.06': [T('decgrid', { m: 'h', c: 1 }, 'Shade 13 twentieths of the grid. First split it into 20 equal parts. How many hundredths did you shade?', 'Each twentieth is 5 small squares, so 20 twentieths fill all 100.')],
         '4.12.07': [T('decgrid', { m: 'h', c: 2 }, 'Shade 0.4 on one grid and 0.38 on the other. Which is more?')],
         '4.12.08': [T('numberline', { a: 3, b: 4, parts: 10, mode: 'dec', lab: 'ends' }, 'Round 3.68 to the nearest tenth and whole number.')]
       } },
