@@ -2267,7 +2267,7 @@ function tenthsLine(root,cfg){
     +'.tl-hit:focus-visible{outline:2px solid '+BLUE+'}'
     +'.tl-end{position:absolute;top:70px;transform:translateX(-50%);font:800 13px Nunito,sans-serif;color:'+NAVY+';white-space:nowrap}'
     +'.tl-pin{position:absolute;top:6px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;cursor:grab;touch-action:none}'
-    +'.tl-pin.fixed{cursor:default}.tl-pin:active{cursor:grabbing}'
+    +'.tl-pin.fixed{cursor:default;pointer-events:none}.tl-pin:active{cursor:grabbing}'
     +'.tl-pin b{display:flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:'+BLUE+';color:#fff;font:900 14px Nunito,sans-serif}'
     +'.tl-pin i{display:block;width:3px;height:22px;background:'+BLUE+'}'
     +'.tl-pin.b b{background:'+RED+'}.tl-pin.b i{background:'+RED+'}'
@@ -2299,7 +2299,7 @@ function tenthsLine(root,cfg){
       if(st.stake.indexOf(i)>=0)cls+=' stake';
       h+='<div class="'+cls+'" style="left:'+(x(i)-1)+'px"></div>';
       if(i===0||i===10)h+='<span class="tl-end" style="left:'+x(i)+'px">'+txt(val(i))+'</span>';
-      if(mode==='round')h+='<button type="button" class="tl-hit" data-i="'+i+'" aria-label="the tick '+i+' steps from the left end"></button>';
+      if(mode==='round')h+='<button type="button" class="tl-hit" data-i="'+i+'" style="left:'+x(i)+'px" aria-label="the tick '+i+' steps from the left end"></button>';
     }
     marks.forEach(function(m){
       var at=(st.pos[m.id]!=null)?st.pos[m.id]:(m.fixed?Math.round((m.at-from)/scale):0);
@@ -2330,11 +2330,9 @@ function tenthsLine(root,cfg){
     note.innerHTML=bits.join('<br>')+'<br>Each step is one '+(scale===0.1?'tenth':'hundredth')+'. Ten steps make the whole stretch from '+txt(val(0))+' to '+txt(val(10))+'.';
   }
   function hit(i){
-    if(st.stake.length<2){
-      if(st.stake.indexOf(i)>=0){st.stake.splice(st.stake.indexOf(i),1);}else{st.stake.push(i);}
-      save();draw();
-      if(st.stake.length===2)checkRound();
-      return;}
+    /* a staked tick is always unstaked by clicking it again, even once two are staked */
+    if(st.stake.indexOf(i)>=0){st.stake.splice(st.stake.indexOf(i),1);if(st.half===i)st.half=null;save();draw();checkRound();return;}
+    if(st.stake.length<2){st.stake.push(i);save();draw();if(st.stake.length===2)checkRound();else say('');return;}
     st.half=(st.half===i)?null:i;save();draw();checkRound();
   }
   function askRow(id,label,ans,unitTxt,onok,hint){
