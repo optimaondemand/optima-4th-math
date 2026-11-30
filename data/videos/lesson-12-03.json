@@ -1,0 +1,37 @@
+{
+ "lesson": "12.03",
+ "grade": 4,
+ "prefix": "g4math-12-03",
+ "manifestKey": "g4math-12-03",
+ "title": "Hundredths, Part 1",
+ "other": [],
+ "pics": {},
+ "redo": [],
+ "slots": {
+  "learn": {
+   "label": "Lesson · the main video: cut a tenth into ten, read hundredths off the board (produced: Claire + Stevin)",
+   "title": "Hundredths: One Tenth, Cut Into Ten",
+   "length": "about 2 min",
+   "want": true,
+   "produced": true,
+   "where": "Lesson tab, Learn it station, top",
+   "parts": [
+    {
+     "label": "Cut again",
+     "tag": "100 PARTS",
+     "title": "A tenth cut into ten",
+     "col": "#1A6B8E",
+     "body": "One column of ten becomes ten rows of ten."
+    },
+    {
+     "label": "Two places",
+     "tag": "0.43",
+     "title": "Tenths, then hundredths",
+     "col": "#2a6f87",
+     "body": "The second place after the dot counts hundredths."
+    }
+   ],
+   "script": "[Stevin] Goedemorgen. Some things are too small for tenths. The water slipping under my gate is one of them. So I cut again. Watch what one tenth becomes.\n\n[ON SCREEN: Cut again]\nHere is one whole rod, cut into ten equal columns. Each column is one tenth, just as it was on the water gauge.\n\nNow cut one column into ten equal squares. Ten of these squares fill one column. Ten of them make one tenth.\n\nCut every column the same way, and the whole rod holds one hundred equal squares. Each small square is one hundredth of the rod.\n\n[ON SCREEN: Two places]\nNow a wet mark on the gate. Watch the shading. Four whole columns fill, and three more squares.\n\nCount every square: four columns is forty squares, and three more makes forty-three. Forty-three out of one hundred. We write that as a fraction: forty-three over one hundred.\n\nAs a decimal, hundredths need two places after the dot. The first place is tenths. The second place is hundredths. Four tenths and three hundredths is zero point four three.\n\nWatch out for a mark with no full column. Eight single squares is eight hundredths. There are no tenths at all, so a zero holds the tenths place: zero point zero eight. Not zero point eight, which would be eight whole columns.\n\nSo, to read a board of a hundred: count the full columns for the tenths, count the squares left over for the hundredths, and write them in those two places after the dot.\n\n[Stevin] Ten hundredths fill one column, and one column is one tenth. Your turn first: a gap covers fifty-two of the hundred squares. Shade it and write it down."
+  }
+ }
+}

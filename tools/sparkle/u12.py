@@ -177,8 +177,10 @@ def start(G, C):
     sub(r'<div class="fluency-head-label">[^<]*</div><div class="fluency-head-title">[^<]*</div>',
         lambda mm: '<div class="fluency-head-label">FACT WARM-UP</div><div class="fluency-head-title">%s</div>' % C['facts_title'])
     sub(r'var FLUENCY_TITLE = "[^"]*";', lambda mm: 'var FLUENCY_TITLE = "%s";' % C['facts_title'])
-    sub(r'Warm up your fact fluency before today.s lesson\. Work through these, then check your answers\.',
-        lambda mm: 'A quick warm-up for your facts. Type each answer, then press Check. You can fix and check again.')
+    # the intro sentence above the facts is worded differently on every page: replace whatever is there
+    G['s'] = re_.sub(r'Warm up[^<]{0,160}check your answers\.',
+                     'A quick warm-up for your facts. Type each answer, then press Check. You can fix and check again.',
+                     G['s'], count=1)
     rep('onclick="switchTab(\'learn\')">📐 Learn ', 'onclick="switchTab(\'learn\')">📐 Lesson ')
 
     # the turn-in checklist, in this lesson's words
