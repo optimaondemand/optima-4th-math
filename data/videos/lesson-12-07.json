@@ -1,0 +1,37 @@
+{
+ "lesson": "12.07",
+ "grade": 4,
+ "prefix": "g4math-12-07",
+ "manifestKey": "g4math-12-07",
+ "title": "Comparing and Ordering Decimals",
+ "other": [],
+ "pics": {},
+ "redo": [],
+ "slots": {
+  "learn": {
+   "label": "Lesson · the main video: walk the places, pad with a zero, read the line (produced: Claire + Stevin)",
+   "title": "Which Depth Is Greater?",
+   "length": "about 2 min",
+   "want": true,
+   "produced": true,
+   "where": "Lesson tab, Learn it station, top",
+   "parts": [
+    {
+     "label": "Walk the places",
+     "tag": "0.26 / 0.6",
+     "title": "The first place that differs",
+     "col": "#1A6B8E",
+     "body": "Tenths are settled before hundredths."
+    },
+    {
+     "label": "Pad with a zero",
+     "tag": "3.08 / 3.8",
+     "title": "Same length, then compare",
+     "col": "#2a6f87",
+     "body": "A zero on the end adds nothing."
+    }
+   ],
+   "script": "[Stevin] Goedemorgen. The city asks one question about the dike: where is the water deepest? And every clerk who answers it wants to tell me that the longest number wins.\n\n[ON SCREEN: Walk the places]\nHere are two readings: zero point two six, and zero point six. One has more figures. Watch which fills more of the board.\n\nZero point two six: two whole columns and six single squares. Zero point six: six whole columns. Six columns is far more wood than two columns and six squares.\n\nSo compare the places, from the left. The ones are both zero. Then the tenths: two against six. Six tenths is more. Stop there. Nothing in the hundredths place can win it back, because every hundredth is a tiny piece.\n\nZero point six is greater than zero point two six.\n\n[ON SCREEN: Pad with a zero]\nNow a harder pair: three point zero eight, and three point eight.\n\nThey are not the same length, so pad the short one. Three point eight becomes three point eight zero. Nothing changed: a zero on the end adds no water.\n\nNow walk them. Ones: three and three, the same. Tenths: zero against eight. Eight tenths wins at once.\n\nThree point zero eight is less than three point eight.\n\nAnd on the measuring line, the same answer: zoom in until both marks lie between the same two ticks, and the mark further to the right is the greater depth.\n\n[Stevin] Walk the places, pad with a zero, and never trust a long number. Your turn first: four point three against four point two seven."
+  }
+ }
+}

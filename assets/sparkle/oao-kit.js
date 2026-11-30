@@ -2379,7 +2379,7 @@ function tenthsLine(root,cfg){
       +'<div class="tl-ops"><button type="button" class="tl-op" data-op="&gt;">&gt;</button>'
       +'<button type="button" class="tl-op" data-op="&lt;">&lt;</button>'
       +'<button type="button" class="tl-op" data-op="=">=</button></div>';
-    var want=a.at>b.at?'&gt;':(a.at<b.at?'&lt;':'=');
+    var want=a.at>b.at?'>':(a.at<b.at?'<':'=');
     $$('.tl-op',steps).forEach(function(bt){bt.onclick=function(){
       if(bt.dataset.op===want){$$('.tl-op',steps).forEach(function(x){x.disabled=true;});bt.classList.add('on');snd.ok&&snd.ok();
         asks.innerHTML='';need=[];
