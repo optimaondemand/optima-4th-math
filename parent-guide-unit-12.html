@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 12 Family Guide · 4th Grade Math · Optima Academy Online</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Nunito:wght@400;600;700;800;900&display=swap');
+:root{--navy:#0E1C42;--ink:#3A4A6B;--muted:#5E6C8C;--brown:#3F2716;--wine:#1A6B8E;--wine-bg:#E7F3F9;--gold:#F2B705;--gold-dk:#8A6400;--parch:#F7EFDC;--cream:#FBF6EA;--line:#E6D9BD;
+ --sky-bg:#EAF4FB;--gold-bg:#FFF3D1;--green-bg:#E3F8ED;--plum-bg:#F1ECFA;}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--cream);color:var(--ink);font-family:"Nunito",sans-serif;font-size:18px;line-height:1.6}
+.wrap{max-width:880px;margin:0 auto;padding:24px 16px 48px}
+h1,h2,h3{font-family:"Lora",Georgia,serif;color:var(--navy);margin:0}
+p{margin:0 0 10px} strong{color:var(--navy)}
+.px{font-family:"Lora",Georgia,serif;font-style:italic;font-weight:600;letter-spacing:.03em}
+.hero{background:var(--navy);color:#fff;border:3px solid var(--brown);border-radius:18px;padding:26px 28px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:var(--gold)}
+.hero .brand{font-size:16px;color:#F5D97A;margin-bottom:10px}
+.hero h1{color:#fff;font-size:34px;line-height:1.2;margin-bottom:6px}
+.hero .sub{font-size:19px;color:#DCE6F7;margin-bottom:14px;max-width:560px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;max-width:600px}
+.chip{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:4px 13px;font-size:16px;font-weight:700}
+.hero .town{position:absolute;right:18px;bottom:18px;opacity:.95}
+.print-btn{display:inline-block;margin-top:16px;background:var(--wine);color:#fff;border:2px solid #fff;border-radius:10px;padding:8px 16px;font:800 16px "Nunito",sans-serif;cursor:pointer}
+.card{background:#fff;border:3px solid var(--brown);border-radius:16px;padding:22px 24px;margin-top:18px;box-shadow:0 4px 0 rgba(63,39,22,.12)}
+.card-head{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.card-head .ico{font-size:26px;line-height:1}
+.card-head h2{font-size:24px}
+.card-head .tag{margin-left:auto;font-size:15px;color:var(--wine)}
+ul.how{list-style:none;padding:0;margin:0}
+ul.how li{display:flex;gap:12px;padding:8px 0;border-bottom:1px dashed var(--line)}
+ul.how li:last-child{border-bottom:none}
+ul.how .i{font-size:22px;width:30px;flex-shrink:0;text-align:center}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.box{border-radius:12px;padding:14px 16px}
+.box-label{font-size:15px;margin-bottom:4px}
+.b-sky{background:var(--sky-bg)}.b-sky .box-label{color:#1F6FA0}
+.b-gold{background:var(--gold-bg)}.b-gold .box-label{color:var(--gold-dk)}
+.b-green{background:var(--green-bg)}.b-green .box-label{color:#1F8452}
+.b-wine{background:var(--wine-bg)}.b-wine .box-label{color:var(--wine)}
+.b-parch{background:var(--parch)}.b-parch .box-label{color:var(--brown)}
+table.days{width:100%;border-collapse:collapse}
+.days th{font-size:15px;color:var(--muted);text-align:left;padding:8px 10px;border-bottom:2px solid var(--line);font-family:"Lora",Georgia,serif;font-style:italic;font-weight:600}
+.days td{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.days tr:last-child td{border-bottom:none}
+.ln{font-family:"Lora",Georgia,serif;font-weight:700;font-size:20px;color:var(--navy);white-space:nowrap}
+.ln span{display:block;font-family:"Nunito",sans-serif;font-size:14px;font-weight:700;color:var(--muted);white-space:normal}
+.ttl{font-weight:800;color:var(--navy)}
+.small{font-size:16px;color:var(--muted)}
+.eg{display:inline-block;background:var(--parch);border:1.5px solid var(--line);border-radius:8px;padding:2px 10px;font-weight:800;color:var(--navy);margin-top:4px}
+.chk-row td{background:#F6F1E6}
+.stairs{display:grid;grid-template-columns:1.1fr 1fr;gap:16px;align-items:center}
+.stairs svg{width:100%;height:auto;display:block}
+.rule{display:flex;flex-direction:column;gap:8px}
+.rule div{background:var(--parch);border:2px solid var(--brown);border-radius:10px;padding:8px 12px;font-weight:800;color:var(--navy)}
+.rule div span{color:var(--wine)}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.fact{border:2px solid var(--brown);border-radius:12px;padding:10px 12px;background:#fff}
+.fact h3{font-size:17px;font-style:italic;font-weight:600;color:var(--wine);margin-bottom:4px}
+.fact p{font-size:15px;margin:0;line-height:1.5}
+.words{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.word{background:var(--parch);border-radius:10px;padding:10px 14px}
+.word b{display:block;color:var(--navy);font-size:19px}
+.word span{font-size:16px}
+ol.home{margin:0;padding-left:22px} ol.home li{margin-bottom:10px}
+.mist li{margin-bottom:8px}
+.links a{color:#1F6FA0;font-weight:800}
+.tracker{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stop{border:2px dashed var(--brown);border-radius:12px;padding:10px;text-align:center;font-weight:800;color:var(--navy);font-size:15px;min-height:96px;display:flex;flex-direction:column;justify-content:space-between}
+.stop small{display:block;font-weight:600;color:var(--muted);font-size:14px}
+.stop .bx{width:30px;height:30px;border:2.5px solid var(--brown);border-radius:6px;margin:6px auto 0;background:#fff}
+.stop.boss{background:var(--gold-bg);border-style:solid}
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1;margin:0 .1em;font-size:.9em}
+.frac .num{border-bottom:1.6px solid currentColor;padding:0 .2em .05em}
+.frac .den{padding:.05em .2em 0}
+.note{font-size:14px;color:var(--muted);margin-top:8px}
+.foot{text-align:center;font-size:14px;color:var(--muted);margin-top:24px}
+@media(max-width:640px){.two,.stairs,.words{grid-template-columns:1fr}.facts{grid-template-columns:1fr 1fr}.tracker{grid-template-columns:1fr}.hero{padding:22px 18px}.hero h1{font-size:28px}.hero .town{display:none}.days .hide-sm{display:none}.card{padding:18px 16px}.card-head .tag{font-size:13px;text-align:right}}
+@media print{body{background:#fff;font-size:15px}.print-btn{display:none}.card{box-shadow:none;break-inside:avoid;border-width:2px}.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}.wrap{padding:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div class="brand px">Family Guide · 4th Grade Math</div>
+  <h1>Unit 12: Decimals</h1>
+  <p class="sub">Reading and writing tenths — as a fraction over ten and as a decimal</p>
+  <div class="chips"><span class="chip">Starting with Lesson 12.01</span><span class="chip">Guide: Simon Stevin</span><span class="chip">Florida B.E.S.T. MA.4.FR.1.1 · MA.4.NSO.1.4</span></div>
+  <button class="print-btn" type="button" onclick="window.print()">🖨️ Print this guide</button>
+  <svg class="town" width="132" height="70" viewBox="0 0 66 35" aria-hidden="true" shape-rendering="crispEdges">
+    <rect x="0" y="26" width="66" height="9" fill="#2A6F87"/>
+    <rect x="0" y="26" width="66" height="1" fill="#55C8E8"/>
+    <rect x="44" y="8" width="5" height="18" fill="#7A5A3A"/><rect x="44" y="8" width="2" height="18" fill="#8A6A46"/>
+    <rect x="41" y="4" width="11" height="5" fill="#5A3F28"/>
+    <g stroke="#6B4A2A" stroke-width="1">
+      <line x1="46" y1="10" x2="38" y2="2"/><line x1="46" y1="10" x2="54" y2="2"/><line x1="46" y1="10" x2="38" y2="18"/><line x1="46" y1="10" x2="54" y2="18"/></g>
+    <rect x="4" y="12" width="12" height="14" fill="#9A6B4A"/><rect x="4" y="10" width="12" height="2" fill="#7A5133"/>
+    <rect x="6" y="15" width="3" height="3" fill="#F7EBD3"/><rect x="11" y="15" width="3" height="3" fill="#F7EBD3"/>
+    <rect x="20" y="9" width="10" height="17" fill="#B07A52"/><rect x="20" y="7" width="10" height="2" fill="#8A5A33"/>
+    <rect x="22" y="11" width="6" height="12" fill="#EAF8FD"/>
+    <rect x="23" y="11" width="1" height="12" fill="#1A6B8E"/><rect x="25" y="11" width="1" height="12" fill="#1A6B8E"/><rect x="27" y="11" width="1" height="12" fill="#1A6B8E"/>
+  </svg>
+</header>
+
+<section class="card">
+  <div class="card-head"><span class="ico">🧭</span><h2>How the Lesson Pages Work</h2></div>
+  <ul class="how">
+    <li><span class="i">🗂️</span><span><strong>Three tabs, in order:</strong> Warm-Up → Lesson → Show What You Know. The Lesson tab has three stations: <strong>Learn it</strong>, <strong>Practice together</strong> and <strong>On your own</strong>. A bar at the top shows where your student is, and <strong>Next station</strong> moves on.</span></li>
+    <li><span class="i">💧</span><span><strong>Simon Stevin guides the unit.</strong> Short, voiced <strong>workshop windows</strong> show his water-works beside a canal in Leiden, around 1585. One opens the lesson and asks your student to make a guess. One in the middle brings a mistake from his helper Joost to find and fix. One at the end closes the lesson. If they're distracting, the <strong>🎬 Workshop windows</strong> button at the top turns them off and keeps the math.</span></li>
+    <li><span class="i">📏</span><span><strong>Every task is a gauge job.</strong> The <strong>Gauge jobs</strong> bar at the top counts them as your student finishes. Most jobs start on the <strong>water-gauge</strong> — a strip split into ten equal parts. Your student taps to raise the water to a mark, then writes the reading two ways: as a fraction over ten and as a decimal. A wrong answer gets a note about what probably went wrong. <strong>💡 Need a hint?</strong> gives up to three hints, and the last one shows the same idea with different numbers.</span></li>
+    <li><span class="i">🪜</span><span><strong>Ask Simon Stevin.</strong> He rides a little lift beside the page (on a phone, it's the <strong>Ask</strong> button in the corner). Tapping him gives a tip for that part of the page and a question or two your student can ask. He gives hints, never answers.</span></li>
+    <li><span class="i">🔤</span><span><strong>New words have a dotted underline.</strong> Tapping one shows what it means, and the day's words are added to the Math Journal as "Words I learned today."</span></li>
+    <li><span class="i">💾</span><span><strong>Written answers save as you type,</strong> but only in that browser on that computer. The practice tools themselves don't save if your student leaves the page.</span></li>
+    <li><span class="i">📋</span><span><strong>Turning it in:</strong> the checklist at the bottom of Show What You Know lists every job and question. Press <strong>Gather My Answers</strong>, then <strong>Copy All Answers</strong> (or print or save it as a PDF). Open the lesson's assignment in Canvas, paste the answers or upload the PDF, and press <strong>Submit</strong>. A lesson isn't turned in until it's submitted in Canvas.</span></li>
+    <li><span class="i">🧠</span><span><strong>Each Warm-Up starts with a fact warm-up and a mental math strategy.</strong> The <strong>★ Bonus</strong> is optional.</span></li>
+    <li><span class="i">🔊</span><span><strong>Read aloud</strong> at the top reads the page aloud. <strong>🧮 Math tools</strong> opens online tools your student can use alongside the lesson.</span></li>
+  </ul>
+</section>
+
+<section class="card">
+  <div class="card-head"><span class="ico">🗺️</span><h2>This Unit at a Glance</h2></div>
+  <p>This unit is about <strong>decimals</strong> — another way to write parts of a whole. It begins with <strong>tenths</strong>: one whole split into ten equal parts. Your student learns to read a scale split into ten and to write the amount two ways — as a <strong>fraction over ten</strong> and as a <strong>decimal</strong> — and to keep reading when the amount passes one whole. Later lessons go on to hundredths, comparing and ordering decimals, and rounding.</p>
+  <div class="two">
+    <div class="box b-wine"><div class="box-label px">The big idea</div><p style="margin:0"><strong>One whole, split into ten.</strong> Each part is one <strong>tenth</strong>.<br>Count the parts that are filled, out of ten.<br>Write it <strong>over ten</strong> for the fraction, and in the <strong>tenths place</strong> (just after the dot) for the decimal.<br>Six parts is <span class="frac"><span class="num">6</span><span class="den">10</span></span> = <strong>0.6</strong>. Past one whole, the whole goes before the dot: <strong>1.2</strong>.</p></div>
+    <div class="box b-gold"><div class="box-label px">The story</div><p style="margin:0">Your student helps <strong>Simon Stevin</strong>, a real engineer and writer, at his water-works beside a canal in Leiden. The canal rises in the night, and the lock gate cannot open until the water is read off a measuring staff split into ten. His helper <strong>Joost</strong> keeps misreading it. Stevin really did write a little book, <em>The Tenth</em>, that showed how any measure can be split into ten — exactly today's idea. His keepsake is a brass rod notched into ten equal parts.</p></div>
+  </div>
+  <p class="note">The <strong>Math Crew</strong> (Atlas, Felix, Hazel and Cora) shows up in each lesson with four ways to solve the opening problem. Your student picks the way most like their own and says why.</p>
+</section>
+
+<section class="card">
+  <div class="card-head"><span class="ico">📅</span><h2>Lesson by Lesson</h2></div>
+  <table class="days">
+    <thead><tr><th>Lesson</th><th>What we learn</th><th class="hide-sm">An example</th></tr></thead>
+    <tbody>
+      <tr><td class="ln">12.01<span>Tenths, part 1</span></td><td><span class="ttl">Reading a scale split into ten, and writing a tenth two ways.</span><br><span class="small">One whole rod is split into ten equal parts; each part is one tenth. Count how many parts are filled, out of ten. Write that over ten for the fraction, and the same number of tenths just after the dot for the decimal. When the amount passes one whole, the whole units go before the dot and the tenths after it. Story: the canal rises in the night, and the water on the lock gauge has to be read before the gate can open.</span></td><td class="hide-sm"><span class="eg">6 of 10 parts = <span class="frac"><span class="num">6</span><span class="den">10</span></span> = 0.6</span><div class="small">Six of the ten parts are under water: six tenths. As a decimal, 0.6. One whole rod and two more parts is 1.2.</div></td></tr>
+      <tr class="chk-row"><td class="ln">More<span>coming</span></td><td colspan="2"><span class="small">The rest of Unit 12 is on the way: tenths part 2, hundredths, writing decimals as fractions and fractions as decimals, comparing and ordering decimals, and rounding. This guide grows as each lesson ships.</span></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="card">
+  <div class="card-head"><span class="ico">📐</span><h2>How We Teach It</h2></div>
+  <p>The lesson builds the idea in three steps: <strong>see it</strong> (shade the parts on the gauge), <strong>picture it</strong> (the fraction over ten) and <strong>write it</strong> (the decimal). Your student counts how many of the ten parts are filled. That count is the top of the fraction, and the same number goes in the tenths place, just after the dot.</p>
+  <div class="stairs">
+    <svg viewBox="0 0 300 120" role="img" aria-label="A strip of one rod split into ten equal parts, with six parts shaded. Six of ten parts is six tenths, written as the fraction six over ten and as the decimal zero point six.">
+      <rect x="10" y="30" width="270" height="48" fill="#fff" stroke="#0E2A4A" stroke-width="2.5"/>
+      <rect x="10" y="30" width="162" height="48" fill="#55C8E8"/>
+      <g stroke="#9fb9c8" stroke-width="1">
+        <line x1="37" y1="30" x2="37" y2="78"/><line x1="64" y1="30" x2="64" y2="78"/><line x1="91" y1="30" x2="91" y2="78"/><line x1="118" y1="30" x2="118" y2="78"/><line x1="145" y1="30" x2="145" y2="78"/><line x1="172" y1="30" x2="172" y2="78"/><line x1="199" y1="30" x2="199" y2="78"/><line x1="226" y1="30" x2="226" y2="78"/><line x1="253" y1="30" x2="253" y2="78"/></g>
+      <text x="10" y="94" font-family="Nunito" font-weight="800" font-size="12" fill="#5E6C8C">bed</text>
+      <text x="280" y="94" text-anchor="end" font-family="Nunito" font-weight="800" font-size="12" fill="#5E6C8C">1 rod · full</text>
+      <text x="150" y="20" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="15" fill="#0E1C42">6 of 10 parts shaded</text>
+      <text x="150" y="112" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="16" fill="#1A6B8E">6/10 = 0.6</text>
+    </svg>
+    <div class="rule"><div><span>1.</span> Count the parts that are filled, out of ten.</div><div><span>2.</span> Write that many over ten for the fraction.</div><div><span>3.</span> Write the same tenths just after the dot for the decimal.</div></div>
+  </div>
+  <p style="margin-top:14px"><strong>Stevin's question.</strong> "Ask it every time: how many of the ten parts are filled?" That one question turns a mark on the gauge into both a fraction and a decimal.</p>
+  <p><strong>Past one whole.</strong> When the water climbs over the top of the staff, your student counts the whole rods first, then the extra tenths. One whole rod and two more parts is written <strong>1.2</strong> — the whole before the dot, the tenths after it.</p>
+  <p><strong>Two ways, one amount.</strong> The fraction <span class="frac"><span class="num">6</span><span class="den">10</span></span> and the decimal 0.6 mark the very same point on the staff. They are two ways to write one reading, not two different amounts.</p>
+</section>
+
+<section class="card">
+  <div class="card-head"><span class="ico">🧾</span><h2>The Numbers to Know</h2><span class="tag px">Fridge copy</span></div>
+  <div class="facts">
+    <div class="fact"><h3>One whole</h3><p>Split into ten equal parts.<br>Ten tenths make one whole.<br>Each part = one tenth.</p></div>
+    <div class="fact"><h3>Fraction</h3><p>Parts over ten.<br>6 parts = <span class="frac"><span class="num">6</span><span class="den">10</span></span><br>2 parts = <span class="frac"><span class="num">2</span><span class="den">10</span></span></p></div>
+    <div class="fact"><h3>Decimal</h3><p>Tenths sit just after the dot.<br><span class="frac"><span class="num">6</span><span class="den">10</span></span> = 0.6<br><span class="frac"><span class="num">2</span><span class="den">10</span></span> = 0.2<br>The dot is the decimal point.</p></div>
+    <div class="fact"><h3>Past one whole</h3><p>Wholes before the dot,<br>tenths after it.<br>1 whole and 2 tenths = 1.2<br>2 wholes and 6 tenths = 2.6</p></div>
+  </div>
+  <p class="note">A reading like 0.6 is still part of one whole — six of its ten parts, not six whole rods.</p>
+</section>
+
+<section class="card">
+  <div class="card-head"><span class="ico">🔤</span><h2>Words to Know</h2></div>
+  <div class="words">
+    <div class="word"><b>tenth</b><span>one part of a whole that is split into ten equal parts</span></div>
+    <div class="word"><b>decimal</b><span>a way to write parts of a whole using a dot; the first place after the dot is tenths</span></div>
+    <div class="word"><b>decimal point</b><span>the dot that separates the whole units from the tenths</span></div>
+    <div class="word"><b>tenths place</b><span>the first place just after the decimal point</span></div>
+    <div class="word"><b>fraction</b><span>a way to write parts of a whole, like six over ten</span></div>
+    <div class="word"><b>whole</b><span>one complete unit — here, one whole rod, split into ten parts</span></div>
+    <div class="word"><b>number line</b><span>a line with evenly spaced marks used to show numbers in order</span></div>
+    <div class="word"><b>equal parts</b><span>parts that are all the same size</span></div>
+  </div>
+</section>
+
+<section class="card">
+  <div class="card-head"><span class="ico">⚠️</span><h2>Mix-Ups to Watch For</h2><span class="tag px">Joost's mistakes</span></div>
+  <ul class="mist">
+    <li><strong>Reading the mark count as whole units.</strong> The sixth mark on a staff that is one rod is <strong>six tenths</strong> of that rod, not six whole rods. The whole staff is one rod, split into ten.</li>
+    <li><strong>Writing a tenth as a whole number.</strong> Six tenths is <strong>0.6</strong>, not 6. The dot and the tenths place are what show it is part of one.</li>
+    <li><strong>Forgetting the whole number.</strong> Past one whole, write the whole first: one rod and two tenths is <strong>1.2</strong>, not just 0.2.</li>
+    <li><strong>Mixing up the two forms.</strong> <span class="frac"><span class="num">6</span><span class="den">10</span></span> and 0.6 are the same amount, written two ways — not two different numbers.</li>
+    <li><strong>Counting the wrong number of parts.</strong> A scale split into ten has ten equal parts. Count the shaded parts carefully, out of ten.</li>
+  </ul>
+</section>
+
+<section class="card">
+  <div class="card-head"><span class="ico">🏠</span><h2>Try It at Home</h2></div>
+  <ol class="home">
+    <li><strong>Dimes make a dollar.</strong> Ten dimes make one dollar, so each dime is one tenth of a dollar. Lay out some dimes: 6 dimes is <span class="frac"><span class="num">6</span><span class="den">10</span></span> of a dollar, written $0.60.</li>
+    <li><strong>Read a measuring cup or jug.</strong> If a jug is marked in ten parts to one liter, fill it partway and read the level two ways: so many tenths, and as a decimal.</li>
+    <li><strong>Make a gauge.</strong> Draw a strip and split it into ten equal parts. Color some in and ask your student to write the fraction over ten and the decimal.</li>
+    <li><strong>Past one whole.</strong> Draw two strips side by side. Fill the first all the way and a few parts of the second. Read it as a whole and tenths, like 1.4.</li>
+    <li><strong>Say it out loud.</strong> Point at a decimal like 0.3 and read it together: "three tenths," or "zero point three." Both are right.</li>
+    <li><strong>Number line walk.</strong> Mark a line from 0 to 1 in ten steps. Have your student hop to a tenth you name, then write it as a decimal.</li>
+  </ol>
+  <p class="note">The best question to ask at home is Stevin's: <strong>"How many of the ten parts are filled?"</strong></p>
+</section>
+
+<section class="card">
+  <div class="card-head"><span class="ico">📎</span><h2>Free Printables and Tools</h2></div>
+  <p class="links">From Singapore Math, the publisher of our Dimensions Math curriculum:</p>
+  <ul class="links">
+    <li><a href="https://singapore-math.s3.us-west-2.amazonaws.com/BLMs/DM_4_LETTERHOME_12.pdf" target="_blank" rel="noopener">Dimensions Math letter home for Chapter 12 (Decimals)</a></li>
+  </ul>
+  <p class="links">The same online tool linked on the lesson pages:</p>
+  <ul class="links">
+    <li><a href="manipulatives/tool.html?t=whiteboard&amp;st=1" target="_blank" rel="noopener">Grid Whiteboard</a></li>
+  </ul>
+</section>
+
+<section class="card">
+  <div class="card-head"><span class="ico">✅</span><h2>Unit 12 Tracker</h2><span class="tag px">Stevin's Water-Works</span></div>
+  <p class="small">Check off each lesson as your student finishes it.</p>
+  <div class="tracker">
+    <div class="stop boss">12.01 Tenths, part 1<small>The rising water · 3 gauge jobs</small><div class="bx"></div></div>
+  </div>
+  <p class="note">More stops appear here as the rest of Unit 12 ships.</p>
+</section>
+
+<p class="foot">Optima Academy Online · 4th Grade Math · Unit 12 Family Guide</p>
+</div>
+</body>
+</html>
