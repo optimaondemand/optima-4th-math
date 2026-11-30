@@ -2018,6 +2018,7 @@ function decStr(whole,h){var t=Math.floor(h/10),o=h%10;return (whole||0)+'.'+t+o
 
 function hundredthsBoard(root,cfg){
   var key=cfg.key, mode=cfg.mode||'shade', unit=cfg.unit||'rod';
+  var unit1=unit.replace(/s$/,''), unitS=/s$/.test(unit)?unit:unit+'s';
   var tgt=Math.round((cfg.level||0)*100), whole=Math.floor(tgt/100), tgtH=tgt%100;
   var st=ls(key,null)||{sh:(mode==='read'?tgtH:0), cut:0, done:false, ans:{}};
   if(st.ans==null)st.ans={};
@@ -2037,25 +2038,31 @@ function hundredthsBoard(root,cfg){
     +'.hb-ask{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0}'
     +'.hb-ask input{width:74px;padding:7px 8px;border:2px solid #Bfe6f4;border-radius:8px;font:800 16px Nunito,sans-serif;text-align:center}'
     +'.hb-ask .ok-btn{margin:0}.hb-fb{font-weight:900;margin-left:4px}'
-    +'.hb-cuts{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}'
+    +'.hb-cuts,.hb-steps{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0;align-items:center}'
     +'.hb-cut{border:2px solid #Bfe6f4;background:#fff;border-radius:10px;padding:6px 12px;font:800 14px Nunito,sans-serif;color:'+NAVY+';cursor:pointer}'
     +'.hb-cut.on{background:#FFF0E6;border-color:#9e4552;color:#9e4552}'
     +'@media(max-width:400px){.hb-board{grid-template-columns:repeat(10,28px)}.hb-sq{width:28px;height:28px}}';
     document.head.appendChild(sEl);}
+  if(mode==='step'){if(st.v==null)st.v=Math.round((cfg.start||0)*100); if(st.seq==null)st.seq=0;}
   root.innerHTML='<p class="ok-do" aria-live="polite">'+(cfg.todo||'')+'</p>'
     +(cfg.claim?'<div class="hb-claim" style="background:#FFF0E6;border:2px solid #F5C8A0;border-radius:10px;padding:10px 12px;margin:6px 0;font-weight:800;color:#7a4a1a">📋 '+cfg.claim+'</div>':'')
     +(mode==='cut'?'<div class="hb-cuts"></div>':'')
+    +(mode==='step'?'<div class="hb-steps"><button type="button" class="hb-cut" data-d="1">+ 1 hundredth</button>'
+      +'<button type="button" class="hb-cut" data-d="10">+ 1 tenth</button>'
+      +'<button type="button" class="hb-cut" data-d="-1">&minus; 1 hundredth</button>'
+      +'<button type="button" class="hb-cut" data-d="-10">&minus; 1 tenth</button></div>':'')
     +'<div class="hb-wrap"></div><div class="hb-count" aria-live="polite"></div><div class="hb-asks"></div>'
     +'<div class="ok-msg" aria-live="polite"></div>'
     +(mode!=='read'?'<div class="ok-row"><button class="ok-btn hb-clear" type="button">↺ Start over</button></div>':'');
   var wrap=$('.hb-wrap',root), countEl=$('.hb-count',root), asks=$('.hb-asks',root), msg=$('.ok-msg',root);
   function say(t,k){msg.className='ok-msg'+(k?' '+k:'');msg.textContent=t||'';}
   function save(){lsSet(key,st);}
-  function shaded(){return mode==='read'?tgtH:st.sh;}
+  function shaded(){return mode==='read'?tgtH:(mode==='step'?(st.v%100):st.sh);}
+  function wholesNow(){return mode==='step'?Math.floor(st.v/100):whole;}
   /* squares are shaded column by column, top to bottom: square i sits in column (i/10), row (i%10) */
   function idxOf(col,row){return col*10+row;}
   function wholesHTML(n){if(n<=0)return '';var sq='';for(var i=0;i<100;i++)sq+='<span></span>';
-    var one='<span class="hb-whole" title="one whole '+unit+'">'+sq+'</span>',out='';
+    var one='<span class="hb-whole" title="one whole '+unit1+'">'+sq+'</span>',out='';
     for(var k=0;k<n;k++)out+=one;
     return '<div class="hb-wholes">'+out+'<span style="font-weight:900;color:'+BLUE+';font-size:20px">+</span></div>';}
   function cutClasses(i){
@@ -2069,13 +2076,13 @@ function hundredthsBoard(root,cfg){
     for(var c=0;c<10;c++){for(var r=0;r<10;r++){
       var i=idxOf(c,r), on=i<sh, full=(sh>=(c+1)*10);
       sq+='<span class="hb-sq'+(on?(full?' on col':' on'):'')+cutClasses(i)+'" data-i="'+i+'" style="grid-column:'+(c+1)+';grid-row:'+(r+1)+'"></span>';}}
-    wrap.innerHTML=wholesHTML(whole)+'<div><div class="hb-board '+(mode==='read'?'':'hb-work')+'" role="group" aria-label="One whole '+unit+' in one hundred equal squares, '+sh+' shaded">'+sq+'</div>'
-      +'<div class="hb-cap">one whole '+unit+' &nbsp;·&nbsp; 10 columns of 10</div></div>';
-    var cols=Math.floor(sh/10), extra=sh%10;
-    countEl.innerHTML='<b>'+sh+'</b> small squares shaded'+(whole>0?' (and '+whole+' whole '+unit+(whole>1?'s':'')+' beside it)':'')
+    wrap.innerHTML=wholesHTML(wholesNow())+'<div><div class="hb-board '+(mode==='read'||mode==='step'?'':'hb-work')+'" role="group" aria-label="One whole '+unit1+' in one hundred equal squares, '+sh+' shaded">'+sq+'</div>'
+      +'<div class="hb-cap">one whole '+unit1+' &nbsp;·&nbsp; 10 columns of 10</div></div>';
+    var cols=Math.floor(sh/10), extra=sh%10, wn=wholesNow();
+    countEl.innerHTML='<b>'+sh+'</b> small squares shaded'+(wn>0?' (and <b>'+wn+'</b> whole '+(wn>1?unitS:unit1)+' beside it)':'')
       +'<br><b>'+cols+'</b> full column'+(cols===1?'':'s')+' and <b>'+extra+'</b> more square'+(extra===1?'':'s')
       +(st.cut?'<br>cut into <b>'+st.cut+'</b> equal groups':'');
-    if(mode!=='read'){
+    if(mode!=='read'&&mode!=='step'){
       $$('.hb-work .hb-sq',root).forEach(function(sqEl){
         sqEl.setAttribute('role','button');sqEl.tabIndex=-1;
         sqEl.setAttribute('aria-label','square '+(+sqEl.dataset.i+1)+' of 100');
@@ -2113,9 +2120,9 @@ function hundredthsBoard(root,cfg){
   function buildAsks(){
     if(built)return;built=true;asks.innerHTML='';need=[];
     function all(){if(need.every(function(r){return r.ok();}))finish();}
-    if(whole>0)need.push(askRow('wr','Whole '+unit+'s:',String(whole),'',all,'Count the full boards beside the working board.'));
+    if(whole>0)need.push(askRow('wr','Whole '+unitS+':',String(whole),'',all,'Count the full boards beside the working board.'));
     if(cfg.askFraction!==false)need.push(askRow('nr','Shaded squares (the numerator over 100):',String(tgtH),'/ 100',all,'Count the shaded squares: full columns are ten each.'));
-    if(cfg.askDecimal!==false)need.push(askRow('dc','Write it as a decimal:',decStr(whole,tgtH),unit,all,'Tenths go first after the dot, then hundredths. Full columns are tenths.'));
+    if(cfg.askDecimal!==false)need.push(askRow('dc','Write it as a decimal:',decStr(whole,tgtH),unitS,all,'Tenths go first after the dot, then hundredths. Full columns are tenths.'));
     all();
   }
   function check(){
@@ -2146,11 +2153,40 @@ function hundredthsBoard(root,cfg){
       if(cfg.cutAsk.ask)cfg.cutAsk.ask.forEach(function(q,i){need.push(askRow('q'+i,q.q,q.a,q.u||'',all,q.hint));});
       all();}
   }
+  if(mode==='step'){
+    var seq=cfg.seq||[], sw=$('.hb-steps',root);
+    $$('.hb-cut',sw).forEach(function(bt){bt.onclick=function(){
+      var d=+bt.dataset.d, nv=st.v+d;
+      if(nv<0){say('There is nothing left to take away.','hint');snd.no&&snd.no();return;}
+      var before=Math.floor(st.v/100), after=Math.floor(nv/100);
+      st.v=nv;save();draw();
+      if(after>before)say('The board filled up, so ten tenths became one whole '+unit1+'. The working board starts again at none.','good');
+      else if(after<before)say('A whole '+unit1+' was broken back into a hundred squares.','good');
+      else say('');
+      stepCheck();};});
+    function stepCheck(){
+      if(st.seq>=seq.length)return;
+      var want=Math.round(seq[st.seq].a*100);
+      if(st.v!==want){asks.innerHTML='';built=false;return;}
+      if(built)return;built=true;asks.innerHTML='';
+      askRow('s'+st.seq,seq[st.seq].q||'Write the new number:',String(seq[st.seq].a),unitS,function(){
+        st.seq++;built=false;save();
+        if(st.seq>=seq.length){finish();}
+        else{asks.innerHTML='';var nx=sub2();if(nx)say(nx,'hint');}
+      },seq[st.seq].hint);
+    }
+    function sub2(){return st.seq<seq.length?seq[st.seq].say:'';}
+    root.stepCheck=stepCheck;
+    if(seq.length&&st.seq<seq.length)say(seq[st.seq].say||'','hint');
+  }
   var cl=$('.hb-clear',root);
-  if(cl)cl.onclick=function(){st.sh=0;st.cut=0;st.done=false;st.ans={};finished=false;built=false;save();asks.innerHTML='';say('');
+  if(cl)cl.onclick=function(){st.sh=0;st.cut=0;st.done=false;st.ans={};finished=false;built=false;
+    if(mode==='step'){st.v=Math.round((cfg.start||0)*100);st.seq=0;}
+    save();asks.innerHTML='';say('');
     $$('.hb-cut',root).forEach(function(x){x.classList.remove('on');});draw();};
   draw();
   if(mode==='read'){buildAsks();}
+  else if(mode==='step'){if(st.seq>=(cfg.seq||[]).length)finish();else if(root.stepCheck)root.stepCheck();}
   else if(st.done||st.sh===tgtH){check();cutCheck();}
   return {state:st};
 }

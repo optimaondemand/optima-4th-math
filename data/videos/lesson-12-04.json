@@ -1,0 +1,37 @@
+{
+ "lesson": "12.04",
+ "grade": 4,
+ "prefix": "g4math-12-04",
+ "manifestKey": "g4math-12-04",
+ "title": "Hundredths, Part 2",
+ "other": [],
+ "pics": {},
+ "redo": [],
+ "slots": {
+  "learn": {
+   "label": "Lesson · the main video: the value of every digit, and one more of a place (produced: Claire + Stevin)",
+   "title": "Every Digit, Its Own Value",
+   "length": "about 2 min",
+   "want": true,
+   "produced": true,
+   "where": "Lesson tab, Learn it station, top",
+   "parts": [
+    {
+     "label": "Name the pieces",
+     "tag": "6.43",
+     "title": "Wholes, tenths, hundredths",
+     "col": "#1A6B8E",
+     "body": "Each digit counts a different sized piece."
+    },
+    {
+     "label": "One more",
+     "tag": "+0.01",
+     "title": "One hundredth more",
+     "col": "#2a6f87",
+     "body": "And what happens when a place fills."
+    }
+   ],
+   "script": "[Stevin] Goedenavond. All night the watch writes the depth, and the water moves by the smallest pieces we have. To write it, I must know what every digit is worth.\n\n[ON SCREEN: Name the pieces]\nThe ledger reads six point four three rods. Three digits, and not one of them is worth what the others are.\n\nThe six stands before the dot. Six whole rods. Watch them fill: six complete boards.\n\nThe four is in the first place after the dot. That place is tenths. Four tenths is four whole columns of the working board.\n\nThe three is in the second place after the dot. That place is hundredths. Three hundredths is three single squares.\n\nSo six point four three is six, plus zero point four, plus zero point zero three. Take it apart, put it back together, and it is the same depth.\n\n[ON SCREEN: One more]\nNow the water rises one hundredth. Watch the board. One more square. Six point four four.\n\nAnd if it rises one tenth instead? A whole column fills. Six point five three. The tenths digit goes up by one, and the hundredths stay where they are.\n\nHere is the one to watch. The ledger reads six point nine nine, and one more hundredth goes in. The last square fills, so the whole board is full. A hundred hundredths make one whole rod. Seven. Not six point one hundred, because no place can hold a hundred. It fills, and passes one on.\n\n[Stevin] Every place is ten times the place on its right. Your turn first: one whole rod and fifty-two hundredths. Shade it and write it down."
+  }
+ }
+}
