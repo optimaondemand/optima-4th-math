@@ -1,0 +1,37 @@
+{
+ "lesson": "12.06",
+ "grade": 4,
+ "prefix": "g4math-12-06",
+ "manifestKey": "g4math-12-06",
+ "title": "Expressing Fractions as Decimals",
+ "other": [],
+ "pics": {},
+ "redo": [],
+ "slots": {
+  "learn": {
+   "label": "Lesson · the main video: a fraction cut on the board, then read as a decimal (produced: Claire + Stevin)",
+   "title": "From a Fraction to a Decimal",
+   "length": "about 2 min",
+   "want": true,
+   "produced": true,
+   "where": "Lesson tab, Learn it station, top",
+   "parts": [
+    {
+     "label": "Cut and shade",
+     "tag": "4/5",
+     "title": "Five groups, four shaded",
+     "col": "#1A6B8E",
+     "body": "Then count the columns."
+    },
+    {
+     "label": "Rename it",
+     "tag": "9/20",
+     "title": "Twenty fives make a hundred",
+     "col": "#2a6f87",
+     "body": "The same part, written over a hundred."
+    }
+   ],
+   "script": "[Stevin] Goedemorgen. The carpenters write me fractions and my ledger keeps tenths. Neither of us will change our habits, so the board must do the work.\n\n[ON SCREEN: Cut and shade]\nHere is four fifths of a rod. The bottom number says five, so cut the whole board into five equal groups.\n\nWatch the cut lines. Five groups, and each group is twenty squares.\n\nNow shade the top number of groups: four of them. Watch the shading. Twenty, forty, sixty, eighty squares.\n\nEighty squares out of a hundred. And look what else happened: eight whole columns went dark. A whole column is one tenth, so this is eight tenths. Zero point eight.\n\nFour fifths and zero point eight shade exactly the same part of the board.\n\n[ON SCREEN: Rename it]\nHere is a harder one: nine twentieths. Cut into twenty groups, five squares each. Shade nine groups: forty-five squares.\n\nFour whole columns and five single squares. Four tenths and five hundredths. Zero point four five.\n\nThere is a second way to see it. Twenty fives make one hundred. So multiply the top and the bottom by five: nine twentieths becomes forty-five hundredths. Zero point four five again.\n\nWatch out for this mistake. Nine twentieths is not zero point nine. The nine counts twentieths, and a twentieth is a far smaller piece than a tenth. Cut the board and you can see it.\n\n[Stevin] Cut into the bottom number, shade the top number, then count the columns and squares. Your turn first: seven twentieths. Cut it and write it for the ledger."
+  }
+ }
+}

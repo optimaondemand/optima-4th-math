@@ -2014,11 +2014,14 @@ var snd=K._snd, ls=K._ls, lsSet=K._lsSet;
 function $(s,r){return (r||document).querySelector(s);} function $$(s,r){return [].slice.call((r||document).querySelectorAll(s));}
 var BLUE='#1A6B8E', SKY='#55C8E8', TINT='#D6F2FB', NAVY='#0E2A4A', EDGE='#9fb9c8';
 function norm(v){return String(v).replace(/\s|,/g,'').replace(/^\./,'0.').replace(/\/100$/,'').replace(/\/10$/,'').toLowerCase();}
+function same(v,ans,exact){var a=norm(v),b=norm(ans);if(a===b)return true;if(exact)return false;
+  var x=parseFloat(a),y=parseFloat(b);return isFinite(x)&&isFinite(y)&&Math.abs(x-y)<1e-9&&/^[0-9.]+$/.test(a);}
 function decStr(whole,h){var t=Math.floor(h/10),o=h%10;return (whole||0)+'.'+t+o;}
 
 function hundredthsBoard(root,cfg){
   var key=cfg.key, mode=cfg.mode||'shade', unit=cfg.unit||'rod';
-  var unit1=unit.replace(/s$/,''), unitS=/s$/.test(unit)?unit:unit+'s';
+  var unit1=/\s/.test(unit)?unit:unit.replace(/s$/,''), unitS=(/\s/.test(unit)||/s$/.test(unit))?unit:unit+'s';
+  var unitL=cfg.unitLabel||unitS;
   var tgt=Math.round((cfg.level||0)*100), whole=Math.floor(tgt/100), tgtH=tgt%100;
   var st=ls(key,null)||{sh:(mode==='read'?tgtH:0), cut:0, done:false, ans:{}};
   if(st.ans==null)st.ans={};
@@ -2046,7 +2049,7 @@ function hundredthsBoard(root,cfg){
   if(mode==='step'){if(st.v==null)st.v=Math.round((cfg.start||0)*100); if(st.seq==null)st.seq=0;}
   root.innerHTML='<p class="ok-do" aria-live="polite">'+(cfg.todo||'')+'</p>'
     +(cfg.claim?'<div class="hb-claim" style="background:#FFF0E6;border:2px solid #F5C8A0;border-radius:10px;padding:10px 12px;margin:6px 0;font-weight:800;color:#7a4a1a">📋 '+cfg.claim+'</div>':'')
-    +(mode==='cut'?'<div class="hb-cuts"></div>':'')
+    +(mode==='cut'||mode==='frac'?'<div class="hb-cuts"></div>':'')
     +(mode==='step'?'<div class="hb-steps"><button type="button" class="hb-cut" data-d="1">+ 1 hundredth</button>'
       +'<button type="button" class="hb-cut" data-d="10">+ 1 tenth</button>'
       +'<button type="button" class="hb-cut" data-d="-1">&minus; 1 hundredth</button>'
@@ -2102,15 +2105,15 @@ function hundredthsBoard(root,cfg){
         if(t&&t.classList&&t.classList.contains('hb-sq')&&t.dataset.i!=null){var i=+t.dataset.i;if(st.sh!==i+1){st.sh=i+1;save();draw();check();}}});
     }
   }
-  function askRow(id,label,ans,unitTxt,onok,hint){
+  function askRow(id,label,ans,unitTxt,onok,hint,exact){
     var row=document.createElement('div');row.className='hb-ask';
     row.innerHTML='<label>'+label+' <input inputmode="decimal" autocomplete="off" aria-label="'+label.replace(/<[^>]+>/g,'')+'"> '+(unitTxt||'')+'</label><button class="ok-btn" type="button">Check</button><span class="hb-fb" aria-live="polite"></span>';
     var inp=row.querySelector('input'),fb=row.querySelector('.hb-fb'),solved=false;
     function ok(){solved=true;inp.disabled=true;fb.textContent='✓';fb.style.color='#1E8C5A';row.querySelector('button').disabled=true;st.ans[id]=inp.value;save();onok&&onok();}
-    if(st.ans[id]!=null&&norm(st.ans[id])===norm(ans)){inp.value=st.ans[id];ok();}
+    if(st.ans[id]!=null&&same(st.ans[id],ans,exact)){inp.value=st.ans[id];ok();}
     row.querySelector('button').onclick=function(){if(solved)return;
       if(!inp.value.trim()){fb.textContent='Type a number';fb.style.color='#b23';return;}
-      if(norm(inp.value)===norm(ans)){ok();}
+      if(same(inp.value,ans,exact)){ok();}
       else{fb.textContent='✗';fb.style.color='#b23';say(hint||cfg.hint||'Count the shaded squares. Ten of them fill one column.','hint');}};
     asks.appendChild(row);return {ok:function(){return solved;}};
   }
@@ -2122,12 +2125,13 @@ function hundredthsBoard(root,cfg){
     function all(){if(need.every(function(r){return r.ok();}))finish();}
     if(whole>0)need.push(askRow('wr','Whole '+unitS+':',String(whole),'',all,'Count the full boards beside the working board.'));
     if(cfg.askFraction!==false)need.push(askRow('nr','Shaded squares (the numerator over 100):',String(tgtH),'/ 100',all,'Count the shaded squares: full columns are ten each.'));
-    if(cfg.askDecimal!==false)need.push(askRow('dc','Write it as a decimal:',decStr(whole,tgtH),unitS,all,'Tenths go first after the dot, then hundredths. Full columns are tenths.'));
+    if(cfg.askDecimal!==false)need.push(askRow('dc','Write it as a decimal:',decStr(whole,tgtH),unitL,all,'Tenths go first after the dot, then hundredths. Full columns are tenths.',cfg.exactDecimal));
     all();
   }
   function check(){
     if(mode==='read')return;
     if(mode==='cut'){cutCheck();return;}
+    if(mode==='frac'){fracCheck();return;}
     if(st.sh===tgtH){say('That is '+st.sh+' squares: '+Math.floor(st.sh/10)+' full column'+(Math.floor(st.sh/10)===1?'':'s')+' and '+(st.sh%10)+' more.','good');buildAsks();}
     else if(st.done){buildAsks();}
   }
@@ -2140,6 +2144,30 @@ function hundredthsBoard(root,cfg){
       var n=+b.dataset.n; st.cut=n; save();
       $$('.hb-cut',cw).forEach(function(x){x.classList.toggle('on',+x.dataset.n===n&&n>0);});
       draw(); cutCheck();};});
+  }
+  if(mode==='frac'){
+    var F=cfg.frac||{n:1,d:10}, fcuts=cfg.cuts||[2,5,10,20,50,100], fw=$('.hb-cuts',root);
+    fw.innerHTML='<span style="font-weight:800;color:'+NAVY+';align-self:center">Cut the board into equal groups:</span>'
+      +fcuts.map(function(n){return '<button type="button" class="hb-cut'+(st.cut===n?' on':'')+'" data-n="'+n+'">'+n+' groups</button>';}).join('')
+      +'<button type="button" class="hb-cut hb-nocut" data-n="0">no cut</button>';
+    $$('.hb-cut',fw).forEach(function(b2){b2.onclick=function(){
+      var n=+b2.dataset.n; st.cut=n; save();
+      $$('.hb-cut',fw).forEach(function(x){x.classList.toggle('on',+x.dataset.n===n&&n>0);});
+      draw(); fracCheck();};});
+  }
+  function fracCheck(){
+    if(mode!=='frac')return;
+    var F=cfg.frac||{n:1,d:10}, sh=shaded();
+    if(st.cut!==F.d){say('First cut the board into '+F.d+' equal groups, one for each part of the whole.','hint');asks.innerHTML='';built=false;return;}
+    var per=100/F.d;
+    if(sh!==F.n*per){say('Now shade '+F.n+' whole group'+(F.n===1?'':'s')+'. Each group is '+per+' square'+(per===1?'':'s')+'.','hint');asks.innerHTML='';built=false;return;}
+    if(built)return;built=true;asks.innerHTML='';need=[];
+    say('That is '+F.n+' of the '+F.d+' groups. Now read the board in hundredths.','good');
+    function all(){if(need.every(function(r){return r.ok();}))finish();}
+    if(whole>0)need.push(askRow('wr','Whole '+unitS+':',String(whole),'',all,'Count the full boards beside the working board.'));
+    need.push(askRow('fh','Squares shaded, over a hundred:',String(tgtH),'/ 100',all,'Count the shaded squares: full columns are ten each.'));
+    need.push(askRow('fd','Write it as a decimal:',decStr(whole,tgtH),unitL,all,'Full columns are tenths; single squares are hundredths.',cfg.exactDecimal));
+    all();
   }
   /* the fewest groups (so the biggest groups) that still keep whole groups shaded = simplest form */
   function bestCut(sh){var cuts=(cfg.cuts||[2,5,10,20,50,100]).slice().sort(function(a,b){return a-b;}),best=null;
@@ -2177,7 +2205,7 @@ function hundredthsBoard(root,cfg){
       var want=Math.round(seq[st.seq].a*100);
       if(st.v!==want){asks.innerHTML='';built=false;return;}
       if(built)return;built=true;asks.innerHTML='';
-      askRow('s'+st.seq,seq[st.seq].q||'Write the new number:',String(seq[st.seq].a),unitS,function(){
+      askRow('s'+st.seq,seq[st.seq].q||'Write the new number:',String(seq[st.seq].a),unitL,function(){
         st.seq++;built=false;save();
         if(st.seq>=seq.length){finish();}
         else{asks.innerHTML='';var nx=sub2();if(nx)say(nx,'hint');}
@@ -2196,6 +2224,7 @@ function hundredthsBoard(root,cfg){
   if(mode==='read'){buildAsks();}
   else if(mode==='step'){if(st.seq>=(cfg.seq||[]).length)finish();else if(root.stepCheck)root.stepCheck();}
   else if(mode==='cut'){cutCheck();}
+  else if(mode==='frac'){fracCheck();}
   else if(st.done||st.sh===tgtH){check();}
   return {state:st};
 }

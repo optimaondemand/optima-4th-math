@@ -165,7 +165,7 @@ function modelMental(m){
 }
 /* Warm-Up · Think: shade the gap, 26 of the hundred squares (0.26) */
 function modelThink(m){
-  HB(m,{key:'g4-4-12-03-think',mode:'shade',level:0.26,unit:'of a rod',
+  HB(m,{key:'g4-4-12-03-think',mode:'shade',level:0.26,unit:'rod',unitLabel:'of a rod',
     todo:'<b>The gap in the gate.</b> Shade <b>26 of the hundred squares</b>. Tap a square or drag across them. Then write the fraction and the decimal.',
     onDone:function(){setJob('j1',m);}});
   if(done('g4-4-12-03-think'))setJob('j1',m);
@@ -187,7 +187,7 @@ function modelThink(m){
 }
 /* Lesson · Your Turn: shade a wider gap, 52 of the hundred squares (0.52) */
 function modelGuided(m){
-  HB(m,{key:'g4-4-12-03-guided',mode:'shade',level:0.52,unit:'of a rod',
+  HB(m,{key:'g4-4-12-03-guided',mode:'shade',level:0.52,unit:'rod',unitLabel:'of a rod',
     todo:'<b>Your turn.</b> The gap further along the sill covers <b>52 of the hundred squares</b>. Shade it, then write the fraction over a hundred and the decimal.'});
 }
 /* Lesson · Job 2: read two boards — a tiny mark (0.09) then a wider one (0.35) */
@@ -198,9 +198,9 @@ function modelReads(m){
   b.hidden=!done('g4-4-12-03-reads-a');var made=false;
   function both(){if(done('g4-4-12-03-reads-a')&&done('g4-4-12-03-reads-b'))setJob('j2',m);}
   function mkB(){if(made)return;made=true;b.hidden=false;
-    HB(b,{key:'g4-4-12-03-reads-b',mode:'read',level:0.35,unit:'of a rod',
+    HB(b,{key:'g4-4-12-03-reads-b',mode:'read',level:0.35,unit:'rod',unitLabel:'of a rod',
       todo:'This mark fills whole columns and some squares more. Write the squares over a hundred, and the decimal.',onDone:both});}
-  HB(a,{key:'g4-4-12-03-reads-a',mode:'read',level:0.09,unit:'of a rod',
+  HB(a,{key:'g4-4-12-03-reads-a',mode:'read',level:0.09,unit:'rod',unitLabel:'of a rod',
     todo:'This mark does not fill even one column. Write the squares over a hundred, and the decimal. Watch the tenths place.',
     onDone:function(){mkB();both();}});
   if(done('g4-4-12-03-reads-a'))mkB();
@@ -208,13 +208,13 @@ function modelReads(m){
 }
 /* Lesson · Job 3: Joost wrote four shaded squares as 0.4. Fix the gate book: 0.04. */
 function modelFix(m){
-  HB(m,{key:'g4-4-12-03-fix',mode:'read',level:0.04,unit:'of a rod',claim:'Joost\'s gate book reads: "Hinge gap = 0.4 of a rod."',
+  HB(m,{key:'g4-4-12-03-fix',mode:'read',level:0.04,unit:'rod',unitLabel:'of a rod',claim:'Joost\'s gate book reads: "Hinge gap = 0.4 of a rod."',
     todo:'The hinge gap covers <b>four single squares</b>. Write the squares over a hundred, and the real decimal.',
     onDone:function(){setJob('j3',m);}});
 }
 /* Show What You Know · Prove It: two full columns are 20 hundredths and 2 tenths (0.20 = 0.2) */
 function modelProve(m){
-  HB(m,{key:'g4-4-12-03-prove',mode:'shade',level:0.20,unit:'of a rod',
+  HB(m,{key:'g4-4-12-03-prove',mode:'shade',level:0.20,unit:'rod',unitLabel:'of a rod',exactDecimal:true,
     todo:'Shade <b>two whole columns</b>. Then write the squares over a hundred, and the decimal with <b>two places</b>.'});
 }
 /* Show What You Know · the optional bonus: the value of each digit in 0.35 */

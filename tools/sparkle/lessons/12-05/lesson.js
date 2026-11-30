@@ -164,7 +164,7 @@ function modelMental(m){
 }
 /* Warm-Up · Think: shade 0.45, cut into twentieths (groups of five) -> 9/20 */
 function modelThink(m){
-  HB(m,{key:'g4-4-12-05-think',mode:'cut',level:0.45,unit:'of a rod',
+  HB(m,{key:'g4-4-12-05-think',mode:'cut',level:0.45,unit:'rod',unitLabel:'of a rod',
     todo:'<b>The carpenter\'s mark.</b> Shade <b>0.45</b> of the board. Then cut it into the biggest equal groups that still keep whole groups shaded, and write the fraction.',
     onDone:function(){setJob('j1',m);}});
   if(done('g4-4-12-05-think'))setJob('j1',m);
@@ -186,7 +186,7 @@ function modelThink(m){
 }
 /* Lesson · Your Turn: 0.65 -> 13/20 */
 function modelGuided(m){
-  HB(m,{key:'g4-4-12-05-guided',mode:'cut',level:0.65,unit:'of a rod',
+  HB(m,{key:'g4-4-12-05-guided',mode:'cut',level:0.65,unit:'rod',unitLabel:'of a rod',
     todo:'<b>Your turn.</b> The second beam measures <b>0.65 of a rod</b>. Shade it, cut it into the biggest equal groups you can, and write the fraction in simplest form.'});
 }
 /* Lesson · Job 2: 0.95 -> 19/20, then 1.2 -> 1 and 1/5 */
@@ -200,7 +200,7 @@ function modelReads(m){
     HB(b,{key:'g4-4-12-05-reads-b',mode:'cut',level:1.2,unit:'rods',
       todo:'This length is <b>1.2 rods</b>: one whole rod and part of the next. Shade the leftover part, cut it as big as it will go, and write the fraction. Then write the whole rods.',
       cutAsk:[{q:'Whole rods, written before the fraction:',a:'1',hint:'Count the full board standing beside the working board.'}],onDone:both});}
-  HB(a,{key:'g4-4-12-05-reads-a',mode:'cut',level:0.95,unit:'of a rod',
+  HB(a,{key:'g4-4-12-05-reads-a',mode:'cut',level:0.95,unit:'rod',unitLabel:'of a rod',
     todo:'Shade <b>0.95 of a rod</b>, cut it into the biggest equal groups that keep whole groups shaded, and write the fraction.',
     onDone:function(){mkB();both();}});
   if(done('g4-4-12-05-reads-a'))mkB();
@@ -208,13 +208,13 @@ function modelReads(m){
 }
 /* Lesson · Job 3: Joost stopped at 30/100. Finish it: 3/10. */
 function modelFix(m){
-  HB(m,{key:'g4-4-12-05-fix',mode:'cut',level:0.30,unit:'of a rod',claim:'Joost\'s order slip reads: "Batten = 30/100 of a rod." The carpenter sent it back.',
+  HB(m,{key:'g4-4-12-05-fix',mode:'cut',level:0.30,unit:'rod',unitLabel:'of a rod',claim:'Joost\'s order slip reads: "Batten = 30/100 of a rod." The carpenter sent it back.',
     todo:'Shade <b>0.30</b> of the board. Then cut it into the biggest equal groups that keep whole groups shaded, and write the finished fraction.',
     onDone:function(){setJob('j3',m);}});
 }
 /* Show What You Know · Prove It: 0.90 is nine tenths */
 function modelProve(m){
-  HB(m,{key:'g4-4-12-05-prove',mode:'cut',level:0.90,unit:'of a rod',
+  HB(m,{key:'g4-4-12-05-prove',mode:'cut',level:0.90,unit:'rod',unitLabel:'of a rod',
     todo:'Shade <b>0.90</b> of the board, then cut it into the biggest equal groups that keep whole groups shaded, and write the fraction.'});
 }
 /* Show What You Know · the optional bonus: a decimal to simplest form without the board */
