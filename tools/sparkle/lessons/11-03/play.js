@@ -2,7 +2,7 @@
 // answer per kind of box, hints, writing, the guide, clean mode. node tools/sparkle/lessons/11-03/play.js  (screenshots → tools/sparkle/out/11-03/)
 const {chromium}=require('playwright');const path=require('path'),fs=require('fs');
 const REPO=path.resolve(__dirname,'../../../..'),OUT=path.join(REPO,'tools/sparkle/out/11-03');fs.mkdirSync(OUT,{recursive:true});
-const PAGE=process.env.PAGE_URL||('file://'+path.join(REPO,'math-lesson-4-11-03-area-of-composite-figures.html'));
+const PAGE=process.env.PAGE_URL||('file://'+path.join(REPO,'math-lesson-4-11-03-area-of-composite-figures.html')+'?steps=0');   // ?steps=0: one-part-at-a-time hides the Warm-Up window's step
 let fails=0;function ok(c,m){console.log((c?'ok   ':'FAIL ')+m);if(!c)fails++;}
 (async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1150,height:900},reducedMotion:'reduce'});
   const errs=[];p.on('pageerror',e=>errs.push(e.message));
