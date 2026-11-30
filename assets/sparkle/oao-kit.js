@@ -2007,7 +2007,7 @@ K.tenthsStrip=tenthsStrip;
    The board never writes the fraction or the decimal: it shows only what a student can see and count
    (how many squares, how many full columns). The student types every number.
    cfg = { key, level (0.47, 1.07 ...), mode:'shade'|'read'|'cut', unit:'rod', todo, claim,
-           askFraction:true, askDecimal:true, cuts:[2,4,5,10,20,25,50] (cut mode), onDone } */
+           askFraction:true, askDecimal:true, cuts:[2,5,10,20,50,100] (cut mode), onDone } */
 (function(K){
 'use strict';
 var snd=K._snd, ls=K._ls, lsSet=K._lsSet;
@@ -2065,17 +2065,17 @@ function hundredthsBoard(root,cfg){
     var one='<span class="hb-whole" title="one whole '+unit1+'">'+sq+'</span>',out='';
     for(var k=0;k<n;k++)out+=one;
     return '<div class="hb-wholes">'+out+'<span style="font-weight:900;color:'+BLUE+';font-size:20px">+</span></div>';}
-  function cutClasses(i){
+  /* cut lines: groups of 10, 20 or 50 squares are whole columns; groups of 1, 2 or 5 are bands of rows */
+  function cutClasses(c,r){
     if(!st.cut)return '';
-    var per=100/st.cut, g=Math.floor(i/per), last=(i+1)%per===0;
-    if(!last)return '';
-    /* a cut line after the last square of each group */
-    return (per%10===0)?' cutc':' cutr';}
+    var per=100/st.cut;
+    if(per%10===0){var cols=per/10;return ((c+1)%cols===0&&c<9)?' cutc':'';}
+    return ((r+1)%per===0&&r<9)?' cutr':'';}
   function draw(){
     var sh=shaded(), sq='';
     for(var c=0;c<10;c++){for(var r=0;r<10;r++){
       var i=idxOf(c,r), on=i<sh, full=(sh>=(c+1)*10);
-      sq+='<span class="hb-sq'+(on?(full?' on col':' on'):'')+cutClasses(i)+'" data-i="'+i+'" style="grid-column:'+(c+1)+';grid-row:'+(r+1)+'"></span>';}}
+      sq+='<span class="hb-sq'+(on?(full?' on col':' on'):'')+cutClasses(c,r)+'" data-i="'+i+'" style="grid-column:'+(c+1)+';grid-row:'+(r+1)+'"></span>';}}
     wrap.innerHTML=wholesHTML(wholesNow())+'<div><div class="hb-board '+(mode==='read'||mode==='step'?'':'hb-work')+'" role="group" aria-label="One whole '+unit1+' in one hundred equal squares, '+sh+' shaded">'+sq+'</div>'
       +'<div class="hb-cap">one whole '+unit1+' &nbsp;·&nbsp; 10 columns of 10</div></div>';
     var cols=Math.floor(sh/10), extra=sh%10, wn=wholesNow();
@@ -2127,31 +2127,39 @@ function hundredthsBoard(root,cfg){
   }
   function check(){
     if(mode==='read')return;
+    if(mode==='cut'){cutCheck();return;}
     if(st.sh===tgtH){say('That is '+st.sh+' squares: '+Math.floor(st.sh/10)+' full column'+(Math.floor(st.sh/10)===1?'':'s')+' and '+(st.sh%10)+' more.','good');buildAsks();}
     else if(st.done){buildAsks();}
   }
   if(mode==='cut'){
-    var cuts=cfg.cuts||[2,4,5,10,20,25,50], cw=$('.hb-cuts',root);
+    var cuts=cfg.cuts||[2,5,10,20,50,100], cw=$('.hb-cuts',root);
     cw.innerHTML='<span style="font-weight:800;color:'+NAVY+';align-self:center">Cut the board into equal groups:</span>'
       +cuts.map(function(n){return '<button type="button" class="hb-cut'+(st.cut===n?' on':'')+'" data-n="'+n+'">'+n+' groups</button>';}).join('')
       +'<button type="button" class="hb-cut hb-nocut" data-n="0">no cut</button>';
     $$('.hb-cut',cw).forEach(function(b){b.onclick=function(){
       var n=+b.dataset.n; st.cut=n; save();
       $$('.hb-cut',cw).forEach(function(x){x.classList.toggle('on',+x.dataset.n===n&&n>0);});
-      draw();
-      if(n>0){var per=100/n, sh=shaded();
-        if(sh%per!==0)say('That cut splits the shaded part in the middle. Try a cut where whole groups are shaded.','hint');
-        else say('Every group is '+per+' squares. '+(sh/per)+' of the '+n+' groups are shaded.','good');}
-      cutCheck();};});
+      draw(); cutCheck();};});
   }
+  /* the fewest groups (so the biggest groups) that still keep whole groups shaded = simplest form */
+  function bestCut(sh){var cuts=(cfg.cuts||[2,5,10,20,50,100]).slice().sort(function(a,b){return a-b;}),best=null;
+    cuts.forEach(function(n){var per=100/n; if(best===null&&sh>0&&sh%per===0)best=n;});
+    return best;}
   function cutCheck(){
-    if(!cfg.cutAsk)return;
-    var per=st.cut?100/st.cut:0, sh=shaded();
-    if(st.cut===cfg.cutAsk.groups&&sh%per===0&&!built){built=true;asks.innerHTML='';need=[];
-      function all(){if(need.every(function(r){return r.ok();}))finish();}
-      need.push(askRow('cg','Shaded groups:',String(sh/per),'of '+st.cut,all,'Count the groups that are completely shaded.'));
-      if(cfg.cutAsk.ask)cfg.cutAsk.ask.forEach(function(q,i){need.push(askRow('q'+i,q.q,q.a,q.u||'',all,q.hint));});
-      all();}
+    if(mode!=='cut')return;
+    var sh=shaded();
+    if(sh!==tgtH){say('Shade the amount first, then cut the board.','hint');return;}
+    if(!st.cut){say('Now cut the board into equal groups, so that whole groups are shaded.','hint');return;}
+    var per=100/st.cut, best=bestCut(sh);
+    if(sh%per!==0){say('That cut slices through the shaded part. Try a cut where whole groups are shaded.','hint');asks.innerHTML='';built=false;return;}
+    if(best!==null&&st.cut>best){say('Every group is whole, but the groups could be bigger. Try cutting into fewer groups.','hint');asks.innerHTML='';built=false;return;}
+    if(built)return;built=true;asks.innerHTML='';need=[];
+    say('These are the biggest equal groups that still keep whole groups shaded.','good');
+    function all(){if(need.every(function(r){return r.ok();}))finish();}
+    need.push(askRow('cn','Shaded groups (the numerator):',String(sh/per),'',all,'Count the groups that are completely shaded.'));
+    need.push(askRow('cd','Groups in the whole board (the denominator):',String(st.cut),'',all,'Count every group on the board, shaded or not.'));
+    (cfg.cutAsk||[]).forEach(function(q,k){need.push(askRow('q'+k,q.q,q.a,q.u||'',all,q.hint));});
+    all();
   }
   if(mode==='step'){
     var seq=cfg.seq||[], sw=$('.hb-steps',root);
@@ -2187,7 +2195,8 @@ function hundredthsBoard(root,cfg){
   draw();
   if(mode==='read'){buildAsks();}
   else if(mode==='step'){if(st.seq>=(cfg.seq||[]).length)finish();else if(root.stepCheck)root.stepCheck();}
-  else if(st.done||st.sh===tgtH){check();cutCheck();}
+  else if(mode==='cut'){cutCheck();}
+  else if(st.done||st.sh===tgtH){check();}
   return {state:st};
 }
 K.hundredthsBoard=hundredthsBoard;

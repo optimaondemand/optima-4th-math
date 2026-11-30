@@ -1,0 +1,37 @@
+{
+ "lesson": "12.05",
+ "grade": 4,
+ "prefix": "g4math-12-05",
+ "manifestKey": "g4math-12-05",
+ "title": "Expressing Decimals as a Fraction in Simplest Form",
+ "other": [],
+ "pics": {},
+ "redo": [],
+ "slots": {
+  "learn": {
+   "label": "Lesson · the main video: a decimal into a fraction, cut into the biggest equal groups (produced: Claire + Stevin)",
+   "title": "From Decimal to Simplest Fraction",
+   "length": "about 2 min",
+   "want": true,
+   "produced": true,
+   "where": "Lesson tab, Learn it station, top",
+   "parts": [
+    {
+     "label": "Already a fraction",
+     "tag": "0.2",
+     "title": "The places name the bottom number",
+     "col": "#1A6B8E",
+     "body": "Tenths over ten, hundredths over a hundred."
+    },
+    {
+     "label": "Bigger groups",
+     "tag": "0.35",
+     "title": "Cut until the groups are biggest",
+     "col": "#2a6f87",
+     "body": "The same squares, counted in fives."
+    }
+   ],
+   "script": "[Stevin] Goedemorgen. The carpenters keep no hundredths. Their saws know halves and fifths. So when my ledger says a beam is a decimal long, I must tell it to them another way.\n\n[ON SCREEN: Already a fraction]\nA decimal is a fraction already. The places tell you the bottom number.\n\nHere is zero point two on the board. One place after the dot, so tenths. Watch the shading: two whole columns of the ten. Two tenths. Two over ten.\n\nNow cut the board by columns. Ten groups, two of them shaded. Can the groups be bigger? Try five groups, twenty squares each. The shaded part fills exactly one of them. One group of the five: one over five.\n\nNothing was added and nothing taken away. The same two columns are shaded. Only the groups changed size.\n\n[ON SCREEN: Bigger groups]\nNow a longer mark: zero point three five. Two places after the dot, so hundredths. Thirty-five squares out of a hundred. Thirty-five over one hundred.\n\nTry the biggest cut first. Halves? The cut line runs straight through the shaded part, so half a group is shaded. That will not do. Fifths? The same trouble.\n\nTry groups of five squares. Twenty groups on the board, and the shaded part fills seven of them, exactly. Seven over twenty.\n\nThat is simplest form: the biggest equal groups that still have whole groups shaded. And it is the same as dividing the top and the bottom by five.\n\n[Stevin] The wood never changes. Only the way we count it. Your turn first: a beam measures zero point six five. Cut it for the carpenter."
+  }
+ }
+}
