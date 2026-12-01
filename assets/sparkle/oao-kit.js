@@ -3786,8 +3786,102 @@ function angleBoard(root,cfg){
     svg.addEventListener('keydown',function(e){var t=e.target.closest&&e.target.closest('[data-grab="piece"]');if(!t||(e.key!=='Enter'&&e.key!==' '))return;e.preventDefault();
       var i=+t.getAttribute('data-i');if(placed.indexOf(i)<0){placed.push(i);layout();}});
   }
+
+  /* ═══ reflex: past the straight line, all the way round ═══
+     Every round has a dark ray (d1 = 0) and an orange ray (d2). Two rays make two angles: the short way round (inside)
+     and the long way round (outside, the reflex angle). The student TRACES the angle with the pencil: drag it from the dark
+     ray around the vertex, the long way, to the orange ray; the traced turn shades as it goes. Then, by kind:
+       kind 'measure' — the full-circle protractor (two rows: inner counts one way round, outer the other) is dragged onto
+                        the vertex and turned by its knob until its 0 sits on the dark ray; read and type the reflex angle.
+       kind 'inside'  — the inside angle is marked with its measure; type 360 − inside.
+       kind 'extend'  — drag the straight edge onto the vertex: the dark ray extends through it into a straight line, and the
+                        extra part past the line shows its measure (r.extra); type 180 + the extra part.
+     round = { kind, d2, inside (for 'inside'), extra (for 'extend'), task, q, m }. */
+  function ringPro(par,R){
+    var g=el('g',{'data-grab':'pro',tabindex:'0',role:'button','aria-label':'the full-circle protractor: drag it, and turn it by its knob'},par);
+    el('circle',{cx:0,cy:0,r:R,fill:'rgba(230,242,250,.62)',stroke:'#3A6B9A','stroke-width':2,'class':'ab-ring'},g);
+    el('circle',{cx:0,cy:0,r:R-46,fill:'none',stroke:'#c9d9e6','stroke-width':1},g);
+    for(var k=0;k<360;k+=5){var len=k%30===0?13:k%10===0?9:5,a=pt(0,0,k,R),b=pt(0,0,k,R-len);
+      el('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:'#3A6B9A','stroke-width':k%30===0?1.5:0.8},g);
+      if(k%30===0){var o=pt(0,0,k,R-22),i=pt(0,0,k,R-38);
+        el('text',{x:o[0],y:o[1]+4,'text-anchor':'middle','font-size':10,fill:'#0E2A4A'},g).textContent=(360-k)%360;
+        el('text',{x:i[0],y:i[1]+4,'text-anchor':'middle','font-size':10,fill:'#B5541F'},g).textContent=k;}}
+    el('line',{x1:0,y1:0,x2:R,y2:0,stroke:'#C2415B','stroke-width':2},g);
+    el('circle',{cx:0,cy:0,r:3.5,fill:'none',stroke:'#C2415B','stroke-width':2},g);
+    var knob=el('g',{'data-grab':'knob',tabindex:'0',role:'button','aria-label':'the protractor\'s knob: drag it to turn the protractor'},g);
+    el('circle',{cx:R+14,cy:0,r:11,fill:'#F2B705',stroke:'#0E2A4A','stroke-width':2,'class':'ab-ring'},knob);
+    return {g:g,place:function(x,y,rot){g.setAttribute('transform','translate('+x+' '+y+') rotate('+(-rot)+')');}};
+  }
+  function drawReflex(){
+    fresh();var r=cur(),V=cfg.vertex||[230,190],L=165,Rr=104;
+    if(st.done||st.r>=RS.length){roundEl.textContent='';todo.innerHTML=RS.length>1?'All the reflex angles are found. ✓':'Found. ✓';hand.textContent='';
+      var z=RS[RS.length-1]||{d2:120},zd=norm360(z.d2);if(zd>180)wedge(svg,V[0],V[1],0,zd,70,'rgba(224,112,58,.28)');else wedge(svg,V[0],V[1],zd,360,70,'rgba(224,112,58,.28)');
+      ray(svg,V[0],V[1],0,L,DARK,5);ray(svg,V[0],V[1],z.d2,L,ORANGE,5);el('circle',{cx:V[0],cy:V[1],r:5,fill:DARK},svg);
+      svg.setAttribute('aria-label','The traced reflex angle');return;}
+    roundEl.textContent=RS.length>1?'Angle '+(st.r+1)+' of '+RS.length:'';todo.innerHTML=r.task||'';
+    var d2=norm360(r.d2),ccw=d2,cwv=360-d2,inside=Math.min(ccw,cwv),reflex=360-inside,reflexCCW=ccw>180;
+    hand.textContent='✋ Drag the red pencil from the dark ray around the vertex, the long way, to the orange ray.'
+      +(r.kind==='measure'?' Then drag the full-circle protractor onto the vertex and turn it until its 0 sits on the dark ray.':r.kind==='extend'?' Then drag the straight edge onto the vertex.':'');
+    svg.setAttribute('aria-label','Two rays from one vertex, a pencil to trace an angle'+(r.kind==='measure'?', and a full-circle protractor':r.kind==='extend'?', and a straight edge':''));
+    var shade=el('g',{},svg);
+    if(r.kind==='inside'){var lo2=reflexCCW?d2:0,hi2=reflexCCW?360:d2;wedge(svg,V[0],V[1],lo2,hi2,46,'rgba(26,107,142,.18)');
+      el('path',{d:arcPath(V[0],V[1],lo2,hi2,46),fill:'none',stroke:'#1A6B8E','stroke-width':3},svg);
+      var il=pt(V[0],V[1],(lo2+hi2)/2,64);el('text',{x:il[0],y:il[1]+6,'text-anchor':'middle','font-size':16,fill:'#1A6B8E'},svg).textContent=inside+'°';}
+    var ext=el('g',{},svg);
+    ray(svg,V[0],V[1],0,L,DARK,5);ray(svg,V[0],V[1],d2,L,ORANGE,5);el('circle',{cx:V[0],cy:V[1],r:5,fill:DARK},svg);
+    var pro=null,P=null,edge=null;
+    if(r.kind==='measure'){pro=ringPro(svg,Rr);P=live.p||{x:W-108,y:Hh-108,rot:30,snap:false};live.p=P;}
+    if(r.kind==='extend'){edge=el('g',{'data-grab':'edge',tabindex:'0',role:'button','aria-label':'the straight edge: drag it onto the vertex'},svg);
+      el('rect',{x:-150,y:-9,width:300,height:18,rx:3,fill:'#F4E6C3',stroke:'#8a6a2a','stroke-width':2,'class':'ab-ring'},edge);
+      for(var tk=-140;tk<=140;tk+=20)el('line',{x1:tk,y1:-9,x2:tk,y2:-2,stroke:'#8a6a2a','stroke-width':1},edge);
+      if(!live.ep)live.ep=[W/2,18];}
+    var pen=el('g',{'data-grab':'pen',tabindex:'0',role:'button','aria-label':'the pencil: drag it around the vertex to trace the angle'},svg);
+    el('circle',{cx:0,cy:0,r:12,fill:'#FBE1E6',stroke:'#C2415B','stroke-width':3,'class':'ab-ring'},pen);el('path',{d:'M-4 4 L4 -4 M-5 6 L-6 6 L-6 5',stroke:'#C2415B','stroke-width':2,fill:'none'},pen);
+    if(live.sw==null)live.sw=0;var last=null;
+    function paint(){shade.innerHTML='';var a=live.sw;if(Math.abs(a)>1){var lo=a>0?0:a,hi=a>0?a:0;wedge(shade,V[0],V[1],lo,hi,80,'rgba(224,112,58,.30)');
+        el('path',{d:arcPath(V[0],V[1],lo,hi,80),fill:'none',stroke:ORANGE,'stroke-width':3},shade);}
+      var h=pt(V[0],V[1],live.sw,80);pen.setAttribute('transform','translate('+h[0]+' '+h[1]+')');
+      if(pro)pro.place(P.x,P.y,P.rot);
+      if(edge){if(live.eon){edge.setAttribute('transform','translate('+V[0]+' '+V[1]+')');ext.innerHTML='';
+          var e2=pt(V[0],V[1],180,L);el('line',{x1:V[0],y1:V[1],x2:e2[0],y2:e2[1],stroke:DARK,'stroke-width':3,'stroke-dasharray':'8 6'},ext);
+          var lo3=reflexCCW?180:d2,hi3=reflexCCW?d2:180;wedge(ext,V[0],V[1],lo3,hi3,58,'rgba(26,107,142,.2)');
+          var xl=pt(V[0],V[1],(lo3+hi3)/2,74);el('text',{x:xl[0],y:xl[1]+6,'text-anchor':'middle','font-size':16,fill:'#1A6B8E'},ext).textContent=r.extra+'°';
+          var sl=pt(V[0],V[1],reflexCCW?90:270,40);el('text',{x:sl[0],y:sl[1]+5,'text-anchor':'middle','font-size':13,fill:'#5a6478'},ext).textContent='180°';}
+        else{ext.innerHTML='';edge.setAttribute('transform','translate('+live.ep[0]+' '+live.ep[1]+')');}}}
+    paint();
+    function traced(){var a=Math.abs(live.sw);return Math.abs(a-reflex)<=4&&((live.sw>0)===reflexCCW);}
+    function ready(){return traced()&&(r.kind!=='measure'||P.snap)&&(r.kind!=='extend'||live.eon);}
+    var asked=false;
+    function ask(){if(asked||!ready())return;asked=true;
+      say(r.kind==='measure'?'Traced and the protractor is on. Read the row that counts the same way you traced, from the 0 on the dark ray.':r.kind==='extend'?'A straight line is 180°, and the extra part is past it.':'The reflex angle and the inside angle make a full turn together.','good');
+      var ms=(r.m||[]).concat([{v:String(inside),text:'That is the inside angle, the short way round. You traced the long way: the reflex angle.'},
+        {v:String(180-inside),text:'You took it away from 180. Two rays make a full turn together: 360°.'}]);
+      askRow(asksEl,st,save,'r'+st.r,r.q||'The reflex angle measures',String(reflex),'°',function(){snd.yes&&snd.yes();asksEl.innerHTML='';
+        say('✅ '+(r.yes||(reflex+'° the long way round, and '+inside+'° the short way: '+reflex+' + '+inside+' = 360.')),'good');live={};nextRound();},
+        r.hint||(r.kind==='inside'?'A full turn is 360°: 360 − the inside angle.':r.kind==='extend'?'180° for the straight line, plus the extra part.':'Start at the 0 on the dark ray and follow the row that counts your way round.'),ms,say);}
+    function afterTrace(){if(Math.abs(live.sw)<3)return;
+      if(Math.abs(Math.abs(live.sw)-inside)<=4)return no('That is the inside angle, the short way round. Trace the long way: past the straight line.');
+      if(!traced())return no('Trace all the way from the dark ray to the orange ray, the long way round, then let go.');
+      snd.click&&snd.click();say(r.kind==='measure'&&!P.snap?'Traced! Now put the full-circle protractor on the vertex, its 0 on the dark ray.':r.kind==='extend'&&!live.eon?'Traced! Now drag the straight edge onto the vertex, along the dark ray.':'Traced: the long way round.','good');ask();}
+    bindDrag(function(g,p){
+      if(g.what==='pen'){var d=Math.atan2(V[1]-p.y,p.x-V[0])*180/Math.PI;if(last==null)last=norm360(live.sw);var cur0=norm360(d),dd=cur0-last;if(dd>180)dd-=360;if(dd<-180)dd+=360;
+        live.sw=Math.max(-359,Math.min(359,live.sw+dd));last=cur0;
+        if(Math.abs(live.sw-(reflexCCW?reflex:-reflex))<3)live.sw=reflexCCW?reflex:-reflex;paint();}
+      else if(g.what==='knob'&&P){P.rot=norm360(Math.round(Math.atan2(P.y-p.y,p.x-P.x)*180/Math.PI));P.snap=false;paint();}
+      else if(g.what==='pro'&&P){if(!g.off)g.off=[P.x-g.p0.x,P.y-g.p0.y];P.x=p.x+g.off[0];P.y=p.y+g.off[1];P.snap=false;paint();}
+      else if(g.what==='edge'){if(!g.off)g.off=[live.ep[0]-g.p0.x,live.ep[1]-g.p0.y];live.eon=false;live.ep=[p.x+g.off[0],p.y+g.off[1]];paint();}},
+      function(g){last=null;
+        if(g.what==='pen')afterTrace();
+        if((g.what==='pro'||g.what==='knob')&&P){var near=Math.hypot(P.x-V[0],P.y-V[1])<16;if(near){P.x=V[0];P.y=V[1];}
+          if(near&&ddiff(P.rot,0)<9){P.rot=0;P.snap=true;snd.click&&snd.click();if(!traced())say('The protractor is on, its 0 on the dark ray. Now trace the angle with the pencil.','good');ask();}else P.snap=false;paint();}
+        if(g.what==='edge'){if(Math.hypot(live.ep[0]-V[0],live.ep[1]-V[1])<40){live.eon=true;snd.click&&snd.click();if(!traced())say('The straight edge makes the dark ray a straight line through the vertex. Now trace the angle.','good');ask();}paint();}});
+    svg.addEventListener('keydown',function(e){var t=e.target.closest&&e.target.closest('[data-grab]');if(!t)return;var w=t.getAttribute('data-grab'),k=e.key;
+      if(w==='pen'&&(k==='ArrowLeft'||k==='ArrowRight')){e.preventDefault();live.sw+=k==='ArrowLeft'?5:-5;paint();afterTrace();}
+      if(w==='edge'&&(k==='Enter'||k===' ')){e.preventDefault();live.eon=true;paint();ask();}
+      if((w==='pro'||w==='knob')&&(k==='Enter'||k===' ')&&P){e.preventDefault();P.x=V[0];P.y=V[1];P.rot=0;P.snap=true;paint();ask();}});
+  }
   function draw(){asksEl.innerHTML=st.done?asksEl.innerHTML:'';
-    if(mode==='turn')drawTurn();else if(mode==='stack')drawStack();else if(mode==='measure')drawMeasure();else if(mode==='draw')drawDraw();else if(mode==='split')drawSplit();}
+    if(mode==='turn')drawTurn();else if(mode==='stack')drawStack();else if(mode==='measure')drawMeasure();else if(mode==='draw')drawDraw();else if(mode==='split')drawSplit();else if(mode==='reflex')drawReflex();}
   $('.ab-redo',root).onclick=function(){st={r:0,done:false,ans:{},did:[]};live={};save();asksEl.innerHTML='';say('');draw();};
   draw();
   if(st.done){if(mode!=='stack'&&(cfg.asks||[]).length){st.done=false;finishAll();st.done=true;}setTimeout(function(){cfg.onDone&&cfg.onDone(root);},0);}

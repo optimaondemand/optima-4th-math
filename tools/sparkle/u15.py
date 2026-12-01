@@ -134,3 +134,31 @@ def svg_protractor(r1, r2, alt='', mark=None, w=360, h=220):
         g += '<text x="%.1f" y="%.1f" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="15" fill="%s">%d°</text>' % (e[0], e[1] + 5, BLUE, val)
     return '<svg viewBox="0 0 %d %d" class="mk-svg" role="img" aria-label="%s" style="max-width:%dpx">%s</svg>' % (
         w, h, alt or 'A protractor laid on an angle', w * 2, g)
+
+
+def svg_reflex(d2, alt='', extend=False, label=None, w=300, h=250):
+    """A static reflex angle (twin of OAOKit.angleBoard mode 'reflex'): the dark ray to the right, the orange ray at d2,
+    the long way round shaded. extend=True draws the dark ray on through the vertex (dashed) and marks the extra part
+    past the straight line with its measure; label writes the reflex measure on the shaded part."""
+    cx, cy, L = w / 2, h / 2, 110
+    ccw = d2 > 180
+    lo, hi = (0, d2) if ccw else (d2, 360)
+    p = _pt(cx, cy, lo, 62); q = _pt(cx, cy, hi, 62)
+    g = '<path d="M%.1f %.1f L%.1f %.1f A62 62 0 1 0 %.1f %.1f Z" fill="rgba(224,112,58,.28)" stroke="%s" stroke-width="2"/>' % (cx, cy, p[0], p[1], q[0], q[1], ORANGE)
+    if extend:
+        e = _pt(cx, cy, 180, L)
+        g += '<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="%s" stroke-width="3" stroke-dasharray="8 6"/>' % (cx, cy, e[0], e[1], DARK)
+        a, b = (180, d2) if ccw else (d2, 180)
+        m = _pt(cx, cy, (a + b) / 2, 84)
+        g += '<text x="%.1f" y="%.1f" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="15" fill="%s">%d°</text>' % (m[0], m[1] + 5, BLUE, abs(b - a))
+        s = _pt(cx, cy, 90 if ccw else 270, 36)
+        g += '<text x="%.1f" y="%.1f" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="13" fill="#5a6478">180°</text>' % (s[0], s[1] + 5)
+    for d, col in ((0, DARK), (d2, ORANGE)):
+        e = _pt(cx, cy, d, L)
+        g += '<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="%s" stroke-width="5" stroke-linecap="round"/>' % (cx, cy, e[0], e[1], col)
+    g += '<circle cx="%.1f" cy="%.1f" r="5" fill="%s"/>' % (cx, cy, DARK)
+    if label:
+        m = _pt(cx, cy, (lo + hi) / 2 + (30 if extend else 0), 40)
+        g += '<text x="%.1f" y="%.1f" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="15" fill="%s">%s</text>' % (m[0], m[1] + 5, ORANGE, label)
+    return '<svg viewBox="0 0 %d %d" class="mk-svg" role="img" aria-label="%s" style="max-width:%dpx">%s</svg>' % (
+        w, h, alt or 'A reflex angle, shaded the long way round', w * 2, g)

@@ -61,7 +61,7 @@ exports.run=async function(code,page,body){
     /* measure mode: drag the protractor's center onto (vx, vy), then turn it by its knob to `rot` degrees */
     async abPro(R,vx,vy,rot){await t.center(R+' .ab-wrap');
       const tr=await p.$eval(R+' [data-grab="pro"]',e=>e.getAttribute('transform'));const m=/translate\(([-\d.]+) ([-\d.]+)\)/.exec(tr);
-      const a=await t.abPt(R,+m[1],+m[2]),b=await t.abPt(R,vx,vy);const bb=await (await p.$(R+' [data-grab="pro"] > path.ab-ring')).boundingBox();
+      const a=await t.abPt(R,+m[1],+m[2]),b=await t.abPt(R,vx,vy);const bb=await (await p.$(R+' [data-grab="pro"] > .ab-ring')).boundingBox();
       const sx=bb.x+bb.width/2,sy=bb.y+bb.height*0.75;
       await p.mouse.move(sx,sy);await p.mouse.down();await p.mouse.move(sx+6,sy+4,{steps:2});await p.mouse.move(sx+b[0]-a[0],sy+b[1]-a[1],{steps:10});await p.mouse.up();await p.waitForTimeout(120);
       if(rot==null)return;const k=await (await p.$(R+' [data-grab="knob"] circle')).boundingBox();const r=rot*Math.PI/180;
@@ -75,6 +75,12 @@ exports.run=async function(code,page,body){
     async abPiece(R,i,H=380){await t.center(R+' .ab-wrap');const g=await p.$(R+' [data-grab="piece"][data-i="'+i+'"] .ab-ring');const b=await g.boundingBox();
       const sx=b.x+b.width/2,sy=b.y+b.height/2,h=await t.abPt(R,30+i*118,H-18),v=await t.abPt(R,230,210);
       await p.mouse.move(sx,sy);await p.mouse.down();await p.mouse.move(sx+6,sy-6,{steps:2});await p.mouse.move(sx+v[0]-h[0],sy+v[1]-h[1],{steps:10});await p.mouse.up();await p.waitForTimeout(150);},
+    /* reflex mode: trace with the pencil from the dark ray (0°) round to `to` degrees (negative = clockwise), by hand */
+    async abTrace(R,to,vx=230,vy=190){await t.center(R+' .ab-wrap');const b=await (await p.$(R+' [data-grab="pen"] .ab-ring')).boundingBox();
+      await p.mouse.move(b.x+b.width/2,b.y+b.height/2);await p.mouse.down();
+      const n=Math.ceil(Math.abs(to)/6);for(let k=1;k<=n;k++){const a=to*k/n*Math.PI/180;const q=await t.abPt(R,vx+80*Math.cos(a),vy-80*Math.sin(a));await p.mouse.move(q[0],q[1],{steps:2});}
+      await p.mouse.up();await p.waitForTimeout(150);},
+    async abEdge(R,vx=230,vy=190){await t.abDrag(R,'edge',vx,vy);},
     async abPick(R,text){await t.center(R+' .ab-choices');await p.click(R+' .ab-choices button:text-is("'+text+'")');await p.waitForTimeout(250);},
     async put(R,pl,n=1){for(let i=0;i<n;i++){const s=await p.$(R+' .pt-sup [data-drag][data-p="'+pl+'"]');if(!s)return;await t.drag(s,R+' .pt-col[data-p="'+pl+'"] .pt-head');}},
     async takeOut(R,pl,n=1){for(let i=0;i<n;i++){const all=await p.$$(R+' .pt-col[data-p="'+pl+'"] [data-drag]');

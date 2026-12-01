@@ -1,0 +1,37 @@
+{
+ "lesson": "15.05",
+ "grade": 4,
+ "prefix": "g4math-15-05",
+ "manifestKey": "g4math-15-05",
+ "title": "Reflex Angles",
+ "other": [],
+ "pics": {},
+ "redo": [],
+ "slots": {
+  "learn": {
+   "label": "Lesson · the main video: the full turn, reflex angles, 360° − inside and 180° + the extra part (produced: Claire + al-Biruni; Q4, AUDIO PENDING)",
+   "title": "The Long Way Round",
+   "length": "about 2 min",
+   "want": true,
+   "produced": true,
+   "where": "Lesson tab, Learn it station, top",
+   "parts": [
+    {
+     "label": "360 − inside",
+     "tag": "58° → 302°",
+     "title": "Two rays, two angles",
+     "col": "#E0703A",
+     "body": "The short way and the long way make 360°."
+    },
+    {
+     "label": "180 + extra",
+     "tag": "180° + 47°",
+     "title": "Extend a ray",
+     "col": "#1A6B8E",
+     "body": "A straight line, then the extra part."
+    }
+   ],
+   "script": "[al-Biruni] Peace be with you. My astrolabe's rim goes all the way round: 360 degrees. Today the angles go past the straight line.\n\n[ON SCREEN: 360 − inside]\nA full turn, all the way round, is 360 degrees: four square corners round one point. An angle that turns more than 180 degrees, but less than 360, is a reflex angle.\n\nHere are two rays. The short way round between them is 58 degrees. Trace the long way round with your finger, past the straight line, back to the other ray. The two ways together go all the way round, 360 degrees. So the long way is 360 minus 58: 302 degrees. That is a reflex angle.\n\n[ON SCREEN: 180 + extra]\nHere is another way. Extend the dark ray on through the vertex. Now there is a straight line: 180 degrees. Measure only the extra part past the line: 47 degrees. 180 plus 47 is 227 degrees.\n\nWatch out: take the inside angle from 360, not from 180. Your turn."
+  }
+ }
+}
