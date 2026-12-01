@@ -1,5 +1,5 @@
 /* built by tools/sparkle/build_lesson.py from tools/sparkle/lessons/14-02 — edit there, not here */
-window.PQ_VIDEO={"lesson": "14.02", "grade": 4, "prefix": "g4math-14-02", "manifestKey": "g4math-14-02", "title": "Multiplying Decimals by a Whole Number, Part 1", "other": [], "pics": {}, "redo": [], "slots": {"learn": {"label": "Lesson · the main video: estimate, then ones and tenths on the Group Builder and in columns (tenths first, trade, the little number, then the ones), and a product that ends in zero (produced: Claire + Stevin; Q4, AUDIO PENDING)", "title": "Tenths First, Then Ones", "length": "about 2 min", "want": true, "produced": true, "where": "Lesson tab, Learn it station, top", "parts": [{"label": "Three trays", "tag": "2.7 × 3", "title": "Estimate, tenths, trade, ones", "col": "#1A6B8E", "body": "21 tenths: write 1, carry 2. Then 6 + 2 = 8."}, {"label": "Ends in zero", "tag": "1.6 × 5", "title": "8.0 = 8", "col": "#C2415B", "body": "30 tenths trade for 3 wholes. 0 tenths left."}], "script": "[Stevin] Goedemorgen. At the mint, the bars have whole pounds and tenths. Today we multiply both.\n\n[ON SCREEN: Three trays]\nHazel brings 3 trays of cookies. Each tray weighs 2.7 kg. How much do they weigh in all?\n\nEstimate first. 2.7 is between 2 and 3. 3 × 2 = 6 and 3 × 3 = 9, so the answer is between 6 and 9.\n\nIn columns, write 2.7 on top and 3 below, under the tenths.\n\nTenths first. 3 × 7 tenths = 21 tenths. Only one digit fits in the tenths place, so trade: 20 tenths make 2 wholes. Write 1 in the tenths, and a little 2 above the ones.\n\nThen the ones. 3 × 2 = 6, plus the little 2 = 8. The point goes right under the point: 8.1 kg. And 8.1 is between 6 and 9.\n\nAnother way: 2.7 is 27 tenths. 3 × 27 = 81, so 81 tenths, which is 8.1.\n\n[ON SCREEN: Ends in zero]\nNow 5 bags of 1.6 kg. 5 × 6 tenths = 30 tenths: write 0, carry 3. 5 × 1 = 5, plus 3 = 8. The product is 8.0. No tenths are left, so the zero at the end can go: 8 kg.\n\nWatch out: never write 21 tenths in one place. Trade first.\n\n[Stevin] Estimate, tenths first, trade, then the ones. Your turn: four pitchers of lemonade."}}};
+window.PQ_VIDEO={"lesson": "14.02", "grade": 4, "prefix": "g4math-14-02", "manifestKey": "g4math-14-02", "title": "Multiplying Decimals by a Whole Number, Part 1", "other": [], "pics": {}, "redo": [], "slots": {"learn": {"label": "Lesson · the main video: estimate, then ones and tenths on the Group Builder and in columns (tenths first, trade, the little number, then the ones), and a product that ends in zero (produced: Claire + Stevin; Q4, AUDIO PENDING)", "title": "Tenths First, Then Ones", "length": "about 2 min", "want": true, "produced": true, "where": "Lesson tab, Learn it station, top", "parts": [{"label": "Three trays", "tag": "3.6 × 3", "title": "Estimate, tenths, trade, ones", "col": "#1A6B8E", "body": "18 tenths: write 8, carry 1. Then 9 + 1 = 10."}, {"label": "Ends in zero", "tag": "1.6 × 5", "title": "8.0 = 8", "col": "#C2415B", "body": "30 tenths trade for 3 wholes. 0 tenths left."}], "script": "[Stevin] Goedemorgen. At the mint, the bars have whole pounds and tenths. Today we multiply both.\n\n[ON SCREEN: Three trays]\nHazel brings 3 trays of cookies. Each tray weighs 3.6 kg. How much do they weigh in all?\n\nEstimate first. 3.6 is between 3 and 4. 3 × 3 = 9 and 3 × 4 = 12, so the answer is between 9 and 12.\n\nIn columns, write 3.6 on top and 3 below, under the tenths.\n\nTenths first. 3 × 6 tenths = 18 tenths. Only one digit fits in the tenths place, so trade: 10 tenths make 1 whole. Write 8 in the tenths, and a little 1 above the ones.\n\nThen the ones. 3 × 3 = 9, plus the little 1 = 10. That is 1 ten and 0 ones. The point goes right under the point: 10.8 kg. And 10.8 is between 9 and 12.\n\nAnother way: 3.6 is 36 tenths. 3 × 36 = 108, so 108 tenths, which is 10.8.\n\n[ON SCREEN: Ends in zero]\nNow 5 bags of 1.6 kg. 5 × 6 tenths = 30 tenths: write 0, carry 3. 5 × 1 = 5, plus 3 = 8. The product is 8.0. No tenths are left, so the zero at the end can go: 8 kg.\n\nWatch out: never write 18 tenths in one place. Trade first.\n\n[Stevin] Estimate, tenths first, trade, then the ones. Your turn: four pitchers of lemonade."}}};
 /* Lesson 4.14.02 · Multiplying Decimals by a Whole Number, Part 1 · the classical-guide layer (Simon Stevin, pictured at the mint)
    Groups of ones and tenths: estimate, tenths first, trade ten tenths for a whole (the little number), then the ones.
    Centerpiece: the Group Builder linked to the × column (OAOKit.groupColumn): every trade on the mat opens the carry box.
@@ -172,14 +172,14 @@ function modelTable(m){
   OAOKit.asks(sub(c),'g4-4-14-02-table-c',[{q:'15.0 L =',a:'15',u:'L',m:[{v:'1.5',text:'That moves the point. 15.0 is 15 wholes and 0 tenths: just drop the 0 at the very end.'},{v:'15.0',text:'That is right, but the zero at the end can go. Write it with no zero.'}],hint:'15 wholes and no tenths.',exact:true}],all);
   all();
 }
-/* Lesson · Job 3: Ana wrote 4 × 1.7 = 4.28. The mat shows 6.8. */
+/* Lesson · Job 3: Ana wrote 4 × 2.7 = 8.28. The mat shows 10.8. */
 function modelFix(m){
   var c=document.createElement('div');c.className='ts-claim';c.style.cssText='background:#FFF0E6;border:2px solid #F5C8A0;border-radius:10px;padding:10px 12px;margin:6px 0;font-weight:800;color:#7a4a1a';
-  c.innerHTML='📋 Ana\'s price card: "4 × 1.7 = 4.28 kg. 4 × 1 = 4 and 4 × 7 = 28."';m.appendChild(c);
-  OAOKit.groupTray(sub(m),{key:'g4-4-14-02-fix',groups:4,each:'1.7',unit:'kg',plate:'loaf',plates:'loaves',
-    todo:'Build <b>4 loaves</b> with <b>1.7 kg</b> each. Put them on the mat, trade, then answer.',
-    asks:[{q:'Estimate: 4 × 1.7 is between 4 and',a:'8',u:'kg',hint:'4 × 1 = 4 and 4 × 2 = ?'},
-          {q:'The loaves really weigh',a:'6.8',u:'kg',m:[{v:'4.28',text:'That is Ana\'s answer, and it is far from your estimate. 28 tenths make 2 wholes and 8 tenths.'}]}],
+  c.innerHTML='📋 Ana\'s price card: "4 × 2.7 = 8.28 kg. 4 × 2 = 8 and 4 × 7 = 28."';m.appendChild(c);
+  OAOKit.groupTray(sub(m),{key:'g4-4-14-02-fix',groups:4,each:'2.7',unit:'kg',plate:'loaf',plates:'loaves',
+    todo:'Build <b>4 loaves</b> with <b>2.7 kg</b> each. Put them on the mat, trade, then answer.',
+    asks:[{q:'Estimate: 4 × 2.7 is between 8 and',a:'12',u:'kg',hint:'4 × 2 = 8 and 4 × 3 = ?'},
+          {q:'The loaves really weigh',a:'10.8',u:'kg',m:[{v:'8.28',text:'That is Ana\'s answer, and it is far from your estimate. 28 tenths make 2 wholes and 8 tenths.'}]}],
     onDone:function(){setJob('j3',m);}});
 }
 /* Show What You Know · Prove It: 2 × 4.6 = 9.2 (Leo says 8.12) */
@@ -189,14 +189,14 @@ function modelProve(m){
     asks:[{q:'Estimate: 2 × 4.6 is between 8 and',a:'10',u:'',hint:'2 × 4 = 8 and 2 × 5 = ?'},
           {q:'2 × 4.6 =',a:'9.2',u:'',m:[{v:'8.12',text:'That is Leo\'s answer. 12 tenths make 1 whole and 2 tenths.'}]}]});
 }
-/* Show What You Know · the optional bonus: two steps (6 × 1.1 = 6.6, then 7 − 6.6 = 0.4) */
+/* Show What You Know · the optional bonus: two steps (6 × 1.2 = 7.2, then 8 − 7.2 = 0.8) */
 function modelBonus(m){
   var wrap=sub(m,'key-concept pq-bonus');
   wrap.innerHTML='<div class="key-concept-label">⭐ Bonus (optional): the pie apples</div>'
-    +'<p>Each apple pie needs <b>1.1 kg</b> of apples. The class bakes <b>6 pies</b>. They bought a <b>7 kg</b> box of apples.</p>';
+    +'<p>Each apple pie needs <b>1.2 kg</b> of apples. The class bakes <b>6 pies</b>. They bought an <b>8 kg</b> box of apples.</p>';
   OAOKit.asks(sub(wrap),'g4-4-14-02-bonus',[
-    {q:'How many kilograms of apples do the 6 pies need?',a:'6.6',u:'kg',hint:'6 groups of 1 whole and 1 tenth.'},
-    {q:'How many kilograms of apples are left over?',a:'0.4',u:'kg',hint:'Start from 7 kg and take away your first answer.'}]);
+    {q:'How many kilograms of apples do the 6 pies need?',a:'7.2',u:'kg',hint:'6 groups of 1 whole and 2 tenths.'},
+    {q:'How many kilograms of apples are left over?',a:'0.8',u:'kg',hint:'Start from 8 kg and take away your first answer.'}]);
 }
 function bind(f){return function(m,a){api=a;return f(m);};}
 return {
@@ -216,12 +216,12 @@ return {
     {sel:'#mk-table .cw-round',i:0,inside:false,rungs:['Order 1: tenths first. 3 × 7 tenths = 21 tenths.',
       '21 tenths: write 1 in the tenths and a little 2 above the ones. Then 3 × 4 = 12, plus 2.',
       'Order 2: 6 × 5 tenths = 30 tenths: write 0 and a little 3. Then 6 × 2 = 12, plus 3.']},
-    {sel:'#mk-fix .ts-claim',i:0,inside:false,rungs:['Estimate: 4 × 1 = 4 and 4 × 2 = 8. Is 4.28 near that middle?',
+    {sel:'#mk-fix .ts-claim',i:0,inside:false,rungs:['Estimate: 4 × 2 = 8 and 4 × 3 = 12. Is 8.28 near that middle?',
       '4 × 7 tenths = 28 tenths. That is 2 wholes and 8 tenths, not 28 in one place.',
       'Then 4 × 1 = 4, plus the 2 wholes you traded.']},
     {sel:'#tab-assignment .q-block',i:0,inside:true,rungs:['Estimate: 3 × 2 = 6 and 3 × 3 = ?',
       'Tenths first: 3 × 8 tenths = 24 tenths. Write 4 and a little 2.',
-      'With other numbers: 3 × 1.6: 18 tenths, write 8 and a little 1; 3 + 1 = 4: 4.8.']},
+      'With other numbers: 2 × 1.7: 14 tenths, write 4 and a little 1; 2 + 1 = 3: 3.4.']},
     {sel:'#tab-assignment .q-block',i:1,inside:true,rungs:['How many groups? 6 jugs. How much in each? 1.5 L.',
       '6 × 5 tenths = 30 tenths = 3 wholes. 6 × 1 = 6, plus 3.',
       'The product ends in .0, so drop the zero. With other numbers: 4 × 2.5 = 10.0 = 10.']}],
@@ -230,8 +230,8 @@ return {
                                    {label:'I wonder',words:['wonder','how','why','which','if','what','more','trade','heavy','kg']}]},
     'journal-compare':{min:8,chips:[{label:'a Crew member\'s way',words:['cora','felix','atlas','hazel','estimate','tenths','trade','18','54','5.4','rods']},
                                     {label:'why it is like yours',words:['because','like','same','i did','i also','me too','my way','mine']}]},
-    'journal-fix':{min:10,chips:[{label:'the mistake',words:['4.28','28 tenths','one place','did not trade','didn\'t trade','forgot','wrong']},
-                                 {label:'the fix',words:['6.8','trade','2 wholes','two wholes','8 tenths','estimate','between']}]},
+    'journal-fix':{min:10,chips:[{label:'the mistake',words:['8.28','28 tenths','one place','did not trade','didn\'t trade','forgot','wrong']},
+                                 {label:'the fix',words:['10.8','trade','2 wholes','two wholes','8 tenths','estimate','between']}]},
     'journal-big':{min:12,chips:[{label:'estimate first',words:['estimate','between','about','close']},
                                  {label:'tenths first, then trade',words:['tenths','trade','little','carry','ten','first']},
                                  {label:'an example of your own',words:['.','×','=','kg','L']}]},
@@ -243,7 +243,7 @@ return {
          {w:'little number',d:'the small number written above a column: how many you traded into that place, like the 2 wholes from 24 tenths'},
          {w:'trade',d:'swap ten of one piece for one of the next bigger piece, like 10 tenths for 1 whole'},
          {w:'product',d:'the answer to a multiplication; the product of 3 and 1.8 is 5.4'}],
-  intendedWrong:['4 × 1.7 = 4.28','3 × 1.9 = 3.27','2 × 4.6 = 8.12','3 × 1.8 is not 3.24'],
+  intendedWrong:['4 × 2.7 = 8.28','3 × 1.9 = 3.27','2 × 4.6 = 8.12','3 × 1.8 is not 3.24'],
   models:{mental:bind(modelMental),think:bind(modelThink),guided:bind(modelGuided),table:bind(modelTable),
           fix:bind(modelFix),prove:bind(modelProve),bonus:bind(modelBonus)}
 };

@@ -15,7 +15,7 @@ U = u14.start(globals(), dict(
               ('📝', '<strong>Write it in columns</strong>: the decimal on top, the point lined up. A zero at the very end can go: 7.0 = 7.')],
   facts=[('3 × 8', '24'), ('4 × 7', '28'), ('6 × 5', '30'), ('9 × 3', '27'), ('8 × 4', '32'),
          ('24 tenths = 2 ones and ? tenths', '4'), ('32 tenths = ? ones and 2 tenths', '3'), ('30 tenths = ? ones', '3'),
-         ('2 × 0.9', '1.8'), ('5 × 0.3', '1.5')],
+         ('2 × 0.9', '1.8'), ('3 × 0.6', '1.8')],
   facts_title='Times Facts and Tenths',
   turnin=['I finished all three bake sale jobs.',
           'I answered both Show What You Know questions and the Prove It. (The bonus is optional.)',
@@ -100,11 +100,11 @@ ONEPIC = ('<div class="key-concept pq-onepic" id="mk-onepic" style="margin-top:1
   '<p class="op-big"><strong>' + BIG + '</strong></p>' + PIC
   + jbox('big', '✏️ Put the big idea in your own words. Use an example of your own.', 'Lesson - The big idea in my own words') + '</div>')
 
-FIX = act('mk-fix', '#9e4552', '📝', 'Ana\'s Price Card: 4.28 kg?', 'Job 3 · Find and fix the mistake',
-  job('Ana weighed 4 pumpkin loaves, 1.7 kg each. She wrote: <strong>"4 × 1.7 = 4.28 kg. 4 × 1 = 4 and 4 × 7 = 28."</strong> '
+FIX = act('mk-fix', '#9e4552', '📝', 'Ana\'s Price Card: 8.28 kg?', 'Job 3 · Find and fix the mistake',
+  job('Ana weighed 4 pumpkin loaves, 2.7 kg each. She wrote: <strong>"4 × 2.7 = 8.28 kg. 4 × 2 = 8 and 4 × 7 = 28."</strong> '
       '<strong>What went wrong? How much do the loaves really weigh?</strong>',
       ['Estimate: between which two whole numbers?',
-       'Build 4 plates with 1.7 on each, put them on the mat and trade.',
+       'Build 4 plates with 2.7 on each, put them on the mat and trade.',
        'Write the real weight, then write what Ana did wrong.'])
   + tip('felix', 'Can 28 tenths fit in the tenths place? Only one digit fits there.')
   + model('fix')

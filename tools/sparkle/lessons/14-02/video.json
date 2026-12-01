@@ -18,10 +18,10 @@
    "parts": [
     {
      "label": "Three trays",
-     "tag": "2.7 × 3",
+     "tag": "3.6 × 3",
      "title": "Estimate, tenths, trade, ones",
      "col": "#1A6B8E",
-     "body": "21 tenths: write 1, carry 2. Then 6 + 2 = 8."
+     "body": "18 tenths: write 8, carry 1. Then 9 + 1 = 10."
     },
     {
      "label": "Ends in zero",
@@ -31,7 +31,7 @@
      "body": "30 tenths trade for 3 wholes. 0 tenths left."
     }
    ],
-   "script": "[Stevin] Goedemorgen. At the mint, the bars have whole pounds and tenths. Today we multiply both.\n\n[ON SCREEN: Three trays]\nHazel brings 3 trays of cookies. Each tray weighs 2.7 kg. How much do they weigh in all?\n\nEstimate first. 2.7 is between 2 and 3. 3 × 2 = 6 and 3 × 3 = 9, so the answer is between 6 and 9.\n\nIn columns, write 2.7 on top and 3 below, under the tenths.\n\nTenths first. 3 × 7 tenths = 21 tenths. Only one digit fits in the tenths place, so trade: 20 tenths make 2 wholes. Write 1 in the tenths, and a little 2 above the ones.\n\nThen the ones. 3 × 2 = 6, plus the little 2 = 8. The point goes right under the point: 8.1 kg. And 8.1 is between 6 and 9.\n\nAnother way: 2.7 is 27 tenths. 3 × 27 = 81, so 81 tenths, which is 8.1.\n\n[ON SCREEN: Ends in zero]\nNow 5 bags of 1.6 kg. 5 × 6 tenths = 30 tenths: write 0, carry 3. 5 × 1 = 5, plus 3 = 8. The product is 8.0. No tenths are left, so the zero at the end can go: 8 kg.\n\nWatch out: never write 21 tenths in one place. Trade first.\n\n[Stevin] Estimate, tenths first, trade, then the ones. Your turn: four pitchers of lemonade."
+   "script": "[Stevin] Goedemorgen. At the mint, the bars have whole pounds and tenths. Today we multiply both.\n\n[ON SCREEN: Three trays]\nHazel brings 3 trays of cookies. Each tray weighs 3.6 kg. How much do they weigh in all?\n\nEstimate first. 3.6 is between 3 and 4. 3 × 3 = 9 and 3 × 4 = 12, so the answer is between 9 and 12.\n\nIn columns, write 3.6 on top and 3 below, under the tenths.\n\nTenths first. 3 × 6 tenths = 18 tenths. Only one digit fits in the tenths place, so trade: 10 tenths make 1 whole. Write 8 in the tenths, and a little 1 above the ones.\n\nThen the ones. 3 × 3 = 9, plus the little 1 = 10. That is 1 ten and 0 ones. The point goes right under the point: 10.8 kg. And 10.8 is between 9 and 12.\n\nAnother way: 3.6 is 36 tenths. 3 × 36 = 108, so 108 tenths, which is 10.8.\n\n[ON SCREEN: Ends in zero]\nNow 5 bags of 1.6 kg. 5 × 6 tenths = 30 tenths: write 0, carry 3. 5 × 1 = 5, plus 3 = 8. The product is 8.0. No tenths are left, so the zero at the end can go: 8 kg.\n\nWatch out: never write 18 tenths in one place. Trade first.\n\n[Stevin] Estimate, tenths first, trade, then the ones. Your turn: four pitchers of lemonade."
   }
  }
 }

@@ -2,8 +2,8 @@
 
 First lesson of Unit 14. Guide: Simon Stevin (third unit); helper Joost. Setting: the mint in Dordrecht, a pictured visit
 (De Thiende was written for people like mint-masters; no record says Stevin visited — the first window says "Picture…").
-Beat: five silver blanks, each three tenths of an ounce, weighed as one amount; the page thread is the bake sale (Mia's
-five batches of lemon bars, 0.3 kg of sugar each: the same move). Standard MA.5.NSO.2.4 (Grade 5 preview) + MA.4.FR.2.4.
+Beat: three silver blanks, each six tenths of an ounce, weighed as one amount; the page thread is the bake sale (Mia's
+three batches of lemon bars, 0.6 kg of sugar each: the same move). Standard MA.5.NSO.2.4 (Grade 5 preview) + MA.4.FR.2.4.
 Week 26 = Q4: **scripts only, AUDIO PENDING**. Dimensions 4B Ch 14 Lesson 1 (photos 18222–18224, all present).
 
 ## Tools
@@ -15,7 +15,7 @@ Week 26 = Q4: **scripts only, AUDIO PENDING**. Dimensions 4B Ch 14 Lesson 1 (pho
 - Window objects: `kind:'plates'` (n small trays with the same pieces), `kind:'note'`. Room: `mint` (new, cw-art.js).
 
 ## Factor order (Porter, 1 Dec)
-Say both: "5 × 0.3, or 0.3 × 5: 5 groups of 3 tenths" (Felix, rule 1). Columns start in 4.14.02 with the decimal on top.
+Say both: "3 × 0.6, or 0.6 × 3: 3 groups of 6 tenths" (Felix, rule 1). Columns start in 4.14.02 with the decimal on top.
 
 ## IP wall-off (the IP wins)
 IP off-limits: Q1 plates 3 × 0.3, 4 × 0.02, 2 × 0.4 · Q2 2 × 4 / 0.4 / 0.04, 6 × 3 / 0.3 / 0.03, 5 × 4 / 0.4 / 0.04 ·
@@ -24,7 +24,7 @@ Concept Check / summative off-limits (whole unit): 4 × 0.6 · 9 × 0.07 · 3.7 
 1.25 × 5 · Theo's 0.3 × 4 · 7 × 0.4 · 6 × 0.09 · 5.6 × 3 · 3.27 × 4 · 0.72 ÷ 9 · 3.6 ÷ 6 · 8.7 ÷ 3 · 6.48 ÷ 4 ·
 4.2 ÷ 4 · 9 ÷ 4 · $12.60 ÷ 4 · 1.75 × 6 then ÷ 7 · 24 × 3 vs 2.4 × 3.
 Dimensions numbers kept off too: 0.4 × 3, 0.04 × 3, 0.2 × 3, 0.02 × 3, 0.5 × 4, 0.05 × 4.
-Taught here: Think 5 × 0.3 · video 3 × 0.8, 3 × 0.08 · Your Turn 8 × 0.03 · Study It 9 × 2 / 0.2 / 0.02 ·
+Taught here: Think 3 × 0.6 (was 5 × 0.3 until 1 Dec: the reverse of 4.14.04's IP 1.5 ÷ 5) · video 3 × 0.8, 3 × 0.08 · Your Turn 8 × 0.03 · Study It 9 × 2 / 0.2 / 0.02 ·
 Job 2 6 × 0.6, 6 × 0.06, 5 × 0.7, 5 × 0.07 · window 7 × 0.2 (claimed 0.14) · fix 6 × 0.2 (claimed 0.12) ·
 SWYK 8 × 0.4, 9 × 0.05 · bonus 4 × 0.7, then 3 − 2.8 · Prove 3 × 0.9 (claimed 0.27). Every pair checked in both
 orders against the IP, CC, SA and the Dimensions items. The October page used the guide's 3 × 0.2 and the IP's 6 × 0.3,
@@ -37,7 +37,7 @@ wall-cc: 0.4 × 3 · 0.04 × 3 · 0.2 × 3 · 0.02 × 3 · 0.5 × 4 · 0.05 × 4
 ## IP coverage
 | IP section | taught on the page | hands-on job |
 |---|---|---|
-| Q1 read the plates | Group Builder everywhere, One Picture | Job 1 (five batches), Fix, Prove |
+| Q1 read the plates | Group Builder everywhere, One Picture | Job 1 (three batches), Fix, Prove |
 | Q2 same fact, different places | Study It, Atlas, video | Job 2 (price board) |
 | Q3 multiply tenths / hundredths | Key rules, Crew, video | Think, Your Turn, Job 2 |
 | Q4 find the mistake (0.24 for tenths) | the "watch out" in the rules, window "proof" | Job 3 (Ana's 0.12) |

@@ -1,15 +1,15 @@
 # Lesson 4.14.03 · Multiplying Decimals by a Whole Number, Part 2 · the classical-guide layer (Simon Stevin, pictured at the mint)
 # Groups with ones, tenths and hundredths: estimate, hundredths first, trade into tenths, tenths, trade into ones, then the
-# ones. Check by breaking the number apart. Zeros at the very end can go: 7.10 = 7.1, 7.00 = 7.
+# ones. Check by breaking the number apart. Zeros at the very end can go: 7.10 = 7.1, 3.00 = 3.
 # Centerpiece: the Group Builder (three places) linked to the × column. Page thread: the bake sale (honey, ribbon, jam).
 # The IP wins — see notes.md for the wall-off. Run: python3 tools/sparkle/build_lesson.py 14-03
 import u14
 
 U = u14.start(globals(), dict(
   eq_title='What changes when the groups have hundredths too?',
-  eq_art=u14.svg_plates(3, '1.38', '3 plates, each with 1 whole, 3 tenths and 8 hundredths', q=True),
-  eq_note='One jar of honey weighs <strong>1.38 kg</strong>: 1 whole, 3 tenths and 8 hundredths. Three jars make '
-          '<strong>3 groups of 1.38</strong>. Now there are three places to multiply, and two places that can trade.',
+  eq_art=u14.svg_plates(3, '1.58', '3 plates, each with 1 whole, 5 tenths and 8 hundredths', q=True),
+  eq_note='One jar of honey weighs <strong>1.58 kg</strong>: 1 whole, 5 tenths and 8 hundredths. Three jars make '
+          '<strong>3 groups of 1.58</strong>. Now there are three places to multiply, and two places that can trade.',
   objectives=[('🔢', '<strong>Estimate first</strong>, so you know about how big the product is.'),
               ('🔁', '<strong>Hundredths first, then tenths, then ones</strong>: trade each time you get ten or more, and write the little number.'),
               ('🧩', '<strong>Check another way</strong>: break the number into ones, tenths and hundredths, multiply each, then add.')],
@@ -26,9 +26,9 @@ act, job, jbox, bub = U.act, U.job, U.jbox, U.bub
 # ═════════ WARM-UP ═════════
 THINK = act('mk-think', '#F2B705;color:#0E1C42', '🤔', 'Think About It: Three Jars of Honey', 'Try it your way first',
   '<div class="callout callout-think"><span class="callout-icon">🍯</span><p>The bake sale has a honey table. '
-  'One jar of honey weighs <strong>1.38 kg</strong>. Hazel sets out <strong>3 jars</strong>. '
+  'One jar of honey weighs <strong>1.58 kg</strong>. Hazel sets out <strong>3 jars</strong>. '
   '<strong>How much do the three jars weigh?</strong></p></div>'
-  '<p class="cw-aside">Each jar is 1 whole kilogram (the long rod), 3 tenths (sky-blue pieces) and 8 hundredths (small squares).</p>'
+  '<p class="cw-aside">Each jar is 1 whole kilogram (the long rod), 5 tenths (sky-blue pieces) and 8 hundredths (small squares).</p>'
   + jbox('notice', '👀 What do you notice about the jars? What do you wonder?', 'Warm-Up - I notice, I wonder', 'I notice… I wonder…')
   + tip('sim', 'Build one jar on plate 1. Copy it, put every plate on the mat, and trade the smallest pieces first.')
   + model('think'), cls='bl-yellow')
@@ -44,11 +44,11 @@ U.panel('warmup', U.FL + MENTAL + BOARD + win('coins', 'A window into the mint')
               'learn', 'Continue to 📐 Lesson →'))
 
 # ═════════ LESSON ═════════
-WAYS = U.crew('3 jars of 1.38 kg of honey', [
-  ('cora', 'Cora: about how much?', '1.38 is between 1 and 2, so 3 jars are between 3 kg and 6 kg. It is closer to 1 than to 2, so the answer is closer to 3 kg than to 6 kg.'),
-  ('felix', 'Felix: smallest place first', '3 × 8 hundredths = 24 hundredths: 2 tenths and 4 hundredths. 3 × 3 tenths = 9 tenths, plus 2 = 11 tenths: 1 whole and 1 tenth. 3 × 1 = 3, plus 1 = 4. So 4.14.'),
-  ('atlas', 'Atlas: break it apart', '1.38 = 1 + 0.3 + 0.08. 3 × 1 = 3, 3 × 0.3 = 0.9, 3 × 0.08 = 0.24. Then 3 + 0.9 + 0.24 = 4.14.'),
-  ('hazel', 'Hazel: two trades on the mat', 'The mat had 24 small squares and 9 tenths. Twenty squares became 2 tenths. Then the tenths made 11, and ten of them became one more rod.')])
+WAYS = U.crew('3 jars of 1.58 kg of honey', [
+  ('cora', 'Cora: about how much?', '1.58 is between 1 and 2, so 3 jars are between 3 kg and 6 kg. 1.58 is a little past halfway, so the answer is a little past halfway too: a bit more than 4.5 kg.'),
+  ('felix', 'Felix: smallest place first', '3 × 8 hundredths = 24 hundredths: 2 tenths and 4 hundredths. 3 × 5 tenths = 15 tenths, plus 2 = 17 tenths: 1 whole and 7 tenths. 3 × 1 = 3, plus 1 = 4. So 4.74.'),
+  ('atlas', 'Atlas: break it apart', '1.58 = 1 + 0.5 + 0.08. 3 × 1 = 3, 3 × 0.5 = 1.5, 3 × 0.08 = 0.24. Then 3 + 1.5 + 0.24 = 4.74.'),
+  ('hazel', 'Hazel: two trades on the mat', 'The mat had 24 small squares and 15 tenths. Twenty squares became 2 tenths. Then the tenths made 17, and ten of them became one more rod.')])
 
 GUIDED = act('mk-guided', '#2DB87A', '🛍️', 'Your Turn', 'Trail mix for the bake sale',
   '<p style="font-weight:700;">One bag of trail mix weighs <strong>1.26 kg</strong>. The class fills <strong>4 bags</strong>. '
@@ -58,15 +58,15 @@ GUIDED = act('mk-guided', '#2DB87A', '🛍️', 'Your Turn', 'Trail mix for the 
 
 KEY = ('<div class="key-concept" id="mk-key" style="margin-top:16px;"><div class="key-concept-label">📐 Simon Stevin\'s Rules for Hundredths</div>'
   '<ol style="margin:6px 0 6px 20px;font-weight:700;">'
-  '<li><b>Estimate first.</b> 3 × 1.38 is between 3 × 1 = 3 and 3 × 2 = 6.</li>'
+  '<li><b>Estimate first.</b> 3 × 1.58 is between 3 × 1 = 3 and 3 × 2 = 6.</li>'
   '<li><b>Hundredths first.</b> 3 × 8 hundredths = 24 hundredths. Write 4, and a little 2 above the tenths.</li>'
-  '<li><b>Then tenths.</b> 3 × 3 tenths = 9 tenths, plus the little 2 = 11 tenths. Write 1, and a little 1 above the ones.</li>'
-  '<li><b>Then ones.</b> 3 × 1 = 3, plus the little 1 = 4. The point goes right under the point: <b>4.14</b>.</li>'
-  '<li><b>Zeros at the very end can go.</b> 7.10 = 7.1 and 7.00 = 7. A zero in the middle stays: 5.04 needs its 0.</li></ol>'
-  '<p style="margin:4px 0;font-weight:700;">In columns the decimal goes on top: 1.38 × 3, which is the same as 3 × 1.38.</p>'
-  '<div class="cw-aside"><b>Watch out.</b> 3 × 1.38 is <b>not</b> 3.924. That writes 3, then 9, then 24, with no trading. '
+  '<li><b>Then tenths.</b> 3 × 5 tenths = 15 tenths, plus the little 2 = 17 tenths. Write 7, and a little 1 above the ones.</li>'
+  '<li><b>Then ones.</b> 3 × 1 = 3, plus the little 1 = 4. The point goes right under the point: <b>4.74</b>.</li>'
+  '<li><b>Zeros at the very end can go.</b> 7.10 = 7.1 and 3.00 = 3. A zero in the middle stays: 5.04 needs its 0.</li></ol>'
+  '<p style="margin:4px 0;font-weight:700;">In columns the decimal goes on top: 1.58 × 3, which is the same as 3 × 1.58.</p>'
+  '<div class="cw-aside"><b>Watch out.</b> 3 × 1.58 is <b>not</b> 3.1524. That writes 3, then 15, then 24, with no trading. '
   'Only one digit fits in each place. Your estimate says between 3 and 6.</div>'
-  + tip('sim', 'Same rule as yesterday, one more place: multiply as whole numbers, 138 × 3 = 414, then mark hundredths: 4.14.') + '</div>')
+  + tip('sim', 'Same rule as yesterday, one more place: multiply as whole numbers, 158 × 3 = 474, then mark hundredths: 4.74.') + '</div>')
 
 STUDY = ('<div class="activity bl-slate" id="mk-worked" style="margin-top:16px;"><div class="activity-head">'
   '<div class="activity-num" style="background:#3A6B9A;">🔍</div><div><div class="activity-title">Study It: Two Ways, and Zeros at the End</div>'
@@ -86,7 +86,7 @@ TABLE = act('mk-table', '#3A6B9A', '🧾', 'The Honey Table', 'Job 2 · Two orde
   job('Two more orders for the honey table. Write each one in columns, the decimal on top. '
       '<strong>Then answer the question under them.</strong>',
       ['Order 1: 3 bottles of syrup, 2.47 L each. Hundredths, tenths, then ones.',
-       'Order 2: 4 jars of jam, 1.75 kg each. Then drop the zeros at the end.'])
+       'Order 2: 4 jars of jam, 0.75 kg each. Then drop the zeros at the end.'])
   + tip('hazel', 'Every time a place makes ten or more, a little number goes above the next place to the left.')
   + model('table'), cls='bl-slate', extra=' style="margin-top:16px;"')
 
@@ -94,9 +94,9 @@ BIG = ('To multiply a number with hundredths by a whole number, estimate first. 
        'then the ones. Each time a place makes ten or more, trade: write one digit, and a little number above the next place '
        'to the left. Line up the point. Check by breaking the number into ones, tenths and hundredths. Zeros at the very end can go.')
 PIC = ('<div class="cw-two" style="align-items:center;"><div style="text-align:center">'
-  + u14.svg_plates(3, '1.38', '3 plates, each with 1 whole, 3 tenths and 8 hundredths')
-  + '<p style="text-align:center;font-weight:800;">3 wholes, 9 tenths, 24 hundredths: trade twice</p></div>'
-  '<div style="text-align:center">' + u14.svg_times('1.38', 3, '4.14', {1: '2', 2: '1'}, alt='1.38 times 3 in columns makes 4.14')
+  + u14.svg_plates(3, '1.58', '3 plates, each with 1 whole, 5 tenths and 8 hundredths')
+  + '<p style="text-align:center;font-weight:800;">3 wholes, 15 tenths, 24 hundredths: trade twice</p></div>'
+  '<div style="text-align:center">' + u14.svg_times('1.58', 3, '4.74', {1: '2', 2: '1'}, alt='1.58 times 3 in columns makes 4.74')
   + '<p style="text-align:center;font-weight:800;">Two trades, two little numbers</p></div></div>')
 ONEPIC = ('<div class="key-concept pq-onepic" id="mk-onepic" style="margin-top:16px;"><div class="key-concept-label">🖼️ The Whole Lesson in One Picture</div>'
   '<p class="op-big"><strong>' + BIG + '</strong></p>' + PIC

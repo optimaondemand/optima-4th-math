@@ -46,16 +46,16 @@ require('../../test/u13play.js').run('14-02','math-lesson-4-14-02-multiplying-de
   await p.locator(TB).screenshot({path:t.OUT+'/table.png'});
   await t.nextStation();
   const t2=await t.playWin('proof',true);ok(t2&&/Ana/.test(t2),'window "proof" ends with the written job');
-  const FX=M('fix');await t.gb(FX,{w:1,t:7});
+  const FX=M('fix');await t.gb(FX,{w:2,t:7});
   ok(/Loaves filled/.test(await p.textContent(FX+' .u13-count')),'the counter says "loaves"');
-  await t.answer(FX,'8');await t.answer(FX,'4.28');ok(/Ana/.test(await t.msg(FX)),'the claimed 4.28 is answered');
-  await t.answer(FX,'6.8');ok(await t.job('j3'),'job 3 done (estimate 4 to 8, then 6.8 kg)');
-  ok(await t.write('journal-fix','Ana left 28 tenths in one place and did not trade. 28 tenths is 2 wholes and 8 tenths, so 4 + 2 = 6 and the loaves weigh 6.8 kg, between my estimate of 4 and 8.')===2,'fix box: both chips light');
+  await t.answer(FX,'12');await t.answer(FX,'8.28');ok(/Ana/.test(await t.msg(FX)),'the claimed 8.28 is answered');
+  await t.answer(FX,'10.8');ok(await t.job('j3'),'job 3 done (estimate 8 to 12, then 10.8 kg)');
+  ok(await t.write('journal-fix','Ana left 28 tenths in one place and did not trade. 28 tenths is 2 wholes and 8 tenths, so 8 + 2 = 10 and the loaves weigh 10.8 kg, between my estimate of 8 and 12.')===2,'fix box: both chips light');
   // ══ Show What You Know ══
   await t.tab('assignment');
   for(const [id,v] of [['1a','9'],['1b','8.4'],['2a','9'],['2b','6 × 1.5 = 9']])await p.fill('#ans-'+id,v);
-  const BN=M('bonus');await t.answer(BN,'6.6');await t.answer(BN,'0.4');
-  ok(await p.$$eval(BN+' .u13-ask input',x=>x.every(e=>e.disabled)),'bonus: 6.6 then 0.4');
+  const BN=M('bonus');await t.answer(BN,'7.2');await t.answer(BN,'0.8');
+  ok(await p.$$eval(BN+' .u13-ask input',x=>x.every(e=>e.disabled)),'bonus: 7.2 then 0.8');
   const PV=M('prove');await t.gb(PV,{w:4,t:6});await t.answer(PV,'10');
   await t.answer(PV,'8.12');ok(/Leo/.test(await t.msg(PV)),'Leo\'s 8.12 is answered');
   await t.answer(PV,'9.2');ok(await p.$$eval(PV+' .u13-ask input',x=>x.every(e=>e.disabled)),'Prove It: estimate 10, then 9.2');

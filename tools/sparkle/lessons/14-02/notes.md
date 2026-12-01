@@ -18,9 +18,10 @@ Inline both ways ("3 × 1.8 … 1.8 × 3"); in columns the decimal is on top (Ke
 IP off-limits: Q1 groups 2 × 1.2, 3 × 1.3, 3 × 2.2, 3 × 0.2 · Q2 1.2 × 4, 2.6 × 3, 1.7 × 5, 1.6 × 6 ·
 Q3 4 × 2.2, 7 × 1.2, 2 × 3.8, 3 × 3.3 · Q4 Leo's 3 × 2.6 = 6.18 · Q5 4 × 1.3, 5 × 1.7.
 Concept Check / summative off-limits: as 4.14.01. Dimensions numbers kept off: 2.4 × 3, 6.8 × 3, 32.4 × 4, 3.4 × 5.
-Taught here: Think 1.8 × 3 · video 2.7 × 3, 1.6 × 5 · Your Turn 2.3 × 4 · Study It 1.4 × 5 · Job 2 4.7 × 3,
-2.5 × 6 · window 1.9 × 3 (claimed 3.27) · fix 1.7 × 4 (claimed 4.28) · SWYK 2.8 × 3, 1.5 × 6 · bonus 1.1 × 6,
-then 7 − 6.6 · Prove 4.6 × 2 (claimed 8.12) · warm-up 2 × 0.9, 5 × 0.3. Every pair checked in both orders. The October
+Taught here: Think 1.8 × 3 · video 3.6 × 3 (was 2.7 × 3 until 1 Dec: the reverse of 4.14.05's IP 8.1 ÷ 3), 1.6 × 5 · Your Turn 2.3 × 4 · Study It 1.4 × 5 · Job 2 4.7 × 3,
+2.5 × 6 · window 1.9 × 3 (claimed 3.27) · fix 2.7 × 4 (claimed 8.28) · SWYK 2.8 × 3, 1.5 × 6 · bonus 1.2 × 6,
+then 8 − 7.2 · Prove 4.6 × 2 (claimed 8.12) · warm-up 2 × 0.9, 3 × 0.6. Every pair checked in both orders, and none is the reverse of a later IP division
+(tools/sparkle/u14-walls.txt): the first draft's fix 1.7 × 4 (= 14.05's 6.8 ÷ 4), bonus 1.1 × 6 and a hint's 1.6 × 3 were changed. The October
 page's EQ was 1.4 × 3 (not walled, but replaced); its Readiness used the guide's 0.4 × 3.
 
 wall: 1.2 × 2 · 1.3 × 3 · 2.2 × 3 · 0.2 × 3 · 1.2 × 4 · 2.6 × 3 · 1.7 × 5 · 1.6 × 6 · 2.2 × 4 · 1.2 × 7 · 3.8 × 2 · 3.3 × 3 · 1.3 × 4
@@ -33,7 +34,7 @@ wall-cc: 6.8 × 3 · 32.4 × 4 · 3.4 × 5 · 0.4 × 3 · 0.2 × 3
 | Q1 read the groups | Group Builder (Think, Fix, Prove), One Picture | Job 1 |
 | Q2 vertical form with the little number | Key rules 2–3, Study It, video, Your Turn (linked) | Job 2 (two columns) |
 | Q3 estimate, then multiply | Key rule 1, Cora, video | Fix and Prove (estimate asks), SWYK 1 |
-| Q4 find the mistake (6.18) | the "watch out" in the rules, window "proof" | Job 3 (Ana's 4.28) |
+| Q4 find the mistake (6.18) | the "watch out" in the rules, window "proof" | Job 3 (Ana's 8.28) |
 | Q5 word problems | Think, Your Turn | SWYK 2, bonus |
 
 ## Readiness

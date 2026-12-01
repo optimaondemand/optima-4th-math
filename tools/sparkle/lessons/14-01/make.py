@@ -1,14 +1,14 @@
 # Lesson 4.14.01 · Multiplying Tenths and Hundredths · the classical-guide layer (Simon Stevin, pictured at the mint, Dordrecht)
-# Equal groups of tenths work like equal groups of anything: 5 groups of 3 tenths is 15 tenths, 1.5. Same fact, new place.
+# Equal groups of tenths work like equal groups of anything: 3 groups of 6 tenths is 18 tenths, 1.8. Same fact, new place.
 # Centerpiece: the Group Builder (OAOKit.groupTray). Page thread: the class bake sale (batches of lemon bars, muffins).
 # The IP wins — see notes.md for the wall-off. Run: python3 tools/sparkle/build_lesson.py 14-01
 import u14
 
 U = u14.start(globals(), dict(
   eq_title='Do groups of tenths work like groups of anything else?',
-  eq_art=u14.svg_plates(5, '0.3', '5 plates, each with 3 tenths', q=True),
-  eq_note='One batch of lemon bars needs <strong>0.3 kg</strong> of sugar. For 5 batches, put 0.3 kg on each of 5 plates. '
-          'That is <strong>5 groups of 3 tenths</strong>: count them the way you count 5 groups of 3 apples.',
+  eq_art=u14.svg_plates(3, '0.6', '3 plates, each with 6 tenths', q=True),
+  eq_note='One batch of lemon bars needs <strong>0.6 kg</strong> of sugar. For 3 batches, put 0.6 kg on each of 3 plates. '
+          'That is <strong>3 groups of 6 tenths</strong>: count them the way you count 3 groups of 6 apples.',
   objectives=[('🍽️', '<strong>Make equal groups</strong> of tenths and hundredths.'),
               ('✖️', '<strong>Multiply</strong> like a times-table fact, and keep the place: tenths stay tenths.'),
               ('🔁', '<strong>Trade</strong> 10 tenths for 1 whole, and 10 hundredths for 1 tenth.')],
@@ -23,9 +23,9 @@ U = u14.start(globals(), dict(
 act, job, jbox, bub = U.act, U.job, U.jbox, U.bub
 
 # ═════════ WARM-UP ═════════
-THINK = act('mk-think', '#F2B705;color:#0E1C42', '🤔', 'Think About It: Five Batches', 'Try it your way first',
+THINK = act('mk-think', '#F2B705;color:#0E1C42', '🤔', 'Think About It: Three Batches', 'Try it your way first',
   '<div class="callout callout-think"><span class="callout-icon">🍋</span><p>The class is baking for the bake sale. '
-  'One batch of lemon bars needs <strong>0.3 kg</strong> of sugar. Mia makes <strong>5 batches</strong>. '
+  'One batch of lemon bars needs <strong>0.6 kg</strong> of sugar. Mia makes <strong>3 batches</strong>. '
   '<strong>How much sugar does she need in all?</strong></p></div>'
   '<p class="cw-aside"><b>kg</b> is short for <b>kilogram</b>, a unit for how heavy something is. A big bag of sugar is about 2 kg. '
   'Here a whole kilogram is the long rod, a tenth of a kilogram is one sky-blue piece, and a hundredth is a small square.</p>'
@@ -44,11 +44,11 @@ U.panel('warmup', U.FL + MENTAL + BOARD + win('weights', 'A window into the mint
               'learn', 'Continue to 📐 Lesson →'))
 
 # ═════════ LESSON ═════════
-WAYS = U.crew('5 batches of 0.3 kg of sugar', [
-  ('felix', 'Felix: say it as groups', '5 × 0.3, or 0.3 × 5. Both mean 5 groups of 3 tenths. Then 5 × 3 = 15, and I keep the word tenths: 15 tenths.'),
-  ('hazel', 'Hazel: see the plates', 'Five plates with three sky-blue pieces on each. Fifteen pieces. Ten of them trade for one whole rod, and five are left.'),
-  ('atlas', 'Atlas: same digits, new place', '5 × 3 = 15, so 5 × 0.3 = 1.5. The digits come from the times table. The place comes from the tenths.'),
-  ('cora', 'Cora: does it make sense?', '0.3 kg is less than half a kilogram. Five of them are more than 1 kg but less than 2.5 kg. 15 kg would be far too much.')])
+WAYS = U.crew('3 batches of 0.6 kg of sugar', [
+  ('felix', 'Felix: say it as groups', '3 × 0.6, or 0.6 × 3. Both mean 3 groups of 6 tenths. Then 3 × 6 = 18, and I keep the word tenths: 18 tenths.'),
+  ('hazel', 'Hazel: see the plates', 'Three plates with six sky-blue pieces on each. Eighteen pieces. Ten of them trade for one whole rod, and eight are left.'),
+  ('atlas', 'Atlas: same digits, new place', '3 × 6 = 18, so 3 × 0.6 = 1.8. The digits come from the times table. The place comes from the tenths.'),
+  ('cora', 'Cora: does it make sense?', '0.6 kg is a bit more than half a kilogram. Three of them are more than 1.5 kg but less than 3 kg. 18 kg would be far too much.')])
 
 GUIDED = act('mk-guided', '#2DB87A', '🧁', 'Your Turn', 'Muffins for the bake sale',
   '<p style="font-weight:700;">Each muffin gets <strong>0.03 kg</strong> of chopped nuts on top. Leo bakes <strong>8 muffins</strong>. '
@@ -58,11 +58,11 @@ GUIDED = act('mk-guided', '#2DB87A', '🧁', 'Your Turn', 'Muffins for the bake 
 
 KEY = ('<div class="key-concept" id="mk-key" style="margin-top:16px;"><div class="key-concept-label">📐 Simon Stevin\'s Rules for Groups of Tenths and Hundredths</div>'
   '<ol style="margin:6px 0 6px 20px;font-weight:700;">'
-  '<li><b>Say it as groups.</b> 5 × 0.3, or 0.3 × 5: either way it is 5 groups of 3 tenths.</li>'
-  '<li><b>Multiply like a times-table fact, and keep the place.</b> 5 × 3 = 15, so 5 groups of 3 tenths is 15 tenths.</li>'
-  '<li><b>Ten of a kind? Trade.</b> 10 tenths make 1 whole, and 10 hundredths make 1 tenth. 15 tenths = 1 whole and 5 tenths = 1.5.</li></ol>'
-  '<div class="cw-aside"><b>Watch out.</b> 5 × 0.3 is <b>not</b> 0.15. That would be 15 hundredths, a tiny amount. '
-  'You made groups of tenths, so you counted tenths: 15 tenths is 1.5.</div>'
+  '<li><b>Say it as groups.</b> 3 × 0.6, or 0.6 × 3: either way it is 3 groups of 6 tenths.</li>'
+  '<li><b>Multiply like a times-table fact, and keep the place.</b> 3 × 6 = 18, so 3 groups of 6 tenths is 18 tenths.</li>'
+  '<li><b>Ten of a kind? Trade.</b> 10 tenths make 1 whole, and 10 hundredths make 1 tenth. 18 tenths = 1 whole and 8 tenths = 1.8.</li></ol>'
+  '<div class="cw-aside"><b>Watch out.</b> 3 × 0.6 is <b>not</b> 0.18. That would be 18 hundredths, a tiny amount. '
+  'You made groups of tenths, so you counted tenths: 18 tenths is 1.8.</div>'
   + tip('sim', 'My book says it plainly: multiply as with whole numbers, and keep the mark that says tenths.') + '</div>')
 
 STUDY = ('<div class="activity bl-slate" id="mk-worked" style="margin-top:16px;"><div class="activity-head">'
@@ -84,14 +84,14 @@ TABLE = act('mk-table', '#3A6B9A', '🧾', 'Same Fact, New Place', 'Job 2 · The
   + tip('atlas', 'Same digits every row. Only the place moves.')
   + model('table'), cls='bl-slate', extra=' style="margin-top:16px;"')
 
-BIG = ('To multiply tenths or hundredths by a whole number, say it as equal groups: 5 × 0.3 is 5 groups of 3 tenths. '
-       'Multiply like a times-table fact and keep the place, so 5 groups of 3 tenths is 15 tenths. '
-       'When you have ten of a kind, trade: 15 tenths is 1 whole and 5 tenths, 1.5. Check that the answer makes sense.')
+BIG = ('To multiply tenths or hundredths by a whole number, say it as equal groups: 3 × 0.6 is 3 groups of 6 tenths. '
+       'Multiply like a times-table fact and keep the place, so 3 groups of 6 tenths is 18 tenths. '
+       'When you have ten of a kind, trade: 18 tenths is 1 whole and 8 tenths, 1.8. Check that the answer makes sense.')
 PIC = ('<div class="cw-two" style="align-items:center;"><div style="text-align:center">'
-  + u14.svg_plates(5, '0.3', '5 plates, each with 3 tenths')
-  + '<p style="text-align:center;font-weight:800;">5 groups of 3 tenths = 15 tenths</p></div>'
-  '<div style="text-align:center">' + u14.svg_tray(1, 5, alt='A tray with 1 whole and 5 tenths')
-  + '<p style="text-align:center;font-weight:800;">Trade 10 tenths for 1 whole: <b>1.5</b></p></div></div>')
+  + u14.svg_plates(3, '0.6', '3 plates, each with 6 tenths')
+  + '<p style="text-align:center;font-weight:800;">3 groups of 6 tenths = 18 tenths</p></div>'
+  '<div style="text-align:center">' + u14.svg_tray(1, 8, alt='A tray with 1 whole and 8 tenths')
+  + '<p style="text-align:center;font-weight:800;">Trade 10 tenths for 1 whole: <b>1.8</b></p></div></div>')
 ONEPIC = ('<div class="key-concept pq-onepic" id="mk-onepic" style="margin-top:16px;"><div class="key-concept-label">🖼️ The Whole Lesson in One Picture</div>'
   '<p class="op-big"><strong>' + BIG + '</strong></p>' + PIC
   + jbox('big', '✏️ Put the big idea in your own words. Use an example of your own.', 'Lesson - The big idea in my own words') + '</div>')

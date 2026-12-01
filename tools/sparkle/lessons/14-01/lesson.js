@@ -1,7 +1,7 @@
 /* Lesson 4.14.01 · Multiplying Tenths and Hundredths · the classical-guide layer (Simon Stevin, pictured at the mint, Dordrecht)
-   Equal groups of tenths are counted like equal groups of anything: 5 groups of 3 tenths is 15 tenths, 1.5.
+   Equal groups of tenths are counted like equal groups of anything: 3 groups of 6 tenths is 18 tenths, 1.8.
    Centerpiece: the Group Builder (OAOKit.groupTray): build one plate, copy it, put every plate on the mat, trade ten for one.
-   Windows: the mint's silver blanks weighed in tenths (the same move as Mia's five batches). The IP wins: see notes.md.
+   Windows: the mint's silver blanks weighed in tenths (the same move as Mia's three batches). The IP wins: see notes.md.
    Honest history: Stevin wrote De Thiende (1585) for people like mint-masters and argued that weights should be cut into
    tenths. There is no record that he visited the mint in Dordrecht; the windows say "picture him there". His rule for
    multiplying: work as with whole numbers, then the product keeps the mark that says tenths. */
@@ -9,11 +9,11 @@ var CW_DATA = {
   key:'g4-4-14-01', room:'mint',
   place:{t1:'DORDRECHT · 1585'},
   windows:{
-    /* Warm-Up opener: five silver blanks, each three tenths of an ounce, weighed as one amount. */
-    weights:{title:'Five Silver Blanks', sub:'One weight for all five', play:'Into the mint',
-      alt:'The mint of Holland in Dordrecht. Brick walls, coin bags and silver bars on the shelves, and a great balance scale on a long counting table. Five small trays stand on the table, each holding three tenth-pieces.',
+    /* Warm-Up opener: three silver blanks, each six tenths of an ounce, weighed as one amount. */
+    weights:{title:'Three Silver Blanks', sub:'One weight for all three', play:'Into the mint',
+      alt:'The mint of Holland in Dordrecht. Brick walls, coin bags and silver bars on the shelves, and a great balance scale on a long counting table. Three small trays stand on the table, each holding six tenth-pieces.',
       people:['sim'],
-      objects:[{id:'blanks',kind:'plates',x:84,y:86,w:100,h:9,n:5,t:3,name:'5 blanks'}],
+      objects:[{id:'blanks',kind:'plates',x:84,y:86,w:84,h:9,n:3,t:6,name:'3 blanks'}],
       exploreText:'Click the 2 things that glow gold to look up close.',
       spots:[
         {id:'scale',label:'The great scale',x:104,y:44,w:82,h:42,zoom:1.5,
@@ -27,16 +27,16 @@ var CW_DATA = {
         {w:'sim',t:'Goedemorgen. My book shows how to add and take away tenths. Now comes its second half: multiplying.'},
         {explore:{need:2}},
         {enter:'joost'},
-        {w:'joost',t:'Master, the mint-master cut five silver blanks. Each one weighs three tenths of an ounce. He wants one weight for all five.'},
-        {card:'<b class="h">The mint-master\'s note</b><span class="hand">5 blanks<br>each one: 3 tenths of an ounce<br>all five together: ?</span>'},
+        {w:'joost',t:'Master, the mint-master cut three silver blanks. Each one weighs six tenths of an ounce. He wants one weight for all three.'},
+        {card:'<b class="h">The mint-master\'s note</b><span class="hand">3 blanks<br>each one: 6 tenths of an ounce<br>all three together: ?</span>'},
         {focus:['blanks']},{tags:['blanks:name']},
-        {w:'sim',t:'Five groups of three tenths. Count them the way you count five groups of three coins.',wonder:'Five groups of 3 apples is 15 apples. What is five groups of 3 tenths?'},
-        {prompt:'All five blanks on the scale together. More than one whole ounce, or less?',save:'predict',choice:[
+        {w:'sim',t:'Three groups of six tenths. Count them the way you count three groups of six coins.',wonder:'Three groups of 6 apples is 18 apples. What is three groups of 6 tenths?'},
+        {prompt:'All three blanks on the scale together. More than one whole ounce, or less?',save:'predict',choice:[
           {id:'more',say:'More than one whole ounce.',then:[{w:'sim',t:'Maybe. Ten tenths make one whole ounce. Count them.'}]},
           {id:'less',say:'Less than one whole ounce.',then:[{w:'sim',t:'Maybe. Each blank is small. Count all the tenths first.'}]},
           {id:'unsure',say:'I\'m not sure yet.',then:[{w:'sim',t:'Good. Build the groups first, then you will see.'}]}]},
         {w:'sim',t:'The bake sale has the same problem with sugar. Try it there.'}],
-      end:{task:'One batch of lemon bars needs <b>0.3 kg</b> of sugar. Build <b>5 batches</b>, then write how much sugar in all.',
+      end:{task:'One batch of lemon bars needs <b>0.6 kg</b> of sugar. Build <b>3 batches</b>, then write how much sugar in all.',
         go:{tab:'warmup',sel:'#mk-think',label:'Go to the plates ↓'}}},
 
     /* Lesson, before Find and Fix: Joost wrote 7 groups of 2 tenths as 0.14. */
@@ -77,7 +77,7 @@ var CW_DATA = {
     decor:[{at:0.45,kind:'thiende',say:'The title page of my book, The Tenth. Its second half is multiplying and dividing.'}],
     tabs:{
       warmup:{say:'Warm up first. Then we build equal groups.',
-        ask:[{q:'What is an equal group?',a:'Groups that all hold the same amount, like 5 plates with 0.3 kg of sugar on each.'}]},
+        ask:[{q:'What is an equal group?',a:'Groups that all hold the same amount, like 3 plates with 0.6 kg of sugar on each.'}]},
       learn:{say:'One station at a time. Use the bar at the top to see where you are.',
         ask:[{q:'What are the three stations?',a:'Learn it, Practice together, and On your own. Finish one, then press Next station.'}]},
       assignment:{say:'Now you show what you know. Say each one as groups first.',
@@ -91,13 +91,13 @@ var CW_DATA = {
         ask:[{q:'Do I do the jobs in order?',a:'Yes, please. Each one gets you ready for the next.'}]},
       {sel:'#mk-think',say:'Build one plate, copy it, then put every plate on the mat.',
         ask:[{q:'How do I copy a plate?',a:'Drag the little "drag" tab on plate 1 onto an empty plate. Do it once for each empty plate.'},
-             {q:'How many pieces go on plate 1?',a:'One batch needs 0.3 kg. How many tenths is 0.3?'}]},
+             {q:'How many pieces go on plate 1?',a:'One batch needs 0.6 kg. How many tenths is 0.6?'}]},
       {sel:'#mk-ways',say:'Four friends, four ways. Which is like yours?',
         ask:[{q:'Which way is right?',a:'All of them. Pick the one that makes the most sense to you, and say why.'}]},
       {sel:'#mk-guided',say:'Your turn. Hundredths this time.',
         ask:[{q:'Which piece is a hundredth?',a:'The small square. Ten of them trade for one sky-blue tenth.'}]},
       {sel:'#mk-key',say:'These are my rules for groups of tenths.',
-        ask:[{q:'Why keep the place?',a:'Because you counted tenths. 15 tenths is still tenths until you trade ten of them for a whole.'}]},
+        ask:[{q:'Why keep the place?',a:'Because you counted tenths. 18 tenths is still tenths until you trade ten of them for a whole.'}]},
       {sel:'#mk-worked',say:'Read across each row. Only the place moves.',
         ask:[{q:'Why are all the digits 1 and 8?',a:'Each row is 9 groups of 2 of something. 9 × 2 = 18 every time. Only the size of the something changes.'}]},
       {sel:'#mk-table',say:'One fact, a new place each time.',
@@ -127,25 +127,25 @@ function modelMental(m){
               {q:'3 × 23 = ?',a:69,hint:'3 × 20 = 60 and 3 × 3 = 9.'},
               {q:'5 × 13 = ?',a:65,hint:'5 × 10 = 50 and 5 × 3 = 15.'}]});
 }
-/* Warm-Up · Think: 5 batches of 0.3 kg (1.5 kg) */
+/* Warm-Up · Think: 3 batches of 0.6 kg (1.8 kg) */
 function modelThink(m){
-  OAOKit.groupTray(m,{key:'g4-4-14-01-think',groups:5,each:'0.3',unit:'kg',plate:'batch',
-    todo:'<b>Five batches.</b> One batch of lemon bars needs <b>0.3 kg</b> of sugar. Build batch 1, copy it onto the other four, then put every batch on the mat.',
-    q:'Sugar in all:',answer:'1.5',
-    mistakes:[{v:'0.15',text:'0.15 is 15 hundredths, a tiny amount. You counted 15 tenths: a whole rod and 5 tenths.'},{v:'15',text:'15 kg would be seven big bags of sugar. Look at the mat: 1 whole and 5 tenths.'}],
+  OAOKit.groupTray(m,{key:'g4-4-14-01-think',groups:3,each:'0.6',unit:'kg',plate:'batch',
+    todo:'<b>Three batches.</b> One batch of lemon bars needs <b>0.6 kg</b> of sugar. Build batch 1, copy it onto the other two, then put every batch on the mat.',
+    q:'Sugar in all:',answer:'1.8',
+    mistakes:[{v:'0.18',text:'0.18 is 18 hundredths, a tiny amount. You counted 18 tenths: a whole rod and 8 tenths.'},{v:'18',text:'18 kg would be nine big bags of sugar. Look at the mat: 1 whole and 8 tenths.'}],
     onDone:function(){setJob('j1',m);}});
   if(done('g4-4-14-01-think'))setJob('j1',m);
   var same=sub(m,'cw-same36');same.hidden=true;
-  var PRED={more:'Before you built the plates, you thought all five would make MORE than one whole. You were right!',
-            less:'Before you built the plates, you thought all five would make LESS than one whole.',
+  var PRED={more:'Before you built the plates, you thought all three would make MORE than one whole. You were right!',
+            less:'Before you built the plates, you thought all three would make LESS than one whole.',
             unsure:'Before you built the plates, you weren\'t sure.'};
   same.innerHTML='<div class="cw-predict" hidden><canvas width="32" height="32" aria-hidden="true"></canvas><p></p></div>'
-    +'<div class="cw-same-h">🔁 Five groups, counted</div>'
-    +'<p style="text-align:center;font-weight:800;">5 groups of 3 tenths = 15 tenths = 1 whole and 5 tenths: <b>1.5 kg</b>.</p>'
-    +'<p class="cw-same-q"><b>Think:</b> 5 × 3 = 15. Why does the same fact work for tenths?</p>';
+    +'<div class="cw-same-h">🔁 Three groups, counted</div>'
+    +'<p style="text-align:center;font-weight:800;">3 groups of 6 tenths = 18 tenths = 1 whole and 8 tenths: <b>1.8 kg</b>.</p>'
+    +'<p class="cw-same-q"><b>Think:</b> 3 × 6 = 18. Why does the same fact work for tenths?</p>';
   function predict(){var pr=OAOKit._ls('g4-4-14-01-predict',null),box=same.querySelector('.cw-predict');
     if(!pr||!PRED[pr.id])return;
-    box.querySelector('p').innerHTML='<b>Simon Stevin:</b> '+PRED[pr.id]+' Fifteen tenths is ten tenths, one whole, and five more. What do you think now?';
+    box.querySelector('p').innerHTML='<b>Simon Stevin:</b> '+PRED[pr.id]+' Eighteen tenths is ten tenths, one whole, and eight more. What do you think now?';
     box.hidden=false;var pc=box.querySelector('canvas');if(pc&&window.CWART)CWART.portrait(pc,'sim',true);}
   (function wait(){if(done('g4-4-14-01-think')){same.hidden=false;predict();return;}setTimeout(wait,700);})();
 }
@@ -194,14 +194,14 @@ function modelBonus(m){
 }
 function bind(f){return function(m,a){api=a;return f(m);};}
 return {
-  id:'4.14.01', key:'g4-4-14-01', title:'Multiplying Tenths and Hundredths', unit:14, level:'Five Silver Blanks', standard:'MA.5.NSO.2.4', boss:null,
+  id:'4.14.01', key:'g4-4-14-01', title:'Multiplying Tenths and Hundredths', unit:14, level:'Three Silver Blanks', standard:'MA.5.NSO.2.4', boss:null,
   problem:{title:'Equal Groups',text:'Each job makes equal groups of tenths or hundredths for the class bake sale. Each job below uses today\'s math.',jobWord:'Bake sale job',jobsTitle:'Bake sale jobs'},
   jobs:[
-    {id:'j1',t:'Build the five batches',w:'Warm-Up · Five Batches',go:'#mk-think',tab:'warmup',coins:0},
+    {id:'j1',t:'Build the three batches',w:'Warm-Up · Three Batches',go:'#mk-think',tab:'warmup',coins:0},
     {id:'j2',t:'Fill in the price board',w:'Lesson · Same Fact, New Place',go:'#mk-table',tab:'learn',coins:0},
     {id:'j3',t:'Fix Ana\'s recipe card',w:'Lesson · Ana\'s Recipe Card',go:'#mk-fix',tab:'learn',coins:0}],
   hints:[
-    {sel:'#mk-think .gb-plates',i:0,rungs:['One batch needs 0.3 kg. That is 3 tenths: drag 3 sky-blue pieces onto batch 1.',
+    {sel:'#mk-think .gb-plates',i:0,rungs:['One batch needs 0.6 kg. That is 6 tenths: drag 6 sky-blue pieces onto batch 1.',
       'Drag batch 1 onto each empty batch. Then drag every batch onto the mat, and trade ten tenths for one whole.',
       'With other numbers: 4 groups of 2 tenths is 8 tenths, written 0.8.']},
     {sel:'#mk-guided .gb-plates',i:0,rungs:['0.03 kg is 3 hundredths: three small squares on cup 1.',
@@ -215,14 +215,14 @@ return {
       'Tenths go in the first place after the point: 1.2, not 0.12.']},
     {sel:'#tab-assignment .q-block',i:0,inside:true,rungs:['Say it as groups: 8 groups of 4 tenths.',
       '8 × 4 = 32, so 32 tenths. How many wholes is that?',
-      'With other numbers: 7 groups of 3 tenths is 21 tenths, 2.1.']},
+      'With other numbers: 8 groups of 3 tenths is 24 tenths, 2.4.']},
     {sel:'#tab-assignment .q-block',i:1,inside:true,rungs:['How many groups? 9 cupcakes. What is in each? 5 hundredths.',
       '9 × 5 = 45, so 45 hundredths. That is 4 tenths and 5 hundredths.',
       'With other numbers: 7 cups with 0.04 kg each is 28 hundredths, 0.28 kg.']}],
   writing:{
-    'journal-notice':{min:6,chips:[{label:'I notice',words:['notice','see','plate','plates','batch','pieces','tenth','tenths','sugar','0.3','5','five','same']},
+    'journal-notice':{min:6,chips:[{label:'I notice',words:['notice','see','plate','plates','batch','pieces','tenth','tenths','sugar','0.6','3','three','same']},
                                    {label:'I wonder',words:['wonder','how','why','which','if','what','more','less','whole','kilogram','kg']}]},
-    'journal-compare':{min:8,chips:[{label:'a Crew member\'s way',words:['felix','hazel','atlas','cora','groups','plates','tenths','5 × 3','15','1.5','trade','sense']},
+    'journal-compare':{min:8,chips:[{label:'a Crew member\'s way',words:['felix','hazel','atlas','cora','groups','plates','tenths','3 × 6','18','1.8','trade','sense']},
                                     {label:'why it is like yours',words:['because','like','same','i did','i also','me too','my way','mine']}]},
     'journal-fix':{min:10,chips:[{label:'the mistake',words:['0.12','hundredths','second place','wrong','tiny','too small','12 hundredths']},
                                  {label:'the fix',words:['1.2','12 tenths','tenths','one whole','1 whole','trade','first place']}]},
@@ -232,12 +232,12 @@ return {
     'journal-prove':{min:12,chips:[{label:'what you built',words:['3 plates','three plates','plates','groups','9 tenths','nine tenths','27 tenths','mat']},
                                    {label:'the answer',words:['2.7','27 tenths','two wholes','2 wholes']},
                                    {label:'why Leo is wrong',words:['0.27','hundredths','tiny','wrong','not right','too small','squares']}]}},
-  bigIdea:'To multiply tenths or hundredths by a whole number, say it as equal groups: 5 × 0.3 is 5 groups of 3 tenths. Multiply like a times-table fact and keep the place, so 5 groups of 3 tenths is 15 tenths. When you have ten of a kind, trade: 15 tenths is 1 whole and 5 tenths, 1.5. Check that the answer makes sense.',
-  words:[{w:'equal groups',d:'groups that all hold the same amount; 5 plates with 0.3 kg on each are 5 equal groups'},
-         {w:'product',d:'the answer to a multiplication; the product of 5 and 0.3 is 1.5'},
+  bigIdea:'To multiply tenths or hundredths by a whole number, say it as equal groups: 3 × 0.6 is 3 groups of 6 tenths. Multiply like a times-table fact and keep the place, so 3 groups of 6 tenths is 18 tenths. When you have ten of a kind, trade: 18 tenths is 1 whole and 8 tenths, 1.8. Check that the answer makes sense.',
+  words:[{w:'equal groups',d:'groups that all hold the same amount; 3 plates with 0.6 kg on each are 3 equal groups'},
+         {w:'product',d:'the answer to a multiplication; the product of 3 and 0.6 is 1.8'},
          {w:'trade',d:'swap ten small pieces for one of the next bigger piece; the amount stays the same'},
          {w:'kilogram',d:'a unit for how heavy something is; a big bag of sugar is about 2 kg'}],
-  intendedWrong:['6 × 0.2 = 0.12','7 × 0.2 = 0.14','3 × 0.9 = 0.27','5 × 0.3 is not 0.15'],
+  intendedWrong:['6 × 0.2 = 0.12','7 × 0.2 = 0.14','3 × 0.9 = 0.27','3 × 0.6 is not 0.18'],
   models:{mental:bind(modelMental),think:bind(modelThink),guided:bind(modelGuided),table:bind(modelTable),
           fix:bind(modelFix),prove:bind(modelProve),bonus:bind(modelBonus)}
 };
