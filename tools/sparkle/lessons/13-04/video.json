@@ -1,0 +1,37 @@
+{
+ "lesson": "13.04",
+ "grade": 4,
+ "prefix": "g4math-13-04",
+ "manifestKey": "g4math-13-04",
+ "title": "Adding Hundredths",
+ "other": [],
+ "pics": {},
+ "redo": [],
+ "slots": {
+  "learn": {
+   "label": "Lesson · the main video: add dollars, dimes and pennies on the Coin Mat, smallest place first, then in columns (produced: Claire + Stevin)",
+   "title": "Pennies First: Adding Hundredths",
+   "length": "about 2 min",
+   "want": true,
+   "produced": true,
+   "where": "Lesson tab, Learn it station, top",
+   "parts": [
+    {
+     "label": "Coins are places",
+     "tag": "0.58 + 0.37",
+     "title": "Pennies, dimes, dollars",
+     "col": "#1A6B8E",
+     "body": "Hundredths, tenths, ones. Pennies first."
+    },
+    {
+     "label": "Two trades",
+     "tag": "2.36 + 1.59",
+     "title": "Smallest place first",
+     "col": "#C2415B",
+     "body": "Trade ten pennies, then ten dimes. Fill a 0 when a place is empty."
+    }
+   ],
+   "script": "[Stevin] Goedemorgen. In my book I asked for coins split into tenths and hundredths. Your dimes and pennies are exactly that.\n\n[ON SCREEN: Coins are places]\nA dollar is one whole. A dime is one tenth of a dollar. A penny is one hundredth of a dollar, because a hundred pennies make a dollar.\n\nThe mat has 0.58 dollars: five dimes and eight pennies. We add 0.37: three dimes and seven pennies.\n\nStart with the smallest coins, the pennies. Eight, and two more makes ten. Ten pennies make a dime, so trade them. Then five more pennies.\n\nNow the dimes: five, and the one we traded, and three more. Nine dimes and five pennies: 0.95 dollars.\n\nAnother way: 58 hundredths and 37 hundredths. 58 and 2 make 60, and 35 more make 95 hundredths. 0.95.\n\n[ON SCREEN: Two trades]\nIn columns: 2.36 and 1.59. Estimate first: about 2 and about 2 make about 4.\n\nLine up the points. Hundredths: six and nine make fifteen. Write 5, and trade ten hundredths for one tenth: a small 1 above the tenths.\n\nTenths: three and five and the 1 make nine. Ones: two and one make three. 3.95 dollars. Close to 4.\n\nIf one number has only tenths, like 2.4 plus 1.38, write 2.4 as 2.40. The zero keeps the 4 in the tenths place, over the 3.\n\nWatch out: seven pennies is 0.07, not 0.7. 0.7 would be seven dimes.\n\n[Stevin] Smallest place first, and ten makes one. Your turn first: two jars, 2.48 and 1.75 dollars."
+  }
+ }
+}
