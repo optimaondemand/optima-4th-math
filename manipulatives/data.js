@@ -525,7 +525,14 @@ window.OAOM_DATA = (function () {
       T('decgrid', { m: 'h', c: 2 }, 'Shade the first number, then the second. How much in all?'),
       T('money', { mode: 'count' }, 'Make $3.45 with the fewest coins and bills.') ],
       L: {
+        '4.13.01': [T('discs', { hi: 0, lo: -1, c: {} }, 'Build 1.6 with discs, then add 1.2: ones with ones, tenths with tenths.')],
+        '4.13.02': [T('discs', { hi: 0, lo: -1, c: {} }, 'Build 0.6, then add 0.7. When 10 tenths pile up, trade them for 1 one.', 'Is it 1.3 or 0.13? Count the discs in each column.')],
+        '4.13.03': [T('discs', { hi: 0, lo: -1, c: {} }, 'Build 1.3, then take away 0.5. Not enough tenths? Break a one into 10 tenths first.')],
+        '4.13.04': [T('money', { mode: 'count' }, 'Make 0.58 dollars with dimes and pennies, then add 0.37. Trade 10 pennies for a dime.'),
+                    T('discs', { hi: 0, lo: -2, c: {} }, 'Build 2.36, then add 1.59. Smallest place first.')],
         '4.13.05': [T('discs', { hi: 0, lo: -2, c: { 0: 1 } }, 'Take away 0.35 from 1. Break the one first.')],
+        '4.13.06': [T('numberline', { a: 1, b: 4, parts: 30, mode: 'dec', lab: 'ends' }, 'Count up from 1.76 to 3.31: to the next tenth, then whole meters, then the rest.'),
+                    T('discs', { hi: 0, lo: -2, c: {} }, 'Build 5.14, then take away 2.67. Break a tenth, then a one.')],
         '4.13.07': [T('money', { mode: 'change', pr: 3.65, pd: 5 }, 'Count up from the price to $5.00 to make change.')]
       } },
     '4.14': { name: 'Multiplying and Dividing Decimals', tools: [
