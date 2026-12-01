@@ -3391,7 +3391,7 @@ function longDiv(root,cfg){
   /* row 2: the number of groups, the bracket, the amount */
   put(2,1,'<span class="ld-dv">'+b+'</span>');
   for(var j2=0;j2<n;j2++){var isPad=j2>=nshow;
-    put(2,C(j2),isPad?'<input class="pad" data-k="z'+j2+'" inputmode="numeric" maxlength="1" aria-label="a 0 written after the amount">'
+    put(2,C(j2),isPad?'<input class="pad" data-k="z'+j2+'" data-j="'+j2+'" data-drag="dig" inputmode="numeric" maxlength="1" aria-label="a 0 written after the amount: type 0, then drag it down">'
       :'<span class="cf-d" data-j="'+j2+'"'+(j2>0?' data-drag="dig" tabindex="0" role="button" aria-label="the '+place(j2)+' digit: drag it down to bring it down"':'')+'>'+D[j2]+'</span>',j2===0?'ld-br':'ld-top');}
   put(2,PT,'<span class="cf-pt">.</span>','ld-top');
   /* the steps: for step j, a used row and a left row, right-aligned at column j */
@@ -3425,11 +3425,10 @@ function longDiv(root,cfg){
     st.bd[j]=true;save();paintBD();snd.click&&snd.click();say('');}
   dnd(root,{drop:function(el,t){if(!t)return;var j=+el.dataset.j,to=+t.dataset.j;
       if(to!==j){say('Each digit comes straight down, into its own column.','hint');snd.no&&snd.no();return;}bringDown(j);},
-    ghost:function(el){var g=document.createElement('span');g.className='cf-d';g.style.cssText='background:#FFF3C4;border-radius:6px;padding:0 6px';g.textContent=el.textContent;return g;},
+    ghost:function(el){var g=document.createElement('span');g.className='cf-d';g.style.cssText='background:#FFF3C4;border-radius:6px;padding:0 6px';g.textContent=el.tagName==='INPUT'?(el.value||'0'):el.textContent;return g;},
     key:function(el){bringDown(+el.dataset.j);}});
   /* the pad boxes can be dragged down too, once they hold a 0 */
-  $$('input.pad',root).forEach(function(inp){var j=+inp.dataset.k.slice(1);inp.setAttribute('data-j',j);inp.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();bringDown(j);}});
-    inp.addEventListener('dblclick',function(){bringDown(j);});});
+  $$('input.pad',root).forEach(function(inp){var j=+inp.dataset.j;inp.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();bringDown(j);}});});
   function val(prefix,j){var w=String(part[j]).length,first=j-w+1,s='';for(var c=first;c<=j;c++){var v=norm(st.v[prefix+j+'_'+c]||'');s+=v===''?' ':v;}return s.trim()===''?null:s.replace(/^ +/,'');}
   function check(){var bad=[],first='';
     $$('input',root).forEach(function(x){x.classList.remove('bad','ok');});

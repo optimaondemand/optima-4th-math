@@ -86,8 +86,8 @@ exports.run=async function(code,page,body){
         const ps=String(S.prod[j]).padStart(w,' '),ds=String(S.diff[j]).padStart(w,' ');
         for(let c=first;c<=j;c++){const a=ps[c-first],b=ds[c-first];if(a!==' ')await p.fill(R+' input[data-k="p'+j+'_'+c+'"]',a);if(b!==' ')await p.fill(R+' input[data-k="d'+j+'_'+c+'"]',b);}}
       for(const z of await p.$$(R+' input.pad'))await z.fill('0');
-      if(o.drop!==false)for(let j=1;j<n;j++){const src=await p.$(R+' .cf-d[data-j="'+j+'"][data-drag]');
-        if(src)await t.drag(src,R+' .ld-bd[data-j="'+j+'"]');else await p.focus(R+' input[data-k="z'+j+'"]').then(()=>p.keyboard.press('Enter'));}
+      if(o.drop!==false)for(let j=1;j<n;j++){const src=(await p.$(R+' .cf-d[data-j="'+j+'"][data-drag]'))||(await p.$(R+' input.pad[data-j="'+j+'"]'));
+        await t.drag(src,R+' .ld-bd[data-j="'+j+'"]');}
       await p.click(R+' .ld-check');await p.waitForTimeout(150);},
     job:id=>p.evaluate(a=>{try{return !!JSON.parse(localStorage.getItem(a.k+'-world')).world.jobs[a.i];}catch(e){return false;}},{k:key,i:id}),
     async tab(n){await p.evaluate(x=>switchTab(x),n);await p.waitForTimeout(1200);},
