@@ -228,7 +228,7 @@ window.PQ_MAP=[
 "id": "4.14.05",
 "title": "Dividing Decimals by a Whole Number, Part 1",
 "file": "math-lesson-4-14-05-dividing-decimals-whole-number-1.html",
-"sparkled": false
+"sparkled": true
 },
 {
 "id": "4.14.06",

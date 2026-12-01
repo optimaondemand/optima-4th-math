@@ -1,0 +1,37 @@
+{
+ "lesson": "14.05",
+ "grade": 4,
+ "prefix": "g4math-14-05",
+ "manifestKey": "g4math-14-05",
+ "title": "Dividing Decimals by a Whole Number, Part 1",
+ "other": [],
+ "pics": {},
+ "redo": [],
+ "slots": {
+  "learn": {
+   "label": "Lesson · the main video: share ones and tenths on the Share Mat, break the leftover ones, and write the same steps as long division; then a 0 on top when the ones can't go round (produced: Claire + Stevin; Q4, AUDIO PENDING)",
+   "title": "Share, Break, Bring Down",
+   "length": "about 2 min",
+   "want": true,
+   "produced": true,
+   "where": "Lesson tab, Learn it station, top",
+   "parts": [
+    {
+     "label": "Leftover ones",
+     "tag": "5.6 ÷ 4",
+     "title": "1 each, 1 left: break it",
+     "col": "#1A6B8E",
+     "body": "16 tenths ÷ 4 = 4 tenths."
+    },
+    {
+     "label": "A zero on top",
+     "tag": "5.4 ÷ 6",
+     "title": "5 ones can't go round 6",
+     "col": "#C2415B",
+     "body": "0 on top, then 54 tenths ÷ 6."
+    }
+   ],
+   "script": "[Stevin] Goedemorgen. At the mint, a bar is cut into equal coins, and not one grain of silver is thrown away. Today we share the leftovers.\n\n[ON SCREEN: Leftover ones]\nThe bake sale has 5.6 kg of cookies left. Felix packs them equally into 4 boxes.\n\nEstimate first: 4 × 1 = 4 and 4 × 2 = 8, so each box gets between 1 kg and 2 kg.\n\nOn the mat, share the ones: 5 ones, 4 boxes. Each box gets 1. In long division, write 1 on top, over the ones. 4 × 1 = 4 used. 5 take away 4: 1 one is left over.\n\nOne whole can't go to 4 boxes. Break it into 10 tenths. On paper, bring down the 6: now there are 16 tenths.\n\nShare the tenths: 16 ÷ 4 = 4. Write 4 on top, over the tenths, with the point right above the point. 4 × 4 = 16 used, 0 left. Each box gets 1.4 kg. Between 1 and 2.\n\nCheck by multiplying: 4 × 1.4 = 5.6.\n\nWatch out: 1.1 is not the answer. That throws away the leftover one. Check it: 4 × 1.1 is only 4.4.\n\n[ON SCREEN: A zero on top]\nNow 5.4 kg into 6 boxes. 5 ones can't go round 6 boxes. Write 0 on top for the ones. 0 used, 5 left. Break them: 50 tenths, and bring down the 4: 54 tenths. 54 ÷ 6 = 9. Each box gets 0.9 kg.\n\n[Stevin] Share, break the leftovers, bring down, and check. Your turn: dough in four bowls."
+  }
+ }
+}
