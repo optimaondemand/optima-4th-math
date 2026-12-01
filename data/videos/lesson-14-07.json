@@ -1,0 +1,37 @@
+{
+ "lesson": "14.07",
+ "grade": 4,
+ "prefix": "g4math-14-07",
+ "manifestKey": "g4math-14-07",
+ "title": "Dividing Decimals by a Whole Number, Part 3",
+ "other": [],
+ "pics": {},
+ "redo": [],
+ "slots": {
+  "learn": {
+   "label": "Lesson · the main video: something left after the last digit: write a 0, bring it down and keep sharing; then a whole number shared with a written 0 (produced: Claire + Stevin; Q4, AUDIO PENDING)",
+   "title": "Write a Zero, Keep Sharing",
+   "length": "about 2 min",
+   "want": true,
+   "produced": true,
+   "where": "Lesson tab, Learn it station, top",
+   "parts": [
+    {
+     "label": "After the last digit",
+     "tag": "7.4 ÷ 4",
+     "title": "7.4 = 7.40",
+     "col": "#1A6B8E",
+     "body": "2 tenths left: write a 0, 20 hundredths."
+    },
+    {
+     "label": "A whole number",
+     "tag": "8 ÷ 5",
+     "title": "8 = 8.0",
+     "col": "#C2415B",
+     "body": "3 left: write the point and a 0."
+    }
+   ],
+   "script": "[Stevin] Goedemorgen. At the end of the day at the mint, not one grain of silver may be left on the table. Today, nothing is left over.\n\n[ON SCREEN: After the last digit]\nThe bake sale has 7.4 kg of flour left. Hazel shares it equally into 4 bins.\n\nOnes: 7 shared by 4 is 1 each. 4 used, 3 left. Break them and bring down the 4: 34 tenths. Shared by 4 is 8 each. 32 used, 2 tenths left.\n\nThe amount has no more digits. Do we stop? No. 7.4 is the same as 7.40. Write a 0 after the 4. It doesn't change the amount; it gives the leftover a place to go.\n\nBring down the 0: 20 hundredths. Shared by 4 is 5 each. Nothing left. Each bin gets 1.85 kg.\n\nCheck: 4 × 1.85 = 7.40, and 7.40 is 7.4.\n\nWatch out: '1.8 with 2 left over' leaves flour on the table. Check it: 4 × 1.8 is only 7.2.\n\n[ON SCREEN: A whole number]\nNow 8 m of ribbon cut into 5 equal pieces. Write 8 as 8.0. 8 shared by 5 is 1 each, 3 left. Bring down the 0: 30 tenths, 6 each. Each piece is 1.6 m.\n\n[Stevin] When something is left, write a 0, bring it down, and keep sharing. Your turn: peanuts in four bags."
+  }
+ }
+}
