@@ -1,0 +1,37 @@
+{
+ "lesson": "13.03",
+ "grade": 4,
+ "prefix": "g4math-13-03",
+ "manifestKey": "g4math-13-03",
+ "title": "Subtracting Tenths with Regrouping",
+ "other": [],
+ "pics": {},
+ "redo": [],
+ "slots": {
+  "learn": {
+   "label": "Lesson · the main video: break one whole into ten tenths on the tray, then in columns (produced: Claire + Stevin)",
+   "title": "Break a Whole into Ten Tenths",
+   "length": "about 2 min",
+   "want": true,
+   "produced": true,
+   "where": "Lesson tab, Learn it station, top",
+   "parts": [
+    {
+     "label": "Break a whole",
+     "tag": "6.3 − 2.8",
+     "title": "Not enough tenths: break",
+     "col": "#1A6B8E",
+     "body": "1 whole → 10 tenths. Same amount."
+    },
+    {
+     "label": "Cross out",
+     "tag": "COLUMNS",
+     "title": "New digits above",
+     "col": "#C2415B",
+     "body": "One less whole, ten more tenths. Add to check."
+    }
+   ],
+   "script": "[Stevin] Goedemorgen. Today a cask must give out more tenths than it has loose. A whole cask poured into ten small jugs is still the same wine.\n\n[ON SCREEN: Break a whole]\nThe tray has 6.3 liters: six whole liters and three loose tenths. We need to pour out 2.8 liters.\n\nFirst, estimate: about 6 take away about 3 is about 3.\n\nStart with the tenths. Are there enough tenths to take away? There are three, and we need eight. Not enough.\n\nSo break one whole liter into ten tenths. Now there are five wholes, and thirteen tenths. The same punch, in smaller pieces.\n\nPour out eight tenths: thirteen take away eight leaves five. Pour out two wholes: five take away two leaves three. 3.5 liters left.\n\n[ON SCREEN: Cross out]\nIn columns, write 6.3, and 2.8 under it, points lined up. Three tenths is not enough for eight, so regroup. Cross out the 6 and write 5. Cross out the 3 and write 13.\n\nTenths: 13 take away 8 is 5. Ones: 5 take away 2 is 3. Bring down the point: 3.5. Close to our estimate.\n\nAnother way: 6.3 is 63 tenths, and 2.8 is 28 tenths. Take away 30 tenths, then give back 2: 35 tenths, which is 3.5.\n\nCheck by adding: 3.5 and 2.8. Five and eight tenths make thirteen, trade, and the ones make six: 6.3. That is where we started.\n\nWatch out: never flip the digits. In 2.3 take away 0.8, do not do 8 take away 3. Break a whole: 13 take away 8 is 5 tenths, and 1 whole is left. 1.5.\n\n[Stevin] Same wine, smaller jugs. Your turn first: 8.1 liters on the tray, and 3.4 liters to pour out."
+  }
+ }
+}

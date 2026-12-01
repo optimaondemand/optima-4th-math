@@ -1,0 +1,55 @@
+// 4.13.03 play-through: the three print-shop windows, the Break-a-Liter Tray linked to the column (Think, Your Turn, Fix,
+// Prove), the streamer table (break buttons, the 0 box), mistakes with their own notes, SWYK boxes, bonus, guide, reload, phone.
+// node tools/sparkle/lessons/13-03/play.js   (screenshots -> tools/sparkle/out/13-03/)
+require('../../test/u13play.js').run('13-03','math-lesson-4-13-03-subtracting-tenths-regrouping.html',async(t)=>{
+  const {p,ok,M}=t;
+  const t1=await t.playWin('short',true);
+  ok(t1&&/1\.3 L/.test(t1)&&/break/.test(t1),'window "short" ends with the written job');
+  ok(!!JSON.parse(await p.evaluate(()=>localStorage.getItem('g4-4-13-03-predict'))||'{}').id,'short window: the prediction is saved');
+  const TH=M('think');await t.center(TH);
+  await t.takeOut(TH,'t',4);
+  ok(/Drag 1 liter onto this column/.test(await p.textContent(TH+' .pt-col[data-p="t"]')),'when the tenths run out, the tenths column says to break a liter');
+  ok((await p.$$(TH+' input[data-top]')).length===0,'no new-digit boxes before the break');
+  await t.brk(TH,'w');
+  ok((await p.$$(TH+' input[data-top]')).length===2,'the break opens two new-digit boxes');
+  ok(await p.$eval(TH+' .cf-d[data-r="a"]',e=>e.classList.contains('struck')),'the ones digit is struck');
+  await t.takeOut(TH,'t',2);
+  await t.column(TH,['0','13'],'12');ok(/flips/.test(await t.msg(TH+' .u13-col')),'1.2 (flipped) gets its own note');
+  await t.column(TH,['0','13'],'08');ok(await t.job('j1'),'job 1 done (0.8 L)');
+  await p.waitForTimeout(900);ok(/Before you poured/.test(await p.textContent('.cw-same36')),'Stevin comes back to the prediction');
+  await p.locator(TH).screenshot({path:t.OUT+'/think.png'});
+  ok(await t.write('journal-notice','I notice there are only three tenths and we need to take five. I wonder how we can break the whole liter.')===2,'notice box: both chips light');
+  ok(await t.hints('#mk-think',3)===3,'Think hint ladder: 3 rungs');
+  await p.fill(M('mental')+' .mm-p[data-i="0"] input','5');await p.click(M('mental')+' .mm-p[data-i="0"] button');
+  ok(await p.$eval(M('mental')+' .mm-p[data-i="0"]',e=>e.classList.contains('ok')),'Mental Math: 12 − 7 = 5 accepted');
+  await t.tab('learn');
+  const GD=M('guided');await t.center(GD);
+  await t.takeOut(GD,'w',3);await t.takeOut(GD,'t');await t.brk(GD,'w');await t.takeOut(GD,'t',3);
+  await t.column(GD,['7','11'],'57');ok(/7 wholes/.test(await t.msg(GD+' .u13-col')),'5.7 (forgot the broken whole) gets its own note');
+  await t.column(GD,['7','11'],'47');ok(/4\.7/.test(await t.msg(GD+' .u13-col')),'Your Turn: 4.7 L');
+  await t.nextStation();
+  const TB=M('table'),A=TB+' > div:nth-of-type(1)',B=TB+' > div:nth-of-type(2)';
+  await t.cbrk(A,1);
+  await t.column(A,['8','11'],'45');
+  await t.cbrk(B,1);
+  await t.column(B,['7','10'],'53',['0']);
+  ok(await t.job('j2'),'job 2 done (4.5 and 5.3)');
+  ok(await p.$eval('#mk-table svg[aria-label*="bar"]',e=>!!e),'streamer 2 has a part-whole bar');
+  await p.locator('#mk-table').screenshot({path:t.OUT+'/table.png'});
+  await t.nextStation();
+  const t2=await t.playWin('note',true);ok(t2&&/Nora/.test(t2),'window "note" ends with the written job');
+  const FX=M('fix');await t.center(FX);
+  await t.takeOut(FX,'w');await t.takeOut(FX,'t');await t.brk(FX,'w');await t.takeOut(FX,'t',5);
+  await t.column(FX,['2','11'],'15');ok(await t.job('j3'),'job 3 done (1.5 L)');
+  ok(await t.write('journal-fix','Nora flipped the digits and did 6 take away 1, so she got 2.5. She should break a whole into ten tenths: 11 − 6 is 5, so 1.5.')===2,'fix box: both chips light');
+  await t.tab('assignment');
+  for(const [id,v] of [['1a','2.6'],['2a','1.7'],['2b','1.7 + 0.4 = 2.1']])await p.fill('#ans-'+id,v);
+  const BN=M('bonus');await t.answer(BN,'4.8');await t.answer(BN,'2.9');
+  ok(await p.$$eval(BN+' .u13-ask input',x=>x.every(e=>e.disabled)),'bonus: 4.8 then 2.9');
+  const PV=M('prove');await t.center(PV);await t.takeOut(PV,'t');await t.brk(PV,'w');await t.takeOut(PV,'t',5);
+  await t.column(PV,['0','11'],'05');ok(/0\.5/.test(await t.msg(PV+' .u13-col')),'Prove It: 0.5 L');
+  ok(await t.write('journal-prove','I broke the whole liter into ten tenths, so there were 11 tenths. Take away 6 leaves 0.5. Jack says 1.5, which is more than he started with, so it can\'t be right.')===3,'prove box: all three chips light');
+  const t3=await t.playWin('wrap',true);ok(t3&&/hundredths/.test(t3),'window "wrap" ends looking ahead');
+  t.afterReload=async()=>{ok(await p.$eval('#ans-2b',e=>/2\.1/.test(e.value)),'reload: the Show What You Know boxes restore');
+    ok(await p.$$eval('[data-mk-model="think"] input[data-top]',x=>x.length===2),'reload: the break boxes restore');};
+});
