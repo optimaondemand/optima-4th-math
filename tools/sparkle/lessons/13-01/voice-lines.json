@@ -1,0 +1,114 @@
+{
+ "sim": {
+  "voice_id": "f4WHi2drAY1SA5MBiG0R",
+  "lines": [
+   {
+    "who": "sim",
+    "t": "Goedemorgen. I am Simon Stevin, and this is the print shop where my little book is being made. It is called The Tenth.",
+    "key": "067a5bf1"
+   },
+   {
+    "who": "sim",
+    "t": "It shows how to work with tenths. Its first two rules are adding them and taking them away.",
+    "key": "4b59ce0e"
+   },
+   {
+    "who": "sim",
+    "t": "Then we pour them into one cask and count the tenths.",
+    "key": "78f8fa46"
+   },
+   {
+    "who": "sim",
+    "t": "Maybe. Count the marks as they fill.",
+    "key": "8ea71d43"
+   },
+   {
+    "who": "sim",
+    "t": "Maybe. A whole cask is all ten marks.",
+    "key": "41fcf3bc"
+   },
+   {
+    "who": "sim",
+    "t": "Good. Pour it first, then you will see.",
+    "key": "44724e67"
+   },
+   {
+    "who": "sim",
+    "t": "Mia's class has the same problem with their punch. Try it there.",
+    "key": "ccc668c1"
+   },
+   {
+    "who": "sim",
+    "t": "Seven hundredths? That is a few drops. Look at the cask.",
+    "key": "01438a7c"
+   },
+   {
+    "who": "sim",
+    "t": "Tenths and tenths make tenths. Seven tenths, not seven hundredths.",
+    "key": "74d741fd"
+   },
+   {
+    "who": "sim",
+    "t": "Pull that line, Joost, and set it again.",
+    "key": "9c092217"
+   },
+   {
+    "who": "sim",
+    "t": "Good. Now the honest part. I did not invent tenths. Others used them long before me.",
+    "key": "76a79b52"
+   },
+   {
+    "who": "sim",
+    "t": "And I did not write a dot. I put a small circled one after the seven to say it counts tenths.",
+    "key": "6cdab6c6"
+   },
+   {
+    "who": "sim",
+    "t": "Perhaps. Tomorrow the gauger brings bigger casks. Some will spill past a whole one.",
+    "key": "868e7dbc"
+   },
+   {
+    "who": "sim",
+    "t": "My little book. Its first rule is how to add tenths.",
+    "key": "6f7a516d"
+   },
+   {
+    "who": "sim",
+    "t": "Each cask is marked in ten. Three marks here, four there.",
+    "key": "8f277e27"
+   }
+  ],
+  "prompt": "Goedemorgen. I am Simon Stevin, and this is the print shop where my little book is being made. It is called The Tenth. <break time=\"1.5s\" /> It shows how to work with tenths. Its first two rules are adding them and taking them away. <break time=\"1.5s\" /> Then we pour them into one cask and count the tenths. <break time=\"1.5s\" /> Maybe. Count the marks as they fill. <break time=\"1.5s\" /> Maybe. A whole cask is all ten marks. <break time=\"1.5s\" /> Good. Pour it first, then you will see. <break time=\"1.5s\" /> Mia's class has the same problem with their punch. Try it there. <break time=\"1.5s\" /> Seven hundredths? That is a few drops. Look at the cask. <break time=\"1.5s\" /> Tenths and tenths make tenths. Seven tenths, not seven hundredths. <break time=\"1.5s\" /> Pull that line, Joost, and set it again. <break time=\"1.5s\" /> Good. Now the honest part. I did not invent tenths. Others used them long before me. <break time=\"1.5s\" /> And I did not write a dot. I put a small circled one after the seven to say it counts tenths. <break time=\"1.5s\" /> Perhaps. Tomorrow the gauger brings bigger casks. Some will spill past a whole one. <break time=\"1.5s\" /> My little book. Its first rule is how to add tenths. <break time=\"1.5s\" /> Each cask is marked in ten. Three marks here, four there."
+ },
+ "joost": {
+  "voice_id": "i1SCfu9gk40FOFi562G6",
+  "lines": [
+   {
+    "who": "joost",
+    "t": "The gauger wants one number for both casks, Master. Three tenths in this one, four tenths in that one.",
+    "key": "560bcda8"
+   },
+   {
+    "who": "joost",
+    "t": "I set the gauger's sum in type, Master. Two tenths and five tenths. I printed nought point nought seven.",
+    "key": "3d1b9344"
+   },
+   {
+    "who": "joost",
+    "t": "Seven of the ten marks are full. That is most of the cask.",
+    "key": "c74b183f"
+   },
+   {
+    "who": "joost",
+    "t": "The page is set, Master. Every sum in tenths, worked just like whole numbers.",
+    "key": "e822c98f"
+   },
+   {
+    "who": "joost",
+    "t": "The dot is quicker to set in type.",
+    "key": "6ab6a84a"
+   }
+  ],
+  "prompt": "The gauger wants one number for both casks, Master. Three tenths in this one, four tenths in that one. <break time=\"1.5s\" /> I set the gauger's sum in type, Master. Two tenths and five tenths. I printed nought point nought seven. <break time=\"1.5s\" /> Seven of the ten marks are full. That is most of the cask. <break time=\"1.5s\" /> The page is set, Master. Every sum in tenths, worked just like whole numbers. <break time=\"1.5s\" /> The dot is quicker to set in type."
+ }
+}

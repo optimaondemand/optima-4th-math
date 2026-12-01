@@ -41,4 +41,6 @@ rehearsed in Mental Math). The warm-up facts are tenths ↔ decimals and single-
 here, after the warm-up. No regrouping anywhere in the lesson.
 
 ## Audio
-Q3 (week 24): voiced once Porter approves the scripts. Main video DRAFT until the Lesson 1 photos arrive.
+Q3 (week 24): voiced 1 Dec 2026 (Porter approved the scripts; made without the Lesson 1 photos, at his call).
+
+- Windows: one take each, Stevin and Joost (eleven_multilingual_v2), split with voice.py. Learn video: Claire narration + Stevin open/close, transcribed for word times, rendered with tools/sparkle/video (Learn video in assets/video/teacher/g4math-13-01-learn.mp4).
