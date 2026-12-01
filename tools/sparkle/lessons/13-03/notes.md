@@ -39,4 +39,6 @@ Needs: tenths (Unit 12), adding with a trade (13.02, used in the add-back check)
 rehearsed in the warm-up and Mental Math). Breaking a whole is taught here before its first written use.
 
 ## Audio
-Q3 (week 24): voiced once Porter approves the scripts.
+Q3 (week 24): voiced 1 Dec 2026 (Porter approved the scripts).
+
+- Windows: one take each, Stevin and Joost (eleven_multilingual_v2), split with voice.py. Learn video: Claire narration + Stevin open/close, transcribed for word times, rendered with tools/sparkle/video (Learn video in assets/video/teacher/g4math-13-03-learn.mp4).

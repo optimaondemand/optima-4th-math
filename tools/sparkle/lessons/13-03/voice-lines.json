@@ -1,0 +1,104 @@
+{
+ "sim": {
+  "voice_id": "f4WHi2drAY1SA5MBiG0R",
+  "lines": [
+   {
+    "who": "sim",
+    "t": "Goedemorgen. Today the gauger must draw wine out of a cask, not pour it in.",
+    "key": "b4c26daa"
+   },
+   {
+    "who": "sim",
+    "t": "Then pour the whole cask into the ten small jugs. The same wine, in smaller pieces.",
+    "key": "3117cfd7"
+   },
+   {
+    "who": "sim",
+    "t": "Maybe. Break it and count.",
+    "key": "78552d4a"
+   },
+   {
+    "who": "sim",
+    "t": "Maybe. Remember, we are taking some away.",
+    "key": "5657c7af"
+   },
+   {
+    "who": "sim",
+    "t": "Good. The tray will show you.",
+    "key": "f887b05a"
+   },
+   {
+    "who": "sim",
+    "t": "Mia's class has the same problem with their punch.",
+    "key": "ed0c300f"
+   },
+   {
+    "who": "sim",
+    "t": "You flipped them. The six tenths must come out of the cask, not the other way.",
+    "key": "87f51f20"
+   },
+   {
+    "who": "sim",
+    "t": "Then break a whole into ten tenths. Now there are eleven.",
+    "key": "1cbcc53a"
+   },
+   {
+    "who": "sim",
+    "t": "Add back to check, Joost. Always.",
+    "key": "2b05ffa1"
+   },
+   {
+    "who": "sim",
+    "t": "The same trade, backward. The amount never changes, only the size of the pieces.",
+    "key": "38fb0b7f"
+   },
+   {
+    "who": "sim",
+    "t": "Good. Tomorrow a merchant comes with an account in tenths and hundredths, as I asked coins to be split in my book.",
+    "key": "0fdb9dd0"
+   },
+   {
+    "who": "sim",
+    "t": "One whole cask, and three loose tenths.",
+    "key": "5bac7134"
+   },
+   {
+    "who": "sim",
+    "t": "Ten small jugs. Each one holds a tenth.",
+    "key": "de50ed5c"
+   }
+  ],
+  "prompt": "Goedemorgen. Today the gauger must draw wine out of a cask, not pour it in. <break time=\"1.5s\" /> Then pour the whole cask into the ten small jugs. The same wine, in smaller pieces. <break time=\"1.5s\" /> Maybe. Break it and count. <break time=\"1.5s\" /> Maybe. Remember, we are taking some away. <break time=\"1.5s\" /> Good. The tray will show you. <break time=\"1.5s\" /> Mia's class has the same problem with their punch. <break time=\"1.5s\" /> You flipped them. The six tenths must come out of the cask, not the other way. <break time=\"1.5s\" /> Then break a whole into ten tenths. Now there are eleven. <break time=\"1.5s\" /> Add back to check, Joost. Always. <break time=\"1.5s\" /> The same trade, backward. The amount never changes, only the size of the pieces. <break time=\"1.5s\" /> Good. Tomorrow a merchant comes with an account in tenths and hundredths, as I asked coins to be split in my book. <break time=\"1.5s\" /> One whole cask, and three loose tenths. <break time=\"1.5s\" /> Ten small jugs. Each one holds a tenth."
+ },
+ "joost": {
+  "voice_id": "i1SCfu9gk40FOFi562G6",
+  "lines": [
+   {
+    "who": "joost",
+    "t": "He needs five tenths drawn off, Master. But there are only three loose tenths.",
+    "key": "7f8aa010"
+   },
+   {
+    "who": "joost",
+    "t": "Three and one tenth, take away one and six tenths. One take away six won't go, so I did six take away one.",
+    "key": "d479dcf7"
+   },
+   {
+    "who": "joost",
+    "t": "But there is only one loose tenth.",
+    "key": "86e28504"
+   },
+   {
+    "who": "joost",
+    "t": "Yesterday ten tenths became one whole. Today one whole became ten tenths.",
+    "key": "98da9129"
+   },
+   {
+    "who": "joost",
+    "t": "And we check by adding back.",
+    "key": "a27f8bfa"
+   }
+  ],
+  "prompt": "He needs five tenths drawn off, Master. But there are only three loose tenths. <break time=\"1.5s\" /> Three and one tenth, take away one and six tenths. One take away six won't go, so I did six take away one. <break time=\"1.5s\" /> But there is only one loose tenth. <break time=\"1.5s\" /> Yesterday ten tenths became one whole. Today one whole became ten tenths. <break time=\"1.5s\" /> And we check by adding back."
+ }
+}
