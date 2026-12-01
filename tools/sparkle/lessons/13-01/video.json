@@ -1,0 +1,25 @@
+{
+ "lesson": "13.01",
+ "grade": 4,
+ "prefix": "g4math-13-01",
+ "manifestKey": "g4math-13-01",
+ "title": "Adding and Subtracting Tenths",
+ "other": [],
+ "pics": {},
+ "redo": [],
+ "slots": {
+  "learn": {
+   "label": "Lesson · the main video: count tenths in the Punch Pitcher, then in columns (produced: Claire + Stevin) · DRAFT until the Ch 13 Lesson 1 guide photos arrive",
+   "title": "Tenths Add Up Like Anything Else",
+   "length": "about 2 min",
+   "want": true,
+   "produced": true,
+   "where": "Lesson tab, Learn it station, top",
+   "parts": [
+    {"label": "Count the tenths", "tag": "1.6 + 1.2", "title": "Pour and count", "col": "#1A6B8E", "body": "Whole liters with whole liters, tenths with tenths."},
+    {"label": "Line up the points", "tag": "COLUMNS", "title": "Ones over ones, tenths over tenths", "col": "#C2415B", "body": "Tenths first, then ones."}
+   ],
+   "script": "[Stevin] Goedemorgen. In my little book, The Tenth, the first rule is adding tenths. The good news: you already know how. Watch.\n\n[ON SCREEN: Count the tenths]\nHere is a pitcher marked in ten equal bands. Ten bands make one liter, so each band is one tenth of a liter.\n\nThe punch table has 1.6 liters: one full pitcher, and six bands in the next. Leo pours in 1.2 liters more.\n\nHow many ones? How many tenths? Pour the whole liter first. Now two full pitchers. Then the tenths, one band at a time: six bands, and two more, makes eight bands.\n\nTwo whole liters and eight tenths. We write that 2.8 liters. Six tenths and two tenths make eight tenths, just as six and two make eight.\n\n[ON SCREEN: Line up the points]\nNow the same thing in columns. Write 1.6, and 1.2 under it, with the decimal points lined up. The ones sit over the ones, and the tenths over the tenths.\n\nAdd the tenths: six and two make eight. Add the ones: one and one make two. Bring the point straight down: 2.8.\n\nTaking away works the same way. 3.9 liters, and 1.7 liters poured out. Tenths: nine take away seven is two. Ones: three take away one is two. That leaves 2.2 liters.\n\nWatch out: four tenths and one tenth is five tenths, 0.5. Not 0.05. That would be five hundredths, just a few drops.\n\nDoes it make sense? Two small amounts make a small amount. Count the tenths, keep ones with ones, and line up the points.\n\n[Stevin] Tenths are counted like anything else. Your turn first: the punch table has 4.1 liters. Pour in 1.6 liters more."
+  }
+ }
+}
