@@ -1,0 +1,37 @@
+{
+ "lesson": "15.01",
+ "grade": 4,
+ "prefix": "g4math-15-01",
+ "manifestKey": "g4math-15-01",
+ "title": "The Size of Angles",
+ "other": [],
+ "pics": {},
+ "redo": [],
+ "slots": {
+  "learn": {
+   "label": "Lesson · the main video: an angle is a turn; compare it to a square corner and name it (produced: Claire + al-Biruni; Q4, AUDIO PENDING)",
+   "title": "Angles Are Turns",
+   "length": "about 2 min",
+   "want": true,
+   "produced": true,
+   "where": "Lesson tab, Learn it station, top",
+   "parts": [
+    {
+     "label": "A turn",
+     "tag": "turn",
+     "title": "One ray turns away from the other",
+     "col": "#E0703A",
+     "body": "The vertex is the hinge. The size is how far it turns."
+    },
+    {
+     "label": "The paper corner",
+     "tag": "compare",
+     "title": "Smaller, the same, bigger, or a line",
+     "col": "#1A6B8E",
+     "body": "Acute, right, obtuse, straight."
+    }
+   ],
+   "script": "[al-Biruni] Peace be with you. On this hill I measure the sky and the Earth with turns. Today you learn what a turn is.\n\n[ON SCREEN: A turn]\nTwo rays start at one point, the vertex. Turn one ray away from the other, like a door swinging on its hinge. The turn between them is an angle.\n\nMake the rays longer. Did the angle grow? No. The rays only reach farther. The size of an angle is how far it turns.\n\n[ON SCREEN: The paper corner]\nNow lay the corner of a sheet of paper on the vertex, one edge along the dark ray. The corner is a square corner: a right angle.\n\nIs the orange ray inside the corner? Then the angle is smaller: acute. On the corner's edge? Exactly the same: right. Outside the corner, but not a straight line? Bigger: obtuse. And when the two rays point opposite ways and make one straight line, that is a straight angle: two square corners side by side.\n\nSo: compare to a square corner, then name it. Your turn: make the four kinds of angles for Hazel's skate park."
+  }
+ }
+}

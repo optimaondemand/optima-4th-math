@@ -254,7 +254,7 @@ window.PQ_MAP=[
 "id": "4.15.01",
 "title": "The Size of Angles",
 "file": "math-lesson-4-15-01-size-of-angles.html",
-"sparkled": false
+"sparkled": true
 },
 {
 "id": "4.15.02",
