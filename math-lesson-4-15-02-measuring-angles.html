@@ -532,8 +532,8 @@
 @media(max-width:620px){.pp-work>div{min-width:0!important;width:100%;text-align:center}.pv-mat3{gap:5px}.pv-col3{padding:6px 3px;min-width:0}.pv-discs{grid-template-columns:repeat(3,22px);gap:3px}.pv-discs .disc{width:22px;height:22px;font-size:7px}.cm-head{font-size:9.5px}}
 
 </style>
-<link rel="stylesheet" href="assets/sparkle/pq.css?v=b68d93e2">
-<link rel="stylesheet" href="assets/sparkle/cw.css?v=b68d93e2">
+<link rel="stylesheet" href="assets/sparkle/pq.css?v=2d4bc0e0">
+<link rel="stylesheet" href="assets/sparkle/cw.css?v=2d4bc0e0">
 </head>
 <body id="pageTop">
 <div class="page-wrap">
@@ -968,91 +968,26 @@ function resetReadiness(){ clearInputs(["rd1","rd2","rd3"]); hideFb("rd"); }
 
 /* ── Wedge Stacker: fill a right angle and a straight angle with 10° wedges ── */
 var WS = { n:0, goal:90 };
-function wsDraw(){
-  var x = 210, y = 175, s = "";
-  for(var i = 0; i < WS.n; i++) s += aWedge(x, y, 120, i * 10, i * 10 + 10, i % 2 ? "rgba(242,140,82,.55)" : "rgba(194,65,12,.45)") ;
-  for(var j = 0; j < WS.n; j++){ var p = aPt(x, y, 120, j * 10 + 10); s += '<line x1="' + x + '" y1="' + y + '" x2="' + aFmt(p[0]) + '" y2="' + aFmt(p[1]) + '" stroke="#fff" stroke-width="1.5"/>'; }
-  s += aRay(x, y, 160, 0, ANG.rayA, 4);
-  if(WS.goal === 90) s += aRay(x, y, 160, 90, ANG.rayA, 4) + aCorner(x, y, 0, 30); else s += aRay(x, y, 160, 180, ANG.rayA, 4);
-  s += aVertex(x, y);
-  document.getElementById("wsSvg").innerHTML = s;
-  document.getElementById("wsCount").innerHTML = WS.n + " wedge" + (WS.n === 1 ? "" : "s") + " × 10° = <strong>" + (WS.n * 10) + "°</strong>";
-  document.getElementById("wsGoal").innerHTML = WS.goal === 90 ? "Fill the <strong>right angle</strong> with 10° wedges." : "Now fill the <strong>straight angle</strong>.";
-  var full = WS.n * 10 === WS.goal;
-  document.getElementById("wsAdd").disabled = WS.n * 10 >= WS.goal;
-  var st = document.getElementById("wsStatus");
-  if(full && WS.goal === 90) st.innerHTML = "Full! <strong>9 wedges of 10° make 90°.</strong> A right angle measures 90 degrees. <button class='tb-split glow' onclick='wsNext()'>Try the straight angle →</button>";
-  else if(full) st.innerHTML = "Full! <strong>18 wedges of 10° make 180°.</strong> A straight angle measures 180 degrees, two right angles.";
-  else st.innerHTML = "Each wedge is a turn of 10 degrees. Keep adding until the angle is full.";
-}
-function wsAdd(){ if(WS.n * 10 < WS.goal){ WS.n++; wsDraw(); } }
-function wsNext(){ WS.goal = 180; wsDraw(); }
+function wsDraw(){}
+function wsAdd(){}
+function wsNext(){}
 
 /* ── Protractor Lab: estimate, place the protractor, pick the scale, read ── */
 var PL = [];
 var PLV = [230, 205], PLR = 140;
-function plFresh(){ return { est:null, placed:false, px:PLV[0] + 95, py:PLV[1] + 2, scale:null }; }
+function plFresh(){}
 var PLS = { r:0, st:PL.map(plFresh) };
-function plR(){ return PL[PLS.r]; }
-function plS(){ return PLS.st[PLS.r]; }
-function plDir(R){ return R.base === 0 ? R.a : 180 - R.a; }
-function plDraw(){
-  var R = plR(), S = plS(), x = PLV[0], y = PLV[1], dir = plDir(R), s = "";
-  var lo = Math.min(R.base, dir), hi = Math.max(R.base, dir);
-  s += '<g id="plProt" style="cursor:grab">' + aProtractor(S.px, S.py, PLR, S.placed ? S.scale : null, S.placed ? .93 : .8) + '</g>';
-  s += '<g style="pointer-events:none">' + aWedge(x, y, 34, lo, hi, ANG.fill) + aArc(x, y, 34, lo, hi, ANG.rayB, 3);
-  s += aRay(x, y, 190, R.base, ANG.rayA, 3.5) + aRay(x, y, 190, dir, ANG.rayB, 3.5) + aVertex(x, y) + '</g>';
-  document.getElementById("plSvg").innerHTML = s;
-  document.getElementById("plTabs").innerHTML = PL.map(function(p, i){ return '<button class="tb-split' + (i === PLS.r ? ' on' : '') + '" onclick="plGo(' + i + ')">Angle ' + (i + 1) + '</button>'; }).join("");
-  document.getElementById("plTask").innerHTML = "Measure the angle of " + R.what + ".";
-  ["less","more"].forEach(function(k){ document.getElementById("plEst-" + k).classList.toggle("on", S.est === k); });
-  ["in","out"].forEach(function(k){ document.getElementById("plSc-" + k).classList.toggle("on", S.scale === k); document.getElementById("plSc-" + k).disabled = !S.placed; });
-  document.getElementById("plPlace").disabled = S.placed;
-  var st = document.getElementById("plStatus");
-  if(!S.est) st.innerHTML = "<strong>Step 1.</strong> Estimate first. Is this angle less than or more than a right angle (90°)?";
-  else if(!S.placed) st.innerHTML = "<strong>Step 2.</strong> Drag the protractor so its center mark sits right on the vertex. (Or use the button.)";
-  else if(!S.scale) st.innerHTML = "<strong>Step 3.</strong> The flat edge lines up with the dark ray. Which row of numbers says <strong>0</strong> where the dark ray is?";
-  else if(S.scale !== (R.base === 0 ? "in" : "out")) st.innerHTML = "Look where the dark ray crosses the edge. That row says <strong>180</strong> there, not 0. Try the other row.";
-  else st.innerHTML = "<strong>Step 4.</strong> Follow the highlighted numbers up from 0 until you reach the orange ray. Type the number.";
-}
-function plEst(k){ plS().est = k; hideFb("pl"); plDraw(); }
-function plPlace(){ var S = plS(); if(!S.est){ plDraw(); return; } S.px = PLV[0]; S.py = PLV[1]; S.placed = true; hideFb("pl"); plDraw(); }
-function plScale(k){ plS().scale = k; hideFb("pl"); plDraw(); }
-function plGo(i){ PLS.r = i; var a = document.getElementById("plAns"); a.value = ""; a.style.borderColor = "#D6D6D6"; hideFb("pl"); plDraw(); }
-function plReset(){ PLS.st[PLS.r] = plFresh(); plGo(PLS.r); }
-function plCheck(){
-  var R = plR(), S = plS(), v = numVal("plAns"), rt = document.getElementById("plRetry"), want = R.a;
-  var good = S.est === (want < 90 ? "less" : "more");
-  var ok = v === want && S.placed && good;
-  if(!S.est) rt.innerHTML = "Start with an estimate: less than or more than 90°?";
-  else if(!good && v === want) rt.innerHTML = "Your number is right, but your estimate said " + (S.est === "less" ? "less" : "more") + " than 90°. Hold up a paper corner and look again. Estimates help you catch mistakes.";
-  else if(!S.placed) rt.innerHTML = "Put the protractor’s center mark on the vertex before you read it.";
-  else if(v === 180 - want) rt.innerHTML = "You read the other row of numbers. " + v + "° would be " + (v < 90 ? "less" : "more") + " than a right angle, but your estimate says it’s " + (want < 90 ? "less" : "more") + ". Start from the 0 on the dark ray.";
-  else if(v !== null && Math.abs(v - want) <= 10) rt.innerHTML = "Close. Count the small tick marks carefully. Each long mark is 10°, and each small mark is 1°.";
-  else rt.innerHTML = "Start at 0 on the dark ray and follow that same row of numbers to the orange ray.";
-  mark("plAns", ok); showFb("pl", ok);
-  if(ok) document.getElementById("plPassText").innerHTML = "The angle of " + R.what + " is <strong>" + want + "°</strong>. Your estimate (" + (want < 90 ? "less" : "more") + " than 90°) matches. " + (PLS.r < PL.length - 1 ? "Try the next angle." : "You measured all four!");
-}
-function plDragInit(){
-  var svg = document.getElementById("plSvg"), drag = null;
-  function svgPt(e){ var pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; return pt.matrixTransform(svg.getScreenCTM().inverse()); }
-  svg.addEventListener("pointerdown", function(e){
-    var S = plS(), p = svgPt(e);
-    if(Math.hypot(p.x - S.px, p.y - S.py) < PLR + 10 && p.y <= S.py + 6){ drag = { dx:p.x - S.px, dy:p.y - S.py }; try{ svg.setPointerCapture(e.pointerId); }catch(_){} e.preventDefault(); }
-  });
-  svg.addEventListener("pointermove", function(e){
-    if(!drag) return; var S = plS(), p = svgPt(e);
-    S.px = p.x - drag.dx; S.py = p.y - drag.dy; S.placed = false; S.scale = null;
-    document.getElementById("plProt").innerHTML = aProtractor(S.px, S.py, PLR, null, .8);
-  });
-  function up(){
-    if(!drag) return; drag = null; var S = plS();
-    if(Math.hypot(S.px - PLV[0], S.py - PLV[1]) < 22){ S.px = PLV[0]; S.py = PLV[1]; S.placed = !!S.est; if(!S.est){ S.px = PLV[0] + 95; S.py = PLV[1] + 2; } }
-    plDraw();
-  }
-  svg.addEventListener("pointerup", up); svg.addEventListener("pointercancel", up);
-  svg.style.touchAction = "none";
-}
+function plR(){}
+function plS(){}
+function plDir(R){}
+function plDraw(){}
+function plEst(k){}
+function plPlace(){}
+function plScale(k){}
+function plGo(i){}
+function plReset(){}
+function plCheck(){}
+function plDragInit(){}
 
 /* ── Show What You Know ── */
 function checkSwyk1(){}
@@ -1274,12 +1209,12 @@ document.addEventListener('DOMContentLoaded', function() {
 </script>
 <!-- OAO math tools for this lesson (manipulatives library) -->
 <script src="manipulatives/lesson-tools.js" defer></script>
-<script src="assets/sparkle/pq-art.js?v=b68d93e2"></script>
-<script src="assets/sparkle/oao-kit.js?v=b68d93e2"></script>
-<script src="assets/sparkle/cw-art.js?v=b68d93e2"></script>
-<script src="assets/sparkle/cw-engine.js?v=b68d93e2"></script>
-<script src="assets/sparkle/cw-layer.js?v=b68d93e2"></script>
-<script src="assets/sparkle/cw-guide.js?v=b68d93e2"></script>
-<script src="assets/sparkle/lessons/lesson-4-15-02.js?v=b68d93e2"></script>
+<script src="assets/sparkle/pq-art.js?v=2d4bc0e0"></script>
+<script src="assets/sparkle/oao-kit.js?v=2d4bc0e0"></script>
+<script src="assets/sparkle/cw-art.js?v=2d4bc0e0"></script>
+<script src="assets/sparkle/cw-engine.js?v=2d4bc0e0"></script>
+<script src="assets/sparkle/cw-layer.js?v=2d4bc0e0"></script>
+<script src="assets/sparkle/cw-guide.js?v=2d4bc0e0"></script>
+<script src="assets/sparkle/lessons/lesson-4-15-02.js?v=2d4bc0e0"></script>
 <script>document.body.classList.add("cw-page");try{CW.init(CW_DATA);}catch(e){(window.PQ_FAILED=window.PQ_FAILED||[]).push("windows: "+e.message);}PQM.init();try{if(CW_DATA.guide)CWGUIDE.init(CW_DATA.guide);}catch(e){(window.PQ_FAILED=window.PQ_FAILED||[]).push("guide: "+e.message);}try{if(window.PQIntro)PQIntro.init();}catch(e){(window.PQ_FAILED=window.PQ_FAILED||[]).push("intro: "+e.message);}</script>
 </body></html>

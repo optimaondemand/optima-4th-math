@@ -3547,7 +3547,7 @@ function angleBoard(root,cfg){
   var grab=null;
   function bindDrag(onMove,onUp){
     svg.addEventListener('pointerdown',function(e){var t=e.target.closest&&e.target.closest('[data-grab]');if(!t||!svg.contains(t))return;
-      e.preventDefault();grab={what:t.getAttribute('data-grab'),id:e.pointerId,p0:svgPoint(svg,e)};try{svg.setPointerCapture(e.pointerId);}catch(x){}});
+      e.preventDefault();grab={what:t.getAttribute('data-grab'),el:t,id:e.pointerId,p0:svgPoint(svg,e)};try{svg.setPointerCapture(e.pointerId);}catch(x){}});
     svg.addEventListener('pointermove',function(e){if(!grab||e.pointerId!==grab.id)return;e.preventDefault();onMove(grab,svgPoint(svg,e));});
     function up(e){if(!grab||e.pointerId!==grab.id)return;var g=grab;grab=null;onUp&&onUp(g,svgPoint(svg,e));}
     svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',up);}
@@ -3728,8 +3728,66 @@ function angleBoard(root,cfg){
       if(ddiff(live.ray,want)>90&&ddiff(live.ray,want)<180&&ddiff(live.ray,norm360(r.d1-sg*r.a))<=1)return no('Right size, wrong side of the dark ray. Draw it on the side where the protractor\'s curve is.');
       no('Not yet. Estimate: should it be smaller or bigger than a square corner? Then count up from the 0 on the dark ray.');};
   }
+
+  /* ═══ split: parts and wholes ═══
+     round = { parts:[48, …] (the known parts, in order from the dark ray), whole:125 | 90 | 180 | null, task, q, m:[…],
+     eq:'125 − 48 = 77' (shown once solved) }. The known parts are wedge pieces in the tray: drag each one onto the
+     vertex and it snaps beside the last. The whole is outlined (a dashed ray and its measure, the square mark for 90,
+     a straight line for 180). When every piece is in place the gap (or the whole) shows a ?, and the student types it. */
+  function drawSplit(){
+    fresh();var r=cur(),V=[230,210],Lr=175,Rw=100;
+    var COLS=['#F2C14E','#7FC8A9','#9DB7E8','#E8A39D'];
+    if(st.done||st.r>=RS.length){roundEl.textContent='';todo.innerHTML=RS.length>1?'All the missing angles are found. ✓':'Found. ✓';hand.textContent='';
+      var z=RS[RS.length-1]||{parts:[],whole:null},acc=0;ray(svg,V[0],V[1],0,Lr,DARK,5);
+      function lab(a,b){var q=pt(V[0],V[1],(a+b)/2,Rw*0.66);el('text',{x:q[0],y:q[1]+5,'text-anchor':'middle','font-size':14,fill:NAVY},svg).textContent=Math.round(b-a)+'°';}
+      z.parts.forEach(function(v,i){wedge(svg,V[0],V[1],acc,acc+v,Rw,COLS[i%4]);lab(acc,acc+v);acc+=v;});
+      var w=z.whole!=null?z.whole:acc;if(z.whole!=null){wedge(svg,V[0],V[1],acc,w,Rw,'rgba(224,112,58,.25)');lab(acc,w);}
+      else{el('path',{d:arcPath(V[0],V[1],0,acc,Rw+16),fill:'none',stroke:ORANGE,'stroke-width':3},svg);var q3=pt(V[0],V[1],acc/2,Rw+34);el('text',{x:q3[0],y:q3[1]+6,'text-anchor':'middle','font-size':15,fill:ORANGE},svg).textContent=acc+'°';}
+      ray(svg,V[0],V[1],w,Lr,ORANGE,5);
+      el('circle',{cx:V[0],cy:V[1],r:5,fill:DARK},svg);svg.setAttribute('aria-label','The finished angle and its parts');return;}
+    roundEl.textContent=(RS.length>1?'Angle '+(st.r+1)+' of '+RS.length:'');todo.innerHTML=r.task||'';
+    hand.textContent='✋ Drag each piece from the tray onto the vertex dot. Each one snaps in beside the last.';
+    svg.setAttribute('aria-label','An angle board with wedge pieces in a tray below it');
+    var known=r.parts.reduce(function(a,b){return a+b;},0),W0=r.whole;
+    // the whole, outlined
+    ray(svg,V[0],V[1],0,Lr,DARK,5);
+    if(W0===180)ray(svg,V[0],V[1],180,Lr,DARK,5);
+    else if(W0!=null){var e2=pt(V[0],V[1],W0,Lr);el('line',{x1:V[0],y1:V[1],x2:e2[0],y2:e2[1],stroke:ORANGE,'stroke-width':4,'stroke-dasharray':'8 6'},svg);}
+    if(W0===90){var a1=pt(V[0],V[1],0,18),a2=pt(V[0],V[1],90,18);el('path',{d:'M'+a1[0]+' '+a1[1]+' L'+(a1[0])+' '+(a2[1])+' L'+a2[0]+' '+a2[1],fill:'none',stroke:RED,'stroke-width':2.5},svg);}
+    if(W0!=null&&W0!==90&&W0!==180){var wl=pt(V[0],V[1],W0,Lr+16);el('text',{x:wl[0],y:wl[1]+6,'text-anchor':'middle','font-size':15,fill:ORANGE},svg).textContent='whole: '+W0+'°';}
+    if(W0===180){el('text',{x:V[0],y:V[1]+24,'text-anchor':'middle','font-size':13,fill:'#5a6478'},svg).textContent='a straight line';}
+    var board=el('g',{},svg);el('circle',{cx:V[0],cy:V[1],r:6,fill:DARK},svg);
+    var placed=live.placed||[];live.placed=placed;
+    var pieces=r.parts.map(function(v,i){var g=el('g',{'data-grab':'piece','data-i':i,tabindex:'0',role:'button','aria-label':'a '+v+' degree piece: drag it onto the vertex'},svg);
+      wedge(g,0,0,0,v,Rw,COLS[i%4]).setAttribute('class','ab-ring');
+      el('path',{d:'M0 0 L'+Rw+' 0 A'+Rw+' '+Rw+' 0 '+(v>180?1:0)+' 0 '+pt(0,0,v,Rw)[0]+' '+pt(0,0,v,Rw)[1]+' Z',fill:'none',stroke:'#5a4a38','stroke-width':1.5},g);
+      var lp=pt(0,0,v/2,Rw*0.66);el('text',{x:lp[0],y:lp[1]+5,'text-anchor':'middle','font-size':14,fill:NAVY},g).textContent=v+'°';return g;});
+    function home(i){return [30+i*118,Hh-18];}
+    function layout(){var acc=0;placed.forEach(function(i){pieces[i].setAttribute('transform','translate('+V[0]+' '+V[1]+') rotate('+(-acc)+')');acc+=r.parts[i];});
+      pieces.forEach(function(g,i){if(placed.indexOf(i)<0){var h=live['h'+i]||home(i);g.setAttribute('transform','translate('+h[0]+' '+h[1]+')');}});
+      board.innerHTML='';
+      if(placed.length===r.parts.length){var w=W0!=null?W0:known;
+        if(W0!=null){if(w-known>0.5){wedge(board,V[0],V[1],known,w,Rw,'rgba(224,112,58,.22)');var q=pt(V[0],V[1],(known+w)/2,Rw*0.62);el('text',{x:q[0],y:q[1]+7,'text-anchor':'middle','font-size':22,fill:ORANGE},board).textContent='?';}}
+        else{ray(board,V[0],V[1],known,Lr,ORANGE,5);el('path',{d:arcPath(V[0],V[1],0,known,Rw+16),fill:'none',stroke:ORANGE,'stroke-width':3},board);
+          var q2=pt(V[0],V[1],known/2,Rw+34);el('text',{x:q2[0],y:q2[1]+7,'text-anchor':'middle','font-size':20,fill:ORANGE},board).textContent='?';}
+        if(known>w+0.5)no('The pieces are bigger than the whole. That can\'t be: a part is never bigger than the whole.');
+        ask();}}
+    var asked=false;
+    function ask(){if(asked)return;asked=true;var want=W0!=null?W0-known:known;
+      say(W0!=null?'Every piece is in. The ? is the part that is left: whole minus the parts you know.':'Every piece is in. The ? is the whole: add the parts.','good');
+      askRow(asksEl,st,save,'r'+st.r,r.q||(W0!=null?'The missing angle is':'The whole angle is'),String(want),'°',function(){snd.yes&&snd.yes();
+        asksEl.innerHTML='';say('✅ '+(r.eq||'')+(r.yes?' '+r.yes:''),'good');live={};nextRound();},r.hint||(W0!=null?'Whole − the parts you know = the missing part.':'Part + part = whole.'),
+        (r.m||[]).concat(W0!=null?[{v:String(W0+known),text:'You added. The ? is a part of the whole, so it must be smaller than '+W0+'°: subtract.'}]:[]),say);}
+    layout();
+    bindDrag(function(g,p){if(g.what!=='piece')return;var i=+g.el.getAttribute('data-i');var k=placed.indexOf(i);if(k>=0)return;
+        if(!g.off){var h=live['h'+i]||home(i);g.off=[h[0]-g.p0.x,h[1]-g.p0.y];}live['h'+i]=[p.x+g.off[0],p.y+g.off[1]];layout();},
+      function(g,p){if(g.what!=='piece')return;var i=+g.el.getAttribute('data-i');if(placed.indexOf(i)>=0)return;
+        var h=live['h'+i]||home(i);if(Math.hypot(h[0]-V[0],h[1]-V[1])<46){placed.push(i);snd.click&&snd.click();say('');}else delete live['h'+i];layout();});
+    svg.addEventListener('keydown',function(e){var t=e.target.closest&&e.target.closest('[data-grab="piece"]');if(!t||(e.key!=='Enter'&&e.key!==' '))return;e.preventDefault();
+      var i=+t.getAttribute('data-i');if(placed.indexOf(i)<0){placed.push(i);layout();}});
+  }
   function draw(){asksEl.innerHTML=st.done?asksEl.innerHTML:'';
-    if(mode==='turn')drawTurn();else if(mode==='stack')drawStack();else if(mode==='measure')drawMeasure();else if(mode==='draw')drawDraw();}
+    if(mode==='turn')drawTurn();else if(mode==='stack')drawStack();else if(mode==='measure')drawMeasure();else if(mode==='draw')drawDraw();else if(mode==='split')drawSplit();}
   $('.ab-redo',root).onclick=function(){st={r:0,done:false,ans:{},did:[]};live={};save();asksEl.innerHTML='';say('');draw();};
   draw();
   if(st.done){if(mode!=='stack'&&(cfg.asks||[]).length){st.done=false;finishAll();st.done=true;}setTimeout(function(){cfg.onDone&&cfg.onDone(root);},0);}

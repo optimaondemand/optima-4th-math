@@ -532,8 +532,8 @@
 @media(max-width:620px){.pp-work>div{min-width:0!important;width:100%;text-align:center}.pv-mat3{gap:5px}.pv-col3{padding:6px 3px;min-width:0}.pv-discs{grid-template-columns:repeat(3,22px);gap:3px}.pv-discs .disc{width:22px;height:22px;font-size:7px}.cm-head{font-size:9.5px}}
 
 </style>
-<link rel="stylesheet" href="assets/sparkle/pq.css?v=a1e5dee6">
-<link rel="stylesheet" href="assets/sparkle/cw.css?v=a1e5dee6">
+<link rel="stylesheet" href="assets/sparkle/pq.css?v=00258d3b">
+<link rel="stylesheet" href="assets/sparkle/cw.css?v=00258d3b">
 </head>
 <body id="pageTop">
 <div class="page-wrap">
@@ -970,65 +970,24 @@ function resetReadiness(){ clearInputs(["rd1","rd2","rd3"]); hideFb("rd"); }
 var TM = [];
 var TMS = { r:0, a:[30, 30, 30, 30], corner:false, done:[false,false,false,false] };
 var TM_V = [190, 200], TM_L = 150;
-function tmDraw(){
-  var a = TMS.a[TMS.r], x = TM_V[0], y = TM_V[1];
-  var s = aWedge(x, y, 46, 0, a, ANG.fill) + aArc(x, y, 46, 0, a, ANG.rayB, 3);
-  s += aRay(x, y, TM_L, 0, ANG.rayA, 5) + aRay(x, y, TM_L, a, ANG.rayB, 5);
-  if(TMS.corner) s += aCorner(x, y, 0, 58);
-  var h = aPt(x, y, TM_L - 6, a);
-  s += '<circle cx="' + aFmt(h[0]) + '" cy="' + aFmt(h[1]) + '" r="13" fill="#F5C518" stroke="#7C2D12" stroke-width="2.5" style="cursor:grab"/><text x="' + aFmt(h[0]) + '" y="' + aFmt(h[1] + 4) + '" text-anchor="middle" font-size="12" font-weight="900" fill="#7C2D12" style="pointer-events:none">↻</text>';
-  s += aVertex(x, y) + '<text x="' + (x - 12) + '" y="' + (y + 22) + '" font-family="Nunito,sans-serif" font-size="12" font-weight="900" fill="#0E1C42">vertex</text>';
-  document.getElementById("tmSvg").innerHTML = s;
-  document.getElementById("tmTabs").innerHTML = TM.map(function(x, i){ return '<button class="tb-split' + (i === TMS.r ? ' on' : '') + '" onclick="tmGo(' + i + ')">' + (TMS.done[i] ? "✓ " : "") + "Build " + (i + 1) + '</button>'; }).join("");
-  document.getElementById("tmTask").innerHTML = TM[TMS.r].task;
-  document.getElementById("tmCornerBtn").textContent = TMS.corner ? "📄 Put the paper corner away" : "📄 Hold up the paper corner";
-  var st = document.getElementById("tmStatus");
-  if(a === 0) st.innerHTML = "The two rays are on top of each other. There’s no opening yet. Turn the orange ray.";
-  else if(TMS.corner) st.innerHTML = a < 90 ? "The orange ray is <strong>inside</strong> the paper corner." : a === 90 ? "The orange ray lines up <strong>exactly</strong> with the edge of the paper corner." : a < 180 ? "The orange ray is <strong>outside</strong> the paper corner." : "The orange ray points the opposite way from the dark ray.";
-  else st.innerHTML = "Drag the yellow handle, or use the turn buttons. Hold up the paper corner to compare.";
-}
-function tmSet(a){ a = Math.max(0, Math.min(180, Math.round(a / 5) * 5)); TMS.a[TMS.r] = a; hideFb("tm"); tmDraw(); }
-function tmTurn(d){ tmSet(TMS.a[TMS.r] + d); }
-function tmCorner(){ TMS.corner = !TMS.corner; tmDraw(); }
-function tmGo(i){ TMS.r = i; hideFb("tm"); tmDraw(); }
+function tmDraw(){}
+function tmSet(a){}
+function tmTurn(d){}
+function tmCorner(){}
+function tmGo(i){}
 var TM_PASS = {
   acute:"An acute angle opens less than a square corner. It’s a small turn, less than a quarter turn.",
   right:"A right angle is exactly a square corner. It’s a quarter turn, like the corner of a book.",
   obtuse:"An obtuse angle opens wider than a square corner but less than a straight line.",
   straight:"A straight angle is a half turn. The two rays make one straight line. It’s the same as two right angles side by side."
 };
-function tmCheck(){
-  var k = TM[TMS.r].kind, a = TMS.a[TMS.r], got = aKind(a), ok = got === k, rt = document.getElementById("tmRetry");
-  if(a === 0) rt.innerHTML = "Turn the orange ray first so there’s an opening.";
-  else if(k === "acute") rt.innerHTML = got === "right" ? "That matches the paper corner exactly, so it’s a right angle. Close it a little." : "That opens wider than the paper corner. Turn the orange ray back toward the dark ray.";
-  else if(k === "right") rt.innerHTML = got === "acute" ? "Not quite to the corner yet. Hold up the paper corner and open a little more." : "That’s past the corner. Close it until the orange ray lines up with the paper’s edge.";
-  else if(k === "obtuse") rt.innerHTML = got === "acute" ? "That’s smaller than the corner. Open it wider." : got === "right" ? "That’s exactly the corner. Open it a little more." : "That’s a straight line. Close it a little so it bends.";
-  else rt.innerHTML = "Keep turning until the orange ray points the opposite way from the dark ray, making one straight line.";
-  showFb("tm", ok);
-  if(ok){ TMS.done[TMS.r] = true; document.getElementById("tmPassText").innerHTML = TM_PASS[k] + (TMS.done.indexOf(false) >= 0 ? " Try the next build." : " You built all four kinds of angles!"); tmDraw(); }
-}
+function tmCheck(){}
 
 /* ── Long Arms, Short Arms: stack one angle on the other to compare ── */
 var STK = { on:false };
-function stkDraw(){
-  var s = "", pv = [70, 160];
-  s += aWedge(pv[0], pv[1], 34, 0, 35, "rgba(122,45,18,.20)") + aRay(pv[0], pv[1], 165, 0, ANG.rayA, 4) + aRay(pv[0], pv[1], 165, 35, ANG.rayA, 4) + aVertex(pv[0], pv[1]);
-  s += '<text x="' + (pv[0] - 26) + '" y="' + (pv[1] + 6) + '" font-family="Nunito,sans-serif" font-size="18" font-weight="900" fill="#7A2D12">P</text>';
-  s += '<g id="stkQ" style="transition:transform .9s ease;">' + aWedge(300, 160, 30, 0, 70, "rgba(107,63,160,.28)") + aRay(300, 160, 70, 0, "#6B3FA0", 4) + aRay(300, 160, 70, 70, "#6B3FA0", 4) + aVertex(300, 160) + '<text x="333" y="141" font-family="Nunito,sans-serif" font-size="18" font-weight="900" fill="#6B3FA0">Q</text></g>';
-  document.getElementById("stkSvg").innerHTML = s;
-}
-function stkToggle(){
-  STK.on = !STK.on;
-  document.getElementById("stkQ").style.transform = STK.on ? "translate(-230px,0px)" : "translate(0px,0px)";
-  document.getElementById("stkBtn").textContent = STK.on ? "↩ Slide Q back" : "⬅ Slide Q on top of P";
-  hideFb("stk");
-}
-function stkPick(w){
-  var rt = document.getElementById("stkRetry");
-  if(!STK.on){ rt.innerHTML = "First slide Q on top of P, vertex on vertex. Then look at the openings."; showFb("stk", false); return; }
-  rt.innerHTML = "Look past the arms. Which opening sticks out wider when the vertices match? Long arms don’t make a bigger turn.";
-  showFb("stk", w === "Q");
-}
+function stkDraw(){}
+function stkToggle(){}
+function stkPick(w){}
 
 /* ── Show What You Know ── */
 var SW1 = null;
@@ -1245,12 +1204,12 @@ document.addEventListener('DOMContentLoaded', function() {
 </script>
 <!-- OAO math tools for this lesson (manipulatives library) -->
 <script src="manipulatives/lesson-tools.js" defer></script>
-<script src="assets/sparkle/pq-art.js?v=a1e5dee6"></script>
-<script src="assets/sparkle/oao-kit.js?v=a1e5dee6"></script>
-<script src="assets/sparkle/cw-art.js?v=a1e5dee6"></script>
-<script src="assets/sparkle/cw-engine.js?v=a1e5dee6"></script>
-<script src="assets/sparkle/cw-layer.js?v=a1e5dee6"></script>
-<script src="assets/sparkle/cw-guide.js?v=a1e5dee6"></script>
-<script src="assets/sparkle/lessons/lesson-4-15-01.js?v=a1e5dee6"></script>
+<script src="assets/sparkle/pq-art.js?v=00258d3b"></script>
+<script src="assets/sparkle/oao-kit.js?v=00258d3b"></script>
+<script src="assets/sparkle/cw-art.js?v=00258d3b"></script>
+<script src="assets/sparkle/cw-engine.js?v=00258d3b"></script>
+<script src="assets/sparkle/cw-layer.js?v=00258d3b"></script>
+<script src="assets/sparkle/cw-guide.js?v=00258d3b"></script>
+<script src="assets/sparkle/lessons/lesson-4-15-01.js?v=00258d3b"></script>
 <script>document.body.classList.add("cw-page");try{CW.init(CW_DATA);}catch(e){(window.PQ_FAILED=window.PQ_FAILED||[]).push("windows: "+e.message);}PQM.init();try{if(CW_DATA.guide)CWGUIDE.init(CW_DATA.guide);}catch(e){(window.PQ_FAILED=window.PQ_FAILED||[]).push("guide: "+e.message);}try{if(window.PQIntro)PQIntro.init();}catch(e){(window.PQ_FAILED=window.PQ_FAILED||[]).push("intro: "+e.message);}</script>
 </body></html>

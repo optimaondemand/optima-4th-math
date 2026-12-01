@@ -71,6 +71,10 @@ exports.run=async function(code,page,body){
     /* draw mode: drag the pencil dot to direction `dir` on the rim, and the orange ray's end to direction `dir` */
     async abDot(R,vx,vy,dir){const r=dir*Math.PI/180;await t.abDrag(R,'dot',vx+123*Math.cos(r),vy-123*Math.sin(r));},
     async abRay(R,vx,vy,dir){const r=dir*Math.PI/180;await t.abDrag(R,'ray',vx+165*Math.cos(r),vy-165*Math.sin(r));},
+    /* split mode: drag tray piece i (home [30 + 118 i, H − 18]) onto the vertex (230, 210) */
+    async abPiece(R,i,H=380){await t.center(R+' .ab-wrap');const g=await p.$(R+' [data-grab="piece"][data-i="'+i+'"] .ab-ring');const b=await g.boundingBox();
+      const sx=b.x+b.width/2,sy=b.y+b.height/2,h=await t.abPt(R,30+i*118,H-18),v=await t.abPt(R,230,210);
+      await p.mouse.move(sx,sy);await p.mouse.down();await p.mouse.move(sx+6,sy-6,{steps:2});await p.mouse.move(sx+v[0]-h[0],sy+v[1]-h[1],{steps:10});await p.mouse.up();await p.waitForTimeout(150);},
     async abPick(R,text){await t.center(R+' .ab-choices');await p.click(R+' .ab-choices button:text-is("'+text+'")');await p.waitForTimeout(250);},
     async put(R,pl,n=1){for(let i=0;i<n;i++){const s=await p.$(R+' .pt-sup [data-drag][data-p="'+pl+'"]');if(!s)return;await t.drag(s,R+' .pt-col[data-p="'+pl+'"] .pt-head');}},
     async takeOut(R,pl,n=1){for(let i=0;i<n;i++){const all=await p.$$(R+' .pt-col[data-p="'+pl+'"] [data-drag]');

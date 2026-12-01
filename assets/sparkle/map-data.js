@@ -272,7 +272,7 @@ window.PQ_MAP=[
 "id": "4.15.04",
 "title": "Adding and Subtracting Angles",
 "file": "math-lesson-4-15-04-adding-subtracting-angles.html",
-"sparkled": false
+"sparkled": true
 },
 {
 "id": "4.15.05",

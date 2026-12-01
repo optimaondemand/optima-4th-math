@@ -95,6 +95,16 @@ def start(G, C):
         G['s'] = re_.sub(r'var %s = \[.*?\n\];' % name, 'var %s = [];' % name, G['s'], flags=re_.S)
     # 4.15.03's Drawer rounds (the IP's 45°, 120°, 160° and 75°, the SA's 110°)
     G['s'] = re_.sub(r'new Drawer\("(\w+)", \[.*?\]\);', r'new Drawer("\1", []);', G['s'], flags=re_.S)
+    # the October widgets' own functions (Turn Maker tm…, stacker stk…, Protractor Lab pl…, wedges ws…, Angle Splitter
+    # sp…, Spin Board sb…) still spelled out IP answers in their feedback (4.15.04: "50 + 35"): emptied, by brace count
+    s = G['s']; out = []; i = 0
+    for m in re_.finditer(r'function ((?:tm|stk|pl|ws|sp|sb)[A-Z]\w*)\(([^)]*)\)\s*\{', s):
+        if m.start() < i: continue
+        j = m.end(); depth = 1
+        while depth and j < len(s):
+            depth += {'{': 1, '}': -1}.get(s[j], 0); j += 1
+        out.append(s[i:m.start()] + 'function %s(%s){}' % (m.group(1), m.group(2))); i = j
+    G['s'] = ''.join(out) + s[i:]
     # the October Show What You Know checks (their boxes are gone) explained IP answers (the clocks at 3:00 and 6:00)
     G['s'] = re_.sub(r'function (checkSwyk\d)\((\w*)\)\{.*?\n\}', r'function \1(\2){}', G['s'], flags=re_.S)
     return U

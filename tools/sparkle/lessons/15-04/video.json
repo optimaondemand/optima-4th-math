@@ -1,0 +1,37 @@
+{
+ "lesson": "15.04",
+ "grade": 4,
+ "prefix": "g4math-15-04",
+ "manifestKey": "g4math-15-04",
+ "title": "Adding and Subtracting Angles",
+ "other": [],
+ "pics": {},
+ "redo": [],
+ "slots": {
+  "learn": {
+   "label": "Lesson · the main video: parts side by side add to the whole; a missing part is whole − part; 90° and 180° landmarks (produced: Claire + al-Biruni; Q4, AUDIO PENDING)",
+   "title": "Parts and Wholes",
+   "length": "about 2 min",
+   "want": true,
+   "produced": true,
+   "where": "Lesson tab, Learn it station, top",
+   "parts": [
+    {
+     "label": "Add",
+     "tag": "52° + 39°",
+     "title": "Two parts make the whole",
+     "col": "#E0703A",
+     "body": "Side by side, no gap, no overlap."
+    },
+    {
+     "label": "Subtract",
+     "tag": "168° − 73°",
+     "title": "The whole minus a part",
+     "col": "#1A6B8E",
+     "body": "A part is never bigger than the whole."
+    }
+   ],
+   "script": "[al-Biruni] Peace be with you. Some angles I cannot sight directly. I find them by putting angles together.\n\n[ON SCREEN: Add]\nHere are two angles that share a vertex. They sit side by side, with no gap and no overlap. One is 52 degrees and one is 39 degrees. Together they make one bigger angle: 52 plus 39 is 91 degrees. Part plus part makes the whole.\n\n[ON SCREEN: Subtract]\nNow the whole is known: 168 degrees. A beam splits it, and one part is 73 degrees. The other part fills the rest of the whole, so take the known part away: 168 minus 73 is 95 degrees. Check by adding: 73 plus 95 makes 168.\n\nSometimes the whole has no number on it. A square corner is 90 degrees. A straight line is 180 degrees. Use those.\n\nAnd remember: a part is never bigger than the whole. Your turn."
+  }
+ }
+}
