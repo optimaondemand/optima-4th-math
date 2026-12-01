@@ -58,33 +58,33 @@ window.PQ_MAP=[
 "lessons": [
 {
 "id": "4.11.01",
-"title": "Area of Rectangles — Part 1",
+"title": "Area of Rectangles, Part 1",
 "file": "math-lesson-4-11-01-area-of-rectangles-pt-1.html",
-"sparkled": false
+"sparkled": true
 },
 {
 "id": "4.11.02",
-"title": "Area of Rectangles — Part 2",
+"title": "Area of Rectangles, Part 2",
 "file": "math-lesson-4-11-02-area-of-rectangles-pt-2.html",
-"sparkled": false
+"sparkled": true
 },
 {
 "id": "4.11.03",
 "title": "Area of Composite Figures",
 "file": "math-lesson-4-11-03-area-of-composite-figures.html",
-"sparkled": false
+"sparkled": true
 },
 {
 "id": "4.11.04",
 "title": "Perimeter — Part 1",
 "file": "math-lesson-4-11-04-perimeter-pt-1.html",
-"sparkled": false
+"sparkled": true
 },
 {
 "id": "4.11.05",
 "title": "Perimeter — Part 2",
 "file": "math-lesson-4-11-05-perimeter-pt-2.html",
-"sparkled": false
+"sparkled": true
 }
 ]
 },
@@ -98,49 +98,49 @@ window.PQ_MAP=[
 "id": "4.12.01",
 "title": "Tenths — Part 1",
 "file": "math-lesson-4-12-01-tenths-pt-1_v2.html",
-"sparkled": false
+"sparkled": true
 },
 {
 "id": "4.12.02",
 "title": "Tenths — Part 2",
 "file": "math-lesson-4-12-02-tenths-pt-2_v2.html",
-"sparkled": false
+"sparkled": true
 },
 {
 "id": "4.12.03",
 "title": "Hundredths — Part 1",
 "file": "math-lesson-4-12-03-hundredths-pt-1_v2.html",
-"sparkled": false
+"sparkled": true
 },
 {
 "id": "4.12.04",
 "title": "Hundredths — Part 2",
 "file": "math-lesson-4-12-04-hundredths-pt-2_v2.html",
-"sparkled": false
+"sparkled": true
 },
 {
 "id": "4.12.05",
 "title": "Decimals as Fractions",
 "file": "math-lesson-4-12-05-decimals-to-fractions_v2.html",
-"sparkled": false
+"sparkled": true
 },
 {
 "id": "4.12.06",
 "title": "Fractions as Decimals",
 "file": "math-lesson-4-12-06-fractions-to-decimals_v2.html",
-"sparkled": false
+"sparkled": true
 },
 {
 "id": "4.12.07",
 "title": "Comparing & Ordering Decimals",
 "file": "math-lesson-4-12-07-comparing-decimals_v2.html",
-"sparkled": false
+"sparkled": true
 },
 {
 "id": "4.12.08",
 "title": "Rounding Decimals",
 "file": "math-lesson-4-12-08-rounding-decimals_v2.html",
-"sparkled": false
+"sparkled": true
 }
 ]
 },
@@ -154,43 +154,43 @@ window.PQ_MAP=[
 "id": "4.13.01",
 "title": "Adding and Subtracting Tenths",
 "file": "math-lesson-4-13-01-adding-subtracting-tenths.html",
-"sparkled": false
+"sparkled": true
 },
 {
 "id": "4.13.02",
 "title": "Adding Tenths with Regrouping",
 "file": "math-lesson-4-13-02-adding-tenths-regrouping.html",
-"sparkled": false
+"sparkled": true
 },
 {
 "id": "4.13.03",
 "title": "Subtracting Tenths with Regrouping",
 "file": "math-lesson-4-13-03-subtracting-tenths-regrouping.html",
-"sparkled": false
+"sparkled": true
 },
 {
 "id": "4.13.04",
 "title": "Adding Hundredths",
 "file": "math-lesson-4-13-04-adding-hundredths.html",
-"sparkled": false
+"sparkled": true
 },
 {
 "id": "4.13.05",
 "title": "Subtracting from 1 and 0.1",
 "file": "math-lesson-4-13-05-subtracting-from-1-and-0-1.html",
-"sparkled": false
+"sparkled": true
 },
 {
 "id": "4.13.06",
 "title": "Subtracting Hundredths",
 "file": "math-lesson-4-13-06-subtracting-hundredths.html",
-"sparkled": false
+"sparkled": true
 },
 {
 "id": "4.13.07",
 "title": "Money, Decimals, and Fractions",
 "file": "math-lesson-4-13-07-money-decimals-fractions.html",
-"sparkled": false
+"sparkled": true
 }
 ]
 },
@@ -204,19 +204,19 @@ window.PQ_MAP=[
 "id": "4.14.01",
 "title": "Multiplying Tenths and Hundredths",
 "file": "math-lesson-4-14-01-multiplying-tenths-hundredths.html",
-"sparkled": false
+"sparkled": true
 },
 {
 "id": "4.14.02",
 "title": "Multiplying Decimals by a Whole Number, Part 1",
 "file": "math-lesson-4-14-02-multiplying-decimals-whole-number-1.html",
-"sparkled": false
+"sparkled": true
 },
 {
 "id": "4.14.03",
 "title": "Multiplying Decimals by a Whole Number, Part 2",
 "file": "math-lesson-4-14-03-multiplying-decimals-whole-number-2.html",
-"sparkled": false
+"sparkled": true
 },
 {
 "id": "4.14.04",
