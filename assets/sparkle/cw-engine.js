@@ -20,7 +20,7 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp
 function R(g,c,x,y,w,h){g.fillStyle=c;g.fillRect(x|0,y|0,w|0,h|0);}
 var POS={leo:{x:256,y:116},sim:{x:70,y:14},joost:{x:208,y:26},salai:{x:188,y:128},bern:{x:296,y:120},atlas:{x:62,y:131},felix:{x:92,y:131},hazel:{x:170,y:131},cora:{x:200,y:131}};
 /* a room may stand people somewhere else (4.13: Stevin's print shop has its floor low in the picture, the Leiden quay high) */
-var ROOMPOS={press:{sim:{x:70,y:98},joost:{x:214,y:110}},mint:{sim:{x:70,y:98},joost:{x:214,y:110}}};
+var ROOMPOS={press:{sim:{x:70,y:98},joost:{x:214,y:110}},mint:{sim:{x:70,y:98},joost:{x:214,y:110}},hill:{bir:{x:96,y:104},nasir:{x:228,y:114}}};
 function PS(w){var r=ROOMPOS[(D&&D.room)||''];return (r&&r[w])||POS[w];}
 function fnv(str){var h=0x811c9dc5;for(var i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)>>>0;}return ('0000000'+h.toString(16)).slice(-8);}
 function doneKey(){return (D.key||'cw')+'-cw-done';}
@@ -159,10 +159,18 @@ P.draw=function(){var g=this.g,t=Win.t||0,self=this;
         for(pk=0;pk<(o.t||0);pk++){R(g,'#6fc6e2',cx,pyy+2,2,o.h-4);cx+=3;}
         for(pk=0;pk<(o.hd||0);pk++){R(g,'#6fc6e2',cx,pyy+o.h-4,2,2);cx+=3;}}
       return;}
+    /* an angle (4.15): two rays from one vertex (o.x, o.y), o.len long, at directions o.r1 and o.r2 in degrees
+       (0 points right, 90 points up), with a small arc between them; o.sq draws the square-corner mark instead. */
+    if(o.kind==='angle'){var L=o.len||30,ar=o.arc||7,i3,s3,a3,b3;
+      function ray(d,col){var rr=d*Math.PI/180;for(var q3=0;q3<=L;q3+=0.5)R(g,col,o.x+q3*Math.cos(rr),o.y-q3*Math.sin(rr),2,2);}
+      a3=o.r1;b3=o.r2;if(b3<a3)b3+=360;
+      if(o.sq){var u1=o.r1*Math.PI/180,u2=o.r2*Math.PI/180;for(i3=0;i3<=6;i3++){R(g,'#9e4552',o.x+6*Math.cos(u1)+i3*Math.cos(u2),o.y-6*Math.sin(u1)-i3*Math.sin(u2),1,1);R(g,'#9e4552',o.x+6*Math.cos(u2)+i3*Math.cos(u1),o.y-6*Math.sin(u2)-i3*Math.sin(u1),1,1);}}
+      else for(s3=a3;s3<=b3;s3+=3){var rr3=s3*Math.PI/180;R(g,'#e0703a',o.x+ar*Math.cos(rr3),o.y-ar*Math.sin(rr3),1,1);}
+      ray(o.r1,'#2b2118');ray(o.r2,o.col||'#9e4552');R(g,'#2b2118',o.x-1,o.y-1,3,3);return;}
     if(o.kind==='stack'){for(var sy=o.y+o.h-3;sy>=o.y;sy-=3){R(g,'#7a3f22',o.x,sy,o.w,3);R(g,'#c4703f',o.x,sy,o.w,2);R(g,'#de8b55',o.x,sy,o.w,1);}return;}
     R(g,'#3f2716',o.x-1,o.y-1,o.w+2,o.h+2);R(g,'#8a5a32',o.x,o.y,o.w,o.h);R(g,'#fbf6ea',o.x+1,o.y+1,o.w-2,o.h-2);
     if(self.splitOn[k]&&o.split){for(var y=o.y;y<o.y+o.h;y+=2)R(g,'#9e4552',o.x+o.split.at,y,1,1);}});
-  if(this.door>0){R(g,'#2b2118',291,56,24,78);this.door--;}
+  if(this.door>0){if(ROOM!=='hill')R(g,'#2b2118',291,56,24,78);this.door--;}
   // people
   Object.keys(this.people).forEach(function(w){var p=self.people[w];if(p.x!==p.to){p.x+=(p.to>p.x?.4:-.4);if(Math.abs(p.to-p.x)<.5)p.x=p.to;}
     var walking=p.x!==p.to,br=walking?Math.floor(t/8)%2:Math.floor((t+(w==='bern'?30:0))/75)%2,bl=(t+(w==='salai'?90:0))%260<8,tk=self.speaker===w&&self.talk?Math.floor(t/7)%2:0;

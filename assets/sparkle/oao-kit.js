@@ -3464,3 +3464,211 @@ K.shareDiv=function(trayEl,divEl,trayCfg,divCfg){
   return {tray:tr,div:ld};
 };
 })(OAOKit);
+
+/* ═══════════ UNIT 15 · angles ═══════════
+     · OAOKit.angleBoard — one board for the whole unit, moved by hand (Porter, 1 Dec 2026: no button remotes).
+       cfg = { key, mode, todo, rounds:[…], asks:[{q,a,u,m,hint}], onDone }
+       mode 'turn'    (15.01) drag the orange ray around the vertex; drag the paper corner onto the vertex to compare.
+                      round = { goal:'acute'|'right'|'obtuse'|'straight', task, corner:true (the corner must be laid on first) }
+       mode 'stack'   (15.01) two angles; drag one by its vertex onto the other's vertex to stack them, then say which
+                      opens wider. cfg.pair = [{name, deg, len}, {name, deg, len}], cfg.answer = 0 | 1 | 'same'
+       mode 'measure' (15.02) drag the protractor onto the angle (center on the vertex) and turn it by its knob until the
+                      flat edge lies along a ray; it snaps when close. Then type the reading.
+                      round = { d1, d2 (ray directions, degrees, 0 = right, 90 = up), task, names:['A','B','C'] }
+       The board never writes the measure: the student reads the protractor and types every number. */
+(function(K){
+'use strict';
+var U=K._u13, snd=K._snd, ls=K._ls, lsSet=K._lsSet, askRow=U.askRow;
+var NS='http://www.w3.org/2000/svg', NAVY='#0E2A4A', ORANGE='#E0703A', DARK='#2b2118', RED='#9e4552';
+function $(s,r){return (r||document).querySelector(s);}
+function style(){U.style();
+  if(document.getElementById('u15-style'))return;var e=document.createElement('style');e.id='u15-style';
+  e.textContent=
+   '.ab-wrap{background:#FBF8F1;border:2px solid #E5DCC8;border-radius:14px;padding:6px;margin:8px 0;touch-action:none}'
+  +'.ab-svg{width:100%;max-width:640px;display:block;margin:0 auto;user-select:none;-webkit-user-select:none}'
+  +'.ab-svg [data-grab]{cursor:grab}.ab-svg [data-grab]:focus{outline:none}.ab-svg [data-grab]:focus-visible .ab-ring{stroke:#F2B705;stroke-width:4}'
+  +'.ab-svg text{font-family:Nunito,sans-serif;font-weight:900}'
+  +'.ab-choices{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.ab-choices .ok-btn{margin:0}'
+  +'.ab-round{font:900 14px Nunito,sans-serif;color:#0E2A4A;margin:4px 0}';
+  document.head.appendChild(e);}
+function el(tag,at,par){var n=document.createElementNS(NS,tag);for(var k in at)n.setAttribute(k,at[k]);if(par)par.appendChild(n);return n;}
+function rad(d){return d*Math.PI/180;}
+function pt(cx,cy,d,r){return [cx+r*Math.cos(rad(d)),cy-r*Math.sin(rad(d))];}
+function norm360(d){d=d%360;return d<0?d+360:d;}
+function ddiff(a,b){var d=Math.abs(norm360(a)-norm360(b));return d>180?360-d:d;}
+function ray(par,cx,cy,d,len,col,w){var p=pt(cx,cy,d,len);return el('line',{x1:cx,y1:cy,x2:p[0],y2:p[1],stroke:col,'stroke-width':w||5,'stroke-linecap':'round'},par);}
+/* the arc from direction a ccw to direction b (b > a), radius r */
+function arcPath(cx,cy,a,b,r){var p=pt(cx,cy,a,r),q=pt(cx,cy,b,r),big=(b-a)>180?1:0;return 'M'+p[0]+' '+p[1]+' A'+r+' '+r+' 0 '+big+' 0 '+q[0]+' '+q[1];}
+function wedge(par,cx,cy,a,b,r,fill){if(b-a<0.5)return null;var p=pt(cx,cy,a,r),q=pt(cx,cy,b,r),big=(b-a)>180?1:0;
+  return el('path',{d:'M'+cx+' '+cy+' L'+p[0]+' '+p[1]+' A'+r+' '+r+' 0 '+big+' 0 '+q[0]+' '+q[1]+' Z',fill:fill||'rgba(224,112,58,.18)'},par);}
+function svgPoint(svg,e){var p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;var m=svg.getScreenCTM();return m?p.matrixTransform(m.inverse()):{x:0,y:0};}
+function kindOf(a){a=Math.round(a);if(a>=178)return 'straight';if(Math.abs(a-90)<=2)return 'right';if(a<90)return a<=2?'none':'acute';return 'obtuse';}
+var KNAME={acute:'an acute angle',right:'a right angle',obtuse:'an obtuse angle',straight:'a straight angle',none:'no angle yet'};
+
+/* the protractor: a half circle with marks for every degree and two rows of numbers. The inner row starts at 0 on the
+   right end of the flat edge, the outer row at 0 on the left end. Drawn in its own frame, then moved and turned. */
+function protractor(par,R){
+  var g=el('g',{'data-grab':'pro',tabindex:'0',role:'button','aria-label':'the protractor: drag it, and turn it by its round knob'},par);
+  el('path',{d:'M'+(-R)+' 0 A'+R+' '+R+' 0 0 1 '+R+' 0 Z',fill:'rgba(230,242,250,.82)',stroke:'#3A6B9A','stroke-width':2,'class':'ab-ring'},g);
+  for(var k=0;k<=180;k++){var len=k%10===0?12:k%5===0?8:4,a=pt(0,0,k,R),b=pt(0,0,k,R-len);
+    el('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:'#3A6B9A','stroke-width':k%10===0?1.4:0.8},g);
+    if(k%10===0){var o=pt(0,0,k,R-20),i=pt(0,0,k,R-34);
+      el('text',{x:o[0],y:o[1]+4,'text-anchor':'middle','font-size':10,fill:'#0E2A4A'},g).textContent=180-k;
+      el('text',{x:i[0],y:i[1]+4,'text-anchor':'middle','font-size':10,fill:'#B5541F'},g).textContent=k;}}
+  el('line',{x1:-R,y1:0,x2:R,y2:0,stroke:'#3A6B9A','stroke-width':2},g);
+  el('line',{x1:0,y1:0,x2:0,y2:-10,stroke:'#0E2A4A','stroke-width':2},g);
+  el('circle',{cx:0,cy:0,r:3.5,fill:'none',stroke:'#C2415B','stroke-width':2},g);
+  var knob=el('g',{'data-grab':'knob',tabindex:'0',role:'button','aria-label':'the protractor\'s knob: drag it to turn the protractor'},g);
+  el('circle',{cx:R+14,cy:0,r:11,fill:'#F2B705',stroke:'#0E2A4A','stroke-width':2,'class':'ab-ring'},knob);
+  el('path',{d:'M'+(R+9)+' -3 L'+(R+14)+' -8 L'+(R+19)+' -3 M'+(R+9)+' 3 L'+(R+14)+' 8 L'+(R+19)+' 3',fill:'none',stroke:'#0E2A4A','stroke-width':1.6},knob);
+  return {g:g,knob:knob,place:function(x,y,rot){g.setAttribute('transform','translate('+x+' '+y+') rotate('+(-rot)+')');}};
+}
+
+function angleBoard(root,cfg){
+  style();
+  var key=cfg.key, mode=cfg.mode||'turn', RS=cfg.rounds||[];
+  var st=ls(key,null)||{r:0,done:false,ans:{},did:[]};if(st.ans==null)st.ans={};if(st.did==null)st.did=[];
+  root.classList.add('ok-tool');
+  root.innerHTML='<p class="ok-do" aria-live="polite">'+(cfg.todo||'')+'</p><div class="ab-round"></div><div class="u13-todo"></div>'
+    +'<div class="ab-wrap"></div><p class="u13-hand"></p><div class="ab-choices"></div><div class="u13-asks"></div>'
+    +'<div class="ok-msg" aria-live="polite"></div><div class="ok-row"><button class="ok-btn ok-reset ab-redo" type="button">↺ Start this one over</button></div>';
+  var wrap=$('.ab-wrap',root),todo=$('.u13-todo',root),roundEl=$('.ab-round',root),hand=$('.u13-hand',root),choices=$('.ab-choices',root),asksEl=$('.u13-asks',root),msg=$('.ok-msg',root);
+  function say(t,k){msg.className='ok-msg'+(k?' '+k:'');msg.innerHTML=t||'';}
+  function no(t){say(t,'hint');snd.no&&snd.no();}
+  function save(){lsSet(key,st);}
+  var W=460,Hh=cfg.height||280,svg,live={};
+  function cur(){return RS[Math.min(st.r,RS.length-1)]||{};}
+  function finishAll(){if(st.done)return;var list=cfg.asks||[];
+    if(!list.length){st.done=true;save();snd.done&&snd.done();cfg.onDone&&cfg.onDone(root);return;}
+    var rows=list.map(function(q,i){return askRow(asksEl,st,save,'z'+i,q.q,q.a,q.u||'',function(){if(!st.done&&rows.every(function(r){return r.ok();})){st.done=true;save();snd.done&&snd.done();cfg.onDone&&cfg.onDone(root);}},q.hint,q.m,say);});}
+  function nextRound(){st.did[st.r]=true;st.r++;save();if(st.r>=RS.length){draw();finishAll();return;}setTimeout(draw,mode==='measure'?900:700);}
+
+  /* ── pointer dragging inside the board ── */
+  var grab=null;
+  function bindDrag(onMove,onUp){
+    svg.addEventListener('pointerdown',function(e){var t=e.target.closest&&e.target.closest('[data-grab]');if(!t||!svg.contains(t))return;
+      e.preventDefault();grab={what:t.getAttribute('data-grab'),id:e.pointerId,p0:svgPoint(svg,e)};try{svg.setPointerCapture(e.pointerId);}catch(x){}});
+    svg.addEventListener('pointermove',function(e){if(!grab||e.pointerId!==grab.id)return;e.preventDefault();onMove(grab,svgPoint(svg,e));});
+    function up(e){if(!grab||e.pointerId!==grab.id)return;var g=grab;grab=null;onUp&&onUp(g,svgPoint(svg,e));}
+    svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',up);}
+  function fresh(){wrap.innerHTML='';svg=el('svg',{viewBox:'0 0 '+W+' '+Hh,'class':'ab-svg',role:'img'});wrap.appendChild(svg);choices.innerHTML='';}
+
+  /* ═══ turn: make an angle of a given kind ═══ */
+  function drawTurn(){
+    fresh();var r=cur(),V=[130,Hh-50],L=r.len||170,base=0;
+    if(st.done||st.r>=RS.length){roundEl.textContent='';todo.innerHTML=RS.length>1?'All the angles are made. ✓':'Done. ✓';hand.textContent='';
+      var la=st.last||{a:180,len:170};svg.setAttribute('aria-label','The finished angle, with the paper corner on its vertex');
+      wedge(svg,V[0],V[1],0,la.a,Math.min(56,la.len*0.7));ray(svg,V[0],V[1],0,la.len,DARK,6);ray(svg,V[0],V[1],la.a,la.len,ORANGE,6);
+      if(la.a<180){var dc=el('g',{transform:'translate('+V[0]+' '+V[1]+')'},svg);el('rect',{x:0,y:-74,width:74,height:74,fill:'rgba(255,255,255,.45)',stroke:'#8a94a8','stroke-dasharray':'4 3'},dc);}
+      el('circle',{cx:V[0],cy:V[1],r:6,fill:DARK},svg);return;}
+    roundEl.textContent='Angle '+(st.r+1)+' of '+RS.length;todo.innerHTML=r.task||'';
+    hand.textContent='✋ Drag the orange ray\'s round end to turn it. Drag the paper corner onto the dot at the vertex to compare.';
+    svg.setAttribute('aria-label','An angle board: a dark ray points right from a dot, and an orange ray turns around the same dot.');
+    var fixed=r.fixed!=null;if(fixed)live.a=r.fixed;
+    if(fixed)hand.textContent='✋ Drag the paper corner onto the dot at the vertex. Then choose the name.';
+    var a=live.a!=null?live.a:30;live.a=a;
+    var fan=el('g',{},svg),corner=el('g',{'data-grab':'corner',tabindex:'0',role:'button','aria-label':'the paper corner: drag it onto the vertex'},svg);
+    el('path',{d:'M0 0 L74 0 L74 -8 L8 -8 L8 -74 L0 -74 Z',fill:'#ffffff',stroke:'#8a94a8','stroke-width':1.5,'class':'ab-ring'},corner);
+    el('rect',{x:0,y:-74,width:74,height:74,fill:'rgba(255,255,255,.55)',stroke:'#8a94a8','stroke-width':1,'stroke-dasharray':'4 3'},corner);
+    el('path',{d:'M0 -10 L10 -10 L10 0',fill:'none',stroke:RED,'stroke-width':2},corner);
+    var cap=el('text',{x:37,y:-80,'text-anchor':'middle','font-size':11,fill:'#5a6478'},corner);cap.textContent='paper corner';
+    var parked=[W-96,Hh-40];if(!live.cp)live.cp=parked.slice();
+    function placeCorner(){corner.setAttribute('transform','translate('+live.cp[0]+' '+live.cp[1]+')');}
+    var handle;
+    function paint(){fan.innerHTML='';wedge(fan,V[0],V[1],base,base+live.a,56);
+      if(live.a>1)el('path',{d:arcPath(V[0],V[1],base,base+live.a,40),fill:'none',stroke:ORANGE,'stroke-width':3},fan);
+      ray(fan,V[0],V[1],base,L,DARK,6);ray(fan,V[0],V[1],base+live.a,L,ORANGE,6);
+      el('circle',{cx:V[0],cy:V[1],r:6,fill:DARK},fan);
+      if(fixed)return;
+      var h=pt(V[0],V[1],base+live.a,L);handle=el('g',{'data-grab':'ray',tabindex:'0',role:'button','aria-label':'the end of the orange ray: drag it to turn the ray'},fan);
+      el('circle',{cx:h[0],cy:h[1],r:13,fill:'#FFE3D1',stroke:ORANGE,'stroke-width':3,'class':'ab-ring'},handle);}
+    paint();placeCorner();
+    bindDrag(function(g,p){
+      if(g.what==='ray'){var d=Math.atan2(V[1]-p.y,p.x-V[0])*180/Math.PI;if(d<-90)d=180;else if(d<0)d=0;live.a=Math.round(Math.min(180,d));paint();}
+      if(g.what==='corner'){live.cp=[p.x,p.y];placeCorner();}},
+      function(g,p){if(g.what==='corner'){if(Math.hypot(p.x-V[0],p.y-V[1])<34){live.cp=V.slice();live.on=true;snd.click&&snd.click();say('The paper corner sits on the vertex, one edge along the dark ray. Compare: is the orange ray inside the corner, on its edge, or outside?','good');}
+        else{live.on=false;}placeCorner();}});
+    svg.addEventListener('keydown',function(e){var t=e.target.closest&&e.target.closest('[data-grab]');if(!t)return;var w=t.getAttribute('data-grab');
+      if(w==='ray'&&(e.key==='ArrowLeft'||e.key==='ArrowUp'||e.key==='ArrowRight'||e.key==='ArrowDown')){e.preventDefault();live.a=Math.max(0,Math.min(180,live.a+((e.key==='ArrowLeft'||e.key==='ArrowUp')?1:-1)));paint();svg.querySelector('[data-grab="ray"]').focus();}
+      if(w==='corner'&&(e.key==='Enter'||e.key===' ')){e.preventDefault();live.on=!live.on;live.cp=live.on?V.slice():parked.slice();placeCorner();}});
+    if(fixed){['acute','right','obtuse','straight'].forEach(function(k){var c=document.createElement('button');c.type='button';c.className='ok-btn';c.textContent=k;choices.appendChild(c);
+      c.onclick=function(){if(r.goal!=='straight'&&!live.on)return no('First drag the paper corner onto the vertex, one edge along the dark ray.');
+        if(k===r.goal){snd.yes&&snd.yes();say('✅ '+(r.yes||('Yes: '+KNAME[k]+'.')),'good');st.last={a:live.a,len:L};live={};nextRound();return;}
+        no((r.no&&r.no[k])||('Look again at the paper corner. Is the orange ray inside it, on its edge, or outside it?'));};});return;}
+    var b=document.createElement('button');b.type='button';b.className='ok-btn';b.textContent='✓ This is my angle';choices.appendChild(b);
+    b.onclick=function(){var k=kindOf(live.a),want=r.goal;
+      if(r.corner!==false&&want!=='straight'&&!live.on)return no('First drag the paper corner onto the vertex. Then you can see if your angle is smaller, the same, or bigger.');
+      if(k===want){snd.yes&&snd.yes();say('✅ Yes: '+KNAME[k]+'. '+(r.yes||''),'good');st.last={a:live.a,len:L};live={};nextRound();return;}
+      var t={acute:'smaller than the paper corner',right:'exactly the paper corner',obtuse:'bigger than the paper corner, but not a straight line',straight:'one straight line, the rays pointing opposite ways'}[want];
+      no('That is '+KNAME[k]+'. This one should be '+t+'. Turn the orange ray and look again.');};
+  }
+
+  /* ═══ stack: which of two angles opens wider? ═══ */
+  function drawStack(){
+    fresh();var P=cfg.pair,L0=[60,Hh-50],L1=[290,Hh-50];
+    roundEl.textContent='';todo.innerHTML=cfg.task||'';
+    hand.textContent='✋ Drag angle '+P[1].name+' by its vertex dot onto the vertex of angle '+P[0].name+'.';
+    svg.setAttribute('aria-label','Two angles side by side, '+P[0].name+' and '+P[1].name+'.');
+    function draw1(par,v,a,len,col,name){var g=el('g',{},par);wedge(g,v[0],v[1],0,a.deg,Math.min(46,len*0.6),'rgba(224,112,58,.15)');
+      ray(g,v[0],v[1],0,len,DARK,5);ray(g,v[0],v[1],a.deg,len,col,5);el('circle',{cx:v[0],cy:v[1],r:6,fill:DARK},g);
+      var lb=pt(v[0],v[1],a.deg,len+14);el('text',{x:lb[0],y:lb[1]+6,'text-anchor':'middle','font-size':18,fill:col},g).textContent=name;return g;}
+    draw1(svg,L0,P[0],P[0].len,ORANGE,P[0].name);
+    var mv=el('g',{'data-grab':'stack',tabindex:'0',role:'button','aria-label':'angle '+P[1].name+': drag it by its vertex onto the other angle'},svg);
+    draw1(mv,[0,0],P[1],P[1].len,'#1A6B8E',P[1].name);el('circle',{cx:0,cy:0,r:14,fill:'rgba(26,107,142,.15)',stroke:'#1A6B8E','stroke-width':2,'class':'ab-ring'},mv);
+    var pos=st.stacked?L0.slice():L1.slice();
+    function place(){mv.setAttribute('transform','translate('+pos[0]+' '+pos[1]+')');}place();
+    bindDrag(function(g,p){if(g.what==='stack'){pos=[p.x,p.y];place();}},
+      function(g,p){if(g.what!=='stack')return;if(Math.hypot(p.x-L0[0],p.y-L0[1])<36){pos=L0.slice();st.stacked=true;save();snd.click&&snd.click();say('Stacked: vertex on vertex, the dark rays together. Now look at the openings.','good');showChoices();}place();});
+    svg.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target.closest('[data-grab="stack"]')){e.preventDefault();pos=L0.slice();st.stacked=true;save();place();showChoices();}});
+    function showChoices(){if(choices.childNodes.length||st.done)return;
+      [[0,'Angle '+P[0].name+' opens wider'],[1,'Angle '+P[1].name+' opens wider'],['same','They open the same']].forEach(function(c){
+        var b=document.createElement('button');b.type='button';b.className='ok-btn';b.textContent=c[1];choices.appendChild(b);
+        b.onclick=function(){if(st.done)return;if(String(c[0])===String(cfg.answer)){st.pick=c[0];save();snd.yes&&snd.yes();say('✅ '+(cfg.yes||'Yes.'),'good');finishAll();}
+          else no(cfg.noSay||'Look only at the openings near the vertex. Which ray sticks out past the other?');};});}
+    if(st.stacked)showChoices();if(st.done)say('✅ '+(cfg.yes||''),'good');
+  }
+
+  /* ═══ measure: put the protractor on the angle and read it ═══ */
+  function drawMeasure(){
+    fresh();var r=cur(),V=cfg.vertex||[200,Hh-70],L=150,Rp=110;
+    if(st.done||st.r>=RS.length){roundEl.textContent='';todo.innerHTML='All the angles are measured. ✓';hand.textContent='';return;}
+    roundEl.textContent='Angle '+(st.r+1)+' of '+RS.length;todo.innerHTML=r.task||'';
+    hand.textContent='✋ Drag the protractor so its center circle sits on the vertex. Drag the yellow knob to turn it until the flat edge lies along one ray. Then read the row that starts at 0 on that ray.';
+    var d1=r.d1,d2=r.d2;svg.setAttribute('aria-label','An angle to measure, with a protractor beside it.');
+    var lo=Math.min(d1,d2),hi=Math.max(d1,d2);if(hi-lo>180){var t0=lo;lo=hi;hi=t0+360;}
+    el('path',{d:arcPath(V[0],V[1],lo,hi,26),fill:'none',stroke:ORANGE,'stroke-width':3},svg);
+    ray(svg,V[0],V[1],d1,L,DARK,5);ray(svg,V[0],V[1],d2,L,ORANGE,5);el('circle',{cx:V[0],cy:V[1],r:5,fill:DARK},svg);
+    if(r.names){var nm=r.names,q1=pt(V[0],V[1],d1,L+14),q2=pt(V[0],V[1],d2,L+14);
+      el('text',{x:q1[0],y:q1[1]+6,'text-anchor':'middle','font-size':16,fill:NAVY},svg).textContent=nm[0];
+      el('text',{x:V[0]-6,y:V[1]+22,'text-anchor':'middle','font-size':16,fill:NAVY},svg).textContent=nm[1];
+      el('text',{x:q2[0],y:q2[1]+6,'text-anchor':'middle','font-size':16,fill:NAVY},svg).textContent=nm[2];}
+    var pro=protractor(svg,Rp),P=live.p||{x:W-130,y:Hh-6,rot:0,snap:false};live.p=P;
+    function place(){pro.place(P.x,P.y,P.rot);}place();
+    var asked=false;
+    function trySnap(){var near=Math.hypot(P.x-V[0],P.y-V[1])<16;
+      var ok=null;[lo,hi-180].forEach(function(z){if(ddiff(P.rot,z)<9)ok=z;});
+      if(near){P.x=V[0];P.y=V[1];}
+      if(near&&ok!=null){P.rot=norm360(ok);P.snap=true;place();snd.click&&snd.click();
+        say('The protractor is on: center on the vertex, flat edge along a ray. Find the 0 on that ray, and follow that row to the other ray.','good');ask();}
+      else{P.snap=false;place();}}
+    function ask(){if(asked)return;asked=true;var a=Math.round(hi-lo);
+      var ms=[{v:String(180-a),text:'That is the number on the other row. Which end of the flat edge is your 0 on? Count up from that 0.'}].concat(r.m||[]);
+      askRow(asksEl,st,save,'r'+st.r,r.q||'The angle measures',String(a),'°',function(){snd.yes&&snd.yes();asksEl.innerHTML='';live={};nextRound();},r.hint||'Estimate first: smaller or bigger than a square corner? That tells you which row.',ms,say);}
+    bindDrag(function(g,p){
+      if(g.what==='knob'){P.rot=norm360(Math.round(Math.atan2(P.y-p.y,p.x-P.x)*180/Math.PI));P.snap=false;place();}
+      else if(g.what==='pro'){if(!g.off)g.off=[P.x-g.p0.x,P.y-g.p0.y];P.x=p.x+g.off[0];P.y=p.y+g.off[1];P.snap=false;place();}},
+      function(g){trySnap();});
+    svg.addEventListener('keydown',function(e){var t=e.target.closest&&e.target.closest('[data-grab]');if(!t)return;var w=t.getAttribute('data-grab'),k=e.key,st1=e.shiftKey?10:2;
+      if(w==='knob'&&(k==='ArrowLeft'||k==='ArrowRight')){e.preventDefault();P.rot=norm360(P.rot+(k==='ArrowLeft'?1:-1));trySnap();}
+      if(w==='pro'&&/^Arrow/.test(k)){e.preventDefault();P.x+=k==='ArrowLeft'?-st1:k==='ArrowRight'?st1:0;P.y+=k==='ArrowUp'?-st1:k==='ArrowDown'?st1:0;trySnap();}});
+  }
+
+  function draw(){asksEl.innerHTML=st.done?asksEl.innerHTML:'';
+    if(mode==='turn')drawTurn();else if(mode==='stack')drawStack();else if(mode==='measure')drawMeasure();}
+  $('.ab-redo',root).onclick=function(){st={r:0,done:false,ans:{},did:[]};live={};save();asksEl.innerHTML='';say('');draw();};
+  draw();
+  if(st.done){if(mode!=='stack'&&(cfg.asks||[]).length){st.done=false;finishAll();st.done=true;}setTimeout(function(){cfg.onDone&&cfg.onDone(root);},0);}
+  var api={state:st,el:root};root._ab=api;return api;
+}
+K.angleBoard=angleBoard;
+})(OAOKit);

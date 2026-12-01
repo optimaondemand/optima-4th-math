@@ -1,0 +1,26 @@
+# Unit 15 (Angles): every Independent Practice, Concept Check and Summative Assessment problem, read from the PDFs
+# (protractor readings taken from the PDF drawings). A section '# 15.0X' applies to that lesson and every lesson before
+# it (an IP is walled off before its own lesson too); '# 15.99' (the CC and the SA) applies to every lesson.
+# Items: 'a + b', 'a − b' (check_lesson also walls the check: 120 − 45 = 75 walls 120 − 75, 45 + 75 and 75 + 45),
+# '55°' (an angle read or drawn), '3:00' (a clock time).
+# Kept off by hand: 30° and 45° (IP 15.02 A, 15.03 1a, CC 4) and 90°/180° are benchmark angles every page names, so
+# the scan can't wall them; no page measures or draws a 30° or 45° angle. Words the scan can't see: 15.01 Theo's long-arms angles P and Q; 15.02 Imani's 50° for 130°;
+# 15.03 Wren's 160° drawn on the wrong row; CC Theo's "100° is acute"; SA Hazel's straight-line explanation.
+
+# 15.01
+wall: 3:00 · 6:00 · 1:00 · 5:00
+
+# 15.02
+wall: 55° · 130° · 50° · 145° · 100° · 180 − 35 · 180 − 120
+
+# 15.03
+wall: 120° · 160° · 105° · 180 − 75 · 180 − 160
+
+# 15.04
+wall: 35 + 50 · 120 − 45 · 180 − 65 · 90 − 28 · 40 + 75 · 180 − 115
+
+# 15.05
+wall: 360 − 100 · 360 − 45 · 360 − 130 · 360 − 90 · 180 + 90 · 2:00 · 4:00 · 360 − 60 · 360 − 120 · 250° · 300° · 200°
+
+# 15.99
+wall-cc: 70° · 115° · 110° · 160° · 55° · 150 − 85 · 180 − 38 · 360 − 75 · 190°

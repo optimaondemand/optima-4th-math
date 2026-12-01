@@ -46,6 +46,19 @@ exports.run=async function(code,page,body){
       await p.mouse.move(ra.x+ra.width/2,ra.y+ra.height/2);await p.mouse.down();
       await p.mouse.move(ra.x+ra.width/2+10,ra.y+ra.height/2+6,{steps:3});
       await p.mouse.move(rb.x+rb.width/2+dx,rb.y+rb.height/2+dy,{steps:8});await p.mouse.up();await p.waitForTimeout(90);},
+    /* Unit 15 · the angle board: a point in the board's own picture (x, y in its viewBox) on the screen */
+    async abPt(R,x,y){return p.evaluate(([r,x,y])=>{const sv=document.querySelector(r+' .ab-svg');const q=sv.createSVGPoint();q.x=x;q.y=y;
+        const m=sv.getScreenCTM();const o=q.matrixTransform(m);return [o.x,o.y];},[R,x,y]);},
+    /* drag a grabbable part ([data-grab="ray|corner|stack|pro|knob"]) to a point of the board, by hand */
+    async abDrag(R,what,x,y){await t.center(R+' .ab-wrap');const h=await p.$(R+' [data-grab="'+what+'"] .ab-ring')||await p.$(R+' [data-grab="'+what+'"]');
+      const b=await h.boundingBox();const to=await t.abPt(R,x,y);
+      await p.mouse.move(b.x+b.width/2,b.y+b.height/2);await p.mouse.down();await p.mouse.move(b.x+b.width/2+8,b.y+b.height/2+4,{steps:2});
+      await p.mouse.move(to[0],to[1],{steps:10});await p.mouse.up();await p.waitForTimeout(120);},
+    /* turn mode: the vertex is (130, 230); turn the orange ray to `deg` (0 = along the dark ray), lay the paper corner */
+    async abTurn(R,deg){const a=deg*Math.PI/180;await t.abDrag(R,'ray',130+150*Math.cos(a),230-150*Math.sin(a));},
+    async abCorner(R){await t.abDrag(R,'corner',131,229);},
+    async abStack(R){await t.abDrag(R,'stack',61,229);},
+    async abPick(R,text){await t.center(R+' .ab-choices');await p.click(R+' .ab-choices button:text-is("'+text+'")');await p.waitForTimeout(250);},
     async put(R,pl,n=1){for(let i=0;i<n;i++){const s=await p.$(R+' .pt-sup [data-drag][data-p="'+pl+'"]');if(!s)return;await t.drag(s,R+' .pt-col[data-p="'+pl+'"] .pt-head');}},
     async takeOut(R,pl,n=1){for(let i=0;i<n;i++){const all=await p.$$(R+' .pt-col[data-p="'+pl+'"] [data-drag]');
         if(!all.length){await t.drag(R+' .pt-col[data-p="'+pl+'"] .pt-head',R+' .pt-out, '+R+' .pt-sup');continue;}

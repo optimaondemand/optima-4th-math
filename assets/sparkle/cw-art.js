@@ -136,6 +136,35 @@ function joost(breath,blink,talk){return mk(26,44,function(c){var cx=13,b=breath
   R('#d1a47c',cx,10+b,1,2,c);R(talk?'#6a2a20':'#b06a50',cx-1,12+b,3,talk?2:1,c);
 },true);}
 
+/* al-Biruni (Abu Rayhan al-Biruni, 973-1048, born in Kath, Khwarazm): scholar of the stars and the Earth, who wrote a
+   whole book on the astrolabe. Here about 1020, in the Punjab with Sultan Mahmud's court: white turban, dark beard with
+   grey, a long deep-green robe with a sash. (No portrait from his lifetime survives; the look is plain and of his time.) */
+function bir(breath,blink,talk){return mk(30,56,function(c){var cx=15,b=breath?1:0;
+  R('#3a2a1e',cx-4,46,3,7,c);R('#3a2a1e',cx+1,46,3,7,c);R('#1f1510',cx-5,52,4,2,c);R('#1f1510',cx+1,52,4,2,c);
+  for(var y=21;y<48;y++){var hw=6+Math.floor((y-21)/6),yy=y+(y<31?b:0);R('#2f5a46',cx-hw,yy,hw*2+1,1,c);R('#244638',cx+hw-2,yy,2,1,c);R('#3f7259',cx-hw,yy,1,1,c);}
+  R('#244638',cx,29,1,17,c);R('#c9a24a',cx-6,32,13,2,c);R('#e2c46a',cx-6,32,13,1,c);
+  R('#2f5a46',cx-10,23+b,3,15,c);R('#244638',cx-10,23+b,1,14,c);R('#c99a72',cx-10,36+b,3,3,c);
+  R('#2f5a46',cx+7,23+b,3,13,c);R('#c99a72',cx+7,34+b,3,3,c);
+  R('#c99a72',cx-4,8+b,9,9,c);R('#ab7e58',cx+4,9+b,1,7,c);
+  for(var by=13;by<22;by++){var bw=5-Math.floor((by-13)/3);R(by%3?'#3a2e26':'#6e655c',cx-bw,by+b,bw*2+1,1,c);}
+  R('#3a2e26',cx-4,13+b,3,1,c);R('#3a2e26',cx+2,13+b,3,1,c);
+  if(blink){R('#ab7e58',cx-2,11+b,1,1,c);R('#ab7e58',cx+2,11+b,1,1,c);}else{R('#1b120c',cx-2,11+b,1,1,c);R('#1b120c',cx+2,11+b,1,1,c);}
+  R(talk?'#5a2a20':'#3a2e26',cx-1,15+b,3,talk?2:1,c);
+  R('#efe9db',cx-6,1+b,13,8,c);R('#d8d0bf',cx-6,5+b,13,1,c);R('#d8d0bf',cx-4,2+b,9,1,c);R('#fbf8ef',cx-5,1+b,6,1,c);R('#d8d0bf',cx+5,3+b,2,5,c);
+},true);}
+/* Nasir, a young helper who carries the instruments (made up for these windows, like Joost in Units 12-14):
+   a small round cap, an ochre tunic. */
+function nasir(breath,blink,talk){return mk(26,44,function(c){var cx=13,b=breath?1:0;
+  R('#4a3a2e',cx-3,34,3,7,c);R('#4a3a2e',cx+1,34,3,7,c);R('#2a1c14',cx-4,40,4,2,c);R('#2a1c14',cx+1,40,4,2,c);
+  for(var y=15;y<35;y++){var hw=5+Math.floor((y-15)/8),yy=y+(y<25?b:0);R('#c98a2e',cx-hw,yy,hw*2+1,1,c);R('#a06a1e',cx+hw-1,yy,2,1,c);R('#e2a84a',cx-hw,yy,1,1,c);}
+  R('#5a3a22',cx-6,26,13,2,c);
+  R('#a06a1e',cx-8,17+b,3,11,c);R('#b8855a',cx-8,28+b,3,3,c);R('#a06a1e',cx+6,17+b,3,11,c);R('#b8855a',cx+6,28+b,3,3,c);
+  R('#b8855a',cx-4,5+b,9,10,c);R('#9a6a44',cx+4,6+b,1,8,c);
+  R('#7a2e3a',cx-5,2+b,11,4,c);R('#9a4050',cx-5,2+b,11,1,c);R('#1e140e',cx-5,6+b,2,2,c);R('#1e140e',cx+4,6+b,2,2,c);
+  if(blink){R('#9a6a44',cx-2,9+b,1,1,c);R('#9a6a44',cx+2,9+b,1,1,c);}else{R('#1b120c',cx-2,9+b,1,1,c);R('#1b120c',cx+2,9+b,1,1,c);}
+  R('#9a6a44',cx,10+b,1,2,c);R(talk?'#5a2a20':'#8a5038',cx-1,12+b,3,talk?2:1,c);
+},true);}
+
 /* the Math Crew: the year-long companions who visit each unit's guide with the student. Same people as Pixel Quest,
    drawn in the 16-bit style; outfit colors match their card colors (Atlas light blue, Felix green, Hazel yellow, Cora orange). */
 var CREW={
@@ -166,7 +195,7 @@ var PQLOOK={atlas:{skin:['#EBC09A','#CF9A6F'],hair:['#5A3A22','#3E2716'],style:'
   cora:{skin:['#C98E5E','#A86E42'],hair:['#2A1D18','#160E0A'],style:'puffs',shirt:'#E07B39',acc:'glasses',frame:'#5B2E10'}},SHEETS={};
 function pqKid(who){return function(breath){if(!window.PQART)return kid(who)(breath);var sh=SHEETS[who]||(SHEETS[who]=PQART.buildChar(PQLOOK[who]));
   return mk(32,41,function(c){c.imageSmoothingEnabled=false;c.drawImage(sh,0,0,16,20,0,breath?1:0,32,40);},false);};}
-var DRAW={leo:leo,bern:bern,salai:salai,sim:sim,joost:joost,atlas:pqKid('atlas'),felix:pqKid('felix'),hazel:pqKid('hazel'),cora:pqKid('cora')},CACHE={};
+var DRAW={leo:leo,bern:bern,salai:salai,sim:sim,joost:joost,bir:bir,nasir:nasir,atlas:pqKid('atlas'),felix:pqKid('felix'),hazel:pqKid('hazel'),cora:pqKid('cora')},CACHE={};
 function person(who,breath,blink,talk){var k=who+(+!!breath)+(+!!blink)+(+!!talk);return CACHE[k]||(CACHE[k]=DRAW[who](breath,blink,talk));}
 /* a head-and-shoulders portrait into a small canvas (dialogue box, page tips) */
 function portrait(cnv,who,talk){var p=cnv.getContext('2d');p.imageSmoothingEnabled=false;var S=cnv.width;p.clearRect(0,0,S,S);
@@ -343,8 +372,40 @@ function mint(){return mk(W,H,function(c){
   R('#3f2716',292,28,22,20,c);R('#d4dade',296,30,14,14,c);R('#9aa3aa',296,42,14,2,c);R('#9aa3aa',300,34,6,6,c);R('#e8ecef',297,31,4,2,c);
 },false);}
 
+/* A hilltop near Nandana fort, in the Punjab (4.15): about 1020 al-Biruni measured the Earth from a hill here, first a
+   hill's height by two sightings, then the dip of the horizon from its top. The windows picture him there (the scenes
+   are imagined). Open sky, the fort's walls on the ridge to the left, the wide plain below, a canvas awning on poles,
+   and a wooden sighting stand with a large astrolabe hung from it. No door: an outdoor room (the engine skips it). */
+function hill(){return mk(W,H,function(c){
+  for(var y=0;y<92;y++)R(y<30?'#8fc0dc':y<60?'#a9d0e4':'#c8e2ec',0,y,W,1,c);
+  [[40,18,30],[176,12,40],[262,26,26]].forEach(function(q){R('#eef6fa',q[0],q[1],q[2],4,c);R('#eef6fa',q[0]+5,q[1]-3,q[2]-12,3,c);R('#dbeaf2',q[0]+2,q[1]+4,q[2]-4,1,c);});
+  // the plain far below: fields in bands, a river, a haze line at the horizon
+  R('#b9cfc0',0,90,W,3,c);for(var py=93;py<118;py++)R(py%6<3?'#a9b98a':'#9fb07e',0,py,W,1,c);
+  for(var rx=0;rx<W;rx++){var ry=104+Math.round(3*Math.sin(rx/23));R('#7fb0c8',rx,ry,1,2,c);}
+  for(var f=0;f<9;f++)R('#8c9c6a',f*36+8,96+(f%3)*6,18,2,c);
+  // the ridge with the fort's walls on the left
+  for(var x=0;x<120;x++){var top=70+Math.round(Math.max(0,x-60)/3);R('#9c8461',x,top,1,120-top,c);R('#b39a72',x,top,1,1,c);}
+  R('#a08c6e',16,52,58,20,c);R('#8a765a',16,70,58,2,c);for(var cr=0;cr<8;cr++)R('#a08c6e',16+cr*8,48,5,4,c);
+  R('#8a765a',38,58,8,14,c);R('#5a4a38',40,62,4,10,c);R('#c0ac8a',16,52,58,1,c);
+  // the hilltop ground in the front
+  for(var gy=118;gy<H;gy++)R(((gy-118)>>3)%2?'#b49a6c':'#a88f62',0,gy,W,1,c);
+  for(var st=0;st<30;st++)R('#8f7752',(st*53)%W,122+(st*17)%54,2,1,c);
+  [[20,150],[96,164],[250,170],[300,146]].forEach(function(q){R('#7f8a4e',q[0],q[1],1,4,c);R('#7f8a4e',q[0]+2,q[1]+1,1,3,c);R('#93a05c',q[0]-2,q[1]+1,1,3,c);});
+  // the awning on two poles, a mat and a low writing desk under it
+  R('#6b4a2a',198,58,3,62,c);R('#6b4a2a',300,58,3,62,c);
+  for(var aw=0;aw<12;aw++)R(aw%2?'#e8dcc0':'#c9b48a',196,56+aw,110,1,c);R('#a8916a',196,68,110,1,c);
+  R('#9a3a3a',214,116,78,6,c);R('#b85454',214,116,78,1,c);R('#5a3a22',236,104,34,4,c);R('#7a5133',236,104,34,1,c);R('#5a3a22',238,108,3,8,c);R('#5a3a22',265,108,3,8,c);
+  R('#f4ecd8',242,101,12,3,c);R('#3a2a1a',258,100,2,4,c);
+  // the sighting stand: a wooden post with a crossbar, and the big astrolabe hanging from a ring
+  R('#5a3a22',150,40,4,82,c);R('#7a5133',150,40,1,82,c);R('#5a3a22',138,40,28,3,c);R('#5a3a22',142,118,20,4,c);
+  R('#b9892f',151,44,2,6,c);
+  for(var a=0;a<64;a++){var t=a/64*6.283,ax=152+Math.round(15*Math.cos(t)),ay=66+Math.round(15*Math.sin(t));R('#b9892f',ax,ay,2,2,c);}
+  for(var a2=0;a2<48;a2++){var t2=a2/48*6.283,bx=152+Math.round(12*Math.cos(t2)),by2=66+Math.round(12*Math.sin(t2));R(a2%4?'#e6bd55':'#7a5a18',bx,by2,1,1,c);}
+  R('#d4a63e',140,65,25,2,c);R('#7a5a18',151,54,2,24,c);R('#e6bd55',151,65,2,2,c);
+},false);}
+
 var ROOMS={};
-function room(name){return ROOMS[name]||(ROOMS[name]=({workshop:workshop,garden:garden,court:court,leiden:leiden,press:press,mint:mint})[name]());}
+function room(name){return ROOMS[name]||(ROOMS[name]=({workshop:workshop,garden:garden,court:court,leiden:leiden,press:press,mint:mint,hill:hill})[name]());}
 return {W:W,H:H,R:R,mk:mk,room:room,bench:bench,person:person,portrait:portrait,
-  heights:{leo:56,bern:50,salai:44,sim:56,joost:44,atlas:41,felix:41,hazel:41,cora:41},names:{leo:'Leonardo',bern:'Bernardo',salai:'Salaì',sim:'Simon Stevin',joost:'Joost',atlas:'Atlas',felix:'Felix',hazel:'Hazel',cora:'Cora'},colors:{leo:'#9e4552',bern:'#2f5d4a',salai:'#2e5480',sim:'#1A6B8E',joost:'#2f6d78',atlas:'#1F8FB4',felix:'#1E8C5A',hazel:'#B08A0A',cora:'#C2601F'}};
+  heights:{leo:56,bern:50,salai:44,sim:56,joost:44,bir:56,nasir:44,atlas:41,felix:41,hazel:41,cora:41},names:{leo:'Leonardo',bern:'Bernardo',salai:'Salaì',sim:'Simon Stevin',joost:'Joost',bir:'al-Biruni',nasir:'Nasir',atlas:'Atlas',felix:'Felix',hazel:'Hazel',cora:'Cora'},colors:{leo:'#9e4552',bern:'#2f5d4a',salai:'#2e5480',sim:'#1A6B8E',joost:'#2f6d78',bir:'#2f5a46',nasir:'#a06a1e',atlas:'#1F8FB4',felix:'#1E8C5A',hazel:'#B08A0A',cora:'#C2601F'}};
 })();

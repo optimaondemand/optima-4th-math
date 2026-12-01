@@ -164,15 +164,21 @@ def main(code):
         teach5 = (strip(s.replace(tab(s, 'assignment'), '')) + ' ' + ' '.join(v.get('script', '') for v in video['slots'].values()) + ' ' + lesson_js + ' ' + page_js).replace('−', '-')
         swyk5 = strip(tab(s, 'assignment')).replace('−', '-')
         def pat(item):
+            dm = re.match(r'\s*(\d+)°\s*$', item)       # Unit 15: an angle read or drawn (55°, also "55 degrees")
+            if dm: return re.compile(r'(?<![\d.])' + dm.group(1) + r'\s*(?:°|degrees?\b)')
+            cm = re.match(r'\s*(\d{1,2}):(\d\d)\s*$', item)   # a clock time
+            if cm: return re.compile(r'(?<![\d:])' + cm.group(1) + ':' + cm.group(2) + r'(?!\d)')
             m = re.match(r'\s*([\d.]+)\s*([+−\-×÷])\s*([\d.]+)', item)
             if not m: return None
             a, o, b = m.groups()
             def one(x, y, op):
-                return r'(?<![\d.])' + re.escape(x) + r'\s*(?:L|m|kg|dollars)?\s*' + op + r'\s*\$?' + re.escape(y) + r'(?![\d]|\.\d)'
+                return r'(?<![\d.])' + re.escape(x) + r'\s*(?:L|m|kg|dollars|°)?\s*' + op + r'\s*\$?' + re.escape(y) + r'(?![\d]|\.\d)'
             if o in '×÷':   # Unit 14: × and ÷ (a product is walled off in either order: 6 × 0.4 and 0.4 × 6)
                 rx = one(a, b, o)
                 if o == '×': rx += '|' + one(b, a, '×')
                 return re.compile(rx)
+            if o == '+' and int(uu) >= 15:   # Unit 15: angle sums are walled in either order (35 + 50 and 50 + 35)
+                return re.compile(one(a, b, '\\+') + '|' + one(b, a, '\\+'))
             return re.compile(one(a, b, '\\+' if o == '+' else '-'))
         nwall = 0
         # the whole unit's IP list (tools/sparkle/u<UU>-walls.txt, Unit 14 on): the IP wins on every page, not only its own
@@ -194,8 +200,14 @@ def main(code):
                             if (qv * 100).denominator == 1:
                                 qs = ('%.2f' % float(qv)).rstrip('0').rstrip('.')
                                 rev.append('%s × %s' % (qs, dm.group(2)))
+                        # Unit 15: a sum or difference is walled with its check too (120 − 45 = 75: 120 − 75, 45 + 75)
+                        am = re.match(r'\s*(\d+)\s*([+−])\s*(\d+)\s*$', it)
+                        if am and int(uu) >= 15:
+                            x, y = int(am.group(1)), int(am.group(3))
+                            if am.group(2) == '+': rev += ['%d − %d' % (x + y, x), '%d − %d' % (x + y, y)]
+                            else: rev += ['%d − %d' % (x, x - y), '%d + %d' % (y, x - y)]
                     if rev:
-                        nt += '\nwall: ' + ' · '.join(rev)
+                        nt += '\n' + line.split(':', 1)[0] + ': ' + ' · '.join(rev)
         for kind in ('wall', 'wall-cc'):
             for line in re.findall(r'^%s:(.*)$' % kind, nt, re.M):
                 for item in re.split(r'\s[·;]\s', line):

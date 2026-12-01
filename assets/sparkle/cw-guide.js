@@ -92,6 +92,14 @@ var ART = {
   }); },
   /* ── Unit 13 keepsakes (Stevin in Plantijn's print shop, Leiden 1585): one per lesson ── */
   /* the title page of De Thiende, printed in Leiden by Christoffel Plantijn, 1585 */
+  /* ── Unit 15 keepsake (al-Biruni on the hill near Nandana, about 1020): a brass astrolabe, its rim marked all the way
+     round and its sighting arm across the middle ── */
+  astrolabe: function () { return mkc(30, 36, function (p) {
+    R('#7a5a18', 13, 0, 4, 5, p); R('#e6bd55', 14, 1, 2, 3, p);
+    for (var a = 0; a < 72; a++) { var t = a / 72 * 6.283, x = 15 + Math.round(13 * Math.cos(t)), y = 20 + Math.round(13 * Math.sin(t)); R('#b9892f', x, y, 2, 2, p); }
+    for (var b = 0; b < 36; b++) { var u = b / 36 * 6.283, xx = 16 + Math.round(10 * Math.cos(u)), yy = 21 + Math.round(10 * Math.sin(u)); R(b % 3 ? '#e6bd55' : '#7a5a18', xx, yy, 1, 1, p); }
+    R('#d4a63e', 5, 20, 22, 2, p); R('#7a5a18', 15, 10, 2, 22, p); R('#f0d37a', 15, 20, 2, 2, p);
+  }); },
   thiende: function () { return mkc(26, 34, function (p) {
     R('#8a6a4a', 0, 0, 26, 34, p); R('#f4ecd8', 1, 1, 24, 32, p); R('#ddd0b0', 24, 1, 1, 32, p);
     R('#3a2a1a', 6, 4, 14, 3, p); R('#7a5a3a', 8, 9, 10, 1, p); R('#7a5a3a', 5, 11, 16, 1, p); R('#7a5a3a', 7, 13, 12, 1, p);
