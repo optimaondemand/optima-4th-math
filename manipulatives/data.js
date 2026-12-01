@@ -625,7 +625,8 @@ window.OAOM_DATA = (function () {
       T('protractor', { target: '' }, 'Measure each angle of your triangle. Add them.'),
       T('geoboard', { n: 11 }, 'Make an isosceles triangle and a scalene triangle.'),
       T('setsquare', { mode: 'draw' }, 'Draw a parallelogram with the ruler and triangle.') ],
-      L: { '5.11.04': [T('protractor', { three: true, a: 60, c: 110 }, 'Can the three angles of a triangle add to more than 180°?')] } },
+      L: { '5.11.01': [T('protractor', { target: '' }, 'Put the center on the corner and one arm on 0. Read the scale that starts at that 0.'), T('geoboard', { n: 11 }, 'Stretch one angle with long sides and one with short sides. Which opens wider?'), T('setsquare', { mode: 'draw' }, 'Hold the square corner against an angle. Is the angle smaller or wider than 90°?')],
+        '5.11.04': [T('protractor', { three: true, a: 60, c: 110 }, 'Can the three angles of a triangle add to more than 180°?')] } },
     '5.12': { name: 'Data and Graphs', tools: [
       T('bar', BAR([R('A', '', 'above', [['8', '8', 1]]), R('B', '', 'above', [['4', '4', 2]]), R('C', '', 'above', [['6', '6', 3]])]), 'Make all the bars the same length. That is the average.', 'Average = leveling the bars.'),
       T('numberline', { a: 0, b: 2, parts: 8, mode: 'mixed', lab: 'all' }, 'Use the line as a line plot.'),
