@@ -1,0 +1,37 @@
+{
+ "lesson": "14.03",
+ "grade": 4,
+ "prefix": "g4math-14-03",
+ "manifestKey": "g4math-14-03",
+ "title": "Multiplying Decimals by a Whole Number, Part 2",
+ "other": [],
+ "pics": {},
+ "redo": [],
+ "slots": {
+  "learn": {
+   "label": "Lesson · the main video: estimate, then hundredths, tenths and ones on the Group Builder and in columns (two trades, two little numbers), a check by breaking it apart, and zeros at the end (produced: Claire + Stevin; Q4, AUDIO PENDING)",
+   "title": "Smallest Place First",
+   "length": "about 2 min",
+   "want": true,
+   "produced": true,
+   "where": "Lesson tab, Learn it station, top",
+   "parts": [
+    {
+     "label": "Three boxes",
+     "tag": "2.58 × 3",
+     "title": "Hundredths, tenths, ones",
+     "col": "#1A6B8E",
+     "body": "24 hundredths, 17 tenths: two trades."
+    },
+    {
+     "label": "Zeros at the end",
+     "tag": "3.05 × 2",
+     "title": "6.10 = 6.1",
+     "col": "#C2415B",
+     "body": "A zero in the middle stays. A zero at the end can go."
+    }
+   ],
+   "script": "[Stevin] Goedemorgen. At the mint, large coins are weighed to the hundredth. Today the groups have hundredths too.\n\n[ON SCREEN: Three boxes]\nCora packs 3 boxes of cookies. Each box weighs 2.58 kg. How much do they weigh?\n\nEstimate first: 2.58 is between 2 and 3, so the answer is between 6 and 9.\n\nIn columns, 2.58 on top, 3 below. Start with the smallest place.\n\nHundredths: 3 × 8 = 24 hundredths. Write 4, and a little 2 above the tenths.\n\nTenths: 3 × 5 = 15 tenths, plus the little 2 = 17 tenths. Write 7, and a little 1 above the ones.\n\nOnes: 3 × 2 = 6, plus 1 = 7. The point lines up: 7.74 kg. Between 6 and 9.\n\nCheck another way. Break 2.58 apart: 2 and 0.5 and 0.08. 3 × 2 = 6, 3 × 0.5 = 1.5, 3 × 0.08 = 0.24. Then 6 + 1.5 + 0.24 = 7.74. The same.\n\n[ON SCREEN: Zeros at the end]\n2 boxes of 3.05 kg. Hundredths: 10, so write 0 and carry 1. Tenths: 0 + 1 = 1. Ones: 6. The product is 6.10. The zero at the end can go: 6.1 kg. But the zero in 3.05 stays, because it holds the tenths place.\n\n[Stevin] Estimate, smallest place first, a little number for every trade. Your turn: four bags of trail mix."
+  }
+ }
+}
