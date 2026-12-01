@@ -536,12 +536,18 @@ window.OAOM_DATA = (function () {
         '4.13.07': [T('money', { mode: 'change', pr: 3.65, pd: 5 }, 'Count up from the price to $5.00 to make change.')]
       } },
     '4.14': { name: 'Multiplying and Dividing Decimals', tools: [
-      T('discs', { hi: 1, lo: -2, c: { '-1': 3 } }, 'Make 0.3 four times. Trade when you can.'),
-      T('money', { mode: 'count' }, 'Show 4 groups of $1.25. How much in all?'),
+      T('discs', { hi: 1, lo: -2, c: { '-1': 6 } }, 'Make 0.6 three times. Trade 10 tenths for 1 one when you can.'),
+      T('money', { mode: 'count' }, 'Show 3 groups of $2.35. How much in all?'),
       T('decgrid', { m: 'h', c: 3 }, 'Shade 0.6 three times.') ],
       L: {
-        '4.14.04': [T('discs', { hi: 0, lo: -2, c: { '-1': 8, '-2': 4 } }, 'Share 0.84 into 4 groups.')],
-        '4.14.05': [T('discs', { hi: 1, lo: -2, c: { 0: 5, '-1': 2 } }, 'Share 5.2 into 4 groups. Break the leftover one into tenths.')]
+        '4.14.01': [T('discs', { hi: 0, lo: -2, c: {} }, 'Make 3 groups of 6 tenths. Trade 10 tenths for 1 one. How much in all?')],
+        '4.14.02': [T('discs', { hi: 0, lo: -1, c: {} }, 'Make 3 groups of 1.8. Trade the tenths first, then count the ones.')],
+        '4.14.03': [T('discs', { hi: 0, lo: -2, c: {} }, 'Make 3 groups of 1.58. Trade the hundredths, then the tenths.')],
+        '4.14.04': [T('discs', { hi: 0, lo: -1, c: { 0: 1, '-1': 4 } }, 'Share 1.4 into 2 groups. Break the one into 10 tenths first.')],
+        '4.14.05': [T('discs', { hi: 0, lo: -1, c: { 0: 5, '-1': 7 } }, 'Share 5.7 into 3 groups. Break the leftover ones into tenths.')],
+        '4.14.06': [T('discs', { hi: 0, lo: -2, c: { 0: 6, '-1': 2, '-2': 4 } }, 'Share 6.24 into 4 groups. Break the leftovers twice.')],
+        '4.14.07': [T('discs', { hi: 0, lo: -2, c: { 0: 6, '-1': 3 } }, 'Share 6.3 into 2 groups. When 1 tenth is left, break it into hundredths.'),
+                    T('money', { mode: 'count' }, 'Share $6 among 8 people: break the dollars into dimes, then a dime into pennies.')]
       } },
     '4.15': { name: 'Angles', tools: [
       T('protractor', { target: '' }, 'Make a few angles. Which are smaller than a right angle?'),
