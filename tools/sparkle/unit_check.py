@@ -64,6 +64,8 @@ def check(src, text):
             if U[ua][0] != U[uc][0]: continue
             A, B, C = A * U[ua][1], B * U[ub or ua][1], C * U[uc][1]
         r = {'×': A * B, '÷': A / B if B else None, '+': A + B, '-': A - B}[op]
+        if op == '÷' and B and A % B and C == A // B and re.match(r' ?(?:with|R ?\d|r\b|remainder|each, with)', t[m.end():m.end() + 16]):
+            continue   # 17 ÷ 5 = 3 with 2 left: a whole-number quotient with its remainder
         if r is not None and r != C:
             out.append((src, 'ARITHMETIC IS WRONG', m.group(0), t[max(0, m.start() - 50):m.end() + 20]))
     for m in dar.finditer(t):

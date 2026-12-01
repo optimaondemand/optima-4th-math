@@ -98,3 +98,47 @@ def start(G, C):
     U = u13.start(G, C)
     U.__class__ = U14
     return U
+
+
+def svg_longdiv(a, b, solved=True, alt=''):
+    """A static long division (twin of OAOKit.longDiv): `b` ) `a`, the greatest place first. solved=False shows only the
+    bracket and the amount (for a problem); solved=True shows the quotient, every step and every brought-down digit."""
+    whole, _, fr = a.partition('.')
+    D = [int(c) for c in whole + fr]; n = len(D); o = len(whole) - 1
+    q, prod, diff, part = [], [], [], []; r = 0
+    for d in D:
+        p = r * 10 + d; part.append(p); q.append(p // b); prod.append(p // b * b); diff.append(p - p // b * b); r = diff[-1]
+    cw = 22; x0 = 40; top = 26
+    def x(j): return x0 + j * cw + (12 if j > o else 0) + cw / 2
+    def t(j, y, s, col=NAVY, size=19):
+        return '<text x="%d" y="%d" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="%d" fill="%s">%s</text>' % (x(j), y, size, col, s)
+    W = x0 + n * cw + 12 + 10
+    g = '<text x="%d" y="%d" text-anchor="end" font-family="Nunito" font-weight="900" font-size="19" fill="#B5541F">%d</text>' % (x0 - 8, top + 30, b)
+    g += '<path d="M%d %d Q%d %d %d %d L%d %d" fill="none" stroke="%s" stroke-width="2.5"/>' % (x0 - 4, top + 38, x0 + 2, top + 22, x0 - 2, top + 12, W - 4, top + 12, NAVY)
+    for j, d in enumerate(D):
+        g += t(j, top + 32, d)
+    g += '<text x="%d" y="%d" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="19" fill="%s">.</text>' % (x0 + (o + 1) * cw + 6, top + 32, NAVY)
+    H = top + 44
+    if solved:
+        for j in range(n):
+            g += t(j, top + 4, q[j], BLUE)
+        g += '<text x="%d" y="%d" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="19" fill="%s">.</text>' % (x0 + (o + 1) * cw + 6, top + 4, BLUE)
+        y = top + 32
+        for j in range(n):
+            w = len(str(part[j])); s = str(prod[j]).rjust(w)
+            y += 24
+            g += '<text x="%d" y="%d" font-family="Nunito" font-weight="900" font-size="16" fill="%s">−</text>' % (x(j - w + 1) - cw / 2 - 10, y, NAVY)
+            for k, c in enumerate(s):
+                if c != ' ':
+                    g += t(j - w + 1 + k, y, c)
+            g += '<line x1="%d" y1="%d" x2="%d" y2="%d" stroke="%s" stroke-width="1.5"/>' % (x(j - w + 1) - cw / 2, y + 5, x(j) + cw / 2, y + 5, NAVY)
+            y += 24
+            s2 = str(diff[j]).rjust(w)
+            for k, c in enumerate(s2):
+                if c != ' ':
+                    g += t(j - w + 1 + k, y, c)
+            if j < n - 1:
+                g += t(j + 1, y, D[j + 1], '#8A6400')
+        H = y + 10
+    return '<svg viewBox="0 0 %d %d" class="mk-svg" role="img" aria-label="%s" style="max-width:%dpx">%s</svg>' % (
+        W, H, alt or ('%s divided by %d, written as long division' % (a, b)), W * 2, g)

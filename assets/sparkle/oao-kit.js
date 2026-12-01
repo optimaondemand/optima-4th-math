@@ -3337,3 +3337,131 @@ function shareTray(root,cfg){
 }
 K.shareTray=shareTray;
 })(OAOKit);
+
+/* ═══════════ UNIT 14 · long division ═══════════
+     · OAOKit.longDiv — the long division form (14.05–14.07), written the way the Share Mat shares: the greatest place
+       first. cfg = { key, a:'4.2' (the amount), b:3 (the number of groups), pad:0 (14.07: dashed 0 boxes the student
+       fills to keep sharing), unit, okSay, mistakes:[{v,text}], onDone }
+       For every place: a quotient digit above it, the amount used (number of groups × that digit) under it, what is left,
+       and the next digit brought down. Bringing a digit down is done by hand: drag it from the top row down next to what
+       is left. Every box is typed by the student; nothing is filled in.
+     · OAOKit.shareDiv — a Share Mat and a long division form together (the mat first, then the same steps written down). */
+(function(K){
+'use strict';
+var U=K._u13, snd=K._snd, ls=K._ls, lsSet=K._lsSet, dnd=U.dnd, norm=U.norm;
+function $(s,r){return (r||document).querySelector(s);} function $$(s,r){return [].slice.call((r||document).querySelectorAll(s));}
+var NAVY='#0E2A4A';
+function style(){U.style();K._u14style&&K._u14style();
+  if(document.getElementById('u14d-style'))return;var e=document.createElement('style');e.id='u14d-style';
+  e.textContent=
+   '.ld{display:inline-block;background:#fff;border:2px solid '+NAVY+';border-radius:12px;padding:10px 14px;margin:8px 0}'
+  +'.ld-grid{display:grid;gap:3px 0;align-items:center;justify-items:center}'
+  +'.ld .cf-d{width:34px}.ld .ld-dv{font:900 24px Nunito,sans-serif;color:#B5541F;padding-right:4px;justify-self:end}'
+  +'.ld-br{border-left:3px solid '+NAVY+';border-top:3px solid '+NAVY+';border-top-left-radius:10px}'
+  +'.ld-top{border-top:3px solid '+NAVY+'}.ld-top,.ld-br{justify-self:stretch;text-align:center;padding-top:2px}'
+  +'.ld-line{border-top:2px solid '+NAVY+'}'
+  +'.ld input{width:30px;height:32px;padding:0;border:2px solid #Bfe6f4;border-radius:7px;font:900 18px Nunito,sans-serif;text-align:center;color:'+NAVY+'}'
+  +'.ld input.q{border-color:#9fd3a8;background:#F2FBF4}.ld input.pad{border-style:dashed}'
+  +'.ld input.ok{border-color:#1E8C5A;background:#E3F8ED}.ld input.bad{border-color:#b23;background:#FDECEC}'
+  +'.ld-minus{font:900 18px Nunito,sans-serif;color:'+NAVY+'}'
+  +'.ld-bd{width:30px;height:32px;border:2px dashed #F2B705;border-radius:7px;background:#FFFBEF;display:flex;align-items:center;justify-content:center;font:900 18px Nunito,sans-serif;color:'+NAVY+'}'
+  +'.ld-bd.full{border-style:solid;border-color:#9fb9c8;background:#fff}'
+  +'.ld .cf-d[data-drag]{cursor:grab;border-radius:6px}.ld .cf-d[data-drag]:hover{background:#FFF3C4}'
+  ;document.head.appendChild(e);}
+
+function longDiv(root,cfg){
+  style();
+  var key=cfg.key,b=+cfg.b,pad=cfg.pad||0,unit=cfg.unit||'';
+  var A=String(cfg.a),whole=A.split('.')[0],frac=(A.split('.')[1]||'');
+  var D=(whole+frac).split('').map(Number);for(var z0=0;z0<pad;z0++)D.push(0);
+  var n=D.length,o=whole.length-1,nshow=whole.length+frac.length;   /* o = the ones column */
+  /* the steps a careful student writes */
+  var q=[],prod=[],diff=[],part=[],r=0;
+  for(var j=0;j<n;j++){part[j]=r*10+D[j];q[j]=Math.floor(part[j]/b);prod[j]=q[j]*b;diff[j]=part[j]-prod[j];r=diff[j];}
+  var st=ls(key,null)||{v:{},bd:{},done:false};if(st.v==null)st.v={};if(st.bd==null)st.bd={};
+  root.classList.add('ok-tool');
+  /* grid: col 1 = the number of groups, then one column per digit, with the point column after the ones */
+  function C(j){return 2+j+(j>o?1:0);}     /* grid column of digit j */
+  var PT=2+o+1;
+  var cells=[],row=1;
+  function put(r,c,html,cls,span){cells.push('<div class="'+(cls||'')+'" style="grid-row:'+r+';grid-column:'+c+(span?' / span '+span:'')+'">'+html+'</div>');}
+  /* row 1: the quotient */
+  for(var j1=0;j1<n;j1++)put(1,C(j1),'<input class="q" data-k="q'+j1+'" inputmode="numeric" maxlength="1" aria-label="the answer, '+place(j1)+' digit">');
+  put(1,PT,'<span class="cf-pt">.</span>');
+  /* row 2: the number of groups, the bracket, the amount */
+  put(2,1,'<span class="ld-dv">'+b+'</span>');
+  for(var j2=0;j2<n;j2++){var isPad=j2>=nshow;
+    put(2,C(j2),isPad?'<input class="pad" data-k="z'+j2+'" inputmode="numeric" maxlength="1" aria-label="a 0 written after the amount">'
+      :'<span class="cf-d" data-j="'+j2+'"'+(j2>0?' data-drag="dig" tabindex="0" role="button" aria-label="the '+place(j2)+' digit: drag it down to bring it down"':'')+'>'+D[j2]+'</span>',j2===0?'ld-br':'ld-top');}
+  put(2,PT,'<span class="cf-pt">.</span>','ld-top');
+  /* the steps: for step j, a used row and a left row, right-aligned at column j */
+  row=3;
+  for(var j3=0;j3<n;j3++){
+    var w=String(part[j3]).length,first=j3-w+1;
+    put(row,C(first)-1,'<span class="ld-minus">−</span>');
+    for(var c=first;c<=j3;c++)put(row,C(c),'<input data-k="p'+j3+'_'+c+'" inputmode="numeric" maxlength="1" aria-label="step '+(j3+1)+': the amount used, '+place(c)+' digit">');
+    row++;
+    for(var c2=first;c2<=j3;c2++)put(row,C(c2),'<input data-k="d'+j3+'_'+c2+'" inputmode="numeric" maxlength="1" aria-label="step '+(j3+1)+': what is left, '+place(c2)+' digit">','ld-line');
+    if(j3<n-1)put(row,C(j3+1),'<span class="ld-bd" data-drop="bd" data-j="'+(j3+1)+'"></span>');
+    row++;}
+  root.innerHTML=(cfg.todo?'<p class="ok-do">'+cfg.todo+'</p>':'')
+    +'<div class="ld"><div class="ld-grid" style="grid-template-columns:30px '+D.map(function(_,i){return '34px'+(i===o?' 12px':'');}).join(' ')+'">'+cells.join('')+'</div></div>'
+    +'<p class="u13-hand">✋ Share the greatest place first. Write how many each group gets on top, how much that uses below, and what is left. '
+    +'Then drag the next digit down from the top row to bring it down.</p>'
+    +'<div class="cf-row"><button type="button" class="ok-btn ld-check">Check</button></div><div class="ok-msg" aria-live="polite"></div>';
+  function place(j){var d=j-o;return d===0?'ones':d===1?'tenths':d===2?'hundredths':d===-1?'tens':'hundreds';}
+  var msg=$('.ok-msg',root);
+  function say(t,k){msg.className='ok-msg'+(k?' '+k:'');msg.textContent=t||'';}
+  function save(){lsSet(key,st);}
+  $$('input[data-k]',root).forEach(function(inp){var k=inp.dataset.k;if(st.v[k]!=null)inp.value=st.v[k];
+    inp.oninput=function(){st.v[k]=inp.value;inp.classList.remove('bad','ok');save();};});
+  function paintBD(){$$('.ld-bd',root).forEach(function(el){var j=+el.dataset.j;if(st.bd[j]){el.textContent=String(D[j]);el.classList.add('full');}else{el.textContent='';el.classList.remove('full');}});}
+  paintBD();
+  function bringDown(j){if(st.done)return;
+    if(st.bd[j]){say('That digit is already brought down.','hint');return;}
+    /* the digits come down in order, each after the step before it */
+    for(var k=1;k<j;k++)if(!st.bd[k]){say('Bring down the '+place(k)+' digit first: one place at a time.','hint');snd.no&&snd.no();return;}
+    if(j>=nshow&&norm(st.v['z'+j])!=='0'){say('Write the 0 after the amount first, then bring it down.','hint');snd.no&&snd.no();return;}
+    st.bd[j]=true;save();paintBD();snd.click&&snd.click();say('');}
+  dnd(root,{drop:function(el,t){if(!t)return;var j=+el.dataset.j,to=+t.dataset.j;
+      if(to!==j){say('Each digit comes straight down, into its own column.','hint');snd.no&&snd.no();return;}bringDown(j);},
+    ghost:function(el){var g=document.createElement('span');g.className='cf-d';g.style.cssText='background:#FFF3C4;border-radius:6px;padding:0 6px';g.textContent=el.textContent;return g;},
+    key:function(el){bringDown(+el.dataset.j);}});
+  /* the pad boxes can be dragged down too, once they hold a 0 */
+  $$('input.pad',root).forEach(function(inp){var j=+inp.dataset.k.slice(1);inp.setAttribute('data-j',j);inp.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();bringDown(j);}});
+    inp.addEventListener('dblclick',function(){bringDown(j);});});
+  function val(prefix,j){var w=String(part[j]).length,first=j-w+1,s='';for(var c=first;c<=j;c++){var v=norm(st.v[prefix+j+'_'+c]||'');s+=v===''?' ':v;}return s.trim()===''?null:s.replace(/^ +/,'');}
+  function check(){var bad=[],first='';
+    $$('input',root).forEach(function(x){x.classList.remove('bad','ok');});
+    for(var zj=nshow;zj<n;zj++){var zb=$('input[data-k="z'+zj+'"]',root);if(norm(zb.value)!=='0'){bad.push(zb);first=first||'Something is still left. Write a 0 after the amount so you can keep sharing.';}else zb.classList.add('ok');}
+    for(var j=0;j<n;j++){
+      var qb=$('input[data-k="q'+j+'"]',root);
+      if(norm(qb.value)!==String(q[j])){bad.push(qb);first=first||(q[j]===0?'The '+place(j)+' can\'t go round '+b+' groups. Write 0 on top for the '+place(j)+', and carry them on.':'How many '+place(j)+' does each of the '+b+' groups get? Look at the number you are sharing at this step.');}
+      else qb.classList.add('ok');
+      var w=String(part[j]).length,firstc=j-w+1;
+      var pv=val('p',j);if(pv===null||parseInt(pv.replace(/ /g,''),10)!==prod[j]||/ \d/.test(pv)){
+        for(var c=firstc;c<=j;c++)bad.push($('input[data-k="p'+j+'_'+c+'"]',root));first=first||('Step '+(j+1)+': the amount used is '+b+' × the digit you wrote on top.');}
+      else for(var c1=firstc;c1<=j;c1++)$('input[data-k="p'+j+'_'+c1+'"]',root).classList.add('ok');
+      var dv=val('d',j);if(dv===null||parseInt(dv.replace(/ /g,''),10)!==diff[j]||/ \d/.test(dv)){
+        for(var c3=firstc;c3<=j;c3++)bad.push($('input[data-k="d'+j+'_'+c3+'"]',root));first=first||('Step '+(j+1)+': what is left is the number you shared minus the amount used.');}
+      else for(var c4=firstc;c4<=j;c4++)$('input[data-k="d'+j+'_'+c4+'"]',root).classList.add('ok');
+      if(j<n-1&&!st.bd[j+1]){bad.push(null);first=first||'Bring down the next digit: drag it from the top row into the yellow box.';}}
+    if(bad.length){bad.forEach(function(x){if(x)x.classList.add('bad');});
+      var typed=$$('input.q',root).map(function(x){return norm(x.value)||'0';}).join('');var asN=parseInt(typed,10)/Math.pow(10,n-1-o);
+      var m=(cfg.mistakes||[]).filter(function(x){return Math.abs(parseFloat(x.v)-asN)<1e-9;})[0];
+      say(m?m.text:first,'hint');snd.no&&snd.no();return;}
+    st.done=true;save();say('✓ '+(cfg.okSay||'That is it.'),'good');snd.done&&snd.done();cfg.onDone&&cfg.onDone(root);}
+  $('.ld-check',root).onclick=check;
+  if(st.done){$$('input',root).forEach(function(x){x.classList.add('ok');});say('✓ '+(cfg.okSay||'That is it.'),'good');setTimeout(function(){cfg.onDone&&cfg.onDone(root);},0);}
+  var api={state:st,el:root,steps:{q:q,prod:prod,diff:diff,part:part}};root._ld=api;return api;
+}
+K.longDiv=longDiv;
+/* a Share Mat and a long division form together: share on the mat, then write the same steps (the form waits for the mat) */
+K.shareDiv=function(trayEl,divEl,trayCfg,divCfg){
+  var ld=longDiv(divEl,divCfg);var shade=function(on){divEl.style.opacity=on?'':'0.45';divEl.style.pointerEvents=on?'':'none';};
+  var tr=K.shareTray(trayEl,Object.assign({asks:[]},trayCfg,{readySay:trayCfg.readySay||'Every group holds the same. Now write the same steps as long division below.',
+    onEvent:function(type,p,st){if(type==='ready')shade(true);if(type==='reset')shade(false);trayCfg.onEvent&&trayCfg.onEvent(type,p,st);}}));
+  shade(!!(tr.state.ready));
+  return {tray:tr,div:ld};
+};
+})(OAOKit);

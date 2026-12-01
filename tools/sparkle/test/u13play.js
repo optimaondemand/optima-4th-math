@@ -75,6 +75,19 @@ exports.run=async function(code,page,body){
     async shGive(R,pl,bag){await t.drag(R+' .pt-col[data-p="'+pl+'"] [data-drag="mat"]',R+' .sh-bag[data-i="'+bag+'"]');},
     async shBreak(R,pl,n=1){const N={w:'t',t:'h'}[pl];await t.center(R+' .gb-matwrap');for(let i=0;i<n;i++)await t.drag(await t.shLast(R,pl),R+' .pt-col[data-p="'+N+'"] .pt-head');},
     shCount:(R,pl)=>p.$$eval(R+' .pt-col[data-p="'+pl+'"] '+(pl==='w'?'.pt-whole':'.pt-slot.on'),x=>x.length),
+    /* long division (Unit 14): fill every box from the form's own steps (q can override the top digits), bring each digit
+       down by dragging it, then press Check. drop:false leaves the bring-downs undone. */
+    async ld(R,o={}){await t.center(R+' .ld');
+      const S=await p.evaluate(r=>{const el=[...document.querySelectorAll(r+' .ok-tool')].find(e=>e._ld)||document.querySelector(r);return el._ld.steps;},R);
+      const n=S.q.length;
+      for(let j=0;j<n;j++){const qd=o.q?o.q[j]:String(S.q[j]);await p.fill(R+' input[data-k="q'+j+'"]',qd);
+        const w=String(S.part[j]).length,first=j-w+1;
+        const ps=String(S.prod[j]).padStart(w,' '),ds=String(S.diff[j]).padStart(w,' ');
+        for(let c=first;c<=j;c++){const a=ps[c-first],b=ds[c-first];if(a!==' ')await p.fill(R+' input[data-k="p'+j+'_'+c+'"]',a);if(b!==' ')await p.fill(R+' input[data-k="d'+j+'_'+c+'"]',b);}}
+      for(const z of await p.$$(R+' input.pad'))await z.fill('0');
+      if(o.drop!==false)for(let j=1;j<n;j++){const src=await p.$(R+' .cf-d[data-j="'+j+'"][data-drag]');
+        if(src)await t.drag(src,R+' .ld-bd[data-j="'+j+'"]');else await p.focus(R+' input[data-k="z'+j+'"]').then(()=>p.keyboard.press('Enter'));}
+      await p.click(R+' .ld-check');await p.waitForTimeout(150);},
     job:id=>p.evaluate(a=>{try{return !!JSON.parse(localStorage.getItem(a.k+'-world')).world.jobs[a.i];}catch(e){return false;}},{k:key,i:id}),
     async tab(n){await p.evaluate(x=>switchTab(x),n);await p.waitForTimeout(1200);},
     async nextStation(){await p.click('.cw-station:not([hidden]) .cw-st-next, .cw-st-next:visible');await p.waitForTimeout(1200);},

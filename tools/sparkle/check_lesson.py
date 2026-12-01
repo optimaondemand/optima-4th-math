@@ -174,6 +174,27 @@ def main(code):
                 return re.compile(rx)
             return re.compile(one(a, b, '\\+' if o == '+' else '-'))
         nwall = 0
+        # the whole unit's IP list (tools/sparkle/u<UU>-walls.txt, Unit 14 on): the IP wins on every page, not only its own
+        up = os.path.join(HERE, 'u%d-walls.txt' % int(uu))
+        if os.path.exists(up):   # sections '# 14.05' apply to that lesson and the ones before it (an earlier IP is done by then)
+            sec = None
+            for line in open(up, encoding='utf8').read().split('\n'):
+                hm = re.match(r'#\s*(\d+)\.(\d+)\s*$', line)
+                if hm: sec = (int(hm.group(1)), int(hm.group(2))); continue
+                if sec and sec >= (int(uu), int(ll)) and line.startswith('wall'):
+                    nt += '\n' + line
+                    # a division's check by multiplying gives it away too (7 ÷ 4 = 1.75 is walled with 1.75 × 4)
+                    from fractions import Fraction as Fr
+                    rev = []
+                    for it in line.split(':', 1)[1].split('·'):
+                        dm = re.match(r'\s*([\d.]+)\s*÷\s*([\d.]+)\s*$', it)
+                        if dm:
+                            qv = Fr(dm.group(1)) / Fr(dm.group(2))
+                            if (qv * 100).denominator == 1:
+                                qs = ('%.2f' % float(qv)).rstrip('0').rstrip('.')
+                                rev.append('%s × %s' % (qs, dm.group(2)))
+                    if rev:
+                        nt += '\nwall: ' + ' · '.join(rev)
         for kind in ('wall', 'wall-cc'):
             for line in re.findall(r'^%s:(.*)$' % kind, nt, re.M):
                 for item in re.split(r'\s[·;]\s', line):
