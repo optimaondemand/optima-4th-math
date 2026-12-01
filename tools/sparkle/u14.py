@@ -97,6 +97,10 @@ def start(G, C):
     """The shared page surgery for an October Unit 14 page. Call once, at the top of a make.py."""
     U = u13.start(G, C)
     U.__class__ = U14
+    # the October widget's data is never run now (the kit tools replaced it), but some of it worked out IP problems
+    # (4.14.03's DM_PASS solved 3 × 1.25, 4.14.06's SH_PASS solved 5.16 ÷ 4): empty every round list and its feedback
+    for name in ('GP', 'GP_PASS', 'DM', 'DM_PASS', 'SH', 'SH_PASS'):
+        G['s'] = G['re'].sub(r'var %s = \[.*?\n\];' % name, 'var %s = [];' % name, G['s'], flags=G['re'].S)
     return U
 
 

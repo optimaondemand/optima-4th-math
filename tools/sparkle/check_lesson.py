@@ -160,7 +160,8 @@ def main(code):
     notes_p = os.path.join(d, 'notes.md')
     if os.path.exists(notes_p):
         nt = open(notes_p, encoding='utf8').read()
-        teach5 = (strip(s.replace(tab(s, 'assignment'), '')) + ' ' + ' '.join(v.get('script', '') for v in video['slots'].values()) + ' ' + lesson_js).replace('−', '-')
+        page_js = ' '.join(re.findall(r'<script(?![^>]*src)[^>]*>(.*?)</script>', s, re.S))   # old widget data a student can still open
+        teach5 = (strip(s.replace(tab(s, 'assignment'), '')) + ' ' + ' '.join(v.get('script', '') for v in video['slots'].values()) + ' ' + lesson_js + ' ' + page_js).replace('−', '-')
         swyk5 = strip(tab(s, 'assignment')).replace('−', '-')
         def pat(item):
             m = re.match(r'\s*([\d.]+)\s*([+−\-×÷])\s*([\d.]+)', item)

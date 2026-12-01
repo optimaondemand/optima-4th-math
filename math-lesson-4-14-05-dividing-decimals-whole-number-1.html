@@ -943,12 +943,7 @@ function checkReadiness(){
 function resetReadiness(){ clearInputs(["rd1","rd2","rd3"]); hideFb("rd"); }
 
 /* ── Share and Write: deal ones first, trade the leftovers, deal tenths, and watch the long division ── */
-var SH = [
-  { story:"Leo has <strong>6.3 kg</strong> of apples. He packs them equally into <strong>3 bags</strong>. How much is in each bag?", n:3, o:6, t:3, what:"bag", u:"kg" },
-  { story:"Ana has <strong>4.2 m</strong> of ribbon. She cuts it into <strong>3 equal pieces</strong> for gift boxes. How long is each piece?", n:3, o:4, t:2, what:"piece", u:"m" },
-  { story:"Mia has <strong>7.5 kg</strong> of pretzels. She fills <strong>5 bins</strong> with the same amount. How much is in each bin?", n:5, o:7, t:5, what:"bin", u:"kg" },
-  { story:"Kai has <strong>9.6 L</strong> of lemonade. He pours it equally into <strong>4 pitchers</strong>. How much is in each pitcher?", n:4, o:9, t:6, what:"pitcher", u:"L" }
-];
+var SH = [];
 function shFresh(R){ return { mat:{o:R.o,t:R.t,h:0}, bag:{o:0,t:0,h:0} }; }
 var SHS = { r:0, st:SH.map(shFresh) };
 function shR(){ return SH[SHS.r]; }
@@ -982,12 +977,7 @@ function shDeal(k){ var R = shR(), S = shS(); if(k === "o" && S.mat.o < R.n) ret
 function shTrade(){ var R = shR(), S = shS(); if(S.mat.o < 1 || S.mat.o >= R.n) return; S.mat.o -= 1; S.mat.t += 10; hideFb("sh"); shRender(); }
 function shGo(i){ SHS.r = i; var a = document.getElementById("shAns"); a.value = ""; a.style.borderColor = "#D6D6D6"; document.getElementById("shUnit").textContent = SH[i].u; hideFb("sh"); shRender(); }
 function shReset(){ SHS.st[SHS.r] = shFresh(shR()); shGo(SHS.r); }
-var SH_PASS = [
-  "6 ones ÷ 3 = 2 ones. 3 tenths ÷ 3 = 1 tenth. Nothing left over. 6.3 ÷ 3 = 2.1 kg. Check: 3 × 2.1 = 6.3 ✓",
-  "4 ones ÷ 3 = 1 one each, 1 left. Trade it: 12 tenths. 12 tenths ÷ 3 = 4 tenths. 4.2 ÷ 3 = 1.4 m. Check: 3 × 1.4 = 4.2 ✓",
-  "7 ones ÷ 5 = 1 one each, 2 left. Trade them: 25 tenths. 25 tenths ÷ 5 = 5 tenths. 7.5 ÷ 5 = 1.5 kg. Check: 5 × 1.5 = 7.5 ✓",
-  "9 ones ÷ 4 = 2 ones each, 1 left. Trade it: 16 tenths. 16 tenths ÷ 4 = 4 tenths. 9.6 ÷ 4 = 2.4 L. Check: 4 × 2.4 = 9.6 ✓"
-];
+var SH_PASS = [];
 function shCheck(){
   var R = shR(), S = shS(), v = decVal("shAns"), rt = document.getElementById("shRetry");
   var want = Math.round((R.o * 10 + R.t) / R.n) / 10, done = S.mat.o + S.mat.t === 0, ok = v === want && done;

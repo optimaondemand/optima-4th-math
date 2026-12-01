@@ -887,19 +887,14 @@ function checkReadiness(){
   mark("rd1", a === 1); mark("rd2", b === 4); mark("rd3", c === 1.2);
   var ok = a === 1 && b === 4 && c === 1.2;
   var rt = document.getElementById("rdRetry");
-  if(c === 12 || c === 0.12) rt.innerHTML = "Check 3 × 0.4. That’s 3 groups of 4 tenths, which is 12 tenths. 10 tenths make 1 one, so 12 tenths is 1 and 2 tenths.";
-  else rt.innerHTML = "1.4 has a 1 before the decimal point and a 4 after it. For 3 × 0.4, count 3 groups of 4 tenths.";
+  if(c === 12 || c === 0.12) rt.innerHTML = "";
+  else rt.innerHTML = "";
   showFb("rd", ok);
 }
 function resetReadiness(){ clearInputs(["rd1","rd2","rd3"]); hideFb("rd"); }
 
 /* ── Disc Multiplier: build one group, copy it, collect the tenths, trade, collect the ones ── */
-var DM = [
-  { story:"One pitcher holds <strong>2.3 L</strong> of lemonade. The class fills <strong>2 pitchers</strong>. How many liters of lemonade?", n:2, o:2, t:3, what:"pitcher", u:"L" },
-  { story:"One bag of apples weighs <strong>1.4 kg</strong>. Leo carries <strong>3 bags</strong> to the bake sale table. How many kilograms of apples?", n:3, o:1, t:4, what:"bag", u:"kg" },
-  { story:"One paper banner is <strong>1.6 m</strong> long. Ana hangs <strong>4 banners</strong> in a row. How long is the row?", n:4, o:1, t:6, what:"banner", u:"m" },
-  { story:"One watermelon weighs <strong>1.8 kg</strong>. Kai brings <strong>5 watermelons</strong> for the fruit cups. How many kilograms is that?", n:5, o:1, t:8, what:"melon", u:"kg" }
-];
+var DM = [];
 function dmFresh(){ return { pat:{o:0,t:0}, copied:false, tIn:false, oIn:false, mat:{o:0,t:0}, trades:0 }; }
 var DMS = { r:0, st:DM.map(dmFresh) };
 function dmR(){ return DM[DMS.r]; }
@@ -959,12 +954,7 @@ function dmTrade(){ var S = dmS(); if(S.mat.t < 10) return; S.mat.t -= 10; S.mat
 function dmOnes(){ var R = dmR(), S = dmS(); if(!S.tIn || S.mat.t >= 10 || S.oIn) return; S.oIn = true; S.mat.o += R.n * R.o; hideFb("dm"); dmRender(); }
 function dmGo(i){ DMS.r = i; var a = document.getElementById("dmAns"); a.value = ""; a.style.borderColor = "#D6D6D6"; document.getElementById("dmUnit").textContent = DM[i].u; hideFb("dm"); dmRender(); }
 function dmReset(){ DMS.st[DMS.r] = dmFresh(); dmGo(DMS.r); }
-var DM_PASS = [
-  "2 × 3 tenths = 6 tenths. 2 × 2 ones = 4 ones. No trade this time. 2 × 2.3 = 4.6 L.",
-  "3 × 4 tenths = 12 tenths. Trade 10 of them for 1 one, so write 2 tenths and carry the little 1. 3 × 1 one = 3 ones, plus the 1 traded = 4 ones. 3 × 1.4 = 4.2 kg.",
-  "4 × 6 tenths = 24 tenths. Two trades: 2 ones and 4 tenths left. 4 × 1 one = 4 ones, plus 2 = 6 ones. 4 × 1.6 = 6.4 m.",
-  "5 × 8 tenths = 40 tenths. Four trades leave 0 tenths. 5 × 1 one = 5 ones, plus 4 = 9 ones. 5 × 1.8 = 9.0, which is the same as 9 kg."
-];
+var DM_PASS = [];
 function dmCheck(){
   var R = dmR(), S = dmS(), v = decVal("dmAns"), tt = R.n * R.t, want = Math.round(R.n * (R.o * 10 + R.t)) / 10, rt = document.getElementById("dmRetry");
   var done = S.oIn, ok = v === want && done;

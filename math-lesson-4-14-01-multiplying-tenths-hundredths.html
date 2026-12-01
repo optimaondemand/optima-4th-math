@@ -891,12 +891,7 @@ function checkReadiness(){
 function resetReadiness(){ clearInputs(["rd1","rd2","rd3"]); hideFb("rd"); }
 
 /* ── Bake Sale Plates: build one plate, copy it to every plate, slide them all onto the mat ── */
-var GP = [
-  { story:"One batch of lemon bars needs <strong>0.2 kg</strong> of sugar. Mia is making <strong>3 batches</strong>. How much sugar does she need?", n:3, t:2, h:0, what:"batch" },
-  { story:"One bag of trail mix needs <strong>0.3 kg</strong> of nuts. Leo is filling <strong>4 bags</strong>. How many kilograms of nuts in all?", n:4, t:3, h:0, what:"bag" },
-  { story:"One tray of cupcakes gets <strong>0.04 kg</strong> of sprinkles. Ana decorates <strong>3 trays</strong>. How many kilograms of sprinkles?", n:3, t:0, h:4, what:"tray" },
-  { story:"One cookie gets <strong>0.02 kg</strong> of chocolate chips. Kai bakes <strong>5 cookies</strong>. How many kilograms of chips?", n:5, t:0, h:2, what:"cookie" }
-];
+var GP = [];
 function gpFresh(){ return { pat:{t:0,h:0}, copied:false, slid:false, mat:{o:0,t:0,h:0}, trades:0 }; }
 var GPS = { r:0, st:GP.map(gpFresh) };
 function gpR(){ return GP[GPS.r]; }
@@ -954,12 +949,7 @@ function gpTrade(k){
 }
 function gpGo(i){ GPS.r = i; var a = document.getElementById("gpAns"); a.value = ""; a.style.borderColor = "#D6D6D6"; hideFb("gp"); gpRender(); }
 function gpReset(){ GPS.st[GPS.r] = gpFresh(); gpGo(GPS.r); }
-var GP_PASS = [
-  "3 groups of 2 tenths = 6 tenths. Just like 3 × 2 = 6, but the pieces are tenths. 3 × 0.2 = 0.6 kg.",
-  "4 groups of 3 tenths = 12 tenths. Ten of them make 1 one, so 12 tenths = 1.2. 4 × 0.3 = 1.2 kg.",
-  "3 groups of 4 hundredths = 12 hundredths. Trade 10 for 1 tenth: 1 tenth and 2 hundredths. 3 × 0.04 = 0.12 kg.",
-  "5 groups of 2 hundredths = 10 hundredths, which is exactly 1 tenth. 5 × 0.02 = 0.10, which is the same as 0.1 kg."
-];
+var GP_PASS = [];
 function gpCheck(){
   var R = gpR(), S = gpS(), v = decVal("gpAns"), want = Math.round(R.n * (R.t * 10 + R.h)) / 100, rt = document.getElementById("gpRetry");
   var done = S.slid && S.mat.t < 10 && S.mat.h < 10, ok = v === want && done;

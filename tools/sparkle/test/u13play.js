@@ -70,7 +70,8 @@ exports.run=async function(code,page,body){
         if(n>=10){await t.trade(R,pl);any=true;break;}}if(!any)return;}},
     async gb(R,parts){await t.center(R);for(const pl of ['w','t','h'])if(parts[pl])await t.gbPut(R,pl,parts[pl]);await t.gbCopy(R);await t.gbMat(R);await t.gbTrades(R);},
     /* the Share Mat (Unit 14): deal a round (one to every bag), give one to a bag, break a piece into the next column */
-    async shLast(R,pl){const a=await p.$$(R+' .pt-col[data-p="'+pl+'"] [data-drag="mat"]');return a[a.length-1];},
+    async shLast(R,pl){const a=await p.$$(R+' .pt-col[data-p="'+pl+'"] [data-drag="mat"]');const e=a[a.length-1];
+      if(e){await e.evaluate(x=>x.scrollIntoView({block:'center',behavior:'instant'}));await p.waitForTimeout(40);}return e;},
     async shRound(R,pl,n=1){await t.center(R+' .sh-every');for(let i=0;i<n;i++)await t.drag(await t.shLast(R,pl),R+' .sh-every');},
     async shGive(R,pl,bag){await t.drag(R+' .pt-col[data-p="'+pl+'"] [data-drag="mat"]',R+' .sh-bag[data-i="'+bag+'"]');},
     async shBreak(R,pl,n=1){const N={w:'t',t:'h'}[pl];await t.center(R+' .gb-matwrap');for(let i=0;i<n;i++)await t.drag(await t.shLast(R,pl),R+' .pt-col[data-p="'+N+'"] .pt-head');},

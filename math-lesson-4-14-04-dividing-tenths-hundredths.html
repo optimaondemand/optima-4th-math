@@ -890,12 +890,7 @@ function checkReadiness(){
 function resetReadiness(){ clearInputs(["rd1","rd2","rd3"]); hideFb("rd"); }
 
 /* ── Share It Out: deal the discs into equal bags, trading down when you run short ── */
-var SH = [
-  { story:"Leo has <strong>0.6 kg</strong> of nuts. He shares them equally into <strong>3 bags</strong>. How much goes in each bag?", n:3, o:0, t:6, h:0, what:"bag", u:"kg" },
-  { story:"Ana has <strong>0.12 kg</strong> of sprinkles for <strong>4 trays</strong> of cupcakes. Each tray gets the same amount. How much per tray?", n:4, o:0, t:1, h:2, what:"tray", u:"kg" },
-  { story:"Mia has <strong>1.2 L</strong> of juice. She pours it equally into <strong>4 cups</strong>. How much is in each cup?", n:4, o:1, t:2, h:0, what:"cup", u:"L" },
-  { story:"Kai has <strong>0.3 kg</strong> of chocolate chips for <strong>5 batches</strong> of cookies. Each batch gets the same amount. How much per batch?", n:5, o:0, t:3, h:0, what:"batch", u:"kg" }
-];
+var SH = [];
 function shFresh(R){ return { mat:{o:R.o,t:R.t,h:R.h}, bag:{o:0,t:0,h:0}, trades:0, dealt:0 }; }
 var SHS = { r:0, st:SH.map(shFresh) };
 function shR(){ return SH[SHS.r]; }
@@ -940,12 +935,7 @@ function shDeal(k){ var R = shR(), S = shS(); if(S.mat[k] < R.n) return; S.mat[k
 function shTrade(k){ var S = shS(); if(S.mat[k] < 1) return; S.mat[k] -= 1; if(k === "o") S.mat.t += 10; else S.mat.h += 10; S.trades++; hideFb("sh"); shRender(); }
 function shGo(i){ SHS.r = i; var a = document.getElementById("shAns"); a.value = ""; a.style.borderColor = "#D6D6D6"; document.getElementById("shUnit").textContent = SH[i].u; hideFb("sh"); shRender(); }
 function shReset(){ SHS.st[SHS.r] = shFresh(shR()); shGo(SHS.r); }
-var SH_PASS = [
-  "6 tenths ÷ 3 = 2 tenths. Just like 6 ÷ 3 = 2, but the pieces are tenths. 0.6 ÷ 3 = 0.2 kg. Check: 3 × 0.2 = 0.6 ✓",
-  "Only 1 tenth for 4 trays, so you traded it for 10 hundredths. 12 hundredths ÷ 4 = 3 hundredths. 0.12 ÷ 4 = 0.03 kg. Check: 4 × 0.03 = 0.12 ✓",
-  "1 one can’t be split into 4 cups, so you traded it for 10 tenths. Now 12 tenths ÷ 4 = 3 tenths. 1.2 ÷ 4 = 0.3 L. Check: 4 × 0.3 = 1.2 ✓",
-  "3 tenths can’t go to 5 batches, so you traded them all: 30 hundredths. 30 hundredths ÷ 5 = 6 hundredths. 0.3 ÷ 5 = 0.06 kg. Check: 5 × 0.06 = 0.30 ✓"
-];
+var SH_PASS = [];
 function shCheck(){
   var R = shR(), S = shS(), v = decVal("shAns"), rt = document.getElementById("shRetry");
   var want = Math.round(amt(R.o, R.t, R.h) / R.n * 100) / 100, done = S.mat.o + S.mat.t + S.mat.h === 0, ok = v === want && done;

@@ -144,3 +144,6 @@ SW = ('<div class="activity bl-navy"><div class="activity-head"><div class="acti
   + U.TURNIN + '</div></div>')
 U.panel('assignment', SW)
 U.answer_boxes()
+# the October Readiness Check (its card is gone) kept the Dimensions guide's 3 × 0.4 in its feedback strings: blank them
+sub(r'"Check 3 × 0\.4\.[^"]*"', lambda mm: '""')
+sub(r'"1\.4 has a 1 before the decimal point[^"]*"', lambda mm: '""')

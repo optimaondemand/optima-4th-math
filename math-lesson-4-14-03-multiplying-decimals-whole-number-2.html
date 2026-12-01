@@ -889,12 +889,7 @@ function checkReadiness(){
 function resetReadiness(){ clearInputs(["rd1","rd2","rd3"]); hideFb("rd"); }
 
 /* ── Disc Multiplier with hundredths: hundredths first, then tenths, then ones ── */
-var DM = [
-  { story:"One jar of honey weighs <strong>1.23 kg</strong>. The class sells <strong>3 jars</strong>. How many kilograms of honey?", n:3, o:1, t:2, h:3, what:"jar", u:"kg" },
-  { story:"One gift ribbon is <strong>1.25 m</strong> long. Ana ties ribbons on <strong>3 boxes</strong> of cookies. How many meters of ribbon does she use?", n:3, o:1, t:2, h:5, what:"ribbon", u:"m" },
-  { story:"One tub of frosting weighs <strong>1.36 kg</strong>. Mia orders <strong>4 tubs</strong>. How many kilograms of frosting?", n:4, o:1, t:3, h:6, what:"tub", u:"kg" },
-  { story:"One bottle of iced tea holds <strong>2.45 L</strong>. Kai puts <strong>2 bottles</strong> on the drink table. How many liters is that?", n:2, o:2, t:4, h:5, what:"bottle", u:"L" }
-];
+var DM = [];
 function dmFresh(){ return { pat:{o:0,t:0,h:0}, copied:false, anim:false, hIn:false, tIn:false, oIn:false, mat:{o:0,t:0,h:0}, trH:0, trT:0 }; }
 var DMS = { r:0, st:DM.map(dmFresh) };
 function dmR(){ return DM[DMS.r]; }
@@ -957,12 +952,7 @@ function dmTradeT(){ var S = dmS(); if(S.mat.t < 10) return; S.mat.t -= 10; S.ma
 function dmOnes(){ var R = dmR(), S = dmS(); if(!S.tIn || S.mat.t >= 10 || S.oIn) return; S.oIn = true; S.mat.o += R.n * R.o; hideFb("dm"); dmRender(); }
 function dmGo(i){ DMS.r = i; var a = document.getElementById("dmAns"); a.value = ""; a.style.borderColor = "#D6D6D6"; document.getElementById("dmUnit").textContent = DM[i].u; hideFb("dm"); dmRender(); }
 function dmReset(){ DMS.st[DMS.r] = dmFresh(); dmGo(DMS.r); }
-var DM_PASS = [
-  "3 × 3 hundredths = 9 hundredths. 3 × 2 tenths = 6 tenths. 3 × 1 one = 3 ones. No trades. 3 × 1.23 = 3.69 kg.",
-  "3 × 5 hundredths = 15 hundredths. Trade 10 for 1 tenth, write 5, little 1 above the tenths. 3 × 2 tenths = 6 tenths, plus 1 = 7 tenths. 3 × 1 one = 3 ones. 3 × 1.25 = 3.75 m.",
-  "4 × 6 hundredths = 24 hundredths: write 4, little 2. 4 × 3 tenths = 12 tenths, plus 2 = 14 tenths: write 4, little 1. 4 × 1 one = 4 ones, plus 1 = 5 ones. 4 × 1.36 = 5.44 kg.",
-  "2 × 5 hundredths = 10 hundredths, exactly 1 tenth with 0 hundredths left. 2 × 4 tenths = 8 tenths, plus 1 = 9 tenths. 2 × 2 ones = 4 ones. 2 × 2.45 = 4.90, the same as 4.9 L."
-];
+var DM_PASS = [];
 function noCarry(R){ return R.n * R.o + ((R.n * R.t) % 10) / 10 + ((R.n * R.h) % 10) / 100; }
 function dmCheck(){
   var R = dmR(), S = dmS(), v = decVal("dmAns"), want = Math.round(R.n * (R.o * 100 + R.t * 10 + R.h)) / 100, rt = document.getElementById("dmRetry");
