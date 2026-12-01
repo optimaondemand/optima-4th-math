@@ -1,0 +1,54 @@
+// 4.13.02 play-through: the three print-shop windows, the Trade Tray linked to the column (Think, Your Turn, Fix, Prove),
+// the ribbon table (carry + a whole number's 0), mistakes with their own notes, SWYK boxes, bonus, guide, reload, phone.
+// node tools/sparkle/lessons/13-02/play.js   (screenshots -> tools/sparkle/out/13-02/)
+require('../../test/u13play.js').run('13-02','math-lesson-4-13-02-adding-tenths-regrouping.html',async(t)=>{
+  const {p,ok,M}=t;
+  const t1=await t.playWin('spill',true);
+  ok(t1&&/0\.6 L/.test(t1)&&/trade/.test(t1),'window "spill" ends with the written job');
+  ok(!!JSON.parse(await p.evaluate(()=>localStorage.getItem('g4-4-13-02-predict'))||'{}').id,'spill window: the prediction is saved');
+  const TH=M('think');await t.center(TH);
+  await t.put(TH,'t',5);
+  ok(/Drag the ten tenths onto the liters/.test(await t.msg(TH+' .u13-tray')),'pouring stops at ten slots until a trade: '+(await t.msg(TH+' .u13-tray')).slice(0,60));
+  ok((await p.$$(TH+' input[data-top]')).length===0,'no carry box before the trade');
+  await t.trade(TH,'t');
+  ok((await p.$$(TH+' input[data-top]')).length===1,'the trade opens the carry box above the ones');
+  await t.put(TH,'t',3);
+  ok(!/1\.3/.test(await p.textContent(TH+' .u13-count')),'the tray never writes the decimal');
+  await t.column(TH,['1'],'03');ok(/Look again|ones/.test(await t.msg(TH+' .u13-col')),'0.3 (forgot the whole) is not accepted');
+  await t.column(TH,['1'],'13');ok(await t.job('j1'),'job 1 done (1.3 L)');
+  await p.waitForTimeout(900);ok(/Before you counted/.test(await p.textContent('.cw-same36')),'Stevin comes back to the prediction');
+  await p.locator(TH).screenshot({path:t.OUT+'/think.png'});
+  ok(await t.write('journal-notice','I notice both amounts are more than half a liter. I wonder if it will be more than one whole liter, 1.3 or 0.13.')===2,'notice box: both chips light');
+  ok(await t.hints('#mk-think',3)===3,'Think hint ladder: 3 rungs');
+  await p.fill(M('mental')+' .mm-p[data-i="0"] input','14');await p.click(M('mental')+' .mm-p[data-i="0"] button');
+  ok(await p.$eval(M('mental')+' .mm-p[data-i="0"]',e=>e.classList.contains('ok')),'Mental Math: 8 + 6 = 14 accepted');
+  await t.tab('learn');
+  const GD=M('guided');await t.center(GD);
+  await t.put(GD,'w');await t.put(GD,'t',2);await t.trade(GD,'t');await t.put(GD,'t',2);
+  await t.column(GD,['1'],'62');ok(/traded|1 you/.test(await t.msg(GD+' .u13-col')),'6.2 (lost the carry) gets its own note');
+  await t.column(GD,['1'],'72');ok(/7\.2/.test(await t.msg(GD+' .u13-col')),'Your Turn: 7.2 L');
+  await t.nextStation();
+  const TB=M('table');
+  ok((await p.$$(TB+' input[data-pad]')).length===1,'ribbon 2: the whole number 4 gets a dashed tenths box');
+  await t.column(TB+' > div:nth-of-type(1)',['1'],'63');
+  await t.column(TB+' > div:nth-of-type(2)',['',''],'66',['']);ok(/0/.test(await t.msg(TB+' > div:nth-of-type(2)')),'an empty 0 box is caught: '+await t.msg(TB+' > div:nth-of-type(2)'));
+  await t.column(TB+' > div:nth-of-type(2)',['',''],'66',['0']);
+  ok(await t.job('j2'),'job 2 done (6.3 and 6.6)');
+  await p.locator('#mk-table').screenshot({path:t.OUT+'/table.png'});
+  await t.nextStation();
+  const t2=await t.playWin('note',true);ok(t2&&/Jack/.test(t2),'window "note" ends with the written job');
+  const FX=M('fix');await t.center(FX);
+  await t.put(FX,'w');await t.put(FX,'t',2);await t.trade(FX,'t');await t.put(FX,'t',4);
+  await t.column(FX,['1'],'44');ok(await t.job('j3'),'job 3 done (4.4 m)');
+  ok(await t.write('journal-fix','Jack wrote 3.14 and kept fourteen tenths in one place. He should trade ten tenths for 1 whole, carry it, and get 4.4.')===2,'fix box: both chips light');
+  await t.tab('assignment');
+  for(const [id,v] of [['1a','5.2'],['2a','2'],['2b','1.7']])await p.fill('#ans-'+id,v);
+  const BN=M('bonus');await t.answer(BN,'17');await t.answer(BN,'4.7');
+  ok(await p.$$eval(BN+' .u13-ask input',x=>x.every(e=>e.disabled)),'bonus: 17 tenths, 4.7 L');
+  const PV=M('prove');await t.center(PV);await t.put(PV,'t');await t.trade(PV,'t');await t.put(PV,'t',4);
+  await t.column(PV,['1'],'14');ok(/1\.4/.test(await t.msg(PV+' .u13-col')),'Prove It: 1.4 L');
+  ok(await t.write('journal-prove','I traded ten tenths for one whole on the tray, so it is 1.4 liters. Leo wrote 0.14 which is hundredths, too small, because one place holds one digit.')===3,'prove box: all three chips light');
+  const t3=await t.playWin('wrap',true);ok(t3&&/break/.test(t3),'window "wrap" ends looking ahead');
+  t.afterReload=async()=>{ok(await p.$eval('#ans-2b',e=>e.value==='1.7'),'reload: the Show What You Know boxes restore');
+    ok(await p.$$eval('[data-mk-model="think"] input[data-top]',x=>x.length===1&&x[0].value==='1'),'reload: the carry box and its 1 restore');};
+});

@@ -1,0 +1,37 @@
+{
+ "lesson": "13.02",
+ "grade": 4,
+ "prefix": "g4math-13-02",
+ "manifestKey": "g4math-13-02",
+ "title": "Adding Tenths with Regrouping",
+ "other": [],
+ "pics": {},
+ "redo": [],
+ "slots": {
+  "learn": {
+   "label": "Lesson · the main video: trade ten tenths for one whole on the Trade Tray, then in columns (produced: Claire + Stevin) · DRAFT until the Ch 13 Lesson 2 first spread arrives",
+   "title": "Ten Tenths Make One Whole",
+   "length": "about 2 min",
+   "want": true,
+   "produced": true,
+   "where": "Lesson tab, Learn it station, top",
+   "parts": [
+    {
+     "label": "Trade",
+     "tag": "1.7 + 0.8",
+     "title": "Ten slots fill: trade",
+     "col": "#1A6B8E",
+     "body": "10 tenths → 1 whole liter."
+    },
+    {
+     "label": "The carried 1",
+     "tag": "4.6 + 2.7",
+     "title": "Write the 1 above the ones",
+     "col": "#C2415B",
+     "body": "Estimate, add the tenths, trade, add the ones."
+    }
+   ],
+   "script": "[Stevin] Goedemorgen. Yesterday the tenths never reached ten. Today they spill past a whole. Do you know what to do with ten tenths?\n\n[ON SCREEN: Trade]\nThe tray has 1.7 liters: one whole liter, and seven loose tenths in the ten small slots. We pour in 0.8 liters more.\n\nPour one tenth at a time. Eight, nine, ten. All ten slots are full. The tray will not take another tenth until we trade.\n\nTen tenths fill one whole liter. So trade them: ten tenths go, and one whole liter joins the wholes. Now pour the last five tenths.\n\nTwo whole liters and five tenths: 2.5 liters. Another way to see it: 17 tenths and 8 tenths make 25 tenths, and 25 tenths is 2 wholes and 5 tenths.\n\n[ON SCREEN: The carried 1]\nNow in columns: 4.6 and 2.7. First, estimate: about 5 and about 3 make about 8.\n\nLine up the decimal points. Add the tenths: six and seven make thirteen tenths. Thirteen is too many for one place, so trade ten tenths for one whole. Write the 3 in the tenths place, and a small 1 above the ones.\n\nAdd the ones: one, four and two make seven. Bring down the point: 7.3 liters. Close to our estimate of 8. Makes sense.\n\nWatch out: the tenths place holds one digit. 0.9 plus 0.7 is not 0.16. That is sixteen hundredths, far less than a liter. It is 1.6.\n\n[Stevin] Ten in one place makes one in the next. Your turn first: 5.8 liters, and 1.4 liters more. Pour, and trade."
+  }
+ }
+}
