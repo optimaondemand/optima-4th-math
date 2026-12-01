@@ -1,0 +1,104 @@
+{
+ "sim": {
+  "voice_id": "f4WHi2drAY1SA5MBiG0R",
+  "lines": [
+   {
+    "who": "sim",
+    "t": "Goedemorgen. The gauger is back, and today his casks are fuller.",
+    "key": "99835f62"
+   },
+   {
+    "who": "sim",
+    "t": "Then the tenths spill past one whole. Count them on the tray, and see what to do when it fills.",
+    "key": "942c2967"
+   },
+   {
+    "who": "sim",
+    "t": "Maybe. Count them and see.",
+    "key": "ee47c273"
+   },
+   {
+    "who": "sim",
+    "t": "Maybe. Ten tenths fill one whole cask.",
+    "key": "d9a96aeb"
+   },
+   {
+    "who": "sim",
+    "t": "Good. The tray will show you.",
+    "key": "f887b05a"
+   },
+   {
+    "who": "sim",
+    "t": "Mia's class has the same overflow with their punch.",
+    "key": "03355c62"
+   },
+   {
+    "who": "sim",
+    "t": "Fourteen tenths do not fit in one place. Look at the tray: ten slots, and four tenths left waiting.",
+    "key": "4fddb65b"
+   },
+   {
+    "who": "sim",
+    "t": "Yes. One whole moves over to the ones, and four tenths stay.",
+    "key": "0979d139"
+   },
+   {
+    "who": "sim",
+    "t": "Set the line again, Joost.",
+    "key": "7e9c8dbc"
+   },
+   {
+    "who": "sim",
+    "t": "Just as ten ones make a ten. My book says the same rule works in every place.",
+    "key": "ca7567f5"
+   },
+   {
+    "who": "sim",
+    "t": "That is the whole point of the book. Tomorrow a cask runs short when we pour out of it.",
+    "key": "b3061eb8"
+   },
+   {
+    "who": "sim",
+    "t": "Six tenths here, seven tenths there.",
+    "key": "5c59502f"
+   },
+   {
+    "who": "sim",
+    "t": "Ten small slots for tenths. No more than ten fit.",
+    "key": "d8d60d97"
+   }
+  ],
+  "prompt": "Goedemorgen. The gauger is back, and today his casks are fuller. <break time=\"1.5s\" /> Then the tenths spill past one whole. Count them on the tray, and see what to do when it fills. <break time=\"1.5s\" /> Maybe. Count them and see. <break time=\"1.5s\" /> Maybe. Ten tenths fill one whole cask. <break time=\"1.5s\" /> Good. The tray will show you. <break time=\"1.5s\" /> Mia's class has the same overflow with their punch. <break time=\"1.5s\" /> Fourteen tenths do not fit in one place. Look at the tray: ten slots, and four tenths left waiting. <break time=\"1.5s\" /> Yes. One whole moves over to the ones, and four tenths stay. <break time=\"1.5s\" /> Set the line again, Joost. <break time=\"1.5s\" /> Just as ten ones make a ten. My book says the same rule works in every place. <break time=\"1.5s\" /> That is the whole point of the book. Tomorrow a cask runs short when we pour out of it. <break time=\"1.5s\" /> Six tenths here, seven tenths there. <break time=\"1.5s\" /> Ten small slots for tenths. No more than ten fit."
+ },
+ "joost": {
+  "voice_id": "i1SCfu9gk40FOFi562G6",
+  "lines": [
+   {
+    "who": "joost",
+    "t": "Six tenths and seven tenths, Master. But one cask only holds ten tenths.",
+    "key": "b345d478"
+   },
+   {
+    "who": "joost",
+    "t": "Two and eight tenths, and one and six tenths. I wrote three, and then fourteen tenths after the point.",
+    "key": "073b5787"
+   },
+   {
+    "who": "joost",
+    "t": "So ten of them must be traded for a whole.",
+    "key": "a5d08aeb"
+   },
+   {
+    "who": "joost",
+    "t": "Ten tenths make one whole, and the whole moves over to the ones.",
+    "key": "bd944c70"
+   },
+   {
+    "who": "joost",
+    "t": "Then adding tenths is no harder than adding whole numbers.",
+    "key": "67408ae8"
+   }
+  ],
+  "prompt": "Six tenths and seven tenths, Master. But one cask only holds ten tenths. <break time=\"1.5s\" /> Two and eight tenths, and one and six tenths. I wrote three, and then fourteen tenths after the point. <break time=\"1.5s\" /> So ten of them must be traded for a whole. <break time=\"1.5s\" /> Ten tenths make one whole, and the whole moves over to the ones. <break time=\"1.5s\" /> Then adding tenths is no harder than adding whole numbers."
+ }
+}

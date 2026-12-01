@@ -39,4 +39,6 @@ Needs: adding tenths (13.01), make ten (Grade 2–3, rehearsed in Mental Math an
 (Unit 12). Trading ten tenths for one whole is taught here, before its first use in a written answer.
 
 ## Audio
-Q3 (week 24): voiced once Porter approves the scripts. Main video DRAFT until the Lesson 2 first spread arrives.
+Q3 (week 24): voiced 1 Dec 2026 (Porter approved the scripts; made without the Lesson 2 first spread, at his call).
+
+- Windows: one take each, Stevin and Joost (eleven_multilingual_v2), split with voice.py. Learn video: Claire narration + Stevin open/close, transcribed for word times, rendered with tools/sparkle/video (Learn video in assets/video/teacher/g4math-13-02-learn.mp4).
