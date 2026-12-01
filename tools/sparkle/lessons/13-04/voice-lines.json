@@ -1,0 +1,104 @@
+{
+ "sim": {
+  "voice_id": "f4WHi2drAY1SA5MBiG0R",
+  "lines": [
+   {
+    "who": "sim",
+    "t": "Goedemorgen. In my book I asked that coins be split into tenths and hundredths. No country does that yet.",
+    "key": "4107908c"
+   },
+   {
+    "who": "sim",
+    "t": "But a merchant has let me try his account that way.",
+    "key": "4306e30f"
+   },
+   {
+    "who": "sim",
+    "t": "Hundredths first, then tenths. Just as with whole numbers, the smallest place comes first.",
+    "key": "d69c44f1"
+   },
+   {
+    "who": "sim",
+    "t": "Maybe. Count and see.",
+    "key": "9f3323a3"
+   },
+   {
+    "who": "sim",
+    "t": "Maybe. Ten tenths make a whole.",
+    "key": "74c05abb"
+   },
+   {
+    "who": "sim",
+    "t": "Good. The tray will show you.",
+    "key": "f887b05a"
+   },
+   {
+    "who": "sim",
+    "t": "Mia's class keeps its party money in dimes and pennies. Try it there.",
+    "key": "5fabd405"
+   },
+   {
+    "who": "sim",
+    "t": "Five tenths are tenths. They go with the tenths, not the hundredths.",
+    "key": "dbc22128"
+   },
+   {
+    "who": "sim",
+    "t": "Yes. Seven tenths and nine hundredths.",
+    "key": "1358fdec"
+   },
+   {
+    "who": "sim",
+    "t": "And every time a place reached ten, it passed one to the left.",
+    "key": "81d7666c"
+   },
+   {
+    "who": "sim",
+    "t": "I hope so. I will not see it. Next we make change from a single coin.",
+    "key": "f5240252"
+   },
+   {
+    "who": "sim",
+    "t": "Wholes, tenths, and now hundredths.",
+    "key": "9ccd3574"
+   },
+   {
+    "who": "sim",
+    "t": "A merchant's sums, in tenths and hundredths.",
+    "key": "6cdbc55a"
+   }
+  ],
+  "prompt": "Goedemorgen. In my book I asked that coins be split into tenths and hundredths. No country does that yet. <break time=\"1.5s\" /> But a merchant has let me try his account that way. <break time=\"1.5s\" /> Hundredths first, then tenths. Just as with whole numbers, the smallest place comes first. <break time=\"1.5s\" /> Maybe. Count and see. <break time=\"1.5s\" /> Maybe. Ten tenths make a whole. <break time=\"1.5s\" /> Good. The tray will show you. <break time=\"1.5s\" /> Mia's class keeps its party money in dimes and pennies. Try it there. <break time=\"1.5s\" /> Five tenths are tenths. They go with the tenths, not the hundredths. <break time=\"1.5s\" /> Yes. Seven tenths and nine hundredths. <break time=\"1.5s\" /> And every time a place reached ten, it passed one to the left. <break time=\"1.5s\" /> I hope so. I will not see it. Next we make change from a single coin. <break time=\"1.5s\" /> Wholes, tenths, and now hundredths. <break time=\"1.5s\" /> A merchant's sums, in tenths and hundredths."
+ },
+ "joost": {
+  "voice_id": "i1SCfu9gk40FOFi562G6",
+  "lines": [
+   {
+    "who": "joost",
+    "t": "Two sums, Master. Three tenths and five hundredths, and four tenths and two hundredths.",
+    "key": "70f456d9"
+   },
+   {
+    "who": "joost",
+    "t": "Two tenths and nine hundredths, and five tenths. I wrote the five under the nine, and got thirty-four hundredths.",
+    "key": "169a26ae"
+   },
+   {
+    "who": "joost",
+    "t": "So I line up the points, and write a nought where the hundredths are empty.",
+    "key": "06afce78"
+   },
+   {
+    "who": "joost",
+    "t": "The merchant's account adds up, Master. Hundredths first, then tenths, then wholes.",
+    "key": "614fd83e"
+   },
+   {
+    "who": "joost",
+    "t": "Will coins ever be split this way?",
+    "key": "ec5c9607"
+   }
+  ],
+  "prompt": "Two sums, Master. Three tenths and five hundredths, and four tenths and two hundredths. <break time=\"1.5s\" /> Two tenths and nine hundredths, and five tenths. I wrote the five under the nine, and got thirty-four hundredths. <break time=\"1.5s\" /> So I line up the points, and write a nought where the hundredths are empty. <break time=\"1.5s\" /> The merchant's account adds up, Master. Hundredths first, then tenths, then wholes. <break time=\"1.5s\" /> Will coins ever be split this way?"
+ }
+}
