@@ -222,7 +222,7 @@ window.PQ_MAP=[
 "id": "4.14.04",
 "title": "Dividing Tenths and Hundredths",
 "file": "math-lesson-4-14-04-dividing-tenths-hundredths.html",
-"sparkled": false
+"sparkled": true
 },
 {
 "id": "4.14.05",

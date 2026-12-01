@@ -1,0 +1,37 @@
+{
+ "lesson": "14.04",
+ "grade": 4,
+ "prefix": "g4math-14-04",
+ "manifestKey": "g4math-14-04",
+ "title": "Dividing Tenths and Hundredths",
+ "other": [],
+ "pics": {},
+ "redo": [],
+ "slots": {
+  "learn": {
+   "label": "Lesson · the main video: share tenths on the Share Mat (deal them out, break the whole that can't go round), then hundredths, and check by multiplying (produced: Claire + Stevin; Q4, AUDIO PENDING)",
+   "title": "Share It, Break It, Check It",
+   "length": "about 2 min",
+   "want": true,
+   "produced": true,
+   "where": "Lesson tab, Learn it station, top",
+   "parts": [
+    {
+     "label": "Break the whole",
+     "tag": "1.8 ÷ 3",
+     "title": "18 tenths into 3 bags",
+     "col": "#1A6B8E",
+     "body": "One whole can't go to 3 bags: break it."
+    },
+    {
+     "label": "Hundredths",
+     "tag": "0.35 ÷ 7",
+     "title": "35 hundredths into 7",
+     "col": "#C2415B",
+     "body": "Break the tenths, then deal."
+    }
+   ],
+   "script": "[Stevin] Goedemorgen. At the mint, one bar of silver becomes many equal coins. Today we share.\n\n[ON SCREEN: Break the whole]\nThe bake sale has 1.8 kg of raisins left. Cora shares them equally into 3 bags. How much goes in each bag?\n\nOn the mat: 1 whole and 8 tenths. Deal the whole? One whole can't go to 3 bags. So break it: drag the whole onto the tenths column, and it becomes 10 tenths. Now there are 18 tenths.\n\nSay it: 18 tenths shared by 3. 18 ÷ 3 = 6. Deal them out, one to each bag, until the mat is empty. Each bag holds 6 tenths: 0.6 kg.\n\nCheck by multiplying: 3 × 0.6 = 1.8. The bags put back together make what we started with.\n\nWatch out: the answer is not 0.06. Check it: 3 × 0.06 is only 0.18.\n\n[ON SCREEN: Hundredths]\nNow 0.35 kg of chocolate chips for 7 cookies. 0.35 is 3 tenths and 5 hundredths. 3 tenths can't go to 7 cookies, so break them: 30 hundredths, and 5 more, 35 hundredths. 35 ÷ 7 = 5, so each cookie gets 5 hundredths: 0.05 kg. Check: 7 × 0.05 = 0.35.\n\nSame fact, a different place. Say it in tenths or hundredths, and the division fact does the rest.\n\n[Stevin] Share it, break it when you must, and check by multiplying. Your turn: granola for two bags."
+  }
+ }
+}
