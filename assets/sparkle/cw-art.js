@@ -119,7 +119,7 @@ function sim(breath,blink,talk){return mk(30,56,function(c){var cx=15,b=breath?1
   R('#e8c6a0',cx-4,6+b,9,10,c);R('#d2ad82',cx+4,7+b,1,7,c);
   for(var by=12;by<18;by++){var bw=4-Math.floor((by-12)/3);R('#cac4b7',cx-bw,by+b,bw*2+1,1,c);}
   R('#cac4b7',cx-4,11+b,3,2,c);R('#cac4b7',cx+2,11+b,3,2,c);
-  if(blink){R('#d2ad82',cx-2,9+b,1,1,c);R('#d2ad82',cx+2,9+b,1,1,c);}else{R('#2b2118',cx-2,9+b,1,1,c);R('#2b2118',cx+2,9+b,1,1,c);R('#fff',cx-2,9+b,1,1,c);}
+  if(blink){R('#d2ad82',cx-2,9+b,1,1,c);R('#d2ad82',cx+2,9+b,1,1,c);}else{R('#2b2118',cx-2,9+b,1,1,c);R('#2b2118',cx+2,9+b,1,1,c);}
   R(talk?'#6a2a20':'#9a6a50',cx-1,13+b,3,talk?2:1,c);
   R('#241f1a',cx-6,3+b,13,4,c);R('#17120f',cx-6,6+b,13,1,c);R('#352e26',cx-5,2+b,11,1,c);
 },true);}
@@ -165,6 +165,36 @@ function nasir(breath,blink,talk){return mk(26,44,function(c){var cx=13,b=breath
   R('#9a6a44',cx,10+b,1,2,c);R(talk?'#5a2a20':'#8a5038',cx-1,12+b,3,talk?2:1,c);
 },true);}
 
+/* Abu'l-Wafa al-Buzjani (940-998, born in Buzjan, Khorasan; worked in Baghdad): mathematician and astronomer who wrote
+   a book of the geometric constructions craftsmen need, and met with the artisans of Baghdad. Here about 990: a tall dark
+   cap wrapped with a white band, a short dark beard, a deep-blue robe over a light undertunic. (No portrait from his
+   lifetime survives; the look is plain and of his time.) */
+function wafa(breath,blink,talk){return mk(30,56,function(c){var cx=15,b=breath?1:0;
+  R('#3a2a1e',cx-4,46,3,7,c);R('#3a2a1e',cx+1,46,3,7,c);R('#1f1510',cx-5,52,4,2,c);R('#1f1510',cx+1,52,4,2,c);
+  for(var y=21;y<48;y++){var hw=6+Math.floor((y-21)/6),yy=y+(y<31?b:0);R('#2a3f6e',cx-hw,yy,hw*2+1,1,c);R('#1f2f55',cx+hw-2,yy,2,1,c);R('#3a5590',cx-hw,yy,1,1,c);}
+  R('#e9e2cf',cx-2,21,5,24,c);R('#cfc6ad',cx,22,1,22,c);
+  R('#2a3f6e',cx-10,23+b,3,15,c);R('#1f2f55',cx-10,23+b,1,14,c);R('#c99a72',cx-10,36+b,3,3,c);
+  R('#2a3f6e',cx+7,23+b,3,13,c);R('#c99a72',cx+7,34+b,3,3,c);
+  R('#c99a72',cx-4,8+b,9,9,c);R('#ab7e58',cx+4,9+b,1,7,c);
+  for(var by=13;by<19;by++){var bw=4-Math.floor((by-13)/2);R('#2b211a',cx-bw,by+b,bw*2+1,1,c);}
+  R('#2b211a',cx-4,13+b,3,1,c);R('#2b211a',cx+2,13+b,3,1,c);
+  if(blink){R('#ab7e58',cx-2,11+b,1,1,c);R('#ab7e58',cx+2,11+b,1,1,c);}else{R('#1b120c',cx-2,11+b,1,1,c);R('#1b120c',cx+2,11+b,1,1,c);}
+  R(talk?'#5a2a20':'#3a2a1e',cx-1,15+b,3,talk?2:1,c);
+  R('#22201e',cx-5,0+b,11,7,c);R('#3a3632',cx-4,0+b,9,1,c);R('#efe9db',cx-6,5+b,13,3,c);R('#d8d0bf',cx-6,7+b,13,1,c);
+},true);}
+/* Layla, a young tile-maker's apprentice (made up for these windows, like Joost and Nasir): a green headscarf, a rust
+   tunic and a work apron with tile chips in its pocket. */
+function layla(breath,blink,talk){return mk(26,44,function(c){var cx=13,b=breath?1:0;
+  R('#4a3a2e',cx-3,34,3,7,c);R('#4a3a2e',cx+1,34,3,7,c);R('#2a1c14',cx-4,40,4,2,c);R('#2a1c14',cx+1,40,4,2,c);
+  for(var y=15;y<35;y++){var hw=5+Math.floor((y-15)/8),yy=y+(y<25?b:0);R('#a4472e',cx-hw,yy,hw*2+1,1,c);R('#7e3522',cx+hw-1,yy,2,1,c);R('#c25c3f',cx-hw,yy,1,1,c);}
+  R('#e8dcc0',cx-4,21,9,13,c);R('#cdbf9f',cx-4,21,9,1,c);R('#2f7f9e',cx-2,27,2,2,c);R('#e6bd55',cx+1,27,2,2,c);
+  R('#7e3522',cx-8,17+b,3,11,c);R('#c99a72',cx-8,28+b,3,3,c);R('#7e3522',cx+6,17+b,3,11,c);R('#c99a72',cx+6,28+b,3,3,c);
+  R('#c99a72',cx-4,5+b,9,10,c);R('#ab7e58',cx+4,6+b,1,8,c);
+  R('#2f6b4a',cx-6,2+b,13,4,c);R('#2f6b4a',cx-6,5+b,2,11,c);R('#2f6b4a',cx+5,5+b,2,11,c);R('#3f8a62',cx-5,2+b,11,1,c);R('#2f6b4a',cx-5,15+b,11,2,c);
+  if(blink){R('#ab7e58',cx-2,9+b,1,1,c);R('#ab7e58',cx+2,9+b,1,1,c);}else{R('#1b120c',cx-2,9+b,1,1,c);R('#1b120c',cx+2,9+b,1,1,c);}
+  R('#ab7e58',cx,10+b,1,2,c);R(talk?'#5a2a20':'#8a5038',cx-1,12+b,3,talk?2:1,c);
+},true);}
+
 /* the Math Crew: the year-long companions who visit each unit's guide with the student. Same people as Pixel Quest,
    drawn in the 16-bit style; outfit colors match their card colors (Atlas light blue, Felix green, Hazel yellow, Cora orange). */
 var CREW={
@@ -195,7 +225,7 @@ var PQLOOK={atlas:{skin:['#EBC09A','#CF9A6F'],hair:['#5A3A22','#3E2716'],style:'
   cora:{skin:['#C98E5E','#A86E42'],hair:['#2A1D18','#160E0A'],style:'puffs',shirt:'#E07B39',acc:'glasses',frame:'#5B2E10'}},SHEETS={};
 function pqKid(who){return function(breath){if(!window.PQART)return kid(who)(breath);var sh=SHEETS[who]||(SHEETS[who]=PQART.buildChar(PQLOOK[who]));
   return mk(32,41,function(c){c.imageSmoothingEnabled=false;c.drawImage(sh,0,0,16,20,0,breath?1:0,32,40);},false);};}
-var DRAW={leo:leo,bern:bern,salai:salai,sim:sim,joost:joost,bir:bir,nasir:nasir,atlas:pqKid('atlas'),felix:pqKid('felix'),hazel:pqKid('hazel'),cora:pqKid('cora')},CACHE={};
+var DRAW={leo:leo,bern:bern,salai:salai,sim:sim,joost:joost,bir:bir,nasir:nasir,wafa:wafa,layla:layla,atlas:pqKid('atlas'),felix:pqKid('felix'),hazel:pqKid('hazel'),cora:pqKid('cora')},CACHE={};
 function person(who,breath,blink,talk){var k=who+(+!!breath)+(+!!blink)+(+!!talk);return CACHE[k]||(CACHE[k]=DRAW[who](breath,blink,talk));}
 /* a head-and-shoulders portrait into a small canvas (dialogue box, page tips) */
 function portrait(cnv,who,talk){var p=cnv.getContext('2d');p.imageSmoothingEnabled=false;var S=cnv.width;p.clearRect(0,0,S,S);
@@ -404,8 +434,42 @@ function hill(){return mk(W,H,function(c){
   R('#d4a63e',140,65,25,2,c);R('#7a5a18',151,54,2,24,c);R('#e6bd55',151,65,2,2,c);
 },false);}
 
+/* A craftsmen's workshop in Baghdad (4.16): Abu'l-Wafa met with the artisans of Baghdad to teach them geometric
+   constructions; the windows picture one of those meetings (the scenes are imagined). Plastered brick walls, a big
+   tile panel of squares and diamonds, a carved wooden lattice screen, a pointed arch window, a workbench with tiles and
+   a straightedge, a dust board on a stand for drawing, and the door on the right as in the print shop and the mint
+   (the engine darkens 291,56 -> 24 x 78 when someone comes through). The floor is low in the picture (ROOMPOS.baghdad). */
+function baghdad(){return mk(W,H,function(c){
+  for(var y=12;y<132;y++)R(y<70?'#d9c3a0':'#cfb791',0,y,W,1,c);
+  for(var br=0;br<15;br++){var by=14+br*8,off=(br%2)*10;for(var bx=off;bx<W;bx+=20)R('#c4ab85',bx,by,1,8,c);R('#c4ab85',0,by,W,1,c);}
+  R('#5a3a22',0,0,W,12,c);for(var bm=8;bm<W;bm+=36){R('#7a5133',bm,0,22,10,c);R('#3f2716',bm,10,22,2,c);}
+  R('#8a6a4a',0,120,W,12,c);R('#a8845a',0,120,W,1,c);
+  for(var fy=132;fy<H;fy++)R(((fy-132)>>2)%2?'#b8946a':'#ad8a60',0,fy,W,1,c);
+  for(var row=0;row<12;row++){var yy=132+row*4;R('#9a7852',0,yy,W,1,c);for(var sx=(row%2)*16;sx<W;sx+=32)R('#9a7852',sx,yy,1,4,c);}
+  // the tile panel: squares and diamonds in blue, white and gold
+  R('#3f2716',10,24,74,64,c);R('#f4efe2',12,26,70,60,c);
+  for(var ty=0;ty<5;ty++)for(var tx=0;tx<6;tx++){var px=13+tx*11.5,py=27+ty*11.6;R('#2f7f9e',px+2,py+2,8,8,c);R('#f4efe2',px+4,py+4,4,4,c);R('#e6bd55',px+5,py+5,2,2,c);}
+  for(var d=0;d<70;d+=2){R('#1f5f7a',12+d,26+Math.round(d*60/70),2,1,c);R('#1f5f7a',12+d,86-Math.round(d*60/70),2,1,c);}
+  // the carved lattice screen
+  R('#5a3a22',100,30,46,60,c);R('#7a5133',102,32,42,56,c);
+  for(var lx=0;lx<6;lx++)for(var ly=0;ly<8;ly++){R('#3f2716',104+lx*7,34+ly*7,5,5,c);R('#c9a56b',105+lx*7,35+ly*7,3,3,c);}
+  // the pointed arch window
+  R('#3f2716',168,28,40,52,c);for(var wy=0;wy<44;wy++){var aw=wy<12?Math.round(16*Math.sqrt(wy/12)):16;R(wy<20?'#a9cbe0':'#c8e2ec',188-aw,34+wy,aw*2,1,c);}
+  R('#5a3a22',164,78,48,4,c);
+  // the workbench with tiles, a straightedge and a compass
+  R('#5a3a22',70,98,120,6,c);R('#7a5133',70,98,120,2,c);R('#4a2e1a',74,104,5,28,c);R('#4a2e1a',181,104,5,28,c);
+  [[80,92],[92,93],[104,92]].forEach(function(q,i){R(['#2f7f9e','#e6bd55','#f4efe2'][i],q[0],q[1],9,6,c);R('#3f2716',q[0],q[1]+6,9,1,c);});
+  R('#c9a56b',120,95,40,3,c);R('#8a6a2a',120,97,40,1,c);
+  R('#7a7f84',168,88,2,10,c);R('#7a7f84',174,88,2,10,c);R('#9aa3aa',169,86,6,3,c);
+  // the dust board on its stand
+  R('#4a2e1a',226,64,52,36,c);R('#d9c8a0',229,67,46,30,c);for(var dl=0;dl<30;dl++)R('#a8916a',236+dl,90-Math.round(dl*0.66),1,1,c);R('#a8916a',236,70,1,20,c);R('#a8916a',236,90,30,1,c);
+  R('#4a2e1a',232,100,4,32,c);R('#4a2e1a',268,100,4,32,c);
+  // the door, and a small tile above it
+  R('#3f2716',288,50,30,84,c);R('#5a3a22',291,56,24,78,c);for(var dk=0;dk<4;dk++)R('#4a2e1a',294+dk*6,58,1,74,c);
+  R('#c9a56b',309,94,3,3,c);R('#3f2716',295,32,16,16,c);R('#2f7f9e',297,34,12,12,c);R('#f4efe2',300,37,6,6,c);R('#e6bd55',302,39,2,2,c);
+},false);}
 var ROOMS={};
-function room(name){return ROOMS[name]||(ROOMS[name]=({workshop:workshop,garden:garden,court:court,leiden:leiden,press:press,mint:mint,hill:hill})[name]());}
+function room(name){return ROOMS[name]||(ROOMS[name]=({workshop:workshop,garden:garden,court:court,leiden:leiden,press:press,mint:mint,hill:hill,baghdad:baghdad})[name]());}
 return {W:W,H:H,R:R,mk:mk,room:room,bench:bench,person:person,portrait:portrait,
-  heights:{leo:56,bern:50,salai:44,sim:56,joost:44,bir:56,nasir:44,atlas:41,felix:41,hazel:41,cora:41},names:{leo:'Leonardo',bern:'Bernardo',salai:'Salaì',sim:'Simon Stevin',joost:'Joost',bir:'al-Biruni',nasir:'Nasir',atlas:'Atlas',felix:'Felix',hazel:'Hazel',cora:'Cora'},colors:{leo:'#9e4552',bern:'#2f5d4a',salai:'#2e5480',sim:'#1A6B8E',joost:'#2f6d78',bir:'#2f5a46',nasir:'#a06a1e',atlas:'#1F8FB4',felix:'#1E8C5A',hazel:'#B08A0A',cora:'#C2601F'}};
+  heights:{leo:56,bern:50,salai:44,sim:56,joost:44,bir:56,nasir:44,wafa:56,layla:44,atlas:41,felix:41,hazel:41,cora:41},names:{leo:'Leonardo',bern:'Bernardo',salai:'Salaì',sim:'Simon Stevin',joost:'Joost',bir:'al-Biruni',nasir:'Nasir',wafa:'Abu\'l-Wafa',layla:'Layla',atlas:'Atlas',felix:'Felix',hazel:'Hazel',cora:'Cora'},colors:{leo:'#9e4552',bern:'#2f5d4a',salai:'#2e5480',sim:'#1A6B8E',joost:'#2f6d78',bir:'#2f5a46',nasir:'#a06a1e',wafa:'#2a3f6e',layla:'#a4472e',atlas:'#1F8FB4',felix:'#1E8C5A',hazel:'#B08A0A',cora:'#C2601F'}};
 })();

@@ -21,6 +21,22 @@ SHARED_JS = ['pq-art.js', 'pq-engine.js', 'oao-kit.js', 'pq-music.js', 'pq-layer
 CW_JS = ['pq-art.js', 'oao-kit.js', 'cw-art.js', 'cw-engine.js', 'cw-layer.js', 'cw-guide.js', 'pq-intro.js']   # pq-art.js: the Math Crew's Pixel Quest sprites
 
 
+def fix_page_wrap(s):
+    """Some October pages (4.11.x, 4.12.x) close .page-wrap one </div> too early, in the intro, so the progress bar's
+    sticky box ends with the header (it scrolls away and leaves a gap above the tabs) and the tabs and panels run the full
+    width of the window (Porter, 1 Dec 2026). Drop that stray </div>; the page's last </div> then closes .page-wrap."""
+    if '<div class="page-wrap"' not in s or 'class="tab-bar"' not in s:
+        return s
+    i = s.index('<div class="page-wrap"'); depth = 0; j = None
+    for m in re.finditer(r'<(/?)div\b[^>]*>', s[i:]):
+        depth += -1 if m.group(1) else 1
+        if depth == 0:
+            j = i + m.start(); break
+    if j is None or j > s.index('class="tab-bar"'):
+        return s
+    return s[:j] + s[j + len('</div>'):]
+
+
 def main(code):
     uu, ll = code.split('-')
     d = os.path.join(HERE, 'lessons', code)
@@ -41,6 +57,7 @@ def main(code):
     G.update(L.helpers(G))
     exec(compile(open(os.path.join(d, 'make.py'), encoding='utf8').read(), 'make.py', 'exec'), G)
     s = G['s']
+    s = fix_page_wrap(s)
 
     # 2. the lesson data file
     video = json.load(open(os.path.join(d, 'video.json'), encoding='utf8'))

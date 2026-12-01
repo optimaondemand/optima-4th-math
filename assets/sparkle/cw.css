@@ -15,7 +15,8 @@ body.pq-clean .cw-slot,body.pq-clean .cw-sec{display:none!important}
 
 /* the window */
 .cw-slot{margin:6px 0 22px}
-.cw{position:relative;border-radius:6px;overflow:hidden;background:#0d0a08;outline:none;
+/* the window fits the screen: never wider than the stage + dialog can be seen at once (Porter, 1 Dec 2026) */
+.cw{position:relative;border-radius:6px;overflow:hidden;background:#0d0a08;outline:none;max-width:max(320px,calc((100vh - 280px) * 16 / 9));margin-left:auto;margin-right:auto;
   box-shadow:0 0 0 2px #3f2716,0 0 0 6px #c9a56b,0 0 0 8px #3f2716,0 14px 30px rgba(60,35,10,.35)}
 .cw-stage{position:relative;aspect-ratio:16/9;overflow:hidden;background:#0d0a08}
 .cw-cam{position:absolute;inset:0;transform-origin:50% 50%;transition:transform 1.4s cubic-bezier(.4,0,.2,1)}
