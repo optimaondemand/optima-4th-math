@@ -69,6 +69,12 @@ exports.run=async function(code,page,body){
     async gbTrades(R){for(let k=0;k<12;k++){let any=false;for(const pl of ['h','t']){const n=await p.$$eval(R+' .pt-col[data-p="'+pl+'"] .pt-slot.on',x=>x.length).catch(()=>0);
         if(n>=10){await t.trade(R,pl);any=true;break;}}if(!any)return;}},
     async gb(R,parts){await t.center(R);for(const pl of ['w','t','h'])if(parts[pl])await t.gbPut(R,pl,parts[pl]);await t.gbCopy(R);await t.gbMat(R);await t.gbTrades(R);},
+    /* the Share Mat (Unit 14): deal a round (one to every bag), give one to a bag, break a piece into the next column */
+    async shLast(R,pl){const a=await p.$$(R+' .pt-col[data-p="'+pl+'"] [data-drag="mat"]');return a[a.length-1];},
+    async shRound(R,pl,n=1){await t.center(R+' .sh-every');for(let i=0;i<n;i++)await t.drag(await t.shLast(R,pl),R+' .sh-every');},
+    async shGive(R,pl,bag){await t.drag(R+' .pt-col[data-p="'+pl+'"] [data-drag="mat"]',R+' .sh-bag[data-i="'+bag+'"]');},
+    async shBreak(R,pl,n=1){const N={w:'t',t:'h'}[pl];await t.center(R+' .gb-matwrap');for(let i=0;i<n;i++)await t.drag(await t.shLast(R,pl),R+' .pt-col[data-p="'+N+'"] .pt-head');},
+    shCount:(R,pl)=>p.$$eval(R+' .pt-col[data-p="'+pl+'"] '+(pl==='w'?'.pt-whole':'.pt-slot.on'),x=>x.length),
     job:id=>p.evaluate(a=>{try{return !!JSON.parse(localStorage.getItem(a.k+'-world')).world.jobs[a.i];}catch(e){return false;}},{k:key,i:id}),
     async tab(n){await p.evaluate(x=>switchTab(x),n);await p.waitForTimeout(1200);},
     async nextStation(){await p.click('.cw-station:not([hidden]) .cw-st-next, .cw-st-next:visible');await p.waitForTimeout(1200);},

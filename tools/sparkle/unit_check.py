@@ -33,7 +33,7 @@ ar = re.compile(r'(?<![\d,.])' + N + r'(?: ?' + UN + r')? ?([×÷+\-]) ?' + N + 
 # decimals (Unit 12 on): 'a op b = c' where any of the three has a point, e.g. 3 × 1.8 = 5.4, 0.47 + 0.53 = 1.00
 D = r'(\d+(?:\.\d+)?)'
 DU = r'(?: ?(?:mm|cm|km|kg|mL|m|g|L|dollars?|oz|lb))?'
-dar = re.compile(r'(?<![\d,.$])\$?' + D + DU + r' ?([×÷+\-]) ?\$?' + D + DU + r' ?= ?\$?' + D + DU + r'(?![\d,]|\.\d)')
+dar = re.compile(r'(?<![\d,.$])\$?' + D + DU + r' ?([×÷+\-]) ?\$?' + D + DU + r' ?= ?\$?' + D + DU + r'(?![\d,]|\.\d| ?(?:tenths?|hundredths?|ones?|wholes?)\b)')
 INTENDED = []
 COMPOUND_TAIL = re.compile(r'\d ?' + UN + r' ?$')  # '2 kg ' just before a number: that number is the 2nd half of an amount
 

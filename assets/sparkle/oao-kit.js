@@ -3222,7 +3222,7 @@ function mulForm(root,cfg){
 
 var baseCol=K.columnForm;
 K.columnForm=function(root,cfg){return cfg&&cfg.op==='×'?mulForm(root,cfg):baseCol(root,cfg);};
-K.groupTray=groupTray;
+K.groupTray=groupTray;K._u14style=style;
 /* a Group Builder and a × column that move together: a trade on the mat opens the carry box above the next column */
 K.groupColumn=function(trayEl,colEl,trayCfg,colCfg){
   var cf=mulForm(colEl,Object.assign({link:true},colCfg));
@@ -3231,4 +3231,109 @@ K.groupColumn=function(trayEl,colEl,trayCfg,colCfg){
   (gb.state.ev||[]).forEach(function(e){if(e[0]==='trade')cf.trade(e[1]);});
   return {tray:gb,col:cf};
 };
+})(OAOKit);
+
+/* ═══════════ UNIT 14 · sharing (division) ═══════════
+     · OAOKit.shareTray — the Share Mat (14.04–14.07): the amount sits on the mat in the Unit 12–13 pieces. Drag a piece
+       onto one bag to give that bag one, or onto the "every bag" strip to deal one round (one to each bag). A piece that
+       can't go round is dragged onto the column to its right to break it into ten smaller pieces. Pieces in a bag can be
+       dragged back to the mat. Ready when the mat is empty and every bag holds the same; then the student types how much
+       is in one bag. The mat never writes the decimal. */
+(function(K){
+'use strict';
+var U=K._u13, snd=K._snd, ls=K._ls, lsSet=K._lsSet, dnd=U.dnd, askRow=U.askRow, H=U.H;
+function $(s,r){return (r||document).querySelector(s);} function $$(s,r){return [].slice.call((r||document).querySelectorAll(s));}
+function style(){U.style();K._u14style&&K._u14style();
+  if(document.getElementById('u14s-style'))return;var e=document.createElement('style');e.id='u14s-style';
+  e.textContent=
+   '.sh-bags{border:2px dashed #9fb7cf;background:#F3F7FB;border-radius:12px;padding:6px 8px;margin:8px 0}'
+  +'.sh-every{font:900 13px Nunito,sans-serif;color:#0E2A4A;border:2px dashed #F2B705;background:#FFFBEF;border-radius:10px;padding:6px 8px;margin-bottom:6px}'
+  +'.sh-row{display:flex;flex-wrap:wrap;gap:10px}'
+  +'.sh-bag{width:138px;min-height:96px;border:3px solid #b89a6a;border-radius:10px 10px 26px 26px;background:linear-gradient(#fbf3df,#efe0bf);padding:6px 8px;box-sizing:border-box}'
+  +'.sh-bag h6{margin:0 0 4px;font:900 12px Nunito,sans-serif;color:#0E2A4A}'
+  +'.sh-in{display:flex;flex-wrap:wrap;gap:3px;align-items:flex-end;min-height:48px}'
+  ;document.head.appendChild(e);}
+function z(o){o=o||{};return {w:o.w||0,t:o.t||0,h:o.h||0};}
+function split(x){var h=H(x);return {w:Math.floor(h/100),t:Math.floor(h%100/10),h:h%10};}
+
+function shareTray(root,cfg){
+  style();
+  var key=cfg.key, n=cfg.groups, A=split(cfg.amount), unit=cfg.unit||'', BW=cfg.bag||'bag';
+  var BP=cfg.bags||(/(ch|sh|s|x)$/.test(BW)?BW+'es':BW+'s'), Cap=BW.charAt(0).toUpperCase()+BW.slice(1);
+  var hasH=cfg.hundredths!=null?!!cfg.hundredths:A.h>0;
+  var P=hasH?['w','t','h']:['w','t'], IDX={w:0,t:1,h:2};
+  var NM=cfg.names||['wholes','tenths','hundredths'], ONE=cfg.one||['whole','tenth','hundredth'];
+  function fresh(){var b=[];for(var i=0;i<n;i++)b.push(z());return {m:z(A),b:b,ready:false,done:false,ans:{},ev:[]};}
+  var st=ls(key,null);if(!st||!st.b||st.b.length!==n)st=fresh();if(st.ans==null)st.ans={};if(st.ev==null)st.ev=[];
+  root.classList.add('ok-tool');
+  root.innerHTML='<p class="ok-do" aria-live="polite">'+(cfg.todo||'')+'</p>'
+    +'<div class="gb-matwrap" data-drop="mat"><h6>The mat: what you start with</h6><div class="pt-mat'+(hasH?' pt-h3':'')+'" style="grid-template-columns:'+(hasH?'0.8fr 1fr 1fr':'1fr 1.6fr')+'"></div></div>'
+    +'<div class="sh-bags"><div class="sh-every" data-drop="round">🤲 Drop a piece here to give one to every '+BW+'</div><div class="sh-row"></div></div>'
+    +'<p class="u13-hand">✋ Drag a piece onto a '+BW+' to give it one, or onto the yellow strip to give one to every '+BW+'. '
+    +'Not enough to go round? Drag a piece onto the column to its right to break it into 10 smaller pieces. Drag a piece out of a '+BW+' to put it back.</p>'
+    +'<div class="u13-count" aria-live="polite"></div><div class="u13-asks"></div>'
+    +'<div class="ok-msg" aria-live="polite"></div>'
+    +'<div class="ok-row"><button class="ok-btn ok-reset sh-redo" type="button">↺ Start over</button></div>';
+  var mat=$('.pt-mat',root),row=$('.sh-row',root),countEl=$('.u13-count',root),asksEl=$('.u13-asks',root),msg=$('.ok-msg',root);
+  function say(t,k){msg.className='ok-msg'+(k?' '+k:'');msg.textContent=t||'';}
+  function save(){lsSet(key,st);}
+  function no(t){say(t,'hint');snd.no&&snd.no();}
+  function mini(p,attrs){attrs=attrs||'';if(p==='w'){var s='';for(var i=0;i<10;i++)s+='<i></i>';return '<span class="gb-w"'+attrs+'>'+s+'</span>';}
+    return '<span class="'+(p==='t'?'gb-t':'gb-h')+'"'+attrs+'></span>';}
+  function big(p,attrs){attrs=attrs||'';if(p==='w'){var s='';for(var i=0;i<10;i++)s+='<span></span>';return '<span class="pt-whole"'+attrs+'>'+s+'</span>';}
+    return '<span class="'+(p==='t'?'pt-tenth':'pt-hund')+'"'+attrs+'></span>';}
+  function nameN(p,k){return k+' '+(k===1?ONE[IDX[p]]:NM[IDX[p]]);}
+  function says(o){var l=P.filter(function(p){return o[p];}).map(function(p){return nameN(p,o[p]);});return !l.length?'nothing':l.length===1?l[0]:l.slice(0,-1).join(', ')+' and '+l[l.length-1];}
+  function empty(){return P.every(function(p){return !st.m[p];});}
+  function same(a,b){return a.w===b.w&&a.t===b.t&&a.h===b.h;}
+  function equal(){return st.b.every(function(x){return same(x,st.b[0]);});}
+  function draw(){
+    mat.innerHTML=P.map(function(p){var k=st.m[p],i=IDX[p],head='<div class="pt-head">'+NM[i]+'</div>',drag=' data-drag="mat" data-p="'+p+'" tabindex="0" role="button" aria-label="one '+ONE[i]+' on the mat"';
+      if(p==='w'){var ws='';for(var q=0;q<k;q++)ws+=big('w',drag);return '<div class="pt-col" data-drop="col" data-p="w">'+head+'<div class="pt-well">'+(ws||'<span style="color:#8a94a8;font-weight:700;font-size:13px">none</span>')+'</div></div>';}
+      var rows=Math.max(1,Math.ceil(k/10)),s='';
+      for(var r=0;r<rows;r++){s+='<div class="pt-slots'+(p==='h'?' pt-hslots':'')+'">';
+        for(var c=0;c<10;c++){var kk=r*10+c;s+=kk<k?'<span class="pt-slot on"'+drag+'></span>':'<span class="pt-slot"></span>';}s+='</div>';}
+      return '<div class="pt-col" data-drop="col" data-p="'+p+'">'+head+s+'</div>';}).join('');
+    row.innerHTML=st.b.map(function(x,i){var inner='';P.forEach(function(p){for(var k=0;k<x[p];k++)inner+=mini(p,' data-drag="bag" data-i="'+i+'" data-p="'+p+'" tabindex="0" role="button" aria-label="one '+ONE[IDX[p]]+' in '+BW+' '+(i+1)+': drag it back to the mat"');});
+      return '<div class="sh-bag" data-drop="bag" data-i="'+i+'"><h6>'+Cap+' '+(i+1)+'</h6><div class="sh-in">'+(inner||'<span style="color:#8a94a8;font-weight:700;font-size:12px">empty</span>')+'</div></div>';}).join('');
+    countEl.innerHTML='On the mat: '+P.map(function(p){return '<b>'+st.m[p]+'</b> '+(st.m[p]===1?ONE[IDX[p]]:NM[IDX[p]]);}).join(' · ')
+      +' · '+Cap+' 1: <b>'+says(st.b[0])+'</b>'+(equal()?' · every '+BW+' the same ✓':'');}
+  function ghost(el){var c=document.createElement('div');c.innerHTML=el.dataset.drag==='bag'?mini(el.dataset.p):big(el.dataset.p);return c.firstChild;}
+  function give(p,i){if(st.ready)return no('This one is finished. Now write the amount.');
+    if(st.m[p]<1)return;st.m[p]--;st.b[i][p]++;st.ev.push(['give',p]);snd.click&&snd.click();save();say('');draw();check();}
+  function round(p){if(st.ready)return no('This one is finished. Now write the amount.');
+    var i=IDX[p];
+    if(st.m[p]<n){var smaller=i<P.length-1;
+      return no('Only '+nameN(p,st.m[p])+' on the mat: not enough to give one to each of the '+n+' '+BP+'.'+(smaller?' Break '+(st.m[p]===1?'it':'them')+' into '+NM[i+1]+': drag one onto the '+NM[i+1]+' column.':''));}
+    st.m[p]-=n;st.b.forEach(function(x){x[p]++;});st.ev.push(['round',p]);snd.click&&snd.click();save();say('');draw();cfg.onEvent&&cfg.onEvent('round',p,st);check();}
+  function brk(p){if(st.ready)return;var i=IDX[p];
+    if(i>=P.length-1)return no('There is no smaller column on this mat.');
+    if(st.m[p]<1)return;
+    st.m[p]--;st.m[P[i+1]]+=10;st.ev.push(['break',p]);snd.split&&snd.split();save();
+    say('1 '+ONE[i]+' → 10 '+NM[i+1]+'. Same amount, smaller pieces.','good');draw();cfg.onEvent&&cfg.onEvent('break',p,st);}
+  function back(i,p){if(st.ready)return;if(st.b[i][p]<1)return;st.b[i][p]--;st.m[p]++;snd.click&&snd.click();save();say('');draw();}
+  function drop(el,t){if(!t)return;var d=el.dataset.drag,p=el.dataset.p,kind=t.dataset.drop;
+    if(d==='mat'){if(kind==='bag')return give(p,+t.dataset.i);if(kind==='round')return round(p);
+      if(kind==='col'){var q=t.dataset.p;if(q===p)return;if(IDX[q]===IDX[p]+1)return brk(p);
+        return no(IDX[q]<IDX[p]?'Today you share: break pieces into smaller ones. You don\'t need to trade them up.':'Break into the column right next to it.');}return;}
+    if(d==='bag'){if(kind==='col'||kind==='mat')return back(+el.dataset.i,p);if(kind==='bag'&&+t.dataset.i!==+el.dataset.i){if(st.ready)return;st.b[+el.dataset.i][p]--;st.b[+t.dataset.i][p]++;snd.click&&snd.click();save();draw();check();}}}
+  function key(el){var d=el.dataset.drag,p=el.dataset.p;
+    if(d==='bag')return back(+el.dataset.i,p);
+    if(st.m[p]>=n)return round(p);if(IDX[p]<P.length-1)return brk(p);return round(p);}
+  dnd(root,{drop:drop,ghost:ghost,key:key});
+  var rows=[];
+  function check(){if(st.ready||!empty())return;
+    if(!equal())return say('The mat is empty, but the '+BP+' are not equal. Drag pieces back to the mat and share them again.','hint');
+    st.ready=true;save();say(cfg.readySay||'Every '+BW+' holds the same. Now write how much is in one '+BW+'.','good');cfg.onEvent&&cfg.onEvent('ready',null,st);showAsks();}
+  function showAsks(){if(rows.length)return;
+    var list=cfg.asks||[{q:cfg.q||'In one '+BW+':',a:cfg.answer,u:unit,m:cfg.mistakes,hint:cfg.hint}];
+    if(!list.length){if(!st.done){st.done=true;save();cfg.onDone&&cfg.onDone(root);}return;}
+    rows=list.map(function(q,i){return askRow(asksEl,st,save,'a'+i,q.q,q.a,q.u!=null?q.u:unit,function(){all();},q.hint,q.m,say,q.money,q.exact);});all();}
+  function all(){if(!st.done&&rows.length&&rows.every(function(r){return r.ok();})){st.done=true;save();snd.done&&snd.done();cfg.onDone&&cfg.onDone(root);}}
+  $('.sh-redo',root).onclick=function(){st=fresh();save();asksEl.innerHTML='';rows=[];say('');draw();cfg.onEvent&&cfg.onEvent('reset',null,st);};
+  draw();if(st.ready)showAsks();
+  if(st.done)setTimeout(function(){cfg.onDone&&cfg.onDone(root);},0);
+  var api={state:st,el:root};root._sh=api;return api;
+}
+K.shareTray=shareTray;
 })(OAOKit);
