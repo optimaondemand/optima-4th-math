@@ -550,14 +550,14 @@ window.OAOM_DATA = (function () {
                     T('money', { mode: 'count' }, 'Share $6 among 8 people: break the dollars into dimes, then a dime into pennies.')]
       } },
     '4.15': { name: 'Angles', tools: [
-      T('protractor', { target: '' }, 'Make a few angles. Which are smaller than a right angle?'),
+      T('protractor', { target: '' }, 'Make a few angles. Which are smaller than a square corner?'),
       T('geoboard', { n: 11, mode: 'line' }, 'Make an acute, a right and an obtuse angle.') ],
       L: {
-        '4.15.01': [T('protractor', { show: false }, 'Make an angle. Guess its size before you show the protractor.', 'Estimate first, then measure.'), T('clock', { t: 180, dg: 0 }, 'Turn the long hand a quarter turn. How many degrees is that?')],
-        '4.15.02': [T('protractor', { target: '135' }, 'Make an angle of 135°.', 'Which scale starts at 0 on the arm?')],
-        '4.15.03': [T('protractor', { target: '70' }, 'Draw a 70° angle.')],
-        '4.15.04': [T('protractor', { three: true, a: 40, c: 115 }, 'Find both parts and the whole angle.', 'Angle measure is additive.')],
-        '4.15.05': [T('protractor', { full: true, a: 250 }, 'How big is the reflex angle? Use 360° to check.')]
+        '4.15.01': [T('protractor', { show: false }, 'Make an angle. Is it smaller than a square corner, the same, or bigger?', 'Compare it to a square corner.'), T('geoboard', { n: 11, mode: 'line' }, 'Make two angles that open the same, one with long rays and one with short rays.')],
+        '4.15.02': [T('protractor', { target: '125' }, 'Make an angle of 125°.', 'Estimate first: less or more than 90°?')],
+        '4.15.03': [T('protractor', { target: '47' }, 'Draw a 47° angle.', 'Count up from the 0 on your ray.')],
+        '4.15.04': [T('protractor', { three: true, a: 48, c: 125 }, 'Find both parts and the whole angle.', 'Parts side by side add up to the whole.')],
+        '4.15.05': [T('protractor', { full: true, a: 280 }, 'How big is the reflex angle? Check it with 360°.')]
       } },
     '4.16': { name: 'Lines and Shapes', tools: [
       T('setsquare', { mode: 'draw' }, 'Draw a pair of perpendicular lines with the triangle.'),
