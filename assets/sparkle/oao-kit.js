@@ -3901,6 +3901,11 @@ K.angleBoard=angleBoard;
        mode 'marks' (16.01) a shape; drag the little square marks from the tray onto every right angle (they snap to a
                     corner; drag one off to take it back), test any corner with the set square, then check and type how
                     many. round = { pts:[[x,y],…], task, q } — right angles are worked out from the shape itself.
+       mode 'para'  (16.02) the centimeter ruler dropped square onto a line; the gap typed at two places far apart.
+       mode 'arrows'(16.02) arrow marks dragged onto every side with a parallel partner; then the pairs typed.
+       mode 'dots'  (16.03) dot paper: press on a dot and drag the pencil to another dot; type both segments' steps
+                    (never shown); same steps = parallel, swap and flip = perpendicular.
+       mode 'slide' (16.03) no dots: the ruler, the set square slid along it, the pencil drawn along its edge, through P.
        The board never names the answer: the student checks with the tool, then decides. */
 (function(K){
 'use strict';
@@ -4141,7 +4146,169 @@ function lineBoard(root,cfg){
       say('Every parallel side is marked. Now count the pairs.','good');if(asked)return;asked=true;
       askRow(asksEl,st,save,'r'+st.r,r.q||'Pairs of parallel sides:',String(pairs),'',function(){snd.yes&&snd.yes();asksEl.innerHTML='';say('✅ '+(r.yes||pairs+' pairs.'),'good');nextRound();},'Two arrows that point along the same direction make one pair.',r.m,say);};
   }
-  function draw(){if(!st.done)asksEl.innerHTML='';if(mode==='perp')drawPerp();else if(mode==='marks')drawMarks();else if(mode==='para')drawPara();else if(mode==='arrows')drawArrows();}
+
+  /* ═══ dots: draw on dot paper, the steps counted from the drawing ═══
+     round = { ab:[c1,r1,c2,r2] (dots: column, row; row 0 at the top), names:['A','B'], from:0|1 (the segment must start at
+     A or B), want:'para'|'perp', task, yes }. The student presses on a dot and drags the pencil to another dot (a new
+     drag draws again). Then types the dark segment's steps and their own (from the left end: dots over, then up or down;
+     straight up and down: over 0, up). Check: the steps match the drawings, and same steps = parallel (not on the same
+     line), swap and flip = perpendicular. The board never shows the steps. */
+  var DS=28,DX=20,DY=18,DC=16,DR=10;
+  function dpt(c,r){return [DX+c*DS,DY+r*DS];}
+  function steps(dc,dr){var up=-dr;if(dc<0||(dc===0&&up<0)){dc=-dc;up=-up;}return {o:dc,d:up>0?'up':(up<0?'down':''),n:Math.abs(up)};}
+  function stepRow(host,label,id,keep){var row=document.createElement('div');row.className='u13-ask lb-steps';row.setAttribute('data-steps',id);
+    row.innerHTML='<span>'+label+' over </span><input type="text" inputmode="numeric" size="2" data-k="o" aria-label="'+label+' dots over">'
+      +'<span>, </span><select data-k="d" aria-label="'+label+' up or down"><option value="up">up</option><option value="down">down</option></select> '
+      +'<input type="text" inputmode="numeric" size="2" data-k="n" aria-label="'+label+' dots up or down">';
+    host.appendChild(row);if(keep){$('[data-k="o"]',row).value=keep.o;$('[data-k="d"]',row).value=keep.d;$('[data-k="n"]',row).value=keep.n;}return row;}
+  function readRow(row){var o=parseInt($('[data-k="o"]',row).value,10),n=parseInt($('[data-k="n"]',row).value,10);
+    return {o:o,d:$('[data-k="d"]',row).value,n:n,ok:!isNaN(o)&&!isNaN(n)};}
+  function same(a,b){return a.o===b.o&&a.n===b.n&&(a.n===0||a.d===b.d);}
+  function sqMark(par,P,u1,u2){var k=10,a=[P[0]+u1[0]*k,P[1]+u1[1]*k],b=[P[0]+u2[0]*k,P[1]+u2[1]*k];
+    el('path',{d:'M'+a[0]+' '+a[1]+' L'+(a[0]+u2[0]*k)+' '+(a[1]+u2[1]*k)+' L'+b[0]+' '+b[1],fill:'none',stroke:RED,'stroke-width':2.5},par);}
+  function drawDots(){
+    fresh();var r=cur(),NM=r.names||['A','B'];
+    svg.setAttribute('viewBox','0 0 '+W+' '+(DY*2+(DR-1)*DS));
+    var paper=el('rect',{x:0,y:0,width:W,height:DY*2+(DR-1)*DS,fill:'#fff','data-grab':'paper',tabindex:'0',role:'button','aria-label':'dot paper: press on a dot and drag the pencil to another dot to draw a segment'},svg);
+    for(var c=0;c<DC;c++)for(var rr=0;rr<DR;rr++){var q=dpt(c,rr);el('circle',{cx:q[0],cy:q[1],r:2.6,fill:'#8a94a8','pointer-events':'none'},svg);}
+    var segG=el('g',{'pointer-events':'none'},svg);
+    function seg(s,col,w){var a=dpt(s[0],s[1]),b=dpt(s[2],s[3]);el('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:col,'stroke-width':w||5,'stroke-linecap':'round'},segG);}
+    function ends(s,names){[0,1].forEach(function(e){var q=dpt(s[e*2],s[e*2+1]);el('circle',{cx:q[0],cy:q[1],r:4.5,fill:DARK},segG);
+      if(names){var dx=(s[2]-s[0])*(e?1:-1),dy=(s[3]-s[1])*(e?1:-1),L=Math.hypot(dx,dy)||1;
+        el('text',{x:q[0]+dx/L*15,y:q[1]+dy/L*15+5,'text-anchor':'middle','font-size':15,fill:NAVY},segG).textContent=names[e];}});}
+    if(st.done||st.r>=RS.length){doneView(RS.length>1?'Every segment is drawn. ✓':'Drawn. ✓');var z=RS[RS.length-1];if(z){seg(z.ab,DARK);ends(z.ab,z.names||['A','B']);if(st.last)seg(st.last,ORANGE);}return;}
+    roundEl.textContent=RS.length>1?'Drawing '+(st.r+1)+' of '+RS.length:'';todo.innerHTML=r.task||'';
+    hand.textContent='✋ Press on a dot and drag the pencil to another dot to draw your segment'+(r.from!=null?', starting at '+NM[r.from]:'')+'. To draw again, just drag again. Then count the steps from each segment\'s left end: dots over, then dots up or down.';
+    svg.setAttribute('aria-label','Dot paper with segment '+NM.join('')+' drawn on it');
+    var pen=el('g',{'pointer-events':'none',opacity:0},svg);el('path',{d:'M0 0 L6 -16 L14 -12 Z',fill:'#F2B705',stroke:'#7a5a1a','stroke-width':1.5},pen);el('path',{d:'M0 0 L3 -8 L7 -6 Z',fill:'#2b2118'},pen);
+    function paint(){segG.innerHTML='';seg(r.ab,DARK);if(live.d)seg(live.d,ORANGE);if(live.rub)seg(live.rub,ORANGE,4);ends(r.ab,NM);
+      if(r.from!=null){var f=dpt(r.ab[r.from*2],r.ab[r.from*2+1]);el('circle',{cx:f[0],cy:f[1],r:8,fill:'none',stroke:RED,'stroke-width':2},segG);}
+      if(live.d){[0,1].forEach(function(e){var q=dpt(live.d[e*2],live.d[e*2+1]);el('circle',{cx:q[0],cy:q[1],r:4,fill:ORANGE},segG);});}}
+    function near(p){var c=Math.round((p.x-DX)/DS),rr=Math.round((p.y-DY)/DS);if(c<0||c>=DC||rr<0||rr>=DR)return null;var q=dpt(c,rr);return Math.hypot(q[0]-p.x,q[1]-p.y)<=14?[c,rr]:null;}
+    paint();
+    live.onMove=function(g,p){if(g.what!=='paper')return;if(g.bad)return;
+      if(!g.s){var s0=near(g.p0);if(!s0){g.bad=1;return;}
+        if(r.from!=null&&(s0[0]!==r.ab[r.from*2]||s0[1]!==r.ab[r.from*2+1])){g.bad=1;no('Start your segment at '+NM[r.from]+': press on '+NM[r.from]+' and drag from there.');return;}g.s=s0;}
+      var e=near(p)||[Math.max(0,Math.min(DC-1,Math.round((p.x-DX)/DS))),Math.max(0,Math.min(DR-1,Math.round((p.y-DY)/DS)))];
+      live.rub=[g.s[0],g.s[1],e[0],e[1]];pen.setAttribute('opacity',1);pen.setAttribute('transform','translate('+p.x+' '+p.y+')');paint();};
+    live.onUp=function(g,p){pen.setAttribute('opacity',0);live.rub=null;
+      if(g.what!=='paper'||g.bad||!g.s){if(!g.bad&&!near(g.p0))no('Press right on a dot, then drag to another dot.');paint();return;}
+      var e=near(p);if(!e||(e[0]===g.s[0]&&e[1]===g.s[1])){paint();return no('Let go of the pencil right on another dot.');}
+      live.d=[g.s[0],g.s[1],e[0],e[1]];snd.click&&snd.click();paint();
+      say('Your segment is drawn. Count the steps of both segments, from each one\'s left end, and type them.','good');ask();};
+    var asked=false;
+    function ask(){if(asked)return;asked=true;asksEl.innerHTML='';
+      var ra=stepRow(asksEl,NM.join('')+'\'s steps:','ab',live.ka),rm=stepRow(asksEl,'My segment\'s steps:','me',live.km);
+      var b=document.createElement('button');b.type='button';b.className='ok-btn';b.textContent='✓ Check';rm.appendChild(b);
+      b.onclick=function(){var A=readRow(ra),M=readRow(rm);live.ka=A;live.km=M;if(!live.d)return no('Draw your segment first: press on a dot and drag.');
+        if(!A.ok||!M.ok)return no('Type both numbers for each segment: dots over, then dots up or down.');
+        var sa=steps(r.ab[2]-r.ab[0],r.ab[3]-r.ab[1]),d=live.d,sm=steps(d[2]-d[0],d[3]-d[1]);
+        if(!same(A,sa))return no(A.o===sa.n&&A.n===sa.o?NM.join('')+': over comes first, the dots to the right. Then up or down.':'Count '+NM.join('')+'\'s steps again: from its left end, the dots over, then the dots up or down.');
+        if(!same(M,sm))return no('Your steps don\'t match the segment you drew. Count it again from its left end.');
+        if(r.from!=null){var fc=r.ab[r.from*2],fr=r.ab[r.from*2+1];if(!((d[0]===fc&&d[1]===fr)||(d[2]===fc&&d[3]===fr)))return no('Your segment has to start at '+NM[r.from]+'.');}
+        var v1=[r.ab[2]-r.ab[0],r.ab[3]-r.ab[1]],v2=[d[2]-d[0],d[3]-d[1]],crs=v1[0]*v2[1]-v1[1]*v2[0],dot=v1[0]*v2[0]+v1[1]*v2[1];
+        var swapOnly=sm.o===sa.n&&sm.n===sa.o&&sm.d===sa.d&&sa.o!==sa.n&&sa.n>0;
+        if(r.want==='para'){if(crs!==0)return no(dot===0?'Those steps make a square corner with '+NM.join('')+': perpendicular. For parallel, use the same steps.':'Compare your steps with '+NM.join('')+'\'s. Parallel segments use the same steps (or the same steps doubled).');
+          var w=[d[0]-r.ab[0],d[1]-r.ab[1]];if(v1[0]*w[1]-v1[1]*w[0]===0)return no('Your segment lies on '+NM.join('')+'\'s own line. Draw it somewhere else, so the two never meet.');}
+        else{if(dot!==0)return no(swapOnly?'You swapped the numbers, but you didn\'t flip a direction. Keep the swap and flip one: if it went up, make it go down.':crs===0?'Those are the same steps, so your segment is parallel. For perpendicular, swap the numbers and flip one direction.':'Not a square corner yet. Swap '+NM.join('')+'\'s two numbers, then flip one direction.');}
+        snd.yes&&snd.yes();asksEl.innerHTML='';st.last=d.slice();
+        if(r.want==='perp'){var X=null;[[0,1],[2,3]].forEach(function(i){[[0,1],[2,3]].forEach(function(j){if(r.ab[i[0]]===d[j[0]]&&r.ab[i[1]]===d[j[1]])X=[i,j];});});
+          if(X){var P=dpt(r.ab[X[0][0]],r.ab[X[0][1]]),oa=X[0][0]?[r.ab[0],r.ab[1]]:[r.ab[2],r.ab[3]],od=X[1][0]?[d[0],d[1]]:[d[2],d[3]],qa=dpt(oa[0],oa[1]),qd=dpt(od[0],od[1]),
+            la=Math.hypot(qa[0]-P[0],qa[1]-P[1]),ld=Math.hypot(qd[0]-P[0],qd[1]-P[1]);sqMark(segG,P,[(qa[0]-P[0])/la,(qa[1]-P[1])/la],[(qd[0]-P[0])/ld,(qd[1]-P[1])/ld]);}}
+        say('✅ '+(r.yes||(r.want==='para'?'The same steps: your segment is parallel to '+NM.join('')+'. They will never meet.':'Swap and flip: your segment is perpendicular to '+NM.join('')+'. A square corner.')),'good');nextRound();};}
+  }
+
+  /* ═══ slide: the set square slid along a ruler (no dots) ═══
+     round = { line:[x1,y1,x2,y2], pt:[x,y], want:'perp'|'para', name:'P', task, yes }. The real moves, in order:
+     perp — lay the ruler along the dark line; set the set square on the ruler; slide it along the ruler until its upright
+            edge passes through P; draw along that edge with the pencil.
+     para — lay the set square on the dark line, one edge along it; lay the ruler against its other edge; slide the set
+            square along the ruler until its first edge passes through P; draw along that edge.
+     A piece moved out of turn goes back with a note. The new line is drawn by dragging the pencil along the edge. */
+  function u(d){return [Math.cos(d*Math.PI/180),-Math.sin(d*Math.PI/180)];}
+  function drawSlide(){
+    fresh();var r=cur(),LEG=120,LR=320,RW=20;
+    if(st.done||st.r>=RS.length){doneView(RS.length>1?'Both lines are drawn. ✓':'Drawn. ✓');var z=RS[RS.length-1];if(z){el('line',{x1:z.line[0],y1:z.line[1],x2:z.line[2],y2:z.line[3],stroke:DARK,'stroke-width':5,'stroke-linecap':'round'},svg);
+      if(st.last)el('line',{x1:st.last[0],y1:st.last[1],x2:st.last[2],y2:st.last[3],stroke:ORANGE,'stroke-width':5,'stroke-linecap':'round'},svg);}return;}
+    roundEl.textContent=RS.length>1?'Line '+(st.r+1)+' of '+RS.length:'';todo.innerHTML=r.task||'';
+    svg.setAttribute('aria-label','A dark line, a point '+(r.name||'P')+', a ruler, a set square and a pencil');
+    var L=r.line,P=r.pt,NMp=r.name||'P',th=dir(L),un=u(th+90),s=(P[0]-L[0])*un[0]+(P[1]-L[1])*un[1];if(s<0){th+=180;un=u(th+90);s=-s;}
+    var ul=u(th),perp=r.want==='perp';
+    function proj(p){var t=(p.x-L[0])*ul[0]+(p.y-L[1])*ul[1];return [L[0]+t*ul[0],L[1]+t*ul[1]];}
+    var foot=proj({x:P[0],y:P[1]});
+    el('line',{x1:L[0],y1:L[1],x2:L[2],y2:L[3],stroke:DARK,'stroke-width':5,'stroke-linecap':'round'},svg);
+    var drawn=el('g',{},svg);
+    el('circle',{cx:P[0],cy:P[1],r:5,fill:RED},svg);el('text',{x:P[0]+10,y:P[1]-8,'font-size':15,fill:NAVY},svg).textContent=NMp;
+    /* the ruler, drawn in its own frame: its measuring edge along +x from 0 to LR, its body on side sd (1: +y, −1: −y) */
+    var ruler=el('g',{'data-grab':'ruler',tabindex:'0',role:'button','aria-label':'the ruler: drag it into place'},svg);
+    function rulerBody(sd){ruler.innerHTML='';el('rect',{x:0,y:sd>0?0:-RW,width:LR,height:RW,rx:2,fill:'#F4E6C3','fill-opacity':0.85,stroke:'#8a6a2a','stroke-width':2,'class':'lb-ring'},ruler);
+      for(var k=0;k<=LR;k+=10)el('line',{x1:k,y1:0,x2:k,y2:sd*(k%50?4:8),stroke:'#5a3a18','stroke-width':1},ruler);}
+    var sqG=setSquare(svg,LEG);
+    var pen=el('g',{'data-grab':'pen',tabindex:'0',role:'button','aria-label':'the pencil: drag it along the set square\'s edge to draw'},svg);
+    el('rect',{x:-8,y:-48,width:16,height:42,fill:'transparent'},pen);
+    el('path',{d:'M0 0 L-5 -12 L-5 -46 L5 -46 L5 -12 Z',fill:'#F2B705',stroke:'#7a5a1a','stroke-width':1.5,'class':'lb-ring'},pen);el('path',{d:'M0 0 L-2.5 -6 L2.5 -6 Z',fill:'#2b2118'},pen);
+    var HR={x:14,y:Hh-34,rot:0,sd:1},HS={x:W-178,y:Hh-14,rot:0},HP={x:W-22,y:Hh-14};
+    if(!live.stage)live.stage=0;if(!live.rl)live.rl=Object.assign({},HR);if(!live.sq)live.sq=Object.assign({},HS);if(!live.pn)live.pn=Object.assign({},HP);
+    function place(){ruler.setAttribute('transform','translate('+live.rl.x+' '+live.rl.y+') rotate('+(-live.rl.rot)+')');rulerBody(live.rl.sd);
+      sqG.setAttribute('transform','translate('+live.sq.x+' '+live.sq.y+') rotate('+(-live.sq.rot)+')');pen.setAttribute('transform','translate('+live.pn.x+' '+live.pn.y+')');}
+    var HAND=perp?['Drag the ruler onto the dark line. It lies along the line.','Drag the set square onto the ruler. It sits against the ruler\'s edge.',
+                   'Slide the set square along the ruler until its upright edge passes right through '+NMp+'.','Drag the pencil along the set square\'s upright edge, through '+NMp+'.']
+                 :['Drag the set square onto the dark line, one edge along the line.','Drag the ruler against the set square\'s other edge.',
+                   'Slide the set square along the ruler until its bottom edge passes right through '+NMp+'.','Drag the pencil along the set square\'s bottom edge, through '+NMp+'.'];
+    function tell(){hand.textContent='✋ '+HAND[Math.min(live.stage,3)];}
+    place();tell();
+    /* the set square's corner when it sits on the ruler: perp, t along the line; para, t along the ruler (up from the line) */
+    function sqAt(t){if(perp){live.sq={x:foot[0]+t*ul[0],y:foot[1]+t*ul[1],rot:norm360(th),t:t};}
+      else{live.sq={x:live.c0[0]+t*un[0],y:live.c0[1]+t*un[1],rot:norm360(th),t:t};}}
+    function home(k){if(k==='ruler')live.rl=Object.assign({},HR);if(k==='sq')live.sq=Object.assign({},HS);if(k==='pen')live.pn=Object.assign({},HP);}
+    function fixedR(){return perp?live.stage>=1:live.stage>=2;}
+    live.onMove=function(g,p){if(!g.off)g.off=g.what==='ruler'?[live.rl.x-g.p0.x,live.rl.y-g.p0.y]:g.what==='sq'?[live.sq.x-g.p0.x,live.sq.y-g.p0.y]:[live.pn.x-g.p0.x,live.pn.y-g.p0.y];
+      if(g.what==='ruler'){if(fixedR())return;live.rl.x=p.x+g.off[0];live.rl.y=p.y+g.off[1];}
+      else if(g.what==='sq'){if(live.stage===2){var a=perp?ul:un,dx=p.x+g.off[0]-live.sq.x,dy=p.y+g.off[1]-live.sq.y,t=live.sq.t+dx*a[0]+dy*a[1];
+          t=perp?Math.max(-160,Math.min(160,t)):Math.max(0,Math.min(LR-LEG-30,t));sqAt(t);g.off=[live.sq.x-p.x,live.sq.y-p.y];}
+        else if(live.stage<2||(live.stage===3&&false)){live.sq.x=p.x+g.off[0];live.sq.y=p.y+g.off[1];}}
+      else if(g.what==='pen'){live.pn={x:p.x+g.off[0],y:p.y+g.off[1]};(g.path=g.path||[]).push([live.pn.x,live.pn.y]);}
+      place();};
+    live.onUp=function(g,p){var at={x:p.x+(g.off?g.off[0]:0),y:p.y+(g.off?g.off[1]:0)};
+      if(g.what==='ruler'){
+        if(fixedR()){}
+        else if(perp&&live.stage===0){var f=proj(at);if(Math.hypot(at.x-f[0],at.y-f[1])<45){var c=(f[0]-foot[0])*ul[0]+(f[1]-foot[1])*ul[1];c=Math.max(-90,Math.min(90,c));
+            live.rl={x:foot[0]+(c-LR/2)*ul[0],y:foot[1]+(c-LR/2)*ul[1],rot:norm360(th),sd:1};live.stage=1;snd.click&&snd.click();say('The ruler lies along the dark line. Now set the set square against it.','good');}
+          else{home('ruler');no('Drop the ruler right on the dark line.');}}
+        else if(!perp&&live.stage===1){var d0=(at.x-live.c0[0])*ul[0]+(at.y-live.c0[1])*ul[1];if(Math.abs(d0)<45){
+            live.rl={x:live.c0[0]-40*un[0],y:live.c0[1]-40*un[1],rot:norm360(th+90),sd:-1};live.stage=2;sqAt(0);snd.click&&snd.click();say('The ruler lies against the set square. Hold it still, and slide the set square up along it.','good');}
+          else{home('ruler');no('Drop the ruler right against the set square\'s other edge.');}}
+        else{home('ruler');no('First lay the set square on the dark line, one edge along it.');}
+      }
+      else if(g.what==='sq'){
+        if(perp&&live.stage===1){var f2=proj(at);if(Math.hypot(at.x-f2[0],at.y-f2[1])<60){var t2=(f2[0]-foot[0])*ul[0]+(f2[1]-foot[1])*ul[1];if(Math.abs(t2)<6)t2=t2<0?-30:30;sqAt(Math.max(-140,Math.min(140,t2)));live.stage=2;snd.click&&snd.click();
+            say('The set square sits on the ruler. Its upright edge doesn\'t pass through '+NMp+' yet. Slide it along the ruler.','good');}else home('sq');}
+        else if(perp&&live.stage===0){home('sq');no('Lay the ruler along the dark line first. The set square slides along the ruler.');}
+        else if(!perp&&live.stage===0){var f3=proj(at);if(Math.hypot(at.x-f3[0],at.y-f3[1])<60){var a3=(foot[0]-f3[0])*ul[0]+(foot[1]-f3[1])*ul[1];a3=Math.max(0.3*LEG,Math.min(0.75*LEG,a3));
+            live.c0=[foot[0]-a3*ul[0],foot[1]-a3*ul[1]];live.sq={x:live.c0[0],y:live.c0[1],rot:norm360(th),t:0};live.stage=1;snd.click&&snd.click();say('One edge of the set square lies along the dark line. Now lay the ruler against its other edge.','good');}else home('sq');}
+        else if(!perp&&live.stage===1){live.sq={x:live.c0[0],y:live.c0[1],rot:norm360(th),t:0};no('Keep the set square on the line. Lay the ruler against its other edge first.');}
+        else if(live.stage===2){var want=perp?0:s;if(Math.abs(live.sq.t-want)<7){sqAt(want);live.stage=3;snd.click&&snd.click();say('Its edge passes right through '+NMp+'. Now draw along that edge with the pencil.','good');}
+          else say(perp?'Keep sliding until the upright edge passes right through '+NMp+'.':'Keep sliding until the bottom edge passes right through '+NMp+'.');}
+      }
+      else if(g.what==='pen'){var path=g.path||[];home('pen');
+        if(live.stage<3){no('First slide the set square so its edge passes through '+NMp+'. Then draw along the edge.');}
+        else{var e0=perp?[foot[0],foot[1]]:[live.sq.x,live.sq.y],ed=perp?un:ul,lo=1e9,hi=-1e9;
+          path.forEach(function(q){var w=[q[0]-e0[0],q[1]-e0[1]],al=w[0]*ed[0]+w[1]*ed[1],off=Math.abs(w[0]*ed[1]-w[1]*ed[0]);if(off<16&&al>-10&&al<LEG+10){lo=Math.min(lo,al);hi=Math.max(hi,al);}});
+          if(hi-lo<LEG*0.45)no('Draw along the set square\'s edge: press the pencil at one end of the edge and drag it along to the other end.');
+          else{var a0=perp?0:-10,a1=perp?Math.min(LEG,s+30):LEG+10,ln=[e0[0]+a0*ed[0],e0[1]+a0*ed[1],e0[0]+a1*ed[0],e0[1]+a1*ed[1]];
+            el('line',{x1:ln[0],y1:ln[1],x2:ln[2],y2:ln[3],stroke:ORANGE,'stroke-width':5,'stroke-linecap':'round'},drawn);
+            if(perp)sqMark(drawn,foot,[ul[0],ul[1]],[un[0],un[1]]);st.last=ln;snd.yes&&snd.yes();
+            say('✅ '+(r.yes||(perp?'Your line passes through '+NMp+' and meets the dark line at a square corner: perpendicular.':'Your line passes through '+NMp+' and runs the same way as the dark line: parallel.')),'good');live.stage=4;nextRound();}}}
+      if(live.rl){place();tell();}};
+    svg.addEventListener('keydown',function(e){if(e.key!=='Enter'&&e.key!==' ')return;var t=e.target.closest&&e.target.closest('[data-grab]');if(!t)return;e.preventDefault();
+      var w=t.getAttribute('data-grab'),C=function(x,y){return {x:x,y:y};};
+      if(w==='ruler'&&perp&&live.stage===0)live.onUp({what:'ruler'},C(foot[0],foot[1]));
+      else if(w==='ruler'&&!perp&&live.stage===1)live.onUp({what:'ruler'},C(live.c0[0],live.c0[1]));
+      else if(w==='sq'&&live.stage<2)live.onUp({what:'sq'},perp?C(foot[0]+40*ul[0],foot[1]+40*ul[1]):C(foot[0],foot[1]));
+      else if(w==='sq'&&live.stage===2){sqAt(perp?0:s);live.onUp({what:'sq'},C(live.sq.x,live.sq.y));}
+      else if(w==='pen'&&live.stage===3){var e0=perp?[foot[0],foot[1]]:[live.sq.x,live.sq.y],ed=perp?un:ul,pts=[];for(var k=0;k<=10;k++)pts.push([e0[0]+ed[0]*LEG*k/10,e0[1]+ed[1]*LEG*k/10]);live.onUp({what:'pen',path:pts},C(0,0));}});
+  }
+  function draw(){if(!st.done)asksEl.innerHTML='';if(mode==='perp')drawPerp();else if(mode==='marks')drawMarks();else if(mode==='para')drawPara();else if(mode==='arrows')drawArrows();else if(mode==='dots')drawDots();else if(mode==='slide')drawSlide();}
   $('.lb-redo',root).onclick=function(){st={r:0,done:false,ans:{}};live={};save();asksEl.innerHTML='';say('');draw();};
   draw();
   if(st.done){if((cfg.asks||[]).length){st.done=false;finishAll();st.done=true;}setTimeout(function(){cfg.onDone&&cfg.onDone(root);},0);}

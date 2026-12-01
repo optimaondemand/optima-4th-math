@@ -7,7 +7,7 @@ exports.run=async function(code,page,body){
   const FILE='file://'+path.join(REPO,page);
   let fails=0;const ok=(c,m)=>{console.log((c?'ok   ':'FAIL ')+m);if(!c)fails++;};
   const b=await chromium.launch();const p=await b.newPage({viewport:{width:1150,height:900},reducedMotion:'reduce'});
-  const errs=[];p.on('pageerror',e=>errs.push(e.message));
+  const errs=[];p.on('pageerror',e=>{errs.push(e.message);if(process.env.STK)console.log('PAGEERR',e.stack);});
   await p.goto(FILE+'?steps=0');await p.waitForTimeout(900);
   ok((await p.evaluate(()=>(window.PQ_FAILED||[]).length))===0,'page layer started with no failures '+JSON.stringify(await p.evaluate(()=>window.PQ_FAILED||[])));
   const key='g4-4-'+code;
@@ -104,6 +104,20 @@ exports.run=async function(code,page,body){
     /* drag a new arrow mark from the tray onto (x, y) */
     async lbArrow(R,x,y){await t.center(R+' .lb-wrap');const h=await (await p.$(R+' [data-grab="newa"] rect')).boundingBox();const b=await t.lbPt(R,x,y);
       await p.mouse.move(h.x+h.width/2,h.y+h.height/2);await p.mouse.down();await p.mouse.move(h.x+h.width/2-4,h.y+h.height/2-4,{steps:2});await p.mouse.move(b[0],b[1],{steps:10});await p.mouse.up();await p.waitForTimeout(120);},
+    /* 4.16.03 dots: press on dot (c1, r1) and drag the pencil to dot (c2, r2) (dots 28 apart from (20, 18)) */
+    async lbDraw(R,c1,r1,c2,r2){await t.center(R+' .lb-wrap');const a=await t.lbPt(R,20+c1*28,18+r1*28),b=await t.lbPt(R,20+c2*28,18+r2*28);
+      await p.mouse.move(a[0],a[1]);await p.mouse.down();await p.mouse.move(a[0]+3,a[1]+3,{steps:2});await p.mouse.move(b[0],b[1],{steps:12});await p.mouse.up();await p.waitForTimeout(150);},
+    /* type the dark segment's steps and mine ([over, 'up'|'down', n]), then Check */
+    async lbSteps(R,ab,me){await t.center(R+' .u13-asks');for(const [k,v] of [['ab',ab],['me',me]]){const row=R+' [data-steps="'+k+'"]';
+        await p.fill(row+' [data-k="o"]',String(v[0]));await p.selectOption(row+' [data-k="d"]',v[1]);await p.fill(row+' [data-k="n"]',String(v[2]));}
+      await p.click(R+' [data-steps="me"] button');await p.waitForTimeout(200);},
+    /* 4.16.03 slide: drag the pencil so its tip goes to (x1, y1), then along to (x2, y2), in one stroke */
+    async lbPen(R,x1,y1,x2,y2){await t.center(R+' .lb-wrap');const tr=await p.$eval(R+' [data-grab="pen"]',e=>e.getAttribute('transform'));const m=/translate\(([-\d.]+) ([-\d.]+)\)/.exec(tr);
+      const o=await t.lbPt(R,+m[1],+m[2]),a=await t.lbPt(R,x1,y1),b=await t.lbPt(R,x2,y2);const bb=await (await p.$(R+' [data-grab="pen"] .lb-ring')).boundingBox();
+      const sx=bb.x+bb.width/2,sy=bb.y+bb.height/2;await p.mouse.move(sx,sy);await p.mouse.down();await p.mouse.move(sx+4,sy-4,{steps:2});
+      await p.mouse.move(sx+a[0]-o[0],sy+a[1]-o[1],{steps:8});await p.mouse.move(sx+b[0]-o[0],sy+b[1]-o[1],{steps:16});await p.mouse.up();await p.waitForTimeout(150);},
+    /* where a piece sits (its translate) */
+    lbAt:(R,what)=>p.$eval(R+' [data-grab="'+what+'"]',e=>{const m=/translate\(([-\d.]+) ([-\d.]+)\)/.exec(e.getAttribute('transform'));return [+m[1],+m[2]];}),
     async lbPick(R,text){await t.center(R+' .lb-choices');await p.click(R+' .lb-choices button:text-is("'+text+'")');await p.waitForTimeout(250);},
     async abPick(R,text){await t.center(R+' .ab-choices');await p.click(R+' .ab-choices button:text-is("'+text+'")');await p.waitForTimeout(250);},
     async put(R,pl,n=1){for(let i=0;i<n;i++){const s=await p.$(R+' .pt-sup [data-drag][data-p="'+pl+'"]');if(!s)return;await t.drag(s,R+' .pt-col[data-p="'+pl+'"] .pt-head');}},

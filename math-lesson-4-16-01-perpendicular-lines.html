@@ -542,8 +542,8 @@
 .sym-btns .tb-split.no{background:#FFF0EC;border-color:#E0453A;color:#B4372E}
 
 </style>
-<link rel="stylesheet" href="assets/sparkle/pq.css?v=e30add00">
-<link rel="stylesheet" href="assets/sparkle/cw.css?v=e30add00">
+<link rel="stylesheet" href="assets/sparkle/pq.css?v=ed37603c">
+<link rel="stylesheet" href="assets/sparkle/cw.css?v=ed37603c">
 </head>
 <body id="pageTop">
 <div class="page-wrap">
@@ -1029,10 +1029,7 @@ function stCheck(){}
 var SW1 = null;
 function checkSwyk1(w){}
 function checkSwyk2(){}
-function gatherExtra(){
-  var b = (document.getElementById("sw2").value || "").trim();
-  return "Show What You Know — Problem 1 answer\n" + (SW1 ? "Pair " + SW1 : "[No answer yet]") + "\n\nShow What You Know — Problem 2 answer\n" + (b || "[No answer yet]") + "\n\n";
-}
+function gatherExtra(){return '';}
 function initLesson(){ restoreJournals(); updateProgress(); }
 if(document.readyState === "loading"){ document.addEventListener("DOMContentLoaded", initLesson); } else { initLesson(); }
 
@@ -1240,12 +1237,12 @@ document.addEventListener('DOMContentLoaded', function() {
 </script>
 <!-- OAO math tools for this lesson (manipulatives library) -->
 <script src="manipulatives/lesson-tools.js" defer></script>
-<script src="assets/sparkle/pq-art.js?v=e30add00"></script>
-<script src="assets/sparkle/oao-kit.js?v=e30add00"></script>
-<script src="assets/sparkle/cw-art.js?v=e30add00"></script>
-<script src="assets/sparkle/cw-engine.js?v=e30add00"></script>
-<script src="assets/sparkle/cw-layer.js?v=e30add00"></script>
-<script src="assets/sparkle/cw-guide.js?v=e30add00"></script>
-<script src="assets/sparkle/lessons/lesson-4-16-01.js?v=e30add00"></script>
+<script src="assets/sparkle/pq-art.js?v=ed37603c"></script>
+<script src="assets/sparkle/oao-kit.js?v=ed37603c"></script>
+<script src="assets/sparkle/cw-art.js?v=ed37603c"></script>
+<script src="assets/sparkle/cw-engine.js?v=ed37603c"></script>
+<script src="assets/sparkle/cw-layer.js?v=ed37603c"></script>
+<script src="assets/sparkle/cw-guide.js?v=ed37603c"></script>
+<script src="assets/sparkle/lessons/lesson-4-16-01.js?v=ed37603c"></script>
 <script>document.body.classList.add("cw-page");try{CW.init(CW_DATA);}catch(e){(window.PQ_FAILED=window.PQ_FAILED||[]).push("windows: "+e.message);}PQM.init();try{if(CW_DATA.guide)CWGUIDE.init(CW_DATA.guide);}catch(e){(window.PQ_FAILED=window.PQ_FAILED||[]).push("guide: "+e.message);}try{if(window.PQIntro)PQIntro.init();}catch(e){(window.PQ_FAILED=window.PQ_FAILED||[]).push("intro: "+e.message);}</script>
 </body></html>

@@ -1,0 +1,44 @@
+{
+ "lesson": "16.03",
+ "grade": 4,
+ "prefix": "g4math-16-03",
+ "manifestKey": "g4math-16-03",
+ "title": "Drawing Perpendicular and Parallel Lines",
+ "other": [],
+ "pics": {},
+ "redo": [],
+ "slots": {
+  "learn": {
+   "label": "Lesson · the main video: count a segment's steps; same steps make parallel; swap and flip make perpendicular; slide a set square along a ruler (produced: Claire + Abu'l-Wafa; Q4, AUDIO PENDING)",
+   "title": "Drawing With Steps",
+   "length": "about 2 min",
+   "want": true,
+   "produced": true,
+   "where": "Lesson tab, Learn it station, top",
+   "parts": [
+    {
+     "label": "Count the steps",
+     "tag": "👣",
+     "title": "Over, then up or down",
+     "col": "#E0703A",
+     "body": "Count from the left end."
+    },
+    {
+     "label": "Same steps, or swap and flip",
+     "tag": "∥ ⊥",
+     "title": "Parallel or perpendicular",
+     "col": "#1A6B8E",
+     "body": "Same steps: parallel. Swap and flip: perpendicular."
+    },
+    {
+     "label": "Slide the set square",
+     "tag": "📐",
+     "title": "No dots",
+     "col": "#2DB87A",
+     "body": "Slide it along a ruler."
+    }
+   ],
+   "script": "[Abu'l-Wafa] Peace be with you. Finding parallel and perpendicular lines is good. Today you draw them yourself, exactly, with no guessing.\n\n[ON SCREEN: Count the steps]\nOn dot paper, every step between dots is the same size. So describe a segment by its steps. Start at its left end. Count the dots over, then the dots up or down. This one goes over 5, up 3.\n\n[ON SCREEN: Same steps, or swap and flip]\nTo draw a parallel segment, put your pencil on a new dot and use the same steps: over 5, up 3. Same steps, same direction, so the two never meet.\n\nTo draw a perpendicular segment, swap the two numbers: over 3, up 5. Careful! That leans the wrong way. Now flip one direction: over 3, down 5. Check the corner. It is square.\n\n[ON SCREEN: Slide the set square]\nNo dots? Then use the carpenters' way. Hold a ruler still and slide a set square along it. Its edges stay square to the ruler the whole way, so every line you draw along the same edge is parallel.\n\nYour turn: draw the streets of the model town."
+  }
+ }
+}

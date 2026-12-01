@@ -39,12 +39,15 @@ def start(G, C):
         G['s'] = re_.sub(r'var %s = \[.*?\n\];' % name, 'var %s = [];' % name, G['s'], flags=re_.S)
     # the October widgets' own functions (st…, tl…, dp…, gb…, ft…) and Show What You Know checks: emptied by brace count
     s = G['s']; out = []; i = 0
-    for m in re_.finditer(r'function ((?:st|tl|dp|gb|ft)[A-Z]\w*|checkSwyk\d)\(([^)]*)\)\s*\{', s):
+    # gatherExtra read the October answer inputs (#sw1, #sw2), which are gone: it threw, and Gather My Answers stopped
+    # (found 1 Dec 2026 at 4.16.03). The new answer boxes are gathered by gatherAnswers itself.
+    for m in re_.finditer(r'function ((?:st|tl|dp|gb|ft)[A-Z]\w*|checkSwyk\d|gatherExtra)\(([^)]*)\)\s*\{', s):
         if m.start() < i: continue
         j = m.end(); depth = 1
         while depth and j < len(s):
             depth += {'{': 1, '}': -1}.get(s[j], 0); j += 1
-        out.append(s[i:m.start()] + 'function %s(%s){}' % (m.group(1), m.group(2))); i = j
+        body = "return '';" if m.group(1) == 'gatherExtra' else ''
+        out.append(s[i:m.start()] + 'function %s(%s){%s}' % (m.group(1), m.group(2), body)); i = j
     G['s'] = ''.join(out) + s[i:]
     return U
 
@@ -71,3 +74,25 @@ def svg_lines(segs, alt='', w=260, h=170, sq=None, names=None, arrows=None):
     for (t, x, y) in (names or []):
         g += '<text x="%s" y="%s" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="15" fill="%s">%s</text>' % (x, y, NAVY, t)
     return '<svg viewBox="0 0 %d %d" class="mk-svg" role="img" aria-label="%s" style="max-width:%dpx">%s</svg>' % (w, h, alt or 'Line segments', w * 2, g)
+
+
+def svg_dots(segs, cols=8, rows=5, alt='', sp=24, sq=None, names=None):
+    """Static dot paper (twin of OAOKit.lineBoard 'dots'): segs = [(c1, r1, c2, r2, 'dark'|'orange'), …] in dots (column,
+    row; row 0 at the top); sq = (c, r, (dc1, dr1), (dc2, dr2)) draws a small square mark at a dot between two directions;
+    names = [(text, c, r, dx, dy)] puts a letter near a dot. The steps are never written on the picture."""
+    m = 12
+    def pt(c, r): return (m + c * sp, m + r * sp)
+    g = ''.join('<circle cx="%d" cy="%d" r="2" fill="#8a94a8"/>' % pt(c, r) for c in range(cols) for r in range(rows))
+    for s in segs:
+        col = ORANGE if (len(s) > 4 and s[4] == 'orange') else DARK
+        a, b = pt(s[0], s[1]), pt(s[2], s[3])
+        g += '<line x1="%d" y1="%d" x2="%d" y2="%d" stroke="%s" stroke-width="4.5" stroke-linecap="round"/>' % (a + b + (col,))
+    if sq:
+        (c, r, u1, u2) = sq; x, y = pt(c, r); k = 9
+        n1 = math.hypot(*u1); n2 = math.hypot(*u2); a = (x + u1[0] / n1 * k, y + u1[1] / n1 * k); b = (x + u2[0] / n2 * k, y + u2[1] / n2 * k)
+        g += '<path d="M%.1f %.1f L%.1f %.1f L%.1f %.1f" fill="none" stroke="%s" stroke-width="2.5"/>' % (a[0], a[1], a[0] + b[0] - x, a[1] + b[1] - y, b[0], b[1], RED)
+    for (t, c, r, dx, dy) in (names or []):
+        x, y = pt(c, r)
+        g += '<text x="%d" y="%d" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="14" fill="%s">%s</text>' % (x + dx, y + dy + 5, NAVY, t)
+    w, h = 2 * m + (cols - 1) * sp, 2 * m + (rows - 1) * sp
+    return '<svg viewBox="0 0 %d %d" class="mk-svg" role="img" aria-label="%s" style="max-width:%dpx">%s</svg>' % (w, h, alt or 'Dot paper', w * 2, g)
