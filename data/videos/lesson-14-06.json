@@ -1,0 +1,37 @@
+{
+ "lesson": "14.06",
+ "grade": 4,
+ "prefix": "g4math-14-06",
+ "manifestKey": "g4math-14-06",
+ "title": "Dividing Decimals by a Whole Number, Part 2",
+ "other": [],
+ "pics": {},
+ "redo": [],
+ "slots": {
+  "learn": {
+   "label": "Lesson · the main video: share ones, tenths and hundredths on the Share Mat with two breaks, the same steps as long division, and a 0 on top when the ones can't go round (produced: Claire + Stevin; Q4, AUDIO PENDING)",
+   "title": "Every Place, Every Leftover",
+   "length": "about 2 min",
+   "want": true,
+   "produced": true,
+   "where": "Lesson tab, Learn it station, top",
+   "parts": [
+    {
+     "label": "Two breaks",
+     "tag": "8.64 ÷ 3",
+     "title": "Ones, tenths, hundredths",
+     "col": "#1A6B8E",
+     "body": "2 left, then 2 left again: break both."
+    },
+    {
+     "label": "A zero on top",
+     "tag": "1.35 ÷ 5",
+     "title": "1 one can't go round 5",
+     "col": "#C2415B",
+     "body": "0 on top, then 13 tenths, then 35 hundredths."
+    }
+   ],
+   "script": "[Stevin] Goedemorgen. At the mint, the finest bars are weighed to the hundredth, and every hundredth is shared. Today, so is yours.\n\n[ON SCREEN: Two breaks]\nThe bake sale has 8.64 kg of oats left. Atlas shares it equally into 3 bins.\n\nEstimate: 3 × 2 = 6 and 3 × 3 = 9, so each bin gets between 2 kg and 3 kg.\n\nOnes: 8 ones shared by 3 is 2 each. Write 2 on top. 6 used, 2 left.\n\nBreak the 2 ones into tenths and bring down the 6: 26 tenths. Shared by 3 is 8 each. Write 8 on top, after the point. 24 used, 2 left again.\n\nDon't stop. Break the 2 tenths into hundredths and bring down the 4: 24 hundredths. Shared by 3 is 8 each. Write 8. 24 used, nothing left.\n\nEach bin gets 2.88 kg. Between 2 and 3. Check: 3 × 2.88 = 8.64.\n\nWatch out: stopping at 2.8 leaves 24 hundredths on the mat. Check it: 3 × 2.8 is only 8.4.\n\n[ON SCREEN: A zero on top]\nNow 1.35 kg shared by 5. 1 one can't go round 5 bins: write 0 on top. Break it: 13 tenths, 2 each, 3 left. Break again: 35 hundredths, 7 each. Each bin gets 0.27 kg.\n\n[Stevin] Share, break, share, break, share. Never stop while anything is left. Your turn: sugar in two tins."
+  }
+ }
+}
