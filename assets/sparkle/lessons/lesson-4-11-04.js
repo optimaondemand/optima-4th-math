@@ -374,3 +374,5 @@ return {
 };
 })();
 window.CW_ONDONE=function(){};
+
+CW_DATA.voice={"dir": "assets/audio/lessons/11-04/", "clips": {"b07f075e": "leo-b07f075e.mp3?v=4a40f3a7", "343c2c6f": "leo-343c2c6f.mp3?v=db6947d9", "5d15f866": "leo-5d15f866.mp3?v=a5271cbd", "c4e21d5c": "leo-c4e21d5c.mp3?v=b40fc48e", "2afbb6c2": "leo-2afbb6c2.mp3?v=eeffb9a0", "7fbc106d": "leo-7fbc106d.mp3?v=fc4689c1", "bea06cee": "leo-bea06cee.mp3?v=69369c2a", "af02fb91": "leo-af02fb91.mp3?v=88770d95", "8c9bf223": "leo-8c9bf223.mp3?v=a0a615c5", "37376ece": "leo-37376ece.mp3?v=86b50052", "5f62a36a": "leo-5f62a36a.mp3?v=3d298380", "d8b81815": "leo-d8b81815.mp3?v=d886095b", "bf2ae599": "leo-bf2ae599.mp3?v=80861cf6", "27fbc49b": "leo-27fbc49b.mp3?v=3d74591e", "b735978d": "leo-b735978d.mp3?v=02f88432", "21a82fba": "leo-21a82fba.mp3?v=f27a8271", "1d0fbdb1": "bern-1d0fbdb1.mp3?v=ee652dcd", "7a2ff1b4": "bern-7a2ff1b4.mp3?v=d2994bc1", "bc31078c": "bern-bc31078c.mp3?v=7832ac2e", "8710cb2e": "bern-8710cb2e.mp3?v=6d1bfa73", "9d3c6352": "bern-9d3c6352.mp3?v=f56f293b"}};
