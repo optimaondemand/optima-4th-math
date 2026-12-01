@@ -1,0 +1,37 @@
+{
+ "lesson": "14.01",
+ "grade": 4,
+ "prefix": "g4math-14-01",
+ "manifestKey": "g4math-14-01",
+ "title": "Multiplying Tenths and Hundredths",
+ "other": [],
+ "pics": {},
+ "redo": [],
+ "slots": {
+  "learn": {
+   "label": "Lesson · the main video: equal groups of tenths on the Group Builder (build one plate, copy it, trade ten tenths for a whole), then the same fact in hundredths (produced: Claire + Stevin; Q4, AUDIO PENDING)",
+   "title": "Groups of Tenths",
+   "length": "about 2 min",
+   "want": true,
+   "produced": true,
+   "where": "Lesson tab, Learn it station, top",
+   "parts": [
+    {
+     "label": "Three jars",
+     "tag": "3 × 0.8",
+     "title": "3 groups of 8 tenths",
+     "col": "#1A6B8E",
+     "body": "24 tenths: trade ten for a whole, twice."
+    },
+    {
+     "label": "Hundredths",
+     "tag": "3 × 0.08",
+     "title": "3 groups of 8 hundredths",
+     "col": "#C2415B",
+     "body": "24 hundredths: 2 tenths and 4 hundredths."
+    }
+   ],
+   "script": "[Stevin] Goedemorgen. At the mint, every coin is weighed. Today we weigh many things of the same size, all at once.\n\n[ON SCREEN: Three jars]\nFelix fills 3 jars with honey for the bake sale. Each jar holds 0.8 kg. How much honey is that?\n\nSay it as groups: 3 groups of 8 tenths. Build one plate with 8 tenths. Drag it onto the other two plates to copy it.\n\nNow put every plate on the mat. 3 × 8 = 24, so there are 24 tenths. Ten tenths trade for one whole. Trade, and trade again. 2 wholes and 4 tenths: 2.4 kg.\n\nCheck: each jar is almost 1 kg, so three jars are almost 3 kg. 2.4 kg makes sense.\n\nWatch out: 3 × 8 = 24 does not make 0.24 here. You counted tenths, so the answer is 24 tenths.\n\n[ON SCREEN: Hundredths]\nNow 3 spoons of sprinkles, 0.08 kg each. 3 groups of 8 hundredths is 24 hundredths. Ten hundredths trade for one tenth, twice: 2 tenths and 4 hundredths. 0.24 kg.\n\nSame digits, a different place. The fact comes from the times table. The place comes from what is in each group.\n\n[Stevin] Say it as groups, multiply, keep the place, and trade. Your turn: muffins with nuts on top."
+  }
+ }
+}
