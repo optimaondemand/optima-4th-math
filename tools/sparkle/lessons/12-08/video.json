@@ -9,17 +9,17 @@
  "redo": [],
  "slots": {
   "learn": {
-   "label": "Lesson · the main video: neighbours, halfway, and which side you fall on (produced: Claire + Stevin)",
+   "label": "Lesson · the main video: neighbors, halfway, and which side you fall on (produced: Claire + Stevin)",
    "title": "Rounding: Which Mark Is It Nearest To?",
    "length": "about 2 min",
    "want": true,
    "produced": true,
    "where": "Lesson tab, Learn it station, top",
    "parts": [
-    {"label": "Neighbours and halfway", "tag": "2.67", "title": "Stake both, then find the fence", "col": "#1A6B8E", "body": "Halfway decides which neighbour wins."},
+    {"label": "Neighbors and halfway", "tag": "2.67", "title": "Stake both, then find the fence", "col": "#1A6B8E", "body": "Halfway decides which neighbor wins."},
     {"label": "Exactly halfway", "tag": "7.5", "title": "The rule everyone keeps", "col": "#2a6f87", "body": "Halfway always rounds up."}
    ],
-   "script": "[Stevin] Goedemorgen. The city will not read my hundredths. It wants a number a clerk can carry across town in his head. So I must give it the nearest mark instead of the exact one.\n\n[ON SCREEN: Neighbours and halfway]\nHere is a reading of two point six seven rods, and the city wants tenths.\n\nFirst, the two neighbours. Which tenths does it lie between? Watch the line: two point six below it, and two point seven above it. Stake them both. One of those two will be the answer.\n\nNow the fence between them. Halfway between two point six and two point seven is two point six five. Mark it.\n\nAnd now look. The reading sits past the halfway mark. It is nearer to two point seven than to two point six. So it rounds up: two point seven.\n\nIf it had sat before the halfway mark, it would round down instead.\n\n[ON SCREEN: Exactly halfway]\nHere is the awkward one. A reading of seven point five rods, and the city wants whole rods.\n\nThe neighbours are seven and eight. Halfway between them is seven point five, and the reading lands exactly on it. It is not nearer to either one.\n\nSo we keep a rule: exactly halfway rounds up. Seven point five becomes eight. The rule is not cleverness, it is agreement. Every clerk in the city follows it, so every report says the same thing.\n\nAnd watch which question is asked. The same reading can be rounded to the nearest tenth or to the nearest whole rod, and the neighbours change with the question.\n\n[Stevin] Stake the neighbours, mark halfway, see which side you fall on. Your turn first: five point six rods, to the nearest whole rod."
+   "script": "[Stevin] Goedemorgen. The city will not read my hundredths. It wants a number a clerk can carry across town in his head. So I must give it the nearest mark instead of the exact one.\n\n[ON SCREEN: Neighbors and halfway]\nHere is a reading of two point six seven rods, and the city wants tenths.\n\nFirst, the two neighbors. Which tenths does it lie between? Watch the line: two point six below it, and two point seven above it. Stake them both. One of those two will be the answer.\n\nNow the fence between them. Halfway between two point six and two point seven is two point six five. Mark it.\n\nAnd now look. The reading sits past the halfway mark. It is nearer to two point seven than to two point six. So it rounds up: two point seven.\n\nIf it had sat before the halfway mark, it would round down instead.\n\n[ON SCREEN: Exactly halfway]\nHere is the awkward one. A reading of seven point five rods, and the city wants whole rods.\n\nThe neighbors are seven and eight. Halfway between them is seven point five, and the reading lands exactly on it. It is not nearer to either one.\n\nSo we keep a rule: exactly halfway rounds up. Seven point five becomes eight. The rule is not cleverness, it is agreement. Every clerk in the city follows it, so every report says the same thing.\n\nAnd watch which question is asked. The same reading can be rounded to the nearest tenth or to the nearest whole rod, and the neighbors change with the question.\n\n[Stevin] Stake the neighbors, mark halfway, see which side you fall on. Your turn first: five point six rods, to the nearest whole rod."
   }
  }
 }

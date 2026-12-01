@@ -1,0 +1,91 @@
+// Shared play-through helpers for the Unit 13 classical lessons (4.13.01 – 4.13.07).
+// A lesson's play.js:  const T=require('../../test/u13play.js'); T.run('13-01','math-lesson-4-13-01-….html',async(t)=>{ … });
+const {chromium}=require('playwright');const path=require('path'),fs=require('fs');
+const REPO=path.resolve(__dirname,'../../..');
+exports.run=async function(code,page,body){
+  const OUT=path.join(REPO,'tools/sparkle/out',code);fs.mkdirSync(OUT,{recursive:true});
+  const FILE='file://'+path.join(REPO,page);
+  let fails=0;const ok=(c,m)=>{console.log((c?'ok   ':'FAIL ')+m);if(!c)fails++;};
+  const b=await chromium.launch();const p=await b.newPage({viewport:{width:1150,height:900},reducedMotion:'reduce'});
+  const errs=[];p.on('pageerror',e=>errs.push(e.message));
+  await p.goto(FILE+'?steps=0');await p.waitForTimeout(900);
+  ok((await p.evaluate(()=>(window.PQ_FAILED||[]).length))===0,'page layer started with no failures '+JSON.stringify(await p.evaluate(()=>window.PQ_FAILED||[])));
+  const key='g4-4-'+code;
+  const t={p,ok,OUT,key,
+    M:n=>'[data-mk-model="'+n+'"]',
+    async center(sel){await p.evaluate(s=>{const e=document.querySelector(s);if(e)e.scrollIntoView({block:'center',behavior:'instant'});},sel);await p.waitForTimeout(80);},
+    async click(sel,n=1){for(let i=0;i<n;i++){await p.click(sel);await p.waitForTimeout(40);}},
+    async playWin(id,shot){
+      const sel='.cw-slot[data-win="'+id+'"]';await p.locator(sel).scrollIntoViewIfNeeded();
+      await p.click(sel+' .cw-play');await p.waitForTimeout(1300);
+      for(let i=0;i<220;i++){
+        const st=await p.evaluate(s=>{const r=document.querySelector(s),tk=r.querySelector('.cw-task');return {task:tk&&tk.classList.contains('on')?tk.textContent:'',reply:r.querySelectorAll('.cw-reply').length,kb:r.querySelectorAll('.cw-task.on .cw-kb button:not(.seen)').length,go:!!r.querySelector('.cw-task.on .cw-go'),next:r.querySelector('.cw-next')&&r.querySelector('.cw-next').classList.contains('on')};},sel);
+        if(st.kb&&!st.go){await p.click(sel+' .cw-kb button:not(.seen) >> nth=0');await p.waitForTimeout(150);continue;}
+        if(st.go&&(/\d of \d/.test(st.task)||st.kb)){await p.click(sel+' .cw-task .cw-go');await p.waitForTimeout(300);continue;}
+        if(st.go){if(shot)await p.screenshot({path:path.join(OUT,'win-'+id+'.png')});return st.task;}
+        if(st.reply){await p.click(sel+' .cw-reply >> nth=0');await p.waitForTimeout(1200);continue;}
+        await p.click(sel+' .cw-dlg',{force:true});await p.waitForTimeout(st.next?150:1600);
+      }
+      return null;},
+    /* the next unsolved typed ask under root */
+    async answer(root,v){await t.center(root);const rows=await p.$$(root+' .u13-ask');
+      for(const r of rows){const inp=await r.$('input');if(await inp.isDisabled())continue;await inp.fill(String(v));await (await r.$('button')).click();await p.waitForTimeout(160);return true;}
+      return false;},
+    msg:root=>p.textContent(root+' .ok-msg'),
+    /* fill a column form: tops = [values in DOM order], digits = 'string of answer digits', pads = ['0',…] */
+    async column(root,tops,digits,pads){await t.center(root);
+      const tb=await p.$$(root+' input[data-top]');for(let i=0;i<tb.length&&i<(tops||[]).length;i++)await tb[i].fill(String(tops[i]));
+      const pb=await p.$$(root+' input[data-pad]');for(let i=0;i<pb.length;i++)await pb[i].fill(String((pads||[])[i]||'0'));
+      const ab=await p.$$(root+' input[data-ans]');const d=String(digits).padStart(ab.length,'0');
+      for(let i=0;i<ab.length;i++)await ab[i].fill(d[i]);await p.click(root+' .cf-check');await p.waitForTimeout(150);},
+    /* by hand: drag one element onto another, the way a student does with a mouse */
+    async drag(src,dst,dx=0,dy=0){const a=typeof src==='string'?await p.$(src):src,b=typeof dst==='string'?await p.$(dst):dst;
+      if(!a||!b)throw new Error('drag: missing '+(a?dst:src));
+      await a.scrollIntoViewIfNeeded();let ra=await a.boundingBox(),rb=await b.boundingBox();
+      if(rb.y<0||rb.y+rb.height>900){await b.scrollIntoViewIfNeeded();ra=await a.boundingBox();rb=await b.boundingBox();}
+      await p.mouse.move(ra.x+ra.width/2,ra.y+ra.height/2);await p.mouse.down();
+      await p.mouse.move(ra.x+ra.width/2+10,ra.y+ra.height/2+6,{steps:3});
+      await p.mouse.move(rb.x+rb.width/2+dx,rb.y+rb.height/2+dy,{steps:8});await p.mouse.up();await p.waitForTimeout(90);},
+    async put(R,pl,n=1){for(let i=0;i<n;i++){const s=await p.$(R+' .pt-sup [data-drag][data-p="'+pl+'"]');if(!s)return;await t.drag(s,R+' .pt-col[data-p="'+pl+'"] .pt-head');}},
+    async takeOut(R,pl,n=1){for(let i=0;i<n;i++){const all=await p.$$(R+' .pt-col[data-p="'+pl+'"] [data-drag]');
+        if(!all.length){await t.drag(R+' .pt-col[data-p="'+pl+'"] .pt-head',R+' .pt-out, '+R+' .pt-sup');continue;}
+        await t.drag(all[all.length-1],(await p.$(R+' .pt-out'))?R+' .pt-out':R+' .pt-sup');}},
+    async trade(R,pl){const L={t:'w',h:'t'}[pl];await t.drag(R+' .pt-col[data-p="'+pl+'"] [data-drag]',R+' .pt-col[data-p="'+L+'"] .pt-head');},
+    async brk(R,pl){const N={w:'t',t:'h'}[pl];await t.drag(R+' .pt-col[data-p="'+pl+'"] [data-drag]',R+' .pt-col[data-p="'+N+'"] .pt-head');},
+    /* the column: drag column to-1 onto column to (to = the receiving place, as the old break buttons were numbered) */
+    async cbrk(R,to){const f=to-1;const src=(await p.$(R+' .cf-d[data-r="a"][data-drag][data-col="'+f+'"]'))||(await p.$(R+' .cf-tops[data-col="'+f+'"]'));
+      await t.drag(src,R+' .cf-d[data-r="b"][data-col="'+to+'"]');},
+    async pour(R,kind,n=1){for(let i=0;i<n;i++){if(kind==='cup'||kind==='jug')await t.drag(R+' .pp-cup[data-drag="'+kind+'"]',R+' .pp-row');
+        else await t.drag(R+' .pp-jug'+(kind==='full'?'.full':':not(.full)'),R+' .pp-bowl');}},
+    /* the tape: drag the hopper to a mark (hundredths from 0); up = in the up-close tenth */
+    async hopTo(R,h,up){await t.center(R+' .lj-svg');const c=(await p.$$(R+' .lj-hop'))[0],rc=await c.boundingBox();
+      const pt=await p.evaluate(a=>{const el=[...document.querySelectorAll(a.r+' .ok-tool')].find(e=>e._tape)||document.querySelector(a.r);return el._tape.pt(a.h,a.up);},{r:R,h,up:!!up});
+      await p.mouse.move(rc.x+rc.width/2,rc.y+rc.height/2);await p.mouse.down();await p.mouse.move(pt.x,pt.y,{steps:10});await p.mouse.up();await p.waitForTimeout(90);},
+    job:id=>p.evaluate(a=>{try{return !!JSON.parse(localStorage.getItem(a.k+'-world')).world.jobs[a.i];}catch(e){return false;}},{k:key,i:id}),
+    async tab(n){await p.evaluate(x=>switchTab(x),n);await p.waitForTimeout(1200);},
+    async nextStation(){await p.click('.cw-station:not([hidden]) .cw-st-next, .cw-st-next:visible');await p.waitForTimeout(1200);},
+    async hints(sel,n){for(let k=0;k<n;k++)await p.click(sel+' .pq-hint-btn');return p.$$eval(sel+' .pq-hint-list li',x=>x.length);},
+    async write(id,text){await p.fill('#'+id,text);return p.$$eval('#'+id+' ~ .pq-write .pq-chip.on',x=>x.length);}
+  };
+  try{await body(t);}catch(e){ok(false,'play-through threw: '+e.message.split('\n')[0]);}
+  // the guide: every spot exists, the card opens with questions, never two at once
+  const spots=await p.evaluate(()=>CW_DATA.guide.spots.map(s=>[s.sel,!!document.querySelector(s.sel)]));
+  ok(spots.every(s=>s[1]),'every guide spot selector exists '+spots.filter(s=>!s[1]).map(s=>s[0]).join(', '));
+  ok((await p.$$eval('.cwg-man, .cwg-btn',x=>x.length))>0,'the guide is on the page');
+  await p.evaluate(()=>switchTab('warmup'));await p.evaluate(()=>window.scrollTo(0,0));await p.waitForTimeout(1000);
+  await p.evaluate(()=>(document.querySelector('.cwg-btn')||document.querySelector('.cwg-man')).click());await p.waitForTimeout(500);
+  ok((await p.$$eval('.cwg-panel .cwg-q',x=>x.length))>0,'the guide card opens with questions');
+  await p.keyboard.press('Escape');await p.waitForTimeout(200);
+  ok((await p.$$eval('.cw-dlg .cwg-man',x=>x.length))===0,'never two guides at once');
+  const decor=await p.evaluate(()=>CW_DATA.guide.decor.length);ok(decor===1,'one keepsake on the page');
+  await p.screenshot({path:path.join(OUT,'page.png'),fullPage:true});
+  await p.reload();await p.waitForTimeout(1200);
+  const pr=await p.textContent('#progressPct').catch(()=>'');ok(/(\d) of \1 jobs/.test(pr),'progress counts jobs, all done after reload: '+pr);
+  if(t.afterReload)await t.afterReload();
+  await p.setViewportSize({width:390,height:844});await p.waitForTimeout(500);
+  for(const tb of ['warmup','learn','assignment']){await t.tab(tb);
+    const w=await p.evaluate(()=>document.documentElement.scrollWidth);ok(w<=392,'no sideways scroll at 390 px on '+tb+' ('+w+')');}
+  await p.screenshot({path:path.join(OUT,'phone.png')});
+  ok(errs.length===0,'no page errors '+errs.join(' | '));
+  console.log(fails?('play-through FAILED: '+fails):'play-through passed');await b.close();process.exit(fails?1:0);
+};

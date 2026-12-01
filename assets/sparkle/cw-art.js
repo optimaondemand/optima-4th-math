@@ -273,8 +273,45 @@ function leiden(){return mk(W,H,function(c){
   R('#8a8f93',96,118,80,10,c);R('#a3a8ac',96,118,80,2,c);R('#6f7478',96,126,80,2,c);
 },false);}
 
+/* Christoffel Plantijn's print shop in Leiden, 1585, where De Thiende was printed (4.13).
+   Plaster wall, a beam ceiling, type cases on the left wall, printed sheets drying on a line, a wooden hand press
+   by the door, a leaded window onto Leiden roofs. The floor is low in the picture (ROOMPOS.press in the engine). */
+function press(){return mk(W,H,function(c){
+  for(var y=12;y<132;y++)R(y<70?'#d9c7a0':'#cfbb92',0,y,W,1,c);
+  dith('#d9c7a0','#cfbb92',0,68,W,4,c);
+  R('#3f2716',0,0,W,12,c);for(var bx=6;bx<W;bx+=40){R('#5a3a22',bx,0,28,10,c);R('#7a5133',bx,0,28,2,c);R('#2e1c10',bx,10,28,2,c);}
+  R('#6f4527',0,120,W,12,c);R('#8a5a32',0,120,W,1,c);
+  for(var fy=132;fy<H;fy++)R(((fy-132)>>2)%2?'#8a5a32':'#7f522d',0,fy,W,1,c);
+  for(var row=0;row<12;row++){var yy=132+row*4,off=(row%3)*17;for(var sx=-20+off;sx<W;sx+=52)R('#5e3a1f',sx,yy,1,4,c);R('#6f4527',0,yy,W,1,c);}
+  // the drying line under the beams, printed sheets pegged on it
+  R('#6b5a44',20,22,240,1,c);
+  [[34,0],[58,1],[82,0],[106,1],[130,0],[154,1],[178,0],[202,1],[226,0]].forEach(function(q){var x=q[0];
+    R('#f4ecd8',x,23,14,18,c);R('#ddd0b0',x+13,23,1,18,c);R('#ddd0b0',x,40,14,1,c);
+    for(var l=0;l<5;l++)R('#9a8a70',x+2,26+l*3,q[1]&&l===4?6:10,1,c);R('#5a3a22',x+6,21,2,3,c);});
+  // type cases on the left wall: a tall cabinet of shallow drawers
+  R('#3f2716',8,54,46,70,c);R('#6f4527',10,56,42,66,c);
+  for(var d=0;d<6;d++){R('#5a3a22',12,58+d*11,38,9,c);R('#8a5a32',12,58+d*11,38,1,c);R('#c9a56b',29,62+d*11,4,2,c);}
+  // a leaded window onto Leiden roofs
+  R('#3f2716',150,30,40,52,c);for(var wy=0;wy<46;wy++)R(wy<20?'#a9cbe0':wy<34?'#c0dbea':'#d8ebf0',153,33+wy,34,1,c);
+  R('#9a6b4a',153,64,34,15,c);for(var rf=0;rf<4;rf++){R('#7a5133',155+rf*8,60-rf%2*3,6,6,c);}
+  for(var lx=0;lx<=4;lx++)R('#5a4a3a',153+lx*8.5,33,1,46,c);for(var ly=0;ly<=5;ly++)R('#5a4a3a',153,33+ly*9.2,34,1,c);
+  R('#5a3a22',146,80,48,4,c);R('#7a5133',146,80,48,1,c);
+  // the wooden hand press by the door: two posts, a head beam, the screw and bar, the platen and the bed
+  R('#4a2e1a',232,36,6,98,c);R('#4a2e1a',272,36,6,98,c);R('#6b4a2a',233,36,2,98,c);R('#6b4a2a',273,36,2,98,c);
+  R('#3f2716',226,32,58,8,c);R('#6b4a2a',226,32,58,2,c);R('#3f2716',230,62,50,5,c);
+  R('#8a8f93',253,40,4,22,c);R('#b0b5b9',253,40,1,22,c);R('#5a3a22',240,50,34,2,c);
+  R('#6b4a2a',242,67,26,6,c);R('#8a6a4a',242,67,26,1,c);
+  R('#3f2716',224,92,62,6,c);R('#7a5133',224,92,62,2,c);R('#f4ecd8',236,88,22,4,c);
+  R('#4a2e1a',226,98,4,36,c);R('#4a2e1a',280,98,4,36,c);
+  // the door (the engine darkens 291,56 -> 24 x 78 when someone comes through), Plantijn's compass sign above it
+  R('#3f2716',288,50,30,84,c);R('#5a3a22',291,56,24,78,c);for(var dk=0;dk<4;dk++)R('#4a2e1a',294+dk*6,58,1,74,c);
+  R('#c9a56b',309,94,3,3,c);
+  R('#3f2716',292,30,22,16,c);R('#e6bd55',294,32,18,12,c);
+  R('#5a3a22',302,33,2,2,c);for(var cc=0;cc<7;cc++){R('#5a3a22',302-cc,35+cc,1,1,c);R('#5a3a22',303+cc,35+cc,1,1,c);}
+},false);}
+
 var ROOMS={};
-function room(name){return ROOMS[name]||(ROOMS[name]=({workshop:workshop,garden:garden,court:court,leiden:leiden})[name]());}
+function room(name){return ROOMS[name]||(ROOMS[name]=({workshop:workshop,garden:garden,court:court,leiden:leiden,press:press})[name]());}
 return {W:W,H:H,R:R,mk:mk,room:room,bench:bench,person:person,portrait:portrait,
   heights:{leo:56,bern:50,salai:44,sim:56,joost:44,atlas:41,felix:41,hazel:41,cora:41},names:{leo:'Leonardo',bern:'Bernardo',salai:'Salaì',sim:'Simon Stevin',joost:'Joost',atlas:'Atlas',felix:'Felix',hazel:'Hazel',cora:'Cora'},colors:{leo:'#9e4552',bern:'#2f5d4a',salai:'#2e5480',sim:'#1A6B8E',joost:'#2f6d78',atlas:'#1F8FB4',felix:'#1E8C5A',hazel:'#B08A0A',cora:'#C2601F'}};
 })();

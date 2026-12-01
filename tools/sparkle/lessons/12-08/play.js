@@ -35,7 +35,7 @@ let fails=0;function ok(c,m){console.log((c?'ok   ':'FAIL ')+m);if(!c)fails++;}
   const isOk1=(root,i)=>p.$$eval(root+' .cw-asks .ag-ask',(x,k)=>x[k]&&x[k].classList.contains('ok'),i);
   const job=id=>p.evaluate(i=>{try{return !!JSON.parse(localStorage.getItem('g4-4-12-08-world')).world.jobs[i];}catch(e){return false;}},id);
 
-  // == Warm-Up: stake the neighbours, mark halfway, round =============
+  // == Warm-Up: stake the neighbors, mark halfway, round =============
   const t1=await playWin('city',true);
   ok(t1&&/8\.34/.test(t1),'window "city" ends with the written job');
   ok(!!JSON.parse(await p.evaluate(()=>localStorage.getItem('g4-4-12-08-predict'))||'{}').id,'city window: the prediction is saved');
@@ -46,9 +46,9 @@ let fails=0;function ok(c,m){console.log((c?'ok   ':'FAIL ')+m);if(!c)fails++;}
   const TH=M('think');await center(TH);
   ok((await p.$$eval(TH+' .tl-tick.half, '+TH+' .tl-tick.stake',x=>x.length))===0,'Think: nothing is staked or marked to begin with');
   await hit(TH,0);await hit(TH,3);
-  ok(/not the two neighbours/.test(await p.textContent(TH+' .ok-msg')),'wrong neighbours are refused, with no answer given');
+  ok(/not the two neighbors/.test(await p.textContent(TH+' .ok-msg')),'wrong neighbors are refused, with no answer given');
   await hit(TH,3);await hit(TH,10);
-  ok(/mark the halfway tick/.test(await p.textContent(TH+' .ok-msg')),'with both neighbours staked, it asks for halfway');
+  ok(/mark the halfway tick/.test(await p.textContent(TH+' .ok-msg')),'with both neighbors staked, it asks for halfway');
   await hit(TH,4);
   ok(/Not halfway/.test(await p.textContent(TH+' .ok-msg')),'a wrong halfway tick is refused');
   await hit(TH,4);await hit(TH,5);
@@ -57,7 +57,7 @@ let fails=0;function ok(c,m){console.log((c?'ok   ':'FAIL ')+m);if(!c)fails++;}
   await answerNext(TH,'8.3');
   ok(await job('j1'),'job 1 done (8.34 rounds to 8.3)');
   await p.waitForTimeout(900);
-  ok(await p.$eval('.cw-same36',e=>!e.hidden),'Think solved: the neighbours payoff appears');
+  ok(await p.$eval('.cw-same36',e=>!e.hidden),'Think solved: the neighbors payoff appears');
   ok(/Before you staked it/.test(await p.textContent('.cw-same36')),'Stevin comes back to the prediction');
   await p.locator(TH).screenshot({path:path.join(OUT,'think.png')});
 
@@ -76,7 +76,7 @@ let fails=0;function ok(c,m){console.log((c?'ok   ':'FAIL ')+m);if(!c)fails++;}
   ok(JSON.stringify(await vis())==='[true,false,false]','Lesson: only station 1 shows at first');
 
   const GD=M('guided');await center(GD);
-  ok((await p.$$eval(GD+' .tl-end',x=>x.map(e=>e.textContent).join(','))) === '5,6','Your Turn: the neighbours are whole rods, 5 to 6');
+  ok((await p.$$eval(GD+' .tl-end',x=>x.map(e=>e.textContent).join(','))) === '5,6','Your Turn: the neighbors are whole rods, 5 to 6');
   await hit(GD,0);await hit(GD,10);await hit(GD,5);
   await side(GD,'over');
   await answerNext(GD,'6');
@@ -105,7 +105,7 @@ let fails=0;function ok(c,m){console.log((c?'ok   ':'FAIL ')+m);if(!c)fails++;}
   await side(FX,'under');
   await answerNext(FX,'4.7');
   ok(await job('j3'),'job 3 done (4.72 to the nearest tenth is 4.7)');
-  await p.fill('#journal-fix','He rounded to the nearest whole rod and wrote 5, but the city asked for the nearest tenth. The neighbours are 4.7 and 4.8, halfway is 4.75, and 4.72 is before it, so the report should say 4.7 rods.');
+  await p.fill('#journal-fix','He rounded to the nearest whole rod and wrote 5, but the city asked for the nearest tenth. The neighbors are 4.7 and 4.8, halfway is 4.75, and 4.72 is before it, so the report should say 4.7 rods.');
   ok((await p.$$eval('#journal-fix ~ .pq-write .pq-chip.on',x=>x.length))===2,'fix box: both chips light');
 
   // == Show What You Know =============================================
@@ -118,7 +118,7 @@ let fails=0;function ok(c,m){console.log((c?'ok   ':'FAIL ')+m);if(!c)fails++;}
   await hit(PV,0);await hit(PV,10);await hit(PV,5);
   await side(PV,'on');
   await answerNext(PV,'2.5');
-  await p.fill('#journal-prove','The neighbours are 2.4 and 2.5 and halfway between them is 2.45, so the reading lands exactly on the halfway tick. It is not nearer to either one, so the halfway rule settles it: exactly halfway rounds up, to 2.5.');
+  await p.fill('#journal-prove','The neighbors are 2.4 and 2.5 and halfway between them is 2.45, so the reading lands exactly on the halfway tick. It is not nearer to either one, so the halfway rule settles it: exactly halfway rounds up, to 2.5.');
   ok((await p.$$eval('#journal-prove ~ .pq-write .pq-chip.on',x=>x.length))===3,'prove box: all three chips light');
   const t3=await playWin('wrap',true);
   ok(t3&&/unit|next|test/i.test(t3),'window "wrap" closes the unit');

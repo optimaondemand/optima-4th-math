@@ -90,6 +90,51 @@ var ART = {
     for(var n=0;n<=10;n++){var y=3+Math.round(n*3.3);R(dk,2,y,6,1,p);R(lit,2,y,1,1,p);}
     R('#8a6a2a',2,0,6,3,p);R('#8a6a2a',2,37,6,3,p);R('#e6bd55',2,0,6,1,p);
   }); },
+  /* ── Unit 13 keepsakes (Stevin in Plantijn's print shop, Leiden 1585): one per lesson ── */
+  /* the title page of De Thiende, printed in Leiden by Christoffel Plantijn, 1585 */
+  thiende: function () { return mkc(26, 34, function (p) {
+    R('#8a6a4a', 0, 0, 26, 34, p); R('#f4ecd8', 1, 1, 24, 32, p); R('#ddd0b0', 24, 1, 1, 32, p);
+    R('#3a2a1a', 6, 4, 14, 3, p); R('#7a5a3a', 8, 9, 10, 1, p); R('#7a5a3a', 5, 11, 16, 1, p); R('#7a5a3a', 7, 13, 12, 1, p);
+    R('#b9892f', 10, 17, 6, 6, p); R('#f4ecd8', 12, 19, 2, 2, p);                       // the printer's mark
+    R('#7a5a3a', 8, 26, 10, 1, p); R('#3a2a1a', 9, 29, 8, 2, p);
+  }); },
+  /* a wine-gauger's rod: a long staff marked in equal parts, dipped into a cask to read how full it is */
+  gaugerod: function () { return mkc(10, 42, function (p) {
+    R('#7a5133', 3, 0, 4, 42, p); R('#a8794a', 3, 0, 1, 42, p); R('#5a3a22', 6, 0, 1, 42, p);
+    for (var n = 0; n <= 10; n++) { var y = 2 + Math.round(n * 3.8); R('#2e1c10', 2, y, 6, 1, p); }
+    R('#3f7f99', 3, 30, 4, 12, p); R('#9fd3de', 2, 30, 6, 1, p);
+  }); },
+  /* a wooden cask tap: the spigot a gauger opens to draw off a measure */
+  tap: function () { return mkc(24, 22, function (p) {
+    R('#6b4a2a', 0, 6, 12, 10, p); R('#8a6a4a', 0, 6, 12, 2, p); R('#4a2e1a', 0, 14, 12, 2, p);
+    R('#b9892f', 11, 8, 9, 5, p); R('#e6bd55', 11, 8, 9, 1, p); R('#b9892f', 16, 2, 3, 6, p); R('#e6bd55', 15, 1, 5, 2, p);
+    R('#b9892f', 18, 12, 2, 5, p); R('#6fc6e2', 18, 17, 2, 4, p);
+  }); },
+  /* a block of type with Stevin's circled place marks: he wrote a little circled number after each digit */
+  typeblock: function () { return mkc(30, 20, function (p) {
+    R('#5a5f66', 0, 4, 30, 16, p); R('#8a8f96', 0, 4, 30, 2, p); R('#3a3f47', 0, 18, 30, 2, p);
+    for (var k = 0; k < 3; k++) { var x = 3 + k * 9;
+      R('#c7ccd4', x, 7, 3, 6, p); R('#c7ccd4', x + 4, 6, 4, 1, p); R('#c7ccd4', x + 4, 9, 4, 1, p); R('#c7ccd4', x + 4, 6, 1, 4, p); R('#c7ccd4', x + 7, 6, 1, 4, p); }
+    R('#7a5a3a', 0, 0, 30, 4, p); R('#a8794a', 0, 0, 30, 1, p);
+  }); },
+  /* a merchant's balance for weighing coins */
+  coinscale: function () { return mkc(34, 30, function (p) {
+    R('#7a5133', 16, 4, 2, 22, p); R('#5a3a22', 10, 26, 14, 3, p); R('#b9892f', 3, 5, 28, 2, p); R('#e6bd55', 3, 5, 28, 1, p);
+    R('#8a6a2a', 4, 7, 1, 9, p); R('#8a6a2a', 29, 7, 1, 9, p);
+    R('#b9892f', 0, 16, 10, 2, p); R('#b9892f', 24, 16, 10, 2, p); R('#c7ccd4', 2, 13, 3, 3, p); R('#c7ccd4', 6, 14, 3, 2, p); R('#c48a4a', 27, 14, 3, 2, p);
+  }); },
+  /* a surveyor's chain: iron links, with a brass tag every few links */
+  chain: function () { return mkc(16, 42, function (p) {
+    for (var k = 0; k < 10; k++) { var y = 1 + k * 4; R('#6a6f76', 5, y, 6, 4, p); R('#9aa0a8', 6, y + 1, 4, 2, p); R('#3a3f47', 7, y + 1, 2, 2, p); if (k % 5 === 4) R('#e6bd55', 11, y + 1, 3, 2, p); }
+    R('#7a5133', 2, 40, 12, 2, p);
+  }); },
+  /* the 1792 U.S. half disme: the decimal coins Stevin asked for, struck about two hundred years later */
+  halfdisme: function () { return mkc(24, 24, function (p) {
+    for (var y = 0; y < 24; y++) for (var x = 0; x < 24; x++) { var d = (x - 11.5) * (x - 11.5) + (y - 11.5) * (y - 11.5);
+      if (d < 132) R(d > 100 ? '#8f949c' : (x + y < 20 ? '#e6e9ee' : '#c7ccd4'), x, y, 1, 1, p); }
+    R('#8f949c', 8, 7, 7, 8, p); R('#c7ccd4', 9, 8, 5, 6, p); R('#8f949c', 13, 6, 3, 5, p);             // Liberty's head
+    R('#6a6f76', 6, 17, 12, 1, p);
+  }); },
   lyre: function () { return mkc(28, 36, function (p) {
     var sil = '#c7ccd4', lit = '#e6e9ee', dark = '#8f949c', str = '#d9c98a', wood = '#6b4a2a';
     R(sil, 8, 24, 12, 9, p); R(lit, 8, 24, 12, 2, p); R(dark, 8, 31, 12, 2, p); R(dark, 8, 24, 1, 9, p); R(lit, 19, 24, 1, 9, p);

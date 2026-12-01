@@ -6,10 +6,10 @@ exist"). The page teaches it as a Grade 4 preview; the tag on the page is the G5
 Built WITHOUT Dimensions guide photos (Chapter 12 is not in the photo set).
 
 ## Tool
-`OAOKit.tenthsLine` in **round mode**. Nothing is pre-marked: the student clicks the two neighbour ticks, then the
+`OAOKit.tenthsLine` in **round mode**. Nothing is pre-marked: the student clicks the two neighbor ticks, then the
 halfway tick, and only then decides before / exactly on / after and types the rounded value. Wrong stakes are answered
 with "one tick goes below the mark and one above it, a whole step apart"; a wrong halfway with "count the same number
-of steps from each neighbour". The line never rounds for them.
+of steps from each neighbor". The line never rounds for them.
 
 ## This page came with a timed fluency check
 The base page had a one-minute timed check (data-timed, a Start button, disabled inputs). make.py turns it into the

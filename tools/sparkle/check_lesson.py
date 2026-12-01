@@ -155,6 +155,31 @@ def main(code):
         if swyk_hits:
             out('WARN', 'Show What You Know repeats IP numbers (%s). The IP is the practice; SWYK can use new numbers.' % '; '.join(swyk_hits[:6]))
 
+    # 5b the lesson's own wall-off list (notes.md: lines "wall: 1.3 + 2.4 · 2.6 − 1.4 · …" for the IP and "wall-cc: …"
+    #    for the Concept Check and the summative). Unit 13 on: decimal problems the unit-number scan above can't see.
+    notes_p = os.path.join(d, 'notes.md')
+    if os.path.exists(notes_p):
+        nt = open(notes_p, encoding='utf8').read()
+        teach5 = (strip(s.replace(tab(s, 'assignment'), '')) + ' ' + ' '.join(v.get('script', '') for v in video['slots'].values()) + ' ' + lesson_js).replace('−', '-')
+        swyk5 = strip(tab(s, 'assignment')).replace('−', '-')
+        def pat(item):
+            m = re.match(r'\s*([\d.]+)\s*([+−\-])\s*([\d.]+)', item)
+            if not m: return None
+            return re.compile(r'(?<![\d.])' + re.escape(m.group(1)) + r'\s*(?:L|m|dollars)?\s*' + ('\\+' if m.group(2) == '+' else '-') + r'\s*\$?' + re.escape(m.group(3)) + r'(?![\d])')
+        nwall = 0
+        for kind in ('wall', 'wall-cc'):
+            for line in re.findall(r'^%s:(.*)$' % kind, nt, re.M):
+                for item in re.split(r'\s[·;]\s', line):
+                    rx = pat(item.replace('$', ''))
+                    if not rx: continue
+                    nwall += 1
+                    if rx.search(teach5):
+                        out('FAIL', 'wall-off (%s) problem appears where students are taught: %s' % (kind, item.strip()))
+                    elif rx.search(swyk5):
+                        out('FAIL' if kind == 'wall-cc' else 'WARN', 'wall-off (%s) problem appears in Show What You Know: %s' % (kind, item.strip()))
+        if nwall:
+            out('ok', 'wall-off list: %d IP / CC / SA problems kept off the page' % nwall)
+
     # 6 SWYK answer boxes
     a = tab(s, 'assignment')
     for qb in re.findall(r'<div class="q-block">.*?(?=<div class="q-block">|<div class="activity|<div class="gathered-box|$)', a, re.S):

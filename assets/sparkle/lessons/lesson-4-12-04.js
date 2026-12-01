@@ -67,7 +67,7 @@ var CW_DATA = {
       objects:[{id:'board',kind:'board',x:118,y:58,w:50,h:50,cell:5,shaded:47,name:'the hundred-square board'}],
       script:[
         {w:'joost',t:'The water held at last. A whole night of lines, and not one of them said three point one hundred.'},
-        {w:'sim',t:'No place can hold ten of itself. It fills, and passes one on to its neighbour.'},
+        {w:'sim',t:'No place can hold ten of itself. It fills, and passes one on to its neighbor.'},
         {w:'joost',t:'Like ten ones making a ten.'},
         {card:'<b class="h">Every place, ten times the next</b><span class="hand">10 hundredths = 1 tenth<br>10 tenths = 1 whole rod</span>'},
         {w:'sim',t:'Exactly so. Ten hundredths fill one tenth, and ten tenths fill one whole rod. The same rule, all the way along.'},

@@ -2325,7 +2325,7 @@ function tenthsLine(root,cfg){
     marks.forEach(function(m){
       var at=(st.pos[m.id]!=null)?st.pos[m.id]:(m.fixed?Math.round((m.at-from)/scale):0);
       bits.push('Mark <b>'+(m.label||'●')+'</b> sits <b>'+at+'</b> step'+(at===1?'':'s')+' past '+txt(val(0)));});
-    if(st.stake.length)bits.push('Neighbours staked: <b>'+st.stake.length+'</b> of 2');
+    if(st.stake.length)bits.push('Neighbors staked: <b>'+st.stake.length+'</b> of 2');
     if(st.half!=null)bits.push('Halfway marked at the <b>'+st.half+'</b>th step');
     note.innerHTML=bits.join('<br>')+'<br>Each step is one '+(scale===0.1?'tenth':'hundredth')+'. Ten steps make the whole stretch from '+txt(val(0))+' to '+txt(val(10))+'.';
   }
@@ -2389,10 +2389,10 @@ function tenthsLine(root,cfg){
     var R=cfg.round||{}, at=Math.round((R.at-from)/scale);
     if(st.stake.length<2)  {say('Stake the two ticks the mark sits between.','hint');return;}
     var lo=Math.min(st.stake[0],st.stake[1]), hi=Math.max(st.stake[0],st.stake[1]);
-    if(!(lo<=at&&at<=hi&&hi-lo===(R.span||10))){say('Those are not the two neighbours. One tick goes below the mark and one above it, a whole '+(R.unitName||'step')+' apart.','hint');return;}
+    if(!(lo<=at&&at<=hi&&hi-lo===(R.span||10))){say('Those are not the two neighbors. One tick goes below the mark and one above it, a whole '+(R.unitName||'step')+' apart.','hint');return;}
     if(st.half==null){say('Good. Now mark the halfway tick between them.','hint');return;}
-    if(st.half!==(lo+hi)/2){say('Not halfway. Count the same number of steps from each neighbour.','hint');return;}
-    if(built)return;built=true;say('Neighbours staked and halfway marked. Now decide.','good');
+    if(st.half!==(lo+hi)/2){say('Not halfway. Count the same number of steps from each neighbor.','hint');return;}
+    if(built)return;built=true;say('Neighbors staked and halfway marked. Now decide.','good');
     steps.innerHTML='<p style="font-weight:800;margin:6px 0">Is the mark before the halfway tick, after it, or exactly on it?</p>'
       +'<div class="tl-ops"><button type="button" class="tl-op" data-s="under">before</button>'
       +'<button type="button" class="tl-op" data-s="on">exactly on it</button>'
@@ -2402,7 +2402,7 @@ function tenthsLine(root,cfg){
       if(bt.dataset.s===want){$$('.tl-op',steps).forEach(function(x){x.disabled=true;});bt.classList.add('on');
         asks.innerHTML='';need=[];
         need.push(askRow('rd','Rounded to the nearest '+(R.to||'tenth')+':',String(R.answer),cfg.unit||'',all,
-          want==='under'?'Before halfway: it is nearer the neighbour below.':'Halfway or past it: it goes to the neighbour above.'));
+          want==='under'?'Before halfway: it is nearer the neighbor below.':'Halfway or past it: it goes to the neighbor above.'));
         all();}
       else{say('Compare the mark with the red halfway tick on the line.','hint');snd.no&&snd.no();}};});
   }
@@ -2419,4 +2419,591 @@ function tenthsLine(root,cfg){
   return {state:st};
 }
 K.tenthsLine=tenthsLine;
+})(OAOKit);
+
+
+/* ═══════════ UNIT 13 · adding and subtracting decimals ═══════════
+   Four tools that keep Unit 12's look: a tenth is a 30 px wide part (sky blue as a loose part, the deeper rod blue
+   once ten of them make a whole), a hundredth is a 30 px square, a whole is the full rod.
+   None of them writes the answer: they show what can be seen and counted, and the student types every number.
+     · OAOKit.tenthsStrip  mode:'pour'  — the Punch Pitcher (13.01): 1-liter pitchers in ten bands
+     · OAOKit.placeTray                 — wholes / loose tenths / loose hundredths, trade 10 for 1 and break 1 for 10
+                                          (Trade Tray, Break-a-Liter Tray, Coin Mat, Party Store, Price Tag Builder)
+     · OAOKit.columnForm                — the column form, linked to the tray: a trade opens the carry box, a break strikes the digit
+     · OAOKit.tenthsLine   mode:'hop'   — the Long Jump Tape (13.06): hop 0.01, 0.1 and 1 from one mark to another */
+(function(K){
+'use strict';
+var snd=K._snd, ls=K._ls, lsSet=K._lsSet;
+function $(s,r){return (r||document).querySelector(s);} function $$(s,r){return [].slice.call((r||document).querySelectorAll(s));}
+var BLUE='#1A6B8E', SKY='#55C8E8', TINT='#D6F2FB', NAVY='#0E2A4A', EDGE='#9fb9c8', RED='#9e4552';
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function norm(v){return String(v==null?'':v).replace(/\s|,|\$/g,'').replace(/^\./,'0.').toLowerCase();}
+function sameNum(v,ans){var a=norm(v),b=norm(ans);if(a===b)return true;if(!/^\d*\.?\d+$/.test(a))return false;return Math.abs(parseFloat(a)-parseFloat(b))<1e-9;}
+/* amounts are kept in whole hundredths so floating point never creeps in */
+function H(x){return Math.round(parseFloat(x)*100);}
+function dec(h,places){var neg=h<0;h=Math.abs(h);var w=Math.floor(h/100),r=h%100,s;
+  if(places===1){s=w+'.'+Math.floor(r/10);}else{s=w+'.'+(r<10?'0':'')+r;}return (neg?'-':'')+s;}
+
+function style(){
+  if(document.getElementById('u13-style'))return;var e=document.createElement('style');e.id='u13-style';
+  e.textContent=
+  /* the Punch Pitcher */
+   '.pp-row{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap;margin:22px 0 8px}'
+  +'.pp-jug{display:flex;flex-direction:column-reverse;width:64px;border:3px solid '+NAVY+';border-top-width:2px;border-radius:0 0 12px 12px;overflow:hidden;background:#fff;box-shadow:0 1px 4px rgba(14,42,74,.12)}'
+  +'.pp-band{height:24px;border-top:1px solid '+EDGE+';background:#fff}.pp-band:last-child{border-top:0}'
+  +'.pp-band.on{background:'+SKY+'}.pp-jug.full .pp-band.on{background:'+BLUE+'}'
+  +'.pp-cap{font-size:12px;font-weight:800;color:'+BLUE+';text-align:center;margin-top:3px}'
+  +'.pp-mark{position:relative}.pp-mark::before{content:"1 L";position:absolute;top:-16px;left:0;right:0;text-align:center;font:800 11px Nunito,sans-serif;color:'+NAVY+'}'
+  +'.u13-count{background:'+TINT+';border:2px solid #Bfe6f4;border-radius:12px;padding:10px 14px;margin:8px 0;font-weight:800;color:'+NAVY+';line-height:1.5}'
+  +'.u13-count b{color:'+BLUE+'}'
+  +'.u13-todo{background:#FFF8E6;border:2px solid #F2D27A;border-radius:12px;padding:8px 12px;margin:8px 0;font-weight:800;color:#6b5210}'
+  +'.u13-btns{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.u13-btns .ok-btn{margin:0}'
+  +'.u13-ask{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0}'
+  +'.u13-ask input{width:86px;padding:7px 8px;border:2px solid #Bfe6f4;border-radius:8px;font:800 16px Nunito,sans-serif;text-align:center}'
+  +'.u13-ask .ok-btn{margin:0}.u13-fb{font-weight:900;margin-left:4px}'
+  +'.u13-round{font:900 15px Nunito,sans-serif;color:'+NAVY+';margin:12px 0 4px}'
+  +'.u13-done{color:#1E8C5A}'
+  /* the tray */
+  +'.pt-mat{display:grid;gap:8px;margin:8px 0}'
+  +'.pt-col{border:2px solid '+NAVY+';border-radius:10px;background:#fff;padding:6px;min-width:0}'
+  +'.pt-head{display:flex;align-items:center;gap:6px;font:900 13px Nunito,sans-serif;color:'+NAVY+';margin-bottom:6px;flex-wrap:wrap}'
+  +'.pt-head small{font-weight:700;color:#5E6C8C}'
+  +'.pt-well{display:flex;flex-wrap:wrap;gap:4px;min-height:50px;align-content:flex-start}'
+  +'.pt-slots{display:grid;grid-template-columns:repeat(10,30px);gap:0;border:1px dashed '+EDGE+';border-radius:4px;margin-bottom:4px;width:max-content}'
+  +'.pt-slot{width:30px;height:46px;border-right:1px dashed #d4e3ea;box-sizing:border-box}.pt-slot:last-child{border-right:0}'
+  +'.pt-hslots .pt-slot{height:30px}'
+  +'.pt-slot.on{background:'+SKY+';border-right:1px solid '+EDGE+'}'
+  +'.pt-slot.tap{cursor:pointer}'
+  +'.pt-whole{display:flex;border:2px solid '+NAVY+';border-radius:4px;overflow:hidden;cursor:default}'
+  +'.pt-whole span{width:6px;height:46px;background:'+BLUE+';border-right:1px solid rgba(255,255,255,.35)}.pt-whole span:last-child{border-right:0}'
+  +'.pt-whole.tap{cursor:pointer}'
+  +'.pt-coin{width:34px;height:34px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font:900 10px Nunito,sans-serif;box-shadow:inset 0 -2px 0 rgba(0,0,0,.18)}'
+  +'.pt-dime{background:#d8dde3;color:#3a3f47;border:2px solid #8f949c;width:30px;height:30px}'
+  +'.pt-penny{background:#d9925a;color:#4a2410;border:2px solid #9a5a2e;width:30px;height:30px}'
+  +'.pt-bill{width:58px;height:30px;border-radius:4px;background:#cfe3c6;color:#2f5d33;border:2px solid #5c8a55;display:inline-flex;align-items:center;justify-content:center;font:900 12px Nunito,sans-serif}'
+  +'.pt-coins .pt-slot{display:flex;align-items:center;justify-content:center}'
+  +'.pt-coins .pt-slot.on{background:#fff}'
+  +'.pt-pic{display:inline-flex;gap:0;vertical-align:middle;border:1px solid '+NAVY+'}'
+  +'.pt-pic i{display:block;width:4px;height:14px;background:'+BLUE+'}.pt-pic.t i{width:6px;height:14px;background:'+SKY+'}.pt-pic.h i{width:6px;height:6px;background:'+SKY+'}'
+  +'.pt-purse{border:2px dashed #F2D27A;background:#FFFBEF;border-radius:10px;padding:6px 10px;margin:6px 0;font-weight:800;color:#6b5210}'
+  +'.pt-purse b{color:#8A6400}'
+  +'.pt-h3 .pt-slots{grid-template-columns:repeat(5,30px)}.pt-h3 .pt-slot:nth-child(5){border-right:0}.pt-h3 .pt-slot:nth-child(-n+5){border-bottom:1px dashed #d4e3ea}'
+  +'@media(max-width:760px){.pt-mat{grid-template-columns:1fr!important}}'
+  +'@media(max-width:560px){.pt-slots{grid-template-columns:repeat(10,26px)}.pt-slot{width:26px}.pt-whole span{width:5px}.pt-coin,.pt-dime,.pt-penny{width:24px;height:24px;font-size:8px}}'
+  /* the column form */
+  +'.cf{display:inline-block;background:#fff;border:2px solid '+NAVY+';border-radius:12px;padding:10px 14px;margin:8px 0}'
+  +'.cf-grid{display:grid;gap:2px 0;align-items:center;justify-items:center}'
+  +'.cf-h{font:800 9px Nunito,sans-serif;color:#5E6C8C;padding:0 1px;max-width:50px;overflow:hidden;text-align:center}'
+  +'.cf-d{font:900 24px Nunito,sans-serif;color:'+NAVY+';width:34px;text-align:center;position:relative}'
+  +'.cf-d.struck{color:#9aa5b8}.cf-d.struck::after{content:"";position:absolute;left:4px;right:4px;top:50%;height:3px;background:'+RED+';transform:rotate(-20deg)}'
+  +'.cf-pt{font:900 26px Nunito,sans-serif;color:'+NAVY+';width:12px;text-align:center}'
+  +'.cf-op{font:900 24px Nunito,sans-serif;color:'+NAVY+'}'
+  +'.cf-line{grid-column:1/-1;height:3px;background:'+NAVY+';width:100%;margin:2px 0}'
+  +'.cf input{width:32px;height:36px;padding:0;border:2px solid #Bfe6f4;border-radius:7px;font:900 20px Nunito,sans-serif;text-align:center;color:'+NAVY+'}'
+  +'.cf input.small{width:28px;height:26px;font-size:15px;border-color:#F2D27A;background:#FFFBEF}'
+  +'.cf input.pad{border-style:dashed}'
+  +'.cf input.ok{border-color:#1E8C5A;background:#E3F8ED}.cf input.bad{border-color:#b23;background:#FDECEC}'
+  +'.cf-tops{display:flex;flex-direction:column-reverse;align-items:center;gap:2px;min-height:28px;min-width:34px;justify-content:flex-start}'
+  +'.cf-tops input.old{opacity:.5;text-decoration:line-through}'
+  +'.cf-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}'
+  /* the Long Jump Tape */
+  +'.lj-svg{width:100%;max-width:640px;height:auto;display:block;margin:6px 0;touch-action:none}'
+  +'.lj-log{display:flex;flex-wrap:wrap;gap:4px;min-height:26px;margin:4px 0}'
+  +'.lj-chip{background:#FFF8E6;border:1px solid #F2D27A;border-radius:999px;padding:1px 8px;font:800 13px Nunito,sans-serif;color:#6b5210}'
+  /* drag by hand (mouse, pen, touch): the pieces sit in front of the student */
+  +'[data-drag]{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}'
+  +'[data-drag]:focus-visible{outline:3px solid #F2B705;outline-offset:2px}'
+  +'.dz-lift{opacity:.35}'
+  +'.dz-ghost{position:fixed;z-index:9999;pointer-events:none;transform:rotate(-3deg) scale(1.06);filter:drop-shadow(0 6px 10px rgba(14,42,74,.35));margin:0}'
+  +'.dz-hot{outline:3px dashed #F2B705!important;outline-offset:2px;background-color:#FFFBEF!important}'
+  +'.u13-hand{font:800 13px Nunito,sans-serif;color:#5E6C8C;margin:4px 0}'
+  /* the tray's supply (purse or bank) and the counter where pieces leave */
+  +'.pt-side{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}'
+  +'.pt-sup,.pt-out{flex:1 1 220px;border:2px dashed #F2D27A;background:#FFFBEF;border-radius:10px;padding:6px 8px;min-height:58px}'
+  +'.pt-out{border-color:#9fb7cf;background:#F3F7FB}'
+  +'.pt-sup h6,.pt-out h6{margin:0 0 4px;font:900 13px Nunito,sans-serif;color:'+NAVY+'}'
+  +'.pt-pile{display:flex;flex-wrap:wrap;gap:4px;align-items:center}'
+  +'.pt-bin{display:inline-flex;flex-direction:column;align-items:center;gap:2px;margin-right:10px;font:800 11px Nunito,sans-serif;color:#5E6C8C}'
+  +'.pt-tenth{display:inline-block;width:30px;height:46px;background:'+SKY+';border:1px solid '+EDGE+';border-radius:2px}'
+  +'.pt-hund{display:inline-block;width:30px;height:30px;background:'+SKY+';border:1px solid '+EDGE+';border-radius:2px}'
+  +'.pt-col.pt-ten .pt-slots{box-shadow:0 0 0 3px #F2B705;border-radius:4px}'
+  +'.pt-tennote{font:800 12px Nunito,sans-serif;color:#8A6400;margin-top:2px}'
+  /* the pitcher's shelf and bowl */
+  +'.pp-tools{display:flex;gap:10px;flex-wrap:wrap;align-items:stretch;margin:6px 0}'
+  +'.pp-shelf,.pp-bowl{flex:1 1 200px;border:2px dashed #F2D27A;background:#FFFBEF;border-radius:10px;padding:6px 8px}'
+  +'.pp-bowl{border-color:#9fb7cf;background:#F3F7FB}'
+  +'.pp-shelf h6,.pp-bowl h6{margin:0 0 4px;font:900 13px Nunito,sans-serif;color:'+NAVY+'}'
+  +'.pp-cup{display:inline-flex;flex-direction:column;align-items:center;gap:2px;margin-right:12px;font:800 11px Nunito,sans-serif;color:#5E6C8C}'
+  +'.pp-cup .pp-mini{width:30px;height:24px;background:'+SKY+';border:2px solid '+NAVY+';border-top-width:1px;border-radius:0 0 6px 6px}'
+  +'.pp-cup .pp-mini.l{height:60px;background:'+BLUE+'}'
+  +'.pp-row{border-radius:10px;padding:4px}'
+  /* the tape's hopper and the column's draggable top digits */
+  +'.lj-hop{cursor:grab}.lj-svg.dragging{cursor:grabbing}'
+  +'.cf [data-drag]{border-radius:6px}.cf .cf-d[data-drag]:hover{background:#FFF3C4}'
+  ;document.head.appendChild(e);}
+
+/* drag and drop by hand. Any element with data-drag inside root can be picked up (mouse, pen or touch) and dropped on an
+   element with data-drop. o.drop(srcEl, dropEl or null); o.ghost(srcEl) → the element that follows the pointer;
+   o.key(srcEl) → what Enter / Space does on a focused piece (keyboard path, no buttons needed). */
+function dnd(root,o){
+  var drag=null;
+  function at(x,y){var g=drag&&drag.g;if(g)g.style.display='none';var el=document.elementFromPoint(x,y);if(g)g.style.display='';
+    el=el&&el.closest&&el.closest('[data-drop]');return el&&root.contains(el)?el:null;}
+  function clear(d){if(!d)return;if(d.g)d.g.remove();d.el.classList.remove('dz-lift');if(d.hot)d.hot.classList.remove('dz-hot');}
+  root.addEventListener('pointerdown',function(e){var el=e.target.closest&&e.target.closest('[data-drag]');
+    if(!el||!root.contains(el)||(e.button!=null&&e.button>0))return;
+    drag={el:el,x0:e.clientX,y0:e.clientY,on:false,id:e.pointerId};if(e.target.tagName!=='INPUT')e.preventDefault();});
+  window.addEventListener('pointermove',function(e){if(!drag||e.pointerId!==drag.id)return;
+    if(!drag.on){if(Math.abs(e.clientX-drag.x0)+Math.abs(e.clientY-drag.y0)<6)return;
+      drag.on=true;var r=drag.el.getBoundingClientRect(),g=o.ghost?o.ghost(drag.el):drag.el.cloneNode(true);
+      g.classList.add('dz-ghost');g.removeAttribute('data-drag');if(!o.ghost)g.style.width=r.width+'px';
+      drag.dx=drag.x0-r.left;drag.dy=drag.y0-r.top;document.body.appendChild(g);drag.g=g;drag.el.classList.add('dz-lift');
+      if(document.activeElement&&document.activeElement!==document.body&&document.activeElement.blur)document.activeElement.blur();}
+    e.preventDefault();drag.g.style.left=(e.clientX-drag.dx)+'px';drag.g.style.top=(e.clientY-drag.dy)+'px';
+    var t=at(e.clientX,e.clientY);if(t!==drag.hot){if(drag.hot)drag.hot.classList.remove('dz-hot');drag.hot=t;if(t)t.classList.add('dz-hot');}},{passive:false});
+  window.addEventListener('pointerup',function(e){if(!drag||e.pointerId!==drag.id)return;var d=drag;
+    var t=d.on?at(e.clientX,e.clientY):null;drag=null;clear(d);if(d.on)o.drop(d.el,t);});
+  window.addEventListener('pointercancel',function(){clear(drag);drag=null;});
+  root.addEventListener('keydown',function(e){if(e.key!=='Enter'&&e.key!==' ')return;var el=e.target.closest&&e.target.closest('[data-drag]');
+    if(!el||!o.key||el.tagName==='INPUT')return;e.preventDefault();o.key(el);});
+}
+
+/* one typed answer, checked against a decimal (and a list of known mistakes with their own notes) */
+function askRow(host,st,save,id,label,ans,unitTxt,onok,hint,mistakes,say,money){
+  var row=document.createElement('div');row.className='u13-ask';
+  row.innerHTML='<label>'+label+' <input inputmode="decimal" autocomplete="off" aria-label="'+label.replace(/<[^>]+>/g,'')+'"> '+(unitTxt||'')+'</label><button class="ok-btn" type="button">Check</button><span class="u13-fb" aria-live="polite"></span>';
+  var inp=row.querySelector('input'),fb=row.querySelector('.u13-fb'),btn=row.querySelector('button'),solved=false;
+  function ok(){solved=true;inp.disabled=true;btn.disabled=true;fb.textContent='✓';fb.style.color='#1E8C5A';st.ans=st.ans||{};st.ans[id]=inp.value;save();onok&&onok();}
+  if(st.ans&&st.ans[id]!=null&&sameNum(st.ans[id],ans)){inp.value=st.ans[id];solved=true;inp.disabled=true;btn.disabled=true;fb.textContent='✓';fb.style.color='#1E8C5A';}
+  btn.onclick=function(){if(solved)return;
+    if(!inp.value.trim()){fb.textContent='Type a number';fb.style.color='#b23';return;}
+    /* money (13.07): two digits after the point, always: $0.50, not $0.5 */
+    if(money&&sameNum(inp.value,ans)&&!/\.\d\d$/.test(inp.value.trim())){fb.textContent='✗';fb.style.color='#b23';snd.no&&snd.no();
+      say('Right amount, but money is written with two digits after the point: dollars, then dimes and pennies.','hint');return;}
+    if(sameNum(inp.value,ans)){say('');ok();return;}
+    var m=(mistakes||[]).filter(function(x){return sameNum(inp.value,x.v);})[0];
+    fb.textContent='✗';fb.style.color='#b23';snd.no&&snd.no();say(m?m.text:(hint||'Not yet. Count what you see, then write it.'),'hint');};
+  inp.onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();btn.onclick();}};
+  host.appendChild(row);return {ok:function(){return solved;},el:row};
+}
+
+/* ───────── the Punch Pitcher (tenthsStrip mode 'pour') ─────────
+   cfg = { key, unit:'L', todo, rounds:[{title, start (liters, e.g. 0.3), change (+0.4 / -1.5), say, q, answer, mistakes:[{v,text}]}], onDone }
+   Whole liters stand as full pitchers on the left; the working pitcher on the right fills band by band.
+   Pour 0.1 L, pour 1 L (a full pitcher), pour out 0.1 L, pour out 1 L. No regrouping here (13.01): a round never
+   needs more than ten bands or a broken liter. The pitcher never writes the amount: the student types it. */
+function pitcher(root,cfg){
+  style();
+  var key=cfg.key, unit=cfg.unit||'L', R=cfg.rounds||[];
+  var st=ls(key,null)||{r:0,w:null,t:null,done:false,ans:{},did:0};
+  if(st.ans==null)st.ans={};
+  root.classList.add('ok-tool');
+  root.innerHTML='<p class="ok-do" aria-live="polite">'+(cfg.todo||'')+'</p><div class="u13-round"></div><div class="u13-todo"></div>'
+    +'<div class="pp-tools"><div class="pp-shelf"><h6>🫗 The shelf: drag a cup or a jug into the pitchers to pour in</h6>'
+    +'<span class="pp-cup" data-drag="cup" tabindex="0" role="button" aria-label="a cup of 0.1 '+unit+'"><span class="pp-mini"></span>cup · 0.1 '+unit+'</span>'
+    +'<span class="pp-cup" data-drag="jug" tabindex="0" role="button" aria-label="a full jug of 1 '+unit+'"><span class="pp-mini l"></span>jug · 1 '+unit+'</span></div>'
+    +'<div class="pp-bowl" data-drop="bowl"><h6>🥣 The bowl: drag a pitcher here to pour out</h6><span class="u13-hand">Drag the working pitcher to pour out 0.1 '+unit+'. Drag a full pitcher to pour out 1 '+unit+'.</span></div></div>'
+    +'<div class="pp-row" data-drop="row"></div><div class="u13-count" aria-live="polite"></div>'
+    +'<div class="ok-row"><button type="button" class="ok-btn ok-reset pp-undo">↶ Undo</button></div>'
+    +'<div class="u13-asks"></div><div class="ok-msg" aria-live="polite"></div>'
+    +'<div class="ok-row"><button class="ok-btn ok-reset pp-redo" type="button">↺ Start this round over</button></div>';
+  var rowEl=$('.pp-row',root),countEl=$('.u13-count',root),asks=$('.u13-asks',root),msg=$('.ok-msg',root),todoEl=$('.u13-todo',root),roundEl=$('.u13-round',root);
+  function say(t,k){msg.className='ok-msg'+(k?' '+k:'');msg.textContent=t||'';}
+  function save(){lsSet(key,st);}
+  function cur(){return R[Math.min(st.r,R.length-1)];}
+  function setRound(){var r=cur();var s=Math.round(r.start*10);st.w=Math.floor(s/10);st.t=s%10;st.did=0;st.hist=[];save();}
+  if(st.w==null&&R.length)setRound();
+  function need(){return Math.round(cur().change*10)-st.did;}
+  function jug(n,full){var b='';for(var i=0;i<10;i++)b+='<span class="pp-band'+(i<n?' on':'')+'"></span>';
+    return '<div><div class="pp-mark"></div><div class="pp-jug'+(full?' full':'')+'" data-drag="'+(full?'full':'work')+'" tabindex="0" role="button" aria-label="'+(full?'a full 1-liter pitcher':'the working pitcher, '+n+' of ten bands filled')+'">'+b+'</div></div>';}
+  function draw(){var h='';for(var i=0;i<st.w;i++)h+=jug(10,true);
+    h+=jug(st.t,false);rowEl.innerHTML=h;
+    countEl.innerHTML='<b>'+st.w+'</b> full pitcher'+(st.w===1?'':'s')+' (1 '+unit+' each) and <b>'+st.t+'</b> band'+(st.t===1?'':'s')+' in the working pitcher';
+    if(st.done){todoEl.innerHTML='All the rounds are done.';roundEl.textContent='';return;}
+    var r=cur();roundEl.textContent=(r.title||('Round '+(st.r+1)+' of '+R.length));
+    var left=need(),a=Math.abs(left),w=Math.floor(a/10),t=a%10;
+    todoEl.innerHTML=r.say+(left===0?' <b>✓ Poured.</b>':'<br>Still to pour '+(left>0?'in':'out')+': <b>'+(w?w+' liter'+(w>1?'s':'')+(t?' and ':''):'')+(t?t+' tenth'+(t>1?'s':'')+' of a liter':'')+'</b>');}
+  function act(d){if(st.done)return;var left=need();
+    if(left===0){say('This round is poured. Now write what is in the pitcher.','hint');snd.no&&snd.no();return;}
+    if((left>0&&d<0)||(left<0&&d>0)){say(left>0?'This round pours IN. Drag a cup or a jug from the shelf into the pitchers.':'This round pours OUT. Drag a pitcher to the bowl.','hint');snd.no&&snd.no();return;}
+    if(Math.abs(d)>Math.abs(left)){say('That is more than the round asks for. Pour a smaller amount.','hint');snd.no&&snd.no();return;}
+    if(d===1&&st.t>=9&&left>=1&&st.t+1>9){say('The working pitcher only holds ten bands. (Pouring past a full liter comes next lesson.)','hint');snd.no&&snd.no();return;}
+    if(d===-1&&st.t<=0){say('The working pitcher is empty. (Breaking a full liter comes in a later lesson.)','hint');snd.no&&snd.no();return;}
+    if(d===-10&&st.w<=0){say('There is no full pitcher to pour out.','hint');snd.no&&snd.no();return;}
+    st.hist.push([st.w,st.t,st.did]);
+    if(d===10)st.w++;else if(d===-10)st.w--;else st.t+=d;
+    st.did+=d;snd.click&&snd.click();save();say('');draw();ask();}
+  var D={cup:1,jug:10,work:-1,full:-10};
+  dnd(root,{drop:function(el,t){if(!t)return;var d=D[el.dataset.drag],k=t.dataset.drop;
+      if(d>0&&k==='row')return act(d);if(d<0&&k==='bowl')return act(d);
+      say(d>0?'Pour into the pitchers: drop it on them.':'To pour out, drop the pitcher on the bowl.','hint');snd.no&&snd.no();},
+    key:function(el){act(D[el.dataset.drag]);}});
+  $('.pp-undo',root).onclick=function(){if(!st.hist||!st.hist.length)return;var h=st.hist.pop();st.w=h[0];st.t=h[1];st.did=h[2];save();asks.innerHTML='';built=-1;draw();};
+  $('.pp-redo',root).onclick=function(){if(st.done)return;setRound();asks.innerHTML='';built=-1;say('');draw();};
+  var built=-1;
+  function ask(){if(st.done||need()!==0||built===st.r)return;built=st.r;asks.innerHTML='';var r=cur();
+    askRow(asks,st,save,'r'+st.r,r.q||'The pitcher has',r.answer,unit,function(){
+      say('Yes! '+r.answer+' '+unit+'.','good');snd.done&&snd.done();
+      if(st.r+1>=R.length){st.done=true;save();draw();cfg.onDone&&cfg.onDone(root);}
+      else{setTimeout(function(){st.r++;setRound();asks.innerHTML='';built=-1;say('');draw();},900);}},
+      r.hint||'Count the full pitchers for the whole liters, then the bands for the tenths.',r.mistakes,say);}
+  draw();if(st.done){cfg.onDone&&cfg.onDone(root);}else ask();
+  return {state:st};
+}
+
+/* ───────── the tray: wholes · loose tenths · loose hundredths ─────────
+   cfg = { key, hundredths:false, skin:'liters'|'coins', unit:'L', names:['liters','tenths','hundredths'],
+           mode:'add'|'take'|'build', start:{w,t,h}, amt:{w,t,h} (add: still to pour in / take: still to take out),
+           target:{w,t,h} (build), todo, onEvent(type, place) ('trade' 1|0.1 · 'break' 1|0.1), onReady(st), onDone }
+   add  : pieces come from the purse onto the mat one at a time. A column holds ten; when it is full the student must
+          press "Trade 10 for 1" before pouring more (the carry). The round is ready when the purse is empty and every
+          column holds nine or fewer.
+   take : pieces are taken off the mat one at a time. When a column runs out the student must press "Break 1 into 10"
+          (the borrow). Ready when nothing is left to take.
+   build: free add / take buttons; ready when the mat shows the target with no column of ten (the fewest pieces).
+   The tray reports what can be counted (pieces in each column) and never writes the decimal. */
+function placeTray(root,cfg){
+  style();
+  var key=cfg.key, hasH=!!cfg.hundredths, mode=cfg.mode||'add', coins=cfg.skin==='coins', unit=cfg.unit||(coins?'':'L');
+  var NM=cfg.names||(coins?['dollars','dimes','pennies']:['liters','tenths','hundredths']);
+  var ONE=cfg.one||(coins?['dollar','dime','penny']:['liter','tenth','hundredth']);
+  var P=hasH?['w','t','h']:['w','t'];
+  function z(o){o=o||{};return {w:o.w||0,t:o.t||0,h:o.h||0};}
+  var st=ls(key,null)||{m:z(cfg.start),a:z(cfg.amt),done:false,ready:false,ans:{},ev:[]};
+  if(st.ev==null)st.ev=[];
+  root.classList.add('ok-tool');
+  var supT=cfg.supplyTitle||(mode==='build'?(coins?'🏦 The bank: drag the coins you need onto the mat':'🧺 The supply: drag the pieces you need onto the mat')
+           :(coins?'👜 To put in: drag each coin onto its column':'🫗 To pour in: drag each piece onto its column'));
+  var outT=cfg.outTitle||(coins?'🛒 The store counter: drag coins here to '+(cfg.payWord||'pay').toLowerCase():'🥣 The bowl: drag pieces here to pour them out');
+  root.innerHTML='<p class="ok-do" aria-live="polite">'+(cfg.todo||'')+'</p>'
+    +(mode!=='build'?'<div class="pt-purse" aria-live="polite"></div>':'')
+    +'<div class="pt-side">'+(mode!=='take'?'<div class="pt-sup" data-drop="sup"><h6>'+supT+'</h6><div class="pt-pile"></div></div>':'')
+    +(mode==='take'?'<div class="pt-out" data-drop="out"><h6>'+outT+'</h6><div class="pt-pile"></div></div>':'')+'</div>'
+    +'<div class="pt-mat'+(coins?' pt-coins':'')+(hasH?' pt-h3':'')+'" style="grid-template-columns:'+(hasH?'0.8fr 1fr 1fr':'1fr 1.6fr')+'"></div>'
+    +'<p class="u13-hand">✋ '+(mode==='take'?'Drag pieces off the mat to take them away.':'Drag pieces onto the mat.')
+    +(mode!=='take'&&!cfg.noTrade?' Ten of a kind? Drag them onto the column to the left to trade.':'')
+    +(mode!=='add'&&!cfg.noBreak?' Need smaller pieces? Drag one onto the column to the right to break it.':'')+'</p>'
+    +'<div class="u13-count" aria-live="polite"></div>'
+    +'<div class="ok-msg" aria-live="polite"></div>'
+    +'<div class="ok-row"><button class="ok-btn ok-reset pt-redo" type="button">↺ Start over</button></div>';
+  var mat=$('.pt-mat',root),purse=$('.pt-purse',root),countEl=$('.u13-count',root),msg=$('.ok-msg',root),sup=$('.pt-sup .pt-pile',root);
+  function say(t,k){msg.className='ok-msg'+(k?' '+k:'');msg.textContent=t||'';}
+  function save(){lsSet(key,st);}
+  function pic(p){if(p==='w'){var s='';for(var i=0;i<10;i++)s+='<i></i>';return '<span class="pt-pic">'+s+'</span>';}
+    if(p==='t'){return '<span class="pt-pic t"><i></i></span>';}
+    return '<span class="pt-pic h"><i></i></span>';}
+  /* one piece; drag:'sup'|'mat' makes it something the hand can pick up */
+  function piece(p,drag){var a=drag?' data-drag="'+drag+'" data-p="'+p+'" tabindex="0" role="button" aria-label="'+(drag==='sup'?'put in ':'')+'one '+ONE[IDX[p]]+'"':' data-p="'+p+'"';
+    if(coins){if(p==='w')return '<span class="pt-bill"'+a+'>$1</span>';if(p==='t')return '<span class="pt-coin pt-dime"'+a+'>10¢</span>';return '<span class="pt-coin pt-penny"'+a+'>1¢</span>';}
+    if(p==='w'){var s='';for(var i=0;i<10;i++)s+='<span></span>';return '<span class="pt-whole"'+a+' title="one whole '+ONE[0]+'">'+s+'</span>';}
+    return '<span class="'+(p==='t'?'pt-tenth':'pt-hund')+'"'+a+'></span>';}
+  var IDX={w:0,t:1,h:2};
+  var canTake=mode!=='add';
+  function colHTML(p){
+    var n=st.m[p],i=IDX[p],head='<div class="pt-head">'+pic(p)+' '+NM[i]+(coins?' <small>('+(p==='w'?'ones':p==='t'?'tenths':'hundredths')+')</small>':'')+'</div>';
+    if(p==='w'){var ws='';for(var k=0;k<n;k++)ws+=piece('w','mat');return '<div class="pt-col" data-drop="col" data-p="w">'+head+'<div class="pt-well">'+(ws||'<span style="color:#8a94a8;font-weight:700;font-size:13px">none</span>')+'</div></div>';}
+    var rows=Math.max(1,Math.ceil(n/10)),s='';
+    for(var r=0;r<rows;r++){s+='<div class="pt-slots'+(p==='h'?' pt-hslots':'')+'">';
+      for(var c=0;c<10;c++){var kk=r*10+c,on=kk<n;
+        s+=on?(coins?'<span class="pt-slot on">'+piece(p,'mat')+'</span>':'<span class="pt-slot on" data-drag="mat" data-p="'+p+'" tabindex="0" role="button" aria-label="one '+ONE[i]+'"></span>')
+             :'<span class="pt-slot"></span>';}s+='</div>';}
+    var ten=n>=10&&i>0&&mode!=='take'&&!cfg.noTrade;
+    var shortN=mode==='take'&&!cfg.noBreak&&n===0&&i>0&&st.a[p]>0&&!st.ready;
+    return '<div class="pt-col'+(ten?' pt-ten':'')+'" data-drop="col" data-p="'+p+'">'+head+s
+      +(ten?'<div class="pt-tennote">Ten '+NM[i]+'! Drag them onto the '+NM[i-1]+' column to trade.</div>':'')
+      +(shortN?'<div class="pt-tennote">No loose '+NM[i]+' left. Drag 1 '+ONE[i-1]+' onto this column to break it into 10 '+NM[i]+'.</div>':'')+'</div>';}
+  function nameN(p,n){return n+' '+(n===1?ONE[IDX[p]]:NM[IDX[p]]);}
+  function draw(){
+    mat.innerHTML=P.map(colHTML).join('');
+    countEl.innerHTML='On the mat: '+P.map(function(p){return '<b>'+st.m[p]+'</b> '+(st.m[p]===1?ONE[IDX[p]]:NM[IDX[p]]);}).join(' · ');
+    if(purse){var left=P.filter(function(p){return st.a[p]>0;});
+      purse.innerHTML=(mode==='add'?'👜 Still to put in: ':'📤 Still to take out: ')+(left.length?left.map(function(p){return '<b>'+nameN(p,st.a[p])+'</b>';}).join(', '):'<b>nothing</b> ✓');}
+    if(sup){var h='';
+      if(mode==='build')P.forEach(function(p){h+='<span class="pt-bin">'+piece(p,'sup')+NM[IDX[p]]+'</span>';});
+      else P.forEach(function(p){for(var k=0;k<st.a[p];k++)h+=piece(p,'sup');});
+      sup.innerHTML=h||'<span style="color:#8a94a8;font-weight:700;font-size:13px">all on the mat ✓</span>';}
+  }
+  function ghost(el){var p=el.dataset.p;
+    if(el.dataset.drag==='mat'&&p!=='w'&&st.m[p]>=10&&mode!=='take'&&!cfg.noTrade){var g=el.closest('.pt-slots').cloneNode(true);$$('[data-drag]',g).forEach(function(x){x.removeAttribute('data-drag');});return g;}
+    var c=document.createElement('div');c.innerHTML=coins||p==='w'?piece(p):'<span class="'+(p==='t'?'pt-tenth':'pt-hund')+'"></span>';return c.firstChild;}
+  function drop(el,t){var p=el.dataset.p,i=IDX[p],from=el.dataset.drag;if(!t)return;
+    var kind=t.dataset.drop,q=t.dataset.p;
+    if(from==='sup'){if(kind==='col'){if(q===p)add(p);else no('Each piece has its own column: '+NM[i]+' go in the '+NM[i]+' column.');}return;}
+    /* from the mat */
+    if(kind==='out'||kind==='sup'){if(!canTake)return no('These stay on the mat. Today you put pieces in.');return take(p);}
+    if(kind!=='col'||q===p)return;
+    var j=IDX[q];
+    if(j===i-1)return trade(p);
+    if(j===i+1)return brk(p);
+    no('Trade or break one place at a time, into the column right next to it.');}
+  function key(el){var p=el.dataset.p;if(el.dataset.drag==='sup')return add(p);
+    if(st.m[p]>=10&&p!=='w'&&mode!=='take'&&!cfg.noTrade)return trade(p);
+    if(canTake){var i=IDX[p];if(mode==='take'&&st.a[p]<=0&&i<P.length-1)return brk(p);return take(p);}
+    no('Drag it onto the column to the left to trade, or keep it here.');}
+  dnd(root,{drop:drop,ghost:ghost,key:key});
+  function no(t){say(t,'hint');snd.no&&snd.no();}
+  function add(p){if(st.done||st.ready&&mode!=='build'){return no('This one is finished. Now write the amount.');}
+    if(mode==='add'&&st.a[p]<=0)return no('Nothing like that is left to put in. Look at what is still to put in.');
+    if(p!=='w'&&st.m[p]>=10)return no('All ten slots are full. Drag the ten '+NM[IDX[p]]+' onto the '+NM[IDX[p]-1]+' column to trade them for 1 '+ONE[IDX[p]-1]+' first.');
+    st.m[p]++;if(mode==='add')st.a[p]--;snd.click&&snd.click();save();say('');draw();check();}
+  function take(p){if(st.done||st.ready&&mode!=='build'){return no('This one is finished. Now write the amount.');}
+    if(mode==='take'&&st.a[p]<=0)return no('You don\'t need to take out any more '+NM[IDX[p]]+'.');
+    if(st.m[p]<=0){var i=IDX[p];return no(i>0?'There are no loose '+NM[i]+' left. Drag 1 '+ONE[i-1]+' onto the '+NM[i]+' column to break it into 10 '+NM[i]+' first.':'There are no '+NM[0]+' left to take.');}
+    st.m[p]--;if(mode==='take')st.a[p]--;snd.click&&snd.click();save();say('');draw();check();}
+  function trade(p){if(st.done)return;var i=IDX[p];
+    if(mode==='take'||cfg.noTrade)return no('Today you take away, so you break bigger pieces. You don\'t need to trade.');
+    if(st.m[p]<10)return no('You need 10 '+NM[i]+' to make 1 '+ONE[i-1]+'. You have '+st.m[p]+'.');
+    st.m[p]-=10;st.m[P[i-1]]++;st.ev.push(['trade',p]);snd.merge&&snd.merge();save();
+    say('10 '+NM[i]+' → 1 '+ONE[i-1]+'. Same amount, fewer pieces.','good');draw();cfg.onEvent&&cfg.onEvent('trade',p,st);check();}
+  function brk(p){if(st.done)return;var i=IDX[p];
+    if(cfg.noBreak)return no('You don\'t need to break anything here.');
+    if(st.m[p]<1)return no(i>0?'There is no '+ONE[i]+' to break. Break a '+ONE[i-1]+' first.':'There is no '+ONE[0]+' to break.');
+    if(mode==='add')return no('When you put things in, you trade up. You don\'t need to break anything.');
+    if(st.m[P[i+1]]>=10)return no('There are already ten or more '+NM[i+1]+'. Take some out first.');
+    st.m[p]--;st.m[P[i+1]]+=10;st.ev.push(['break',p]);snd.split&&snd.split();save();
+    say('1 '+ONE[i]+' → 10 '+NM[i+1]+'. Same amount, smaller pieces.','good');draw();cfg.onEvent&&cfg.onEvent('break',p,st);check();}
+  function value(){return st.m.w*100+st.m.t*10+st.m.h;}
+  function check(){if(st.ready)return;
+    var tidy=P.every(function(p){return p==='w'||st.m[p]<10;});
+    if(mode==='add'&&P.every(function(p){return st.a[p]===0;})){if(!tidy)return say('Ten of them fill a whole. Trade them before you read the mat.','hint');ready();}
+    else if(mode==='take'&&P.every(function(p){return st.a[p]===0;}))ready();
+    else if(mode==='build'){var t=z(cfg.target);if(value()===t.w*100+t.t*10+t.h){if(!tidy)return say('That is the right amount, but ten of one kind can be traded. Use the fewest pieces.','hint');ready();}}}
+  function ready(){st.ready=true;save();say(cfg.readySay||'Now read the mat and write the amount.','good');cfg.onReady&&cfg.onReady(st);}
+  $('.pt-redo',root).onclick=function(){st={m:z(cfg.start),a:z(cfg.amt),done:false,ready:false,ans:{},ev:[]};save();say('');draw();cfg.onEvent&&cfg.onEvent('reset',null,st);};
+  draw();if(st.ready&&cfg.onReady)setTimeout(function(){cfg.onReady(st);},0);
+  var api={state:st,value:value,finish:function(){st.done=true;save();},el:root};
+  root._tray=api;return api;
+}
+
+/* ───────── the column form ─────────
+   cfg = { key, a:'1.7', b:'0.8', op:'+'|'-', places:1|2, unit, link:true (boxes open on tray events) | false,
+           breakButtons:true (its own "Break" buttons, 13.06), pad:true (a missing digit is a dashed box the student fills with 0),
+           mistakes:[{v,text}], onDone }
+   Addition: the answer digits, and a carry box above a column whenever the column to its right makes ten or more.
+   Subtraction: above each top digit, the new digit after a break (and the struck old digit); a chain of breaks stacks.
+   Every box is typed by the student. Linked to a tray, a carry box opens only when the tray trades, and a top digit is
+   struck only when the tray breaks. */
+function columnForm(root,cfg){
+  style();
+  var key=cfg.key, op=cfg.op||'+', unit=cfg.unit||'';
+  var places=cfg.places||Math.max(decs(cfg.a),decs(cfg.b));
+  function decs(x){var s=String(x),i=s.indexOf('.');return i<0?0:s.length-i-1;}
+  var A=H(cfg.a),B=H(cfg.b),Rn=op==='+'?A+B:A-B;
+  var scale=places===1?10:1;           /* work in tenths or hundredths */
+  var a=Math.round(A/(places===1?10:1)),b=Math.round(B/(places===1?10:1)),r=Math.round(Rn/(places===1?10:1));
+  var ndig=Math.max(String(a).length,String(b).length,String(Math.abs(r)).length,places+1);
+  function digits(n){var s=String(n);while(s.length<ndig)s='0'+s;return s.split('').map(Number);}
+  var da=digits(a),db=digits(b),dr=digits(r);
+  /* which digits are "shown" (leading zeros above the ones place are blank; a missing decimal digit is a pad box) */
+  var onesIdx=ndig-places-1;
+  function shown(dStr,i,orig){var s=String(orig),dot=s.indexOf('.'),dp=dot<0?0:s.length-dot-1;
+    if(i<onesIdx){var whole=s.split('.')[0];return (ndig-places-1-i)<whole.length;}
+    if(i>onesIdx){return (i-onesIdx)<=dp?'d':'pad';}
+    return true;}
+  /* the regrouping a careful student does, column by column from the right */
+  var carry=[],tops=[];               /* carry[i] = 1 above column i (addition) ; tops[i] = [values written above column i] */
+  for(var i=0;i<ndig;i++){carry[i]=0;tops[i]=[];}
+  if(op==='+'){var c=0;for(var j=ndig-1;j>=0;j--){var sm=da[j]+db[j]+c;c=sm>=10?1:0;if(c&&j>0)carry[j-1]=1;}}
+  var give=[],recv=[];for(var i0=0;i0<ndig;i0++){give[i0]=0;recv[i0]=0;}
+  if(op==='-'){var cur=da.slice();for(var k=ndig-1;k>=0;k--){if(cur[k]<db[k]){var q=k-1;while(q>=0&&cur[q]===0)q--;
+        for(var m=q;m<k;m++){cur[m]-=1;tops[m].push(cur[m]);give[m]++;cur[m+1]+=10;tops[m+1].push(cur[m+1]);recv[m+1]++;}}
+      }}
+  if(op==='-'&&!cfg.link)cfg.breakButtons=true;
+  var st=ls(key,null)||{open:{},v:{},done:false};
+  if(st.open==null)st.open={};if(st.v==null)st.v={};
+  root.classList.add('ok-tool');
+  var cols=[],hdr=['tens','ones','tenths','hundredths'];
+  function hname(i){var d=i-onesIdx;return d===0?'ones':d===1?'tenths':d===2?'hundredths':d===-1?'tens':'hundreds';}
+  /* grid: op column + digit columns with the point after the ones column */
+  var tmpl='24px '+da.map(function(_,i){return '50px'+(i===onesIdx?' 12px':'');}).join(' ');
+  function cell(inner,cls){return '<div class="'+(cls||'')+'">'+inner+'</div>';}
+  var h='<div class="cf"><div class="cf-grid" style="grid-template-columns:'+tmpl+'">';
+  h+=cell('');for(var i2=0;i2<ndig;i2++){h+=cell('<span class="cf-h">'+hname(i2)+'</span>');if(i2===onesIdx)h+=cell('');}
+  h+=cell('');for(var i3=0;i3<ndig;i3++){h+='<div class="cf-tops" data-i="'+i3+'"></div>';if(i3===onesIdx)h+=cell('');}
+  function rowHTML(d,orig,sign,which){var o=cell('<span class="cf-op">'+sign+'</span>');
+    for(var i=0;i<ndig;i++){var sh=shown(d,i,orig);
+      if(sh==='pad')o+=cell('<input class="pad" data-pad="'+which+i+'" inputmode="numeric" maxlength="1" aria-label="the missing '+hname(i)+' digit of '+orig+'">');
+      else o+=cell(sh?'<span class="cf-d" data-r="'+which+'" data-i="'+i+'">'+d[i]+'</span>':'<span class="cf-d"></span>');
+      if(i===onesIdx)o+=cell('<span class="cf-pt">.</span>');}
+    return o;}
+  h+=rowHTML(da,cfg.a,'','a')+rowHTML(db,cfg.b,op==='+'?'+':'−','b')+'<div class="cf-line"></div>';
+  h+=cell('');for(var i4=0;i4<ndig;i4++){var lead=i4<onesIdx&&dr.slice(0,i4+1).every(function(x){return x===0;});
+    h+=cell('<input data-ans="'+i4+'" inputmode="numeric" maxlength="1" aria-label="answer, '+hname(i4)+' digit"'+(lead?' data-opt="1"':'')+'>');if(i4===onesIdx)h+=cell('<span class="cf-pt">.</span>');}
+  h+='</div></div><div class="cf-row">'
+    +'<button type="button" class="ok-btn cf-check">Check</button></div><div class="ok-msg" aria-live="polite"></div>';
+  var hand=cfg.breakButtons&&op==='-';
+  root.innerHTML=(cfg.todo?'<p class="ok-do">'+cfg.todo+'</p>':'')+(hand?'<p class="u13-hand">✋ Top digit too small? Drag the top digit to its left onto it to break 1 into 10.</p>':'')+h;
+  /* breaking by hand: each top digit (or its 0 box, or its new-digit boxes) can be dragged onto the place to its right */
+  if(hand){$$('.cf-d[data-r="a"],input[data-pad^="a"]',root).forEach(function(el){var i=el.dataset.i!=null?+el.dataset.i:+el.dataset.pad.slice(1);
+      el.setAttribute('data-col',i);el.setAttribute('data-drop','col');if(i<ndig-1&&el.tagName!=='INPUT'){el.setAttribute('data-drag','col');el.tabIndex=0;el.setAttribute('role','button');el.setAttribute('aria-label','the top '+hname(i)+' digit: drag it right to break it');}});
+    $$('.cf-tops',root).forEach(function(el){el.setAttribute('data-col',el.dataset.i);el.setAttribute('data-drop','col');if(+el.dataset.i<ndig-1)el.setAttribute('data-drag','col');});
+    $$('.cf-d[data-r="b"]',root).forEach(function(el){el.setAttribute('data-col',el.dataset.i);el.setAttribute('data-drop','col');});}
+  var msg=$('.ok-msg',root);
+  function say(t,k){msg.className='ok-msg'+(k?' '+k:'');msg.textContent=t||'';}
+  function save(){lsSet(key,st);}
+  /* opening the boxes: addition = a carry box above column i ; subtraction = the next top box above i and i+1 */
+  var plan=op==='-'?tops.map(function(t){return t.slice();}):null;
+  function openCarry(i){st.open['c'+i]=true;save();paintTops();}
+  function openBreak(i){/* the student broke column i into column i+1 */
+    var n=(st.open['b'+i]||0)+1;st.open['b'+i]=n;st.open['g'+(i+1)]=(st.open['g'+(i+1)]||0)+1;save();paintTops();}
+  function paintTops(){
+    $$('.cf-tops',root).forEach(function(el){var i=+el.dataset.i,html='';
+      if(op==='+'){if(cfg.link?st.open['c'+i]:i<ndig-1){html='<input class="small" data-top="c'+i+'" inputmode="numeric" maxlength="1" aria-label="a 1 carried into the '+hname(i)+'">';}}
+      else{var taken=st.open['b'+i]||0,given=st.open['g'+i]||0,count=taken+given;
+        for(var k=0;k<count;k++)html+='<input class="small" data-top="t'+i+'_'+k+'" inputmode="numeric" maxlength="2" aria-label="the new '+hname(i)+' digit after a break">';}
+      if(el._html!==html){el.innerHTML=html;el._html=html;
+        $$('input',el).forEach(function(inp){var id=inp.dataset.top;if(st.v[id]!=null)inp.value=st.v[id];inp.oninput=function(){st.v[id]=inp.value;save();};});}
+      /* strike the digit under any box that has been replaced */
+      var top=$('.cf-d[data-r="a"][data-i="'+i+'"]',root)||$('input[data-pad="a'+i+'"]',root);
+      if(top&&op==='-'){var cnt=$$('input',el).length;top.classList.toggle('struck',cnt>0);
+        $$('input',el).forEach(function(x,k){x.classList.toggle('old',k<cnt-1);});}});}
+  function curVal(i){return da[i]-(st.open['b'+i]||0)+10*(st.open['g'+i]||0);}
+  function brkTo(to){var from=to-1;   /* break column 'from' into column 'to' */
+    if(from<0)return;
+    if((st.open['g'+to]||0)>=recv[to]){say(recv[to]?'That break is done. Now write the new digits and subtract.':'The top '+hname(to)+' digit is big enough. You don\'t need to break here.','hint');snd.no&&snd.no();return;}
+    if(curVal(from)<1){say('There is nothing in the '+hname(from)+' to break. Break the place to its left first.','hint');snd.no&&snd.no();return;}
+    /* right to left, like the written method: the rightmost place still short goes first (a chain through zeros is fine) */
+    var cs=-1;for(var c2=ndig-1;c2>=0;c2--){if((st.open['g'+c2]||0)<recv[c2]){cs=c2;break;}}
+    if(cs>to){var chain=true;for(var c3=to;c3<cs;c3++)if(curVal(c3)!==0)chain=false;
+      if(!chain){say('Start on the right, with the '+hname(cs)+'. Is its top digit big enough?','hint');snd.no&&snd.no();return;}}
+    openBreak(from);snd.split&&snd.split();say('Cross out the top digits and write the new numbers above them.','good');}
+  if(hand)dnd(root,{drop:function(el,t){if(!t)return;var f=+el.dataset.col,to=+t.dataset.col;if(to===f)return;
+      if(to===f+1)return brkTo(to);
+      say(to<f?'Break toward the right: a one breaks into 10 tenths, a tenth into 10 hundredths.':'Break into the place right next to it.','hint');snd.no&&snd.no();},
+    ghost:function(el){var g=document.createElement('span');g.className='cf-d';g.style.cssText='background:#FFF3C4;border-radius:6px;padding:0 6px';g.textContent=String(curVal(+el.dataset.col));return g;},
+    key:function(el){brkTo(+el.dataset.col+1);}});
+  $$('input[data-ans],input[data-pad]',root).forEach(function(inp){var id=inp.dataset.ans!=null?'n'+inp.dataset.ans:'p'+inp.dataset.pad;
+    if(st.v[id]!=null)inp.value=st.v[id];inp.oninput=function(){st.v[id]=inp.value;inp.classList.remove('bad','ok');save();};});
+  paintTops();
+  var api={
+    brk:function(p){var i=p==='w'?onesIdx:onesIdx+1;openBreak(i);},
+    reset:function(){st={open:{},v:{},done:false};save();$$('input',root).forEach(function(x){x.value='';x.classList.remove('ok','bad');});paintTops();say('');},
+    done:function(){return st.done;}};
+  /* p = which column the tray traded INTO: a tenths trade puts 1 above the ones; a hundredths trade 1 above the tenths */
+  api.trade=function(p){var into=p==='t'?onesIdx:onesIdx+1;openCarry(into);};
+  function check(){
+    var bad=[],firstMsg='';
+    $$('input[data-pad]',root).forEach(function(inp){if(norm(inp.value)!=='0'){bad.push(inp);firstMsg=firstMsg||'Fill the empty place with a 0 so both numbers have the same places.';}else inp.classList.add('ok');});
+    if(op==='+'){for(var i=0;i<ndig;i++){var box=$('input[data-top="c'+i+'"]',root);
+        if(carry[i]){if(!box){bad.push(null);firstMsg=firstMsg||(cfg.link?'The '+hname(i+1)+' made ten or more. Trade on the tray, then write the 1 you carried.':'The '+hname(i+1)+' add up to ten or more. Write the 1 you carry above the '+hname(i)+'.');}
+          else if(norm(box.value)!=='1'){bad.push(box);firstMsg=firstMsg||'Write the 1 you carried above the '+hname(i)+'.';}else box.classList.add('ok');}
+        else if(box&&box.value&&norm(box.value)!=='0'){bad.push(box);firstMsg=firstMsg||'Nothing carries into the '+hname(i)+'. Leave that box empty.';}}}
+    else{for(var j=0;j<ndig;j++){var want=tops[j],boxes=$$('input[data-top^="t'+j+'_"]',root);
+        if(boxes.length<want.length){bad.push(null);firstMsg=firstMsg||'The top '+hname(j+1>=ndig?j:j+1)+' digit is too small to take from. Break first.';continue;}
+        boxes.forEach(function(bx,k){if(norm(bx.value)!==String(want[k])){bad.push(bx);firstMsg=firstMsg||(want[k]>=10?'After the break, how many '+hname(j)+' are there now? Ten more than before.':'After the break, the '+hname(j)+' digit is one less.');}else bx.classList.add('ok');});}}
+    var ansOk=true,wrongCols=[];
+    for(var n=0;n<ndig;n++){var ib=$('input[data-ans="'+n+'"]',root),v=norm(ib.value),w=String(dr[n]);
+      if(ib.dataset.opt&&(v===''||v==='0')){ib.classList.add('ok');continue;}
+      if(v!==w){ansOk=false;wrongCols.push(n);ib.classList.add('bad');}else ib.classList.add('ok');}
+    if(!ansOk&&!firstMsg){var typed=$$('input[data-ans]',root).map(function(x){return norm(x.value)||'0';}).join('');
+      var asNum=parseInt(typed,10)/(places===1?10:100);
+      var m=(cfg.mistakes||[]).filter(function(x){return Math.abs(H(x.v)-Math.round(asNum*100))===0;})[0];
+      firstMsg=m?m.text:('Look again at the '+hname(wrongCols[0])+'.'+(op==='+'?' Add that column, plus any 1 you carried.':' Take the bottom digit from the top one (the new top digit, if you broke).'));}
+    bad.forEach(function(x){if(x)x.classList.add('bad');});
+    if(bad.length||!ansOk){say(firstMsg,'hint');snd.no&&snd.no();return;}
+    st.done=true;save();say('✓ '+(cfg.okSay||'That is it.'),'good');snd.done&&snd.done();cfg.onDone&&cfg.onDone(root);}
+  $('.cf-check',root).onclick=check;
+  if(st.done){$$('input',root).forEach(function(x){x.classList.add('ok');});say('✓ '+(cfg.okSay||'That is it.'),'good');setTimeout(function(){cfg.onDone&&cfg.onDone(root);},0);}
+  root._cf=api;return api;
+}
+
+/* ───────── the Long Jump Tape (tenthsLine mode 'hop') ─────────
+   cfg = { key, lo:1, hi:4 (whole meters on the tape), from:1.76, to:3.31, names:{from:'Leo',to:'Mia'}, unit:'m',
+           q:'How much farther?', answer, mistakes, onDone }
+   Only the whole meters are numbered. Hop 0.01, 0.1 or 1 from the shorter mark; a hop past the other mark is refused.
+   A magnifier shows the tenth the hopper is in, cut into ten hundredths. The log lists the hops; the student adds them. */
+function tape(root,cfg){
+  style();
+  var key=cfg.key, unit=cfg.unit||'m', lo=cfg.lo, hi=cfg.hi, F=H(cfg.from), T=H(cfg.to), NMS=cfg.names||{from:'start',to:'end'};
+  var st=ls(key,null)||{at:F,hops:[],done:false,ans:{}};if(st.ans==null)st.ans={};
+  root.classList.add('ok-tool');
+  root.innerHTML='<p class="ok-do" aria-live="polite">'+(cfg.todo||'')+'</p><svg class="lj-svg" viewBox="0 0 640 210" role="img"></svg>'
+    +'<div class="u13-count" aria-live="polite"></div><div class="lj-log" aria-label="your hops"></div>'
+    +'<p class="u13-hand">✋ Drag the red hopper. On the big tape it lands on a tenth. In the up-close tenth below it lands on a hundredth.</p>'
+    +'<div class="ok-row"><button type="button" class="ok-btn ok-reset lj-undo">↶ Undo hop</button></div>'
+    +'<div class="u13-asks"></div><div class="ok-msg" aria-live="polite"></div>'
+    +'<div class="ok-row"><button class="ok-btn ok-reset lj-redo" type="button">↺ Start over</button></div>';
+  var svg=$('.lj-svg',root),countEl=$('.u13-count',root),logEl=$('.lj-log',root),asks=$('.u13-asks',root),msg=$('.ok-msg',root);
+  function say(t,k){msg.className='ok-msg'+(k?' '+k:'');msg.textContent=t||'';}
+  function save(){lsSet(key,st);}
+  var X0=30,X1=610,span=(hi-lo)*100;function X(h){return X0+(h-lo*100)/span*(X1-X0);}
+  function draw(){var g='';
+    g+='<rect x="'+X0+'" y="40" width="'+(X1-X0)+'" height="26" fill="#FFF3C4" stroke="'+NAVY+'" stroke-width="2"/>';
+    for(var k=0;k<=span/10;k++){var hx=X(lo*100+k*10),whole=k%10===0;
+      g+='<line x1="'+hx+'" y1="40" x2="'+hx+'" y2="'+(whole?72:54)+'" stroke="'+NAVY+'" stroke-width="'+(whole?2.5:1)+'"/>';
+      if(whole)g+='<text x="'+hx+'" y="88" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="15" fill="'+NAVY+'">'+(lo+k/10)+' '+unit+'</text>';}
+    function flag(h,lab,col){var fx=X(h);return '<line x1="'+fx+'" y1="14" x2="'+fx+'" y2="66" stroke="'+col+'" stroke-width="3"/><polygon points="'+fx+',14 '+(fx+14)+',19 '+fx+',24" fill="'+col+'"/>'
+      +'<text x="'+fx+'" y="10" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="13" fill="'+col+'">'+esc(lab)+'</text>';}
+    g+=flag(F,NMS.from,'#6B3FA0')+flag(T,NMS.to,RED);
+    /* hop arcs */
+    var p=F;st.hops.forEach(function(d){var a=X(p),b=X(p+d),mid=(a+b)/2,hgt=d>=100?34:d>=10?22:12;
+      g+='<path d="M'+a+' 40 Q'+mid+' '+(40-hgt)+' '+b+' 40" fill="none" stroke="#C2415B" stroke-width="2"/>';p+=d;});
+    if(pv!=null&&pv!==st.at){var pa=X(st.at),pb=X(pv);g+='<path d="M'+pa+' 40 Q'+((pa+pb)/2)+' 10 '+pb+' 40" fill="none" stroke="#C2415B" stroke-width="2" stroke-dasharray="4 3"/>';}
+    g+='<circle class="lj-hop" cx="'+X(pv!=null?pv:st.at)+'" cy="53" r="9" fill="#C2415B" stroke="#fff" stroke-width="2"/>';
+    /* the magnifier: the tenth the hopper is in, cut into ten hundredths */
+    var t0=Math.floor(st.at/10)*10;if(st.at===T&&st.at%10===0)t0=st.at-10;M0=t0;
+    function MX(h){return MX0+(h-t0)/10*(MX1-MX0);}
+    g+='<line x1="'+X(t0)+'" y1="66" x2="'+MX0+'" y2="120" stroke="#9aa5b8" stroke-dasharray="3 3"/><line x1="'+X(t0+10)+'" y1="66" x2="'+MX1+'" y2="120" stroke="#9aa5b8" stroke-dasharray="3 3"/>';
+    g+='<rect x="'+MX0+'" y="120" width="'+(MX1-MX0)+'" height="30" fill="#FFF8E6" stroke="'+NAVY+'" stroke-width="2"/>';
+    for(var q=0;q<=10;q++){var mx=MX(t0+q);g+='<line x1="'+mx+'" y1="120" x2="'+mx+'" y2="'+(q%10===0?160:136)+'" stroke="'+NAVY+'" stroke-width="'+(q%5===0?2:1)+'"/>';}
+    g+='<text x="'+((MX0+MX1)/2)+'" y="178" text-anchor="middle" font-family="Nunito" font-weight="800" font-size="12" fill="#5E6C8C">up close: one tenth of a meter, cut into ten hundredths</text>';
+    [[F,'#6B3FA0'],[T,RED]].forEach(function(f){if(f[0]>=t0&&f[0]<=t0+10)g+='<line x1="'+MX(f[0])+'" y1="114" x2="'+MX(f[0])+'" y2="156" stroke="'+f[1]+'" stroke-width="3"/>';});
+    var hm=pv!=null?pv:st.at;if(hm>=t0&&hm<=t0+10)g+='<circle class="lj-hop" cx="'+MX(hm)+'" cy="135" r="9" fill="#C2415B" stroke="#fff" stroke-width="2"/>';
+    g+='<rect class="lj-zone" x="'+MX0+'" y="110" width="'+(MX1-MX0)+'" height="56" fill="transparent"/>';
+    svg.innerHTML=g;svg.setAttribute('aria-label','A tape from '+lo+' to '+hi+' '+unit+'. '+NMS.from+'\'s mark and '+NMS.to+'\'s mark. The hopper has made '+st.hops.length+' hops.');
+    countEl.innerHTML='Hops so far: <b>'+st.hops.length+'</b>'+(st.at===T?' · <b>landed on '+esc(NMS.to)+'\'s mark ✓</b>':'');
+    var tally={1:0,10:0,100:0};st.hops.forEach(function(d){tally[d]++;});
+    logEl.innerHTML=st.hops.map(function(d){return '<span class="lj-chip">+'+fmt(d)+'</span>';}).join('');}
+  function fmt(d){return (d/100).toFixed(2).replace(/0+$/,'').replace(/\.$/,'');}
+  function hop(d){if(st.done)return;if(st.at===T){say('You landed on '+NMS.to+'\'s mark. Now add up your hops.','hint');return;}
+    if(d<=0){say('Hop forward, toward '+NMS.to+'\'s mark.','hint');snd.no&&snd.no();draw();return;}
+    if(st.at+d>T){say('That hop goes past '+NMS.to+'\'s mark. Take a smaller hop.','hint');snd.no&&snd.no();draw();return;}
+    st.hops.push(d);st.at+=d;snd.click&&snd.click();save();say('');draw();ask();}
+  /* dragging the hopper: the big tape snaps to tenths, the up-close tenth snaps to hundredths */
+  var pv=null,M0=0,dragging=null;
+  function spot(e){var pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;var q=pt.matrixTransform(svg.getScreenCTM().inverse());
+    if(q.y>=108){var h=M0+Math.round((q.x-MX0)/(MX1-MX0)*10);return Math.max(M0,Math.min(M0+10,h));}
+    var raw=lo*100+(q.x-X0)/(X1-X0)*span;return Math.max(lo*100,Math.min(hi*100,Math.round(raw/10)*10));}
+  var MX0=170,MX1=470;
+  svg.addEventListener('pointerdown',function(e){if(st.done||st.at===T)return;if(!(e.target.classList&&e.target.classList.contains('lj-hop')))return;
+    e.preventDefault();dragging=e.pointerId;svg.classList.add('dragging');try{svg.setPointerCapture(e.pointerId);}catch(_){}});
+  svg.addEventListener('pointermove',function(e){if(dragging!==e.pointerId)return;e.preventDefault();var h=spot(e);if(h!==pv){pv=h;draw();}});
+  function end(e){if(dragging!==e.pointerId)return;dragging=null;svg.classList.remove('dragging');var h=pv;pv=null;
+    if(h==null||h===st.at){draw();return;}hop(h-st.at);}
+  svg.addEventListener('pointerup',end);svg.addEventListener('pointercancel',function(e){dragging=null;pv=null;draw();});
+  svg.setAttribute('tabindex','0');
+  svg.addEventListener('keydown',function(e){var d={ArrowRight:1,ArrowUp:10,PageUp:100}[e.key];if(!d)return;e.preventDefault();hop(d);});
+  root._tape={pt:function(h,up){var x=up?MX0+(h-M0)/10*(MX1-MX0):X(h),y=up?135:53,m=svg.getScreenCTM();return {x:m.a*x+m.c*y+m.e,y:m.b*x+m.d*y+m.f};},hopper:function(){var c=$$('.lj-hop',svg);return c;}};
+  $('.lj-undo',root).onclick=function(){if(st.done||!st.hops.length)return;st.at-=st.hops.pop();save();asks.innerHTML='';built=false;say('');draw();};
+  $('.lj-redo',root).onclick=function(){st={at:F,hops:[],done:false,ans:{}};save();asks.innerHTML='';built=false;say('');draw();};
+  var built=false;
+  function ask(){if(built||st.at!==T)return;built=true;asks.innerHTML='';
+    askRow(asks,st,save,'diff',cfg.q||'Add up your hops. How far apart are the marks?',cfg.answer,unit,function(){st.done=true;save();snd.done&&snd.done();say('Yes! '+cfg.answer+' '+unit+'.','good');cfg.onDone&&cfg.onDone(root);},
+      cfg.hint||'Add the hops: the hundredths, the tenths and the whole meters.',cfg.mistakes,say);}
+  draw();ask();if(st.done)cfg.onDone&&cfg.onDone(root);
+  return {state:st};
+}
+
+var baseStrip=K.tenthsStrip, baseLine=K.tenthsLine;
+K.tenthsStrip=function(root,cfg){return (cfg&&cfg.mode==='pour')?pitcher(root,cfg):baseStrip(root,cfg);};
+K.tenthsLine=function(root,cfg){return (cfg&&cfg.mode==='hop')?tape(root,cfg):baseLine(root,cfg);};
+K.placeTray=placeTray;K.columnForm=columnForm;
+/* a short list of typed questions that save and restore (Unit 13 lessons): list = [{q, a, u, m:[{v,text}], hint, money (two digits after the point)}] */
+K.asks=function(host,key,list,onAll){style();var st=ls(key,null)||{ans:{}};if(st.ans==null)st.ans={};
+  var el=document.createElement('div');el.className='u13-asks';host.appendChild(el);var msg=document.createElement('div');msg.className='ok-msg';msg.setAttribute('aria-live','polite');
+  function say(t,k){msg.className='ok-msg'+(k?' '+k:'');msg.textContent=t||'';}
+  function save(){lsSet(key,st);}
+  var rows=list.map(function(q,i){return askRow(el,st,save,'b'+i,q.q,q.a,q.u||'',function(){all();},q.hint,q.m,say,q.money);});
+  host.appendChild(msg);
+  var fired=false;function all(){if(!fired&&rows.every(function(r){return r.ok();})){fired=true;st.done=true;save();onAll&&onAll();}}
+  all();return el;};
+/* a tray and a column form that move together: a trade on the tray opens the carry box, a break strikes the digit */
+K.trayColumn=function(trayEl,colEl,trayCfg,colCfg){
+  var cf=columnForm(colEl,Object.assign({link:true},colCfg));
+  var tr=placeTray(trayEl,Object.assign({},trayCfg,{onEvent:function(type,p,st){
+    if(type==='trade')cf.trade(p);else if(type==='break')cf.brk(p);else if(type==='reset')cf.reset();
+    trayCfg.onEvent&&trayCfg.onEvent(type,p,st);}}));
+  /* after a reload, replay what the tray already did */
+  return {tray:tr,col:cf};
+};
 })(OAOKit);
