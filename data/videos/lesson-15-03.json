@@ -1,0 +1,37 @@
+{
+ "lesson": "15.03",
+ "grade": 4,
+ "prefix": "g4math-15-03",
+ "manifestKey": "g4math-15-03",
+ "title": "Drawing Angles",
+ "other": [],
+ "pics": {},
+ "redo": [],
+ "slots": {
+  "learn": {
+   "label": "Lesson · the main video: draw an angle from its measure: ray, center, edge, zero, count, dot, draw, check (produced: Claire + al-Biruni; Q4, AUDIO PENDING)",
+   "title": "The Number Comes First",
+   "length": "about 2 min",
+   "want": true,
+   "produced": true,
+   "where": "Lesson tab, Learn it station, top",
+   "parts": [
+    {
+     "label": "Draw 72°",
+     "tag": "72°",
+     "title": "Ray, center, edge, zero, count, dot, draw",
+     "col": "#E0703A",
+     "body": "Count from the 0 on your ray."
+    },
+    {
+     "label": "The other row",
+     "tag": "108°?",
+     "title": "The partner angle",
+     "col": "#1A6B8E",
+     "body": "Estimate first, and the partner can't fool you."
+    }
+   ],
+   "script": "[al-Biruni] Peace be with you. When I set my astrolabe's arm, the number comes first. Today you draw an angle from its number.\n\n[ON SCREEN: Draw 72°]\nWe want a 72 degree angle for a ramp. First, estimate: 72 is less than 90, so the angle must be smaller than a square corner.\n\nDraw one ray. Its end point is the vertex. Put the protractor's center mark on the vertex, and lay the flat edge along the ray, with the curve on the side where the angle will open.\n\nThe ray points right, so start at the 0 on the right. Count up that row: 10, 20, all the way to 70, then two small marks: 72. Make a small pencil dot at the edge.\n\nTake the protractor away and draw a ray from the vertex through the dot. Mark the angle with a small arc and write 72 degrees.\n\n[ON SCREEN: The other row]\nWhat if you count on the other row? The dot lands at 108 instead: a wide angle. 72 and 108 sit at the same spot and add to 180. Your estimate said smaller than a square corner, so 108 can't be right.\n\nRay, center, edge, zero, count, dot, draw. Your turn."
+  }
+ }
+}

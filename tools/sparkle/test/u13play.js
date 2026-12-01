@@ -68,6 +68,9 @@ exports.run=async function(code,page,body){
       const to=await t.abPt(R,vx+149*Math.cos(r),vy-149*Math.sin(r));
       await p.mouse.move(k.x+k.width/2,k.y+k.height/2);await p.mouse.down();await p.mouse.move(k.x+k.width/2+4,k.y+k.height/2+4,{steps:2});
       await p.mouse.move(to[0],to[1],{steps:12});await p.mouse.up();await p.waitForTimeout(150);},
+    /* draw mode: drag the pencil dot to direction `dir` on the rim, and the orange ray's end to direction `dir` */
+    async abDot(R,vx,vy,dir){const r=dir*Math.PI/180;await t.abDrag(R,'dot',vx+123*Math.cos(r),vy-123*Math.sin(r));},
+    async abRay(R,vx,vy,dir){const r=dir*Math.PI/180;await t.abDrag(R,'ray',vx+165*Math.cos(r),vy-165*Math.sin(r));},
     async abPick(R,text){await t.center(R+' .ab-choices');await p.click(R+' .ab-choices button:text-is("'+text+'")');await p.waitForTimeout(250);},
     async put(R,pl,n=1){for(let i=0;i<n;i++){const s=await p.$(R+' .pt-sup [data-drag][data-p="'+pl+'"]');if(!s)return;await t.drag(s,R+' .pt-col[data-p="'+pl+'"] .pt-head');}},
     async takeOut(R,pl,n=1){for(let i=0;i<n;i++){const all=await p.$$(R+' .pt-col[data-p="'+pl+'"] [data-drag]');

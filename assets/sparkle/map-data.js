@@ -266,7 +266,7 @@ window.PQ_MAP=[
 "id": "4.15.03",
 "title": "Drawing Angles",
 "file": "math-lesson-4-15-03-drawing-angles.html",
-"sparkled": false
+"sparkled": true
 },
 {
 "id": "4.15.04",

@@ -93,6 +93,8 @@ def start(G, C):
     # IP's 45°, 75°, 160° and the SA's 110°): empty every one of them
     for name in ('TM', 'PL', 'SP', 'SB', 'DR'):
         G['s'] = re_.sub(r'var %s = \[.*?\n\];' % name, 'var %s = [];' % name, G['s'], flags=re_.S)
+    # 4.15.03's Drawer rounds (the IP's 45°, 120°, 160° and 75°, the SA's 110°)
+    G['s'] = re_.sub(r'new Drawer\("(\w+)", \[.*?\]\);', r'new Drawer("\1", []);', G['s'], flags=re_.S)
     # the October Show What You Know checks (their boxes are gone) explained IP answers (the clocks at 3:00 and 6:00)
     G['s'] = re_.sub(r'function (checkSwyk\d)\((\w*)\)\{.*?\n\}', r'function \1(\2){}', G['s'], flags=re_.S)
     return U

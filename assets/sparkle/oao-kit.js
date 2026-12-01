@@ -3669,8 +3669,67 @@ function angleBoard(root,cfg){
       if(w==='pro'&&/^Arrow/.test(k)){e.preventDefault();P.x+=k==='ArrowLeft'?-st1:k==='ArrowRight'?st1:0;P.y+=k==='ArrowUp'?-st1:k==='ArrowDown'?st1:0;trySnap();}});
   }
 
+
+  /* ═══ draw: start from a number and draw the angle ═══
+     round = { d1 (the drawn ray), a (the measure to draw), s:+1 (opens counterclockwise) | -1 (clockwise: the vertex on
+     the right when d1 = 180), task, names }. Lay the protractor on (its arc on the side the angle opens), drag the pencil
+     dot along the rim to the number, then drag the orange ray's end round to the dot. Check: right, the other row, or not yet. */
+  function drawDraw(){
+    fresh();var r=cur(),V=cfg.vertex||[200,Hh-60],L=165,Rp=135,sg=r.s||1;
+    if(st.done||st.r>=RS.length){roundEl.textContent='';todo.innerHTML=RS.length>1?'All the angles are drawn. ✓':'Drawn. ✓';hand.textContent='';
+      var z=RS[RS.length-1]||{d1:0,a:90,s:1};ray(svg,V[0],V[1],z.d1,L,DARK,5);ray(svg,V[0],V[1],z.d1+(z.s||1)*z.a,L,ORANGE,5);
+      var lo0=Math.min(z.d1,z.d1+(z.s||1)*z.a);el('path',{d:arcPath(V[0],V[1],lo0,lo0+z.a,28),fill:'none',stroke:ORANGE,'stroke-width':3},svg);
+      el('circle',{cx:V[0],cy:V[1],r:5,fill:DARK},svg);svg.setAttribute('aria-label','The drawn angle');return;}
+    roundEl.textContent='Angle '+(st.r+1)+' of '+RS.length;todo.innerHTML=r.task||'';
+    hand.textContent='✋ 1. Drag the protractor onto the vertex, its flat edge along the dark ray (turn it with the knob). 2. Drag the pencil dot along the edge to your number. 3. Drag the orange ray\'s round end to the dot.';
+    svg.setAttribute('aria-label','A dark ray from a vertex dot, a protractor, a pencil dot and an orange ray to draw');
+    var want=norm360(r.d1+sg*r.a),other=norm360(r.d1+sg*(180-r.a)),good=norm360(sg>0?r.d1:r.d1-180);
+    ray(svg,V[0],V[1],r.d1,L,DARK,5);el('circle',{cx:V[0],cy:V[1],r:5,fill:DARK},svg);
+    if(r.names){var q1=pt(V[0],V[1],r.d1,L+14);el('text',{x:q1[0],y:q1[1]+6,'text-anchor':'middle','font-size':16,fill:NAVY},svg).textContent=r.names[0];
+      el('text',{x:V[0]-6,y:V[1]+22,'text-anchor':'middle','font-size':16,fill:NAVY},svg).textContent=r.names[1];}
+    var drawn=el('g',{},svg),pro=protractor(svg,Rp),P=live.p||{x:W-150,y:Hh-6,rot:0,snap:false};live.p=P;
+    var dotG=el('g',{'data-grab':'dot',tabindex:'0',role:'button','aria-label':'the pencil dot: drag it along the protractor\'s edge to your number'},svg);
+    el('circle',{cx:0,cy:0,r:9,fill:'rgba(194,65,91,.18)',stroke:'#C2415B','stroke-width':2,'class':'ab-ring'},dotG);el('circle',{cx:0,cy:0,r:3,fill:'#C2415B'},dotG);
+    if(live.dot==null)live.dot=null;if(live.ray==null)live.ray=r.d1;
+    function place(){pro.place(P.x,P.y,P.rot);
+      if(P.snap&&live.dot!=null){var d=pt(V[0],V[1],live.dot,Rp-12);dotG.setAttribute('transform','translate('+d[0]+' '+d[1]+')');dotG.style.display='';}
+      else dotG.style.display='none';}
+    function paintRay(){drawn.innerHTML='';
+      var lo=Math.min(r.d1,live.ray),hi=Math.max(r.d1,live.ray);if(hi-lo>180){var t0=lo;lo=hi;hi=t0+360;}
+      if(Math.abs(hi-lo)>1)el('path',{d:arcPath(V[0],V[1],lo,hi,28),fill:'none',stroke:ORANGE,'stroke-width':3},drawn);
+      ray(drawn,V[0],V[1],live.ray,L,ORANGE,5);var h=pt(V[0],V[1],live.ray,L);
+      var hg=el('g',{'data-grab':'ray',tabindex:'0',role:'button','aria-label':'the end of the orange ray: drag it to the pencil dot'},drawn);
+      el('circle',{cx:h[0],cy:h[1],r:13,fill:'#FFE3D1',stroke:ORANGE,'stroke-width':3,'class':'ab-ring'},hg);}
+    paintRay();place();
+    function trySnap(){var near=Math.hypot(P.x-V[0],P.y-V[1])<16;if(near){P.x=V[0];P.y=V[1];}
+      var side=ddiff(P.rot,good)<9,wrong=ddiff(P.rot,norm360(good+180))<9;
+      if(near&&side){P.rot=good;if(!P.snap){P.snap=true;if(live.dot==null)live.dot=r.d1;snd.click&&snd.click();
+          say('The protractor is on. Find the 0 on the dark ray, count up that row to your number, and drag the pencil dot there.','good');}}
+      else{P.snap=false;if(near&&wrong)say('The protractor\'s curve must be on the side where the angle opens. Turn it around with the knob.','hint');}
+      place();}
+    function dotTo(p){var d=Math.atan2(V[1]-p.y,p.x-V[0])*180/Math.PI,lo=good,dd=norm360(d-lo);if(dd>180)dd=dd>270?0:180;live.dot=norm360(lo+Math.round(dd));place();}
+    bindDrag(function(g,p){
+      if(g.what==='knob'){P.rot=norm360(Math.round(Math.atan2(P.y-p.y,p.x-P.x)*180/Math.PI));P.snap=false;place();}
+      else if(g.what==='pro'){if(!g.off)g.off=[P.x-g.p0.x,P.y-g.p0.y];P.x=p.x+g.off[0];P.y=p.y+g.off[1];P.snap=false;place();}
+      else if(g.what==='dot'){dotTo(p);}
+      else if(g.what==='ray'){var d=Math.round(Math.atan2(V[1]-p.y,p.x-V[0])*180/Math.PI);live.ray=norm360(d);
+        if(live.dot!=null&&ddiff(live.ray,live.dot)<3)live.ray=live.dot;paintRay();}},
+      function(g){if(g.what==='pro'||g.what==='knob')trySnap();});
+    svg.addEventListener('keydown',function(e){var t=e.target.closest&&e.target.closest('[data-grab]');if(!t)return;var w=t.getAttribute('data-grab'),k=e.key;
+      if(w==='dot'&&(k==='ArrowLeft'||k==='ArrowRight')){e.preventDefault();var dd=norm360(live.dot-good)+(k==='ArrowLeft'?1:-1);live.dot=norm360(good+Math.max(0,Math.min(180,dd)));place();}
+      if(w==='ray'&&(k==='Enter'||k===' ')&&live.dot!=null){e.preventDefault();live.ray=live.dot;paintRay();}
+      if(w==='knob'&&(k==='ArrowLeft'||k==='ArrowRight')){e.preventDefault();P.rot=norm360(P.rot+(k==='ArrowLeft'?1:-1));trySnap();}
+      if(w==='pro'&&/^Arrow/.test(k)){e.preventDefault();P.x+=k==='ArrowLeft'?-2:k==='ArrowRight'?2:0;P.y+=k==='ArrowUp'?-2:k==='ArrowDown'?2:0;trySnap();}});
+    var b=document.createElement('button');b.type='button';b.className='ok-btn';b.textContent='✓ Check my angle';choices.appendChild(b);
+    b.onclick=function(){if(live.dot==null)return no('First lay the protractor on: its center on the vertex, its flat edge along the dark ray.');
+      if(ddiff(live.ray,r.d1)<1)return no('Draw the orange ray first: drag its round end to your pencil dot.');
+      if(ddiff(live.ray,want)<=1){snd.yes&&snd.yes();say('✅ '+(r.yes||('That is '+r.a+'°.')),'good');live={};nextRound();return;}
+      if(ddiff(live.ray,other)<=1)return no(r.no||'That is the angle from the other row: too '+(r.a<90?'wide':'narrow')+'. Count from the 0 on the dark ray.');
+      if(ddiff(live.ray,want)>90&&ddiff(live.ray,want)<180&&ddiff(live.ray,norm360(r.d1-sg*r.a))<=1)return no('Right size, wrong side of the dark ray. Draw it on the side where the protractor\'s curve is.');
+      no('Not yet. Estimate: should it be smaller or bigger than a square corner? Then count up from the 0 on the dark ray.');};
+  }
   function draw(){asksEl.innerHTML=st.done?asksEl.innerHTML:'';
-    if(mode==='turn')drawTurn();else if(mode==='stack')drawStack();else if(mode==='measure')drawMeasure();}
+    if(mode==='turn')drawTurn();else if(mode==='stack')drawStack();else if(mode==='measure')drawMeasure();else if(mode==='draw')drawDraw();}
   $('.ab-redo',root).onclick=function(){st={r:0,done:false,ans:{},did:[]};live={};save();asksEl.innerHTML='';say('');draw();};
   draw();
   if(st.done){if(mode!=='stack'&&(cfg.asks||[]).length){st.done=false;finishAll();st.done=true;}setTimeout(function(){cfg.onDone&&cfg.onDone(root);},0);}
