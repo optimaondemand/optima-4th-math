@@ -1,0 +1,37 @@
+{
+ "lesson": "13.06",
+ "grade": 4,
+ "prefix": "g4math-13-06",
+ "manifestKey": "g4math-13-06",
+ "title": "Subtracting Hundredths",
+ "other": [],
+ "pics": {},
+ "redo": [],
+ "slots": {
+  "learn": {
+   "label": "Lesson · the main video: subtract hundredths in columns, breaking a tenth then a one; fill in the zero; check by adding (produced: Claire + Stevin; Q4, AUDIO PENDING)",
+   "title": "How Much Farther: Subtracting Hundredths",
+   "length": "about 2 min",
+   "want": true,
+   "produced": true,
+   "where": "Lesson tab, Learn it station, top",
+   "parts": [
+    {
+     "label": "Two breaks",
+     "tag": "5.14 − 2.67",
+     "title": "Hundredths, then tenths",
+     "col": "#1A6B8E",
+     "body": "Break a tenth, then a one."
+    },
+    {
+     "label": "Fill the zero",
+     "tag": "5.2 − 2.63",
+     "title": "5.2 is 5.20",
+     "col": "#C2415B",
+     "body": "An empty place holds a 0. Never copy the bottom digit down."
+    }
+   ],
+   "script": "[Stevin] Goedemorgen. In my book I asked for every measure to be split in tens. Then taking one length from another is the same work at every place.\n\n[ON SCREEN: Two breaks]\nAt Field Day, Kai threw a beanbag 5.14 meters and Ana threw it 2.67 meters. How much farther did Kai throw? That asks for the difference: 5.14 take away 2.67.\n\nEstimate first: about 5 take away about 3 is about 2.\n\nLine up the decimal points. Start with the hundredths: 4 take away 7? Not enough. Break a tenth into 10 hundredths. The 1 tenth becomes 0, and the 4 hundredths become 14. 14 take away 7 is 7.\n\nTenths: 0 take away 6? Not enough. Break a one into 10 tenths. The 5 ones become 4, and the tenths become 10. 10 take away 6 is 4.\n\nOnes: 4 take away 2 is 2. Kai threw 2.47 meters farther. Close to 2.\n\nCheck by adding: 2.47 and 2.67 make 5.14. Or count up on a tape: 2.67 to 2.70, to 3, to 5, to 5.14.\n\n[ON SCREEN: Fill the zero]\nNow 5.2 take away 2.63. 5.2 has no hundredths digit. Write it as 5.20. The zero doesn't change the number; it gives you a place to break into.\n\nHundredths: 0 take away 3. Break a tenth: 10 take away 3 is 7. Tenths: 1 take away 6. Break a one: 11 take away 6 is 5. Ones: 4 take away 2 is 2. 2.57.\n\nWatch out: don't copy the 3 down because the top place looks empty. It isn't empty. It holds a 0.\n\n[Stevin] Fill the zeros, hundredths first, break when you must. Your turn: the sack race, 3.26 and 1.49."
+  }
+ }
+}
