@@ -260,7 +260,7 @@ window.PQ_MAP=[
 "id": "4.15.02",
 "title": "Measuring Angles",
 "file": "math-lesson-4-15-02-measuring-angles.html",
-"sparkled": false
+"sparkled": true
 },
 {
 "id": "4.15.03",

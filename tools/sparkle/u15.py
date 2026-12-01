@@ -96,3 +96,29 @@ def start(G, C):
     # the October Show What You Know checks (their boxes are gone) explained IP answers (the clocks at 3:00 and 6:00)
     G['s'] = re_.sub(r'function (checkSwyk\d)\((\w*)\)\{.*?\n\}', r'function \1(\2){}', G['s'], flags=re_.S)
     return U
+
+
+def svg_protractor(r1, r2, alt='', mark=None, w=360, h=220):
+    """A static protractor laid on an angle (twin of OAOKit.angleBoard's protractor, flat edge along the floor): the
+    first ray at r1 (0 or 180), the second at r2. The inner row starts at 0 on the right, the outer at 0 on the left.
+    mark=True rings the number the second ray crosses on the row that starts at 0 on the first ray."""
+    R = 142; cx = w / 2; cy = h - 30; g = ''
+    g += '<path d="M%.1f %.1f A%d %d 0 0 1 %.1f %.1f Z" fill="#EAF3FA" stroke="#3A6B9A" stroke-width="2"/>' % (cx - R, cy, R, R, cx + R, cy)
+    for k in range(0, 181):
+        ln = 12 if k % 10 == 0 else (7 if k % 5 == 0 else 3)
+        a = _pt(cx, cy, k, R); b = _pt(cx, cy, k, R - ln)
+        g += '<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="#3A6B9A" stroke-width="%s"/>' % (a[0], a[1], b[0], b[1], '1.3' if k % 10 == 0 else '0.7')
+        if k % 10 == 0:
+            o = _pt(cx, cy, k, R - 22); i = _pt(cx, cy, k, R - 40)
+            g += '<text x="%.1f" y="%.1f" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="10" fill="%s">%d</text>' % (o[0], o[1] + 4, NAVY, 180 - k)
+            g += '<text x="%.1f" y="%.1f" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="10" fill="#B5541F">%d</text>' % (i[0], i[1] + 4, k)
+    for d, col in ((r1, DARK), (r2, ORANGE)):
+        e = _pt(cx, cy, d, R + 16)
+        g += '<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="%s" stroke-width="4" stroke-linecap="round"/>' % (cx, cy, e[0], e[1], col)
+    g += '<circle cx="%.1f" cy="%.1f" r="4" fill="none" stroke="#C2415B" stroke-width="2"/>' % (cx, cy)
+    if mark:
+        e = _pt(cx, cy, r2, R + 28)
+        val = r2 if r1 == 0 else 180 - r2
+        g += '<text x="%.1f" y="%.1f" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="15" fill="%s">%d°</text>' % (e[0], e[1] + 5, BLUE, val)
+    return '<svg viewBox="0 0 %d %d" class="mk-svg" role="img" aria-label="%s" style="max-width:%dpx">%s</svg>' % (
+        w, h, alt or 'A protractor laid on an angle', w * 2, g)

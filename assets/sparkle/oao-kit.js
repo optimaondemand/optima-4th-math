@@ -3512,7 +3512,7 @@ function protractor(par,R){
   el('path',{d:'M'+(-R)+' 0 A'+R+' '+R+' 0 0 1 '+R+' 0 Z',fill:'rgba(230,242,250,.82)',stroke:'#3A6B9A','stroke-width':2,'class':'ab-ring'},g);
   for(var k=0;k<=180;k++){var len=k%10===0?12:k%5===0?8:4,a=pt(0,0,k,R),b=pt(0,0,k,R-len);
     el('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:'#3A6B9A','stroke-width':k%10===0?1.4:0.8},g);
-    if(k%10===0){var o=pt(0,0,k,R-20),i=pt(0,0,k,R-34);
+    if(k%10===0){var o=pt(0,0,k,R-21),i=pt(0,0,k,R-39);
       el('text',{x:o[0],y:o[1]+4,'text-anchor':'middle','font-size':10,fill:'#0E2A4A'},g).textContent=180-k;
       el('text',{x:i[0],y:i[1]+4,'text-anchor':'middle','font-size':10,fill:'#B5541F'},g).textContent=k;}}
   el('line',{x1:-R,y1:0,x2:R,y2:0,stroke:'#3A6B9A','stroke-width':2},g);
@@ -3630,8 +3630,10 @@ function angleBoard(root,cfg){
 
   /* ═══ measure: put the protractor on the angle and read it ═══ */
   function drawMeasure(){
-    fresh();var r=cur(),V=cfg.vertex||[200,Hh-70],L=150,Rp=110;
-    if(st.done||st.r>=RS.length){roundEl.textContent='';todo.innerHTML='All the angles are measured. ✓';hand.textContent='';return;}
+    fresh();var r=cur(),V=cfg.vertex||[200,Hh-70],L=165,Rp=135;
+    if(st.done||st.r>=RS.length){roundEl.textContent='';todo.innerHTML=RS.length>1?'All the angles are measured. ✓':'Measured. ✓';hand.textContent='';
+      var z=RS[RS.length-1]||{d1:0,d2:90};ray(svg,V[0],V[1],z.d1,L,DARK,5);ray(svg,V[0],V[1],z.d2,L,ORANGE,5);el('circle',{cx:V[0],cy:V[1],r:5,fill:DARK},svg);
+      svg.setAttribute('aria-label','The measured angle');return;}
     roundEl.textContent='Angle '+(st.r+1)+' of '+RS.length;todo.innerHTML=r.task||'';
     hand.textContent='✋ Drag the protractor so its center circle sits on the vertex. Drag the yellow knob to turn it until the flat edge lies along one ray. Then read the row that starts at 0 on that ray.';
     var d1=r.d1,d2=r.d2;svg.setAttribute('aria-label','An angle to measure, with a protractor beside it.');
@@ -3644,15 +3646,19 @@ function angleBoard(root,cfg){
       el('text',{x:q2[0],y:q2[1]+6,'text-anchor':'middle','font-size':16,fill:NAVY},svg).textContent=nm[2];}
     var pro=protractor(svg,Rp),P=live.p||{x:W-130,y:Hh-6,rot:0,snap:false};live.p=P;
     function place(){pro.place(P.x,P.y,P.rot);}place();
-    var asked=false;
+    var asked=false,a0=Math.round(hi-lo);
+    if(cfg.estimate&&!live.est){[['less','Less than 90°'],['more','More than 90°']].forEach(function(c){var b=document.createElement('button');b.type='button';b.className='ok-btn';b.textContent=c[1];choices.appendChild(b);
+      b.onclick=function(){var want=a0<90?'less':'more';if(c[0]!==want)return no(want==='more'?'Compare to a square corner: the orange ray is outside it, so the angle is bigger.':'Compare to a square corner: the orange ray is inside it, so the angle is smaller.');
+        live.est=c[0];choices.innerHTML='<span class="ab-round">Estimate: '+c[1].toLowerCase()+' ✓</span>';snd.click&&snd.click();say('Good estimate. Now put the protractor on the angle.','good');if(P.snap)ask();};});}
+    else if(live.est)choices.innerHTML='<span class="ab-round">Estimate: '+(live.est==='less'?'less':'more')+' than 90° ✓</span>';
     function trySnap(){var near=Math.hypot(P.x-V[0],P.y-V[1])<16;
       var ok=null;[lo,hi-180].forEach(function(z){if(ddiff(P.rot,z)<9)ok=z;});
       if(near){P.x=V[0];P.y=V[1];}
       if(near&&ok!=null){P.rot=norm360(ok);P.snap=true;place();snd.click&&snd.click();
         say('The protractor is on: center on the vertex, flat edge along a ray. Find the 0 on that ray, and follow that row to the other ray.','good');ask();}
       else{P.snap=false;place();}}
-    function ask(){if(asked)return;asked=true;var a=Math.round(hi-lo);
-      var ms=[{v:String(180-a),text:'That is the number on the other row. Which end of the flat edge is your 0 on? Count up from that 0.'}].concat(r.m||[]);
+    function ask(){if(asked)return;if(cfg.estimate&&!live.est){say('The protractor is on. First estimate: less or more than 90°?','hint');return;}asked=true;var a=Math.round(hi-lo);
+      var ms=(r.m||[]).concat([{v:String(180-a),text:'That is the number on the other row. Which end of the flat edge is your 0 on? Count up from that 0.'}]);
       askRow(asksEl,st,save,'r'+st.r,r.q||'The angle measures',String(a),'°',function(){snd.yes&&snd.yes();asksEl.innerHTML='';live={};nextRound();},r.hint||'Estimate first: smaller or bigger than a square corner? That tells you which row.',ms,say);}
     bindDrag(function(g,p){
       if(g.what==='knob'){P.rot=norm360(Math.round(Math.atan2(P.y-p.y,p.x-P.x)*180/Math.PI));P.snap=false;place();}

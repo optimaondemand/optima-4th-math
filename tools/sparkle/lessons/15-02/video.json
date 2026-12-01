@@ -1,0 +1,37 @@
+{
+ "lesson": "15.02",
+ "grade": 4,
+ "prefix": "g4math-15-02",
+ "manifestKey": "g4math-15-02",
+ "title": "Measuring Angles",
+ "other": [],
+ "pics": {},
+ "redo": [],
+ "slots": {
+  "learn": {
+   "label": "Lesson · the main video: degrees, the protractor's two rows, estimate first, center, edge, zero, read (produced: Claire + al-Biruni; Q4, AUDIO PENDING)",
+   "title": "Reading a Protractor",
+   "length": "about 2 min",
+   "want": true,
+   "produced": true,
+   "where": "Lesson tab, Learn it station, top",
+   "parts": [
+    {
+     "label": "Degrees",
+     "tag": "1°",
+     "title": "360 tiny equal turns",
+     "col": "#E0703A",
+     "body": "A square corner is 90°. A straight angle is 180°."
+    },
+    {
+     "label": "Two rows",
+     "tag": "112° or 68°?",
+     "title": "Estimate, then read",
+     "col": "#1A6B8E",
+     "body": "Start at the 0 on your ray."
+    }
+   ],
+   "script": "[al-Biruni] Peace be with you. The rim of my astrolabe is marked all the way around in equal steps. Today you learn to read them.\n\n[ON SCREEN: Degrees]\nCut a full turn into 360 tiny equal turns. Each one is a degree. A square corner is 90 degrees. A straight angle, a half turn, is 180 degrees.\n\nA protractor is half of a circle: it counts from 0 to 180. It has a small center mark, a flat edge, and two rows of numbers. One row starts at 0 on the right. The other starts at 0 on the left.\n\n[ON SCREEN: Two rows]\nHere is a ramp. First, estimate: it opens wider than a square corner, so it is more than 90 degrees.\n\nPut the center mark on the vertex. Lay the flat edge along the dark ray. The dark ray points right, so start at the 0 on the right and follow that row up to the orange ray. It crosses at 112. The other row says 68 at the same spot. Which is right? The estimate said more than 90: 112 degrees.\n\nEstimate, center, edge, zero, read. Your turn."
+  }
+ }
+}

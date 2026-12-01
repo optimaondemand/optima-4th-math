@@ -58,6 +58,16 @@ exports.run=async function(code,page,body){
     async abTurn(R,deg){const a=deg*Math.PI/180;await t.abDrag(R,'ray',130+150*Math.cos(a),230-150*Math.sin(a));},
     async abCorner(R){await t.abDrag(R,'corner',131,229);},
     async abStack(R){await t.abDrag(R,'stack',61,229);},
+    /* measure mode: drag the protractor's center onto (vx, vy), then turn it by its knob to `rot` degrees */
+    async abPro(R,vx,vy,rot){await t.center(R+' .ab-wrap');
+      const tr=await p.$eval(R+' [data-grab="pro"]',e=>e.getAttribute('transform'));const m=/translate\(([-\d.]+) ([-\d.]+)\)/.exec(tr);
+      const a=await t.abPt(R,+m[1],+m[2]),b=await t.abPt(R,vx,vy);const bb=await (await p.$(R+' [data-grab="pro"] > path.ab-ring')).boundingBox();
+      const sx=bb.x+bb.width/2,sy=bb.y+bb.height*0.75;
+      await p.mouse.move(sx,sy);await p.mouse.down();await p.mouse.move(sx+6,sy+4,{steps:2});await p.mouse.move(sx+b[0]-a[0],sy+b[1]-a[1],{steps:10});await p.mouse.up();await p.waitForTimeout(120);
+      if(rot==null)return;const k=await (await p.$(R+' [data-grab="knob"] circle')).boundingBox();const r=rot*Math.PI/180;
+      const to=await t.abPt(R,vx+149*Math.cos(r),vy-149*Math.sin(r));
+      await p.mouse.move(k.x+k.width/2,k.y+k.height/2);await p.mouse.down();await p.mouse.move(k.x+k.width/2+4,k.y+k.height/2+4,{steps:2});
+      await p.mouse.move(to[0],to[1],{steps:12});await p.mouse.up();await p.waitForTimeout(150);},
     async abPick(R,text){await t.center(R+' .ab-choices');await p.click(R+' .ab-choices button:text-is("'+text+'")');await p.waitForTimeout(250);},
     async put(R,pl,n=1){for(let i=0;i<n;i++){const s=await p.$(R+' .pt-sup [data-drag][data-p="'+pl+'"]');if(!s)return;await t.drag(s,R+' .pt-col[data-p="'+pl+'"] .pt-head');}},
     async takeOut(R,pl,n=1){for(let i=0;i<n;i++){const all=await p.$$(R+' .pt-col[data-p="'+pl+'"] [data-drag]');
