@@ -604,7 +604,16 @@ window.OAOM_DATA = (function () {
     '5.10': { name: 'Decimal Operations', tools: [
       T('discs', { hi: 1, lo: -3, c: { 0: 1, '-1': 2, '-2': 5 } }, 'Add or take away with discs. Trade when you need to.'),
       T('decgrid', { m: 'h', c: 3 }, 'Show 0.3 × 4 on the grids.'),
-      T('money', { mode: 'count' }, 'Show $1.25 four times.') ] },
+      T('money', { mode: 'count' }, 'Show $1.25 four times.') ],
+      L: {
+        '5.10.01': [T('discs', { hi: 1, lo: -3 }, 'Add with discs, place by place. Trade 10 of a place for 1 of the next.'), T('decgrid', { m: 'th' }, 'Shade both numbers on the thousandths grid.')],
+        '5.10.02': [T('discs', { hi: 1, lo: -3 }, 'Give the top number the places it needs, then take away. Break a disc when a place runs short.'), T('decgrid', { m: 'th' }, 'Shade the first number, then cross out what you take away.')],
+        '5.10.03': [T('decgrid', { m: 'h' }, 'Shade a number, then one tenth of it.'), T('discs', { hi: 2, lo: -3 }, 'Show a number, then slide every disc one place smaller.')],
+        '5.10.04': [T('decgrid', { m: 'h' }, 'Shade rows for one decimal and columns for the other. Where they cross is the product.'), T('discs', { hi: 1, lo: -2 }, 'Show one factor, then make equal groups of it.')],
+        '5.10.05': [T('discs', { hi: 1, lo: -3 }, 'Share the discs into equal groups, one place at a time.'), T('decgrid', { m: 'h' }, 'Shade the amount, then split it into equal parts.')],
+        '5.10.06': [T('discs', { hi: 1, lo: -3 }, 'When a place leaves a leftover, break it into ten of the next place and keep sharing.'), T('decgrid', { m: 'th' }, 'Shade the amount, then split it into equal parts.')],
+        '5.10.07': [T('decgrid', { m: 'h' }, 'Shade one whole. Count how many tenths and how many hundredths fill it.'), T('discs', { hi: 3, lo: -1 }, 'Break one whole into tenths and count them.'), T('pvcards', null, 'Pull the cards apart to see what each digit is worth.')],
+        '5.10.08': [T('decgrid', { m: 'h' }, 'Shade the divisor in tenths or hundredths. How many fit in one whole?'), T('pvcards', null, 'Build a number, then the number ten times as big. Which place did each digit move to?'), T('discs', { hi: 3, lo: -1 }, 'Share the scaled number into equal groups, one place at a time.')] } },
     '5.11': { name: 'Geometry', tools: [
       T('protractor', { target: '' }, 'Measure each angle of your triangle. Add them.'),
       T('geoboard', { n: 11 }, 'Make an isosceles triangle and a scalene triangle.'),
