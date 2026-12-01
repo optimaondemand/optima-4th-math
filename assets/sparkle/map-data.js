@@ -298,7 +298,7 @@ window.PQ_MAP=[
 "id": "4.16.02",
 "title": "Parallel Lines",
 "file": "math-lesson-4-16-02-parallel-lines.html",
-"sparkled": false
+"sparkled": true
 },
 {
 "id": "4.16.03",

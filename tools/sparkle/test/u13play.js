@@ -95,6 +95,15 @@ exports.run=async function(code,page,body){
     /* drag a new square mark from the tray onto (x, y) */
     async lbMark(R,x,y){await t.center(R+' .lb-wrap');const h=await (await p.$(R+' [data-grab="new"] rect')).boundingBox();const b=await t.lbPt(R,x,y);
       await p.mouse.move(h.x+h.width/2,h.y+h.height/2);await p.mouse.down();await p.mouse.move(h.x+h.width/2-4,h.y+h.height/2-4,{steps:2});await p.mouse.move(b[0],b[1],{steps:10});await p.mouse.up();await p.waitForTimeout(120);},
+    /* drag the centimeter ruler so its 0 end lands on (x, y), then type the gap reading v (if given) */
+    async lbRuler(R,x,y,v){await t.center(R+' .lb-wrap');const tr=await p.$eval(R+' [data-grab="ruler"]',e=>e.getAttribute('transform'));const m=/translate\(([-\d.]+) ([-\d.]+)\)/.exec(tr);
+      const a=await t.lbPt(R,+m[1],+m[2]),b=await t.lbPt(R,x,y);const bb=await (await p.$(R+' [data-grab="ruler"] .lb-ring')).boundingBox();
+      const sx=bb.x+bb.width*0.5,sy=bb.y+bb.height*0.5;await p.mouse.move(sx,sy);await p.mouse.down();await p.mouse.move(sx+5,sy-5,{steps:2});
+      await p.mouse.move(sx+b[0]-a[0],sy+b[1]-a[1],{steps:10});await p.mouse.up();await p.waitForTimeout(150);
+      if(v!=null){await p.fill(R+' .u13-asks input',String(v));await p.click(R+' .u13-asks button');await p.waitForTimeout(150);}},
+    /* drag a new arrow mark from the tray onto (x, y) */
+    async lbArrow(R,x,y){await t.center(R+' .lb-wrap');const h=await (await p.$(R+' [data-grab="newa"] rect')).boundingBox();const b=await t.lbPt(R,x,y);
+      await p.mouse.move(h.x+h.width/2,h.y+h.height/2);await p.mouse.down();await p.mouse.move(h.x+h.width/2-4,h.y+h.height/2-4,{steps:2});await p.mouse.move(b[0],b[1],{steps:10});await p.mouse.up();await p.waitForTimeout(120);},
     async lbPick(R,text){await t.center(R+' .lb-choices');await p.click(R+' .lb-choices button:text-is("'+text+'")');await p.waitForTimeout(250);},
     async abPick(R,text){await t.center(R+' .ab-choices');await p.click(R+' .ab-choices button:text-is("'+text+'")');await p.waitForTimeout(250);},
     async put(R,pl,n=1){for(let i=0;i<n;i++){const s=await p.$(R+' .pt-sup [data-drag][data-p="'+pl+'"]');if(!s)return;await t.drag(s,R+' .pt-col[data-p="'+pl+'"] .pt-head');}},

@@ -4042,7 +4042,106 @@ function lineBoard(root,cfg){
       askRow(asksEl,st,save,'r'+st.r,r.q||'Right angles in this shape:',String(cnt),'',function(){snd.yes&&snd.yes();asksEl.innerHTML='';say('✅ '+(r.yes||cnt+' right angles.'),'good');nextRound();},'Count the square marks.',r.m,say);};
   }
 
-  function draw(){if(!st.done)asksEl.innerHTML='';if(mode==='perp')drawPerp();else if(mode==='marks')drawMarks();}
+
+  /* ═══ para: the gap ruler laid across two lines ═══
+     round = { segs:[a, b], decor:[[x1,y1,x2,y2],…] (other lines, drawn grey), sq:[[x,y,d1,d2],…] (square marks),
+     para:true|false, task, yes, no }. Drag the centimeter ruler onto the dark line: it snaps square to the dark line with
+     its 0 on it, reaching across the orange line, and leaves a dashed pencil mark. The student reads the gap and types it
+     (within half a centimeter). Two readings at places at least 6 cm apart, then the verdict. 10 board units = 1 cm. */
+  function drawPara(){
+    fresh();var r=cur(),LR=170;
+    if(st.done||st.r>=RS.length){doneView(RS.length>1?'Every pair is checked. ✓':'Checked. ✓');var z=RS[RS.length-1];if(z)z.segs.forEach(function(sg,i){el('line',{x1:sg[0],y1:sg[1],x2:sg[2],y2:sg[3],stroke:i?ORANGE:DARK,'stroke-width':5,'stroke-linecap':'round'},svg);});return;}
+    roundEl.textContent=RS.length>1?'Pair '+(st.r+1)+' of '+RS.length:'';todo.innerHTML=r.task||'';
+    hand.textContent='✋ Drag the ruler onto the dark line. It turns square to the line, with its 0 on it. Read where the orange line crosses the ruler and type the gap. Then measure again, far from the first place.';
+    svg.setAttribute('aria-label','Two lines, and a centimeter ruler to measure the gap between them');
+    var A=r.segs[0],B=r.segs[1];
+    (r.decor||[]).forEach(function(sg){el('line',{x1:sg[0],y1:sg[1],x2:sg[2],y2:sg[3],stroke:'#8a94a8','stroke-width':4,'stroke-linecap':'round'},svg);});
+    (r.sq||[]).forEach(function(q){var k=11,c1=Math.cos(q[2]*Math.PI/180),s1=-Math.sin(q[2]*Math.PI/180),c2=Math.cos(q[3]*Math.PI/180),s2=-Math.sin(q[3]*Math.PI/180);
+      el('path',{d:'M'+(q[0]+k*c1)+' '+(q[1]+k*s1)+' L'+(q[0]+k*c1+k*c2)+' '+(q[1]+k*s1+k*s2)+' L'+(q[0]+k*c2)+' '+(q[1]+k*s2),fill:'none',stroke:RED,'stroke-width':2.5},svg);});
+    el('line',{x1:A[0],y1:A[1],x2:A[2],y2:A[3],stroke:DARK,'stroke-width':5,'stroke-linecap':'round'},svg);
+    el('line',{x1:B[0],y1:B[1],x2:B[2],y2:B[3],stroke:ORANGE,'stroke-width':5,'stroke-linecap':'round'},svg);
+    var marks=el('g',{},svg),ruler=el('g',{'data-grab':'ruler',tabindex:'0',role:'button','aria-label':'the centimeter ruler: drag it onto the dark line'},svg);
+    el('rect',{x:-6,y:-11,width:LR+12,height:22,rx:3,fill:'#F4E6C3','fill-opacity':0.6,stroke:'#8a6a2a','stroke-width':2,'class':'lb-ring'},ruler);
+    for(var k=0;k<=LR;k+=5){el('line',{x1:k,y1:-11,x2:k,y2:k%10?-6:-2,stroke:'#5a3a18','stroke-width':k%10?0.8:1.3},ruler);
+      if(k%10===0)el('text',{x:k,y:8,'text-anchor':'middle','font-size':8,'font-weight':700,fill:k?'#3a2a1a':RED},ruler).textContent=k/10;}
+    el('text',{x:LR-2,y:-1,'text-anchor':'end','font-size':6,fill:'#7a5a2a'},ruler).textContent='cm';
+    if(!live.pl)live.pl=[];if(!live.rp)live.rp={x:24,y:Hh-22,rot:0};
+    function place(){ruler.setAttribute('transform','translate('+live.rp.x+' '+live.rp.y+') rotate('+(-live.rp.rot)+')');}
+    function paintMarks(){marks.innerHTML='';live.pl.forEach(function(q){var e=[q.x+q.g*10*Math.cos(q.rot*Math.PI/180),q.y-q.g*10*Math.sin(q.rot*Math.PI/180)];
+        el('line',{x1:q.x,y1:q.y,x2:e[0],y2:e[1],stroke:'#8a6a2a','stroke-width':2,'stroke-dasharray':'3 3'},marks);
+        el('circle',{cx:q.x,cy:q.y,r:3,fill:RED},marks);if(q.ok)el('text',{x:(q.x+e[0])/2+8,y:(q.y+e[1])/2,'font-size':12,'font-weight':800,fill:NAVY},marks).textContent=q.v+' cm';});}
+    function far(){return live.pl.length===2&&live.pl[0].ok&&live.pl[1].ok&&Math.hypot(live.pl[0].x-live.pl[1].x,live.pl[0].y-live.pl[1].y)>=60;}
+    place();paintMarks();
+    function gapAt(F,n){var dB=[B[2]-B[0],B[3]-B[1]],den=n[0]*dB[1]-n[1]*dB[0];if(Math.abs(den)<1e-9)return null;
+      return ((B[0]-F[0])*dB[1]-(B[1]-F[1])*dB[0])/den;}
+    function askGap(q){asksEl.innerHTML='';var row=document.createElement('div');row.className='u13-ask';
+      row.innerHTML='<span>The gap at this place: </span><input type="text" inputmode="decimal" size="4" aria-label="the gap at this place, in centimeters"> cm <button type="button" class="ok-btn">Check</button>';
+      asksEl.appendChild(row);var inp=$('input',row);
+      function chk(){var v=parseFloat(String(inp.value).replace(',','.'));if(isNaN(v))return no('Type the number where the orange line crosses the ruler.');
+        if(Math.abs(v-q.g)<=0.6){q.ok=true;q.v=String(Math.round(q.g*2)/2).replace('.5','½');snd.yes&&snd.yes();asksEl.innerHTML='';paintMarks();
+          say(far()?'Two places measured: '+live.pl[0].v+' cm and '+live.pl[1].v+' cm. The same gap, or different? Decide.':live.pl.length===2?'Those two places are too close together. Measure again, farther along the line.':'Now drag the ruler to another place on the dark line, far from this one, and measure again.','good');}
+        else no(v>q.g?'Too far. Find the spot where the orange line crosses the ruler, and read the number there.':'Not far enough. Find the spot where the orange line crosses the ruler, and read the number there.');}
+      $('button',row).onclick=chk;inp.onkeydown=function(e){if(e.key==='Enter')chk();};}
+    function snap(){var dx=A[2]-A[0],dy=A[3]-A[1],L2=dx*dx+dy*dy,t=((live.rp.x-A[0])*dx+(live.rp.y-A[1])*dy)/L2;
+      var Fx=A[0]+t*dx,Fy=A[1]+t*dy;if(t<0.03||t>0.97||Math.hypot(live.rp.x-Fx,live.rp.y-Fy)>30)return false;
+      var L=Math.sqrt(L2),n=[-dy/L,dx/L];if(gapAt([Fx,Fy],n)<0)n=[dy/L,-dx/L];var g=gapAt([Fx,Fy],n);
+      if(g==null||g>LR){live.rp={x:24,y:Hh-22,rot:0};no('The orange line doesn\'t reach the ruler there. Try another place along the dark line.');return true;}
+      var rot=Math.atan2(-n[1],n[0])*180/Math.PI;live.rp={x:Fx,y:Fy,rot:rot};
+      var q={x:Fx,y:Fy,rot:rot,g:g/10,ok:false};if(live.pl.length&&!live.pl[live.pl.length-1].ok)live.pl.pop();live.pl.push(q);if(live.pl.length>2)live.pl.shift();
+      snd.click&&snd.click();say('The ruler sits square to the dark line, its 0 on the line. Read where the orange line crosses it.','good');askGap(q);return true;}
+    live.onMove=function(g,p){if(g.what!=='ruler')return;if(!g.off)g.off=[live.rp.x-g.p0.x,live.rp.y-g.p0.y];live.rp={x:p.x+g.off[0],y:p.y+g.off[1],rot:0};place();};
+    live.onUp=function(g){if(g.what!=='ruler')return;if(!snap())live.rp={x:24,y:Hh-22,rot:0};place();paintMarks();};
+    svg.addEventListener('keydown',function(e){var t=e.target.closest&&e.target.closest('[data-grab="ruler"]');if(!t||(e.key!=='Enter'&&e.key!==' '))return;e.preventDefault();
+      var f=live.pl.length?0.8:0.2;live.rp={x:A[0]+(A[2]-A[0])*f,y:A[1]+(A[3]-A[1])*f,rot:0};snap();place();paintMarks();});
+    [['para','Parallel'],['not','Not parallel']].forEach(function(c){var b=document.createElement('button');b.type='button';b.className='ok-btn';b.textContent=c[1];choices.appendChild(b);
+      b.onclick=function(){if(!far())return no('Measure the gap at two places, far apart, and type each reading before you decide.');
+        if((c[0]==='para')===!!r.para){snd.yes&&snd.yes();say('✅ '+(r.yes||(r.para?'The same gap at both places: parallel. They will never meet.':'The gap changes, so the lines are getting closer. They will meet somewhere: not parallel.')),'good');nextRound();}
+        else no(r.no||(r.para?'Look at your two readings again: the gap is the same at both places.':'Look at your two readings again: the gap is not the same.'));};});
+  }
+
+  /* ═══ arrows: mark the parallel sides of a shape ═══
+     round = { pts:[[x,y],…], task, q, m }. Drag arrow marks from the tray onto sides (they snap to the middle of a side;
+     drag one off to take it back). Check: every side that has a parallel partner is marked, and no other. Then type how
+     many pairs of parallel sides. */
+  function drawArrows(){
+    fresh();var r=cur();
+    if(st.done||st.r>=RS.length){doneView(RS.length>1?'Every parallel side is marked. ✓':'Marked. ✓');var z=RS[RS.length-1];if(z)el('polygon',{points:z.pts.map(function(p){return p.join(',');}).join(' '),fill:'#E6F1F7',stroke:DARK,'stroke-width':3},svg);return;}
+    roundEl.textContent=RS.length>1?'Shape '+(st.r+1)+' of '+RS.length:'';todo.innerHTML=r.task||'';
+    hand.textContent='✋ Drag an arrow from the tray onto every side that has a parallel partner. Drag an arrow off to take it back.';
+    var P=r.pts,n=P.length,sides=P.map(function(p,i){var q=P[(i+1)%n];return [p[0],p[1],q[0],q[1]];});
+    function ang(s){return norm360(Math.atan2(-(s[3]-s[1]),s[2]-s[0])*180/Math.PI)%180;}
+    var partner=sides.map(function(s,i){return sides.some(function(t,j){return j!==i&&Math.min(Math.abs(ang(s)-ang(t)),180-Math.abs(ang(s)-ang(t)))<1;});});
+    var pairs=0,used={};sides.forEach(function(s,i){if(used[i])return;sides.forEach(function(t,j){if(j>i&&!used[j]&&!used[i]&&Math.min(Math.abs(ang(s)-ang(t)),180-Math.abs(ang(s)-ang(t)))<1){pairs++;used[i]=used[j]=1;}});});
+    el('polygon',{points:P.map(function(p){return p.join(',');}).join(' '),fill:'#E6F1F7',stroke:DARK,'stroke-width':3,'stroke-linejoin':'round'},svg);
+    var mk=el('g',{},svg),tray=el('g',{},svg);
+    el('rect',{x:6,y:Hh-42,width:150,height:36,rx:8,fill:'#fff',stroke:'#c9b48a','stroke-width':2},tray);
+    el('text',{x:14,y:Hh-18,'font-size':12,fill:'#5a6478'},tray).textContent='arrow marks →';
+    if(!live.a)live.a=[];
+    function arrowAt(par,i,grab){var s=sides[i],mx=(s[0]+s[2])/2,my=(s[1]+s[3])/2,a=Math.atan2(s[3]-s[1],s[2]-s[0]);if(Math.cos(a)<-1e-6||(Math.abs(Math.cos(a))<1e-6&&Math.sin(a)>0))a+=Math.PI;
+      var g=el('g',{'data-grab':grab,'data-i':i,tabindex:'0',role:'button','aria-label':'an arrow mark on a side'},par);
+      el('path',{d:'M'+(mx-8*Math.cos(a-0.6))+' '+(my-8*Math.sin(a-0.6))+' L'+mx+' '+my+' L'+(mx-8*Math.cos(a+0.6))+' '+(my-8*Math.sin(a+0.6)),fill:'none',stroke:BLUE,'stroke-width':3.5,'class':'lb-ring'},g);
+      el('circle',{cx:mx,cy:my,r:9,fill:'transparent'},g);}
+    var tm=el('g',{'data-grab':'newa',tabindex:'0',role:'button','aria-label':'an arrow mark: drag it onto a side'},tray);
+    el('rect',{x:122,y:Hh-36,width:24,height:24,fill:'#fff',stroke:BLUE,'stroke-width':1.5},tm);
+    el('path',{d:'M128 '+(Hh-30)+' L138 '+(Hh-24)+' L128 '+(Hh-18),fill:'none',stroke:BLUE,'stroke-width':3.5,'class':'lb-ring'},tm);
+    function paint(){mk.innerHTML='';live.a.forEach(function(i){arrowAt(mk,i,'arrow');});}
+    paint();var ghost=null;
+    svg.addEventListener('keydown',function(e){if(e.key!=='Enter'&&e.key!==' ')return;var t=e.target.closest&&e.target.closest('[data-grab]');if(!t)return;e.preventDefault();
+      if(t.getAttribute('data-grab')==='newa'){for(var i=0;i<sides.length;i++)if(live.a.indexOf(i)<0){live.a.push(i);break;}}
+      else if(t.getAttribute('data-grab')==='arrow')live.a.splice(live.a.indexOf(+t.getAttribute('data-i')),1);paint();});
+    function nearest(p){var bi=-1,bd=34;sides.forEach(function(s,i){var mx=(s[0]+s[2])/2,my=(s[1]+s[3])/2,d=Math.hypot(mx-p.x,my-p.y);if(d<bd){bd=d;bi=i;}});return bi;}
+    live.onMove=function(g,p){if(!ghost)ghost=el('path',{d:'',fill:'none',stroke:BLUE,'stroke-width':3.5},svg);ghost.setAttribute('d','M'+(p.x-5)+' '+(p.y-6)+' L'+(p.x+5)+' '+p.y+' L'+(p.x-5)+' '+(p.y+6));};
+    live.onUp=function(g,p){if(ghost){ghost.remove();ghost=null;}var j=nearest(p);
+      if(g.what==='newa'){if(j>=0&&live.a.indexOf(j)<0){live.a.push(j);snd.click&&snd.click();}paint();return;}
+      if(g.what==='arrow'){var k=+g.el.getAttribute('data-i');live.a.splice(live.a.indexOf(k),1);if(j>=0&&live.a.indexOf(j)<0)live.a.push(j);paint();}};
+    var b=document.createElement('button');b.type='button';b.className='ok-btn';b.textContent='✓ Check my arrows';choices.appendChild(b);var asked=false;
+    b.onclick=function(){var miss=partner.filter(function(x,i){return x&&live.a.indexOf(i)<0;}).length,extra=live.a.filter(function(i){return !partner[i];}).length;
+      if(extra)return no('An arrow sits on a side that has no parallel partner. Which side runs the same direction as it?');
+      if(miss)return no(miss===1?'One side with a parallel partner has no arrow yet.':miss+' sides with a parallel partner have no arrow yet.');
+      say('Every parallel side is marked. Now count the pairs.','good');if(asked)return;asked=true;
+      askRow(asksEl,st,save,'r'+st.r,r.q||'Pairs of parallel sides:',String(pairs),'',function(){snd.yes&&snd.yes();asksEl.innerHTML='';say('✅ '+(r.yes||pairs+' pairs.'),'good');nextRound();},'Two arrows that point along the same direction make one pair.',r.m,say);};
+  }
+  function draw(){if(!st.done)asksEl.innerHTML='';if(mode==='perp')drawPerp();else if(mode==='marks')drawMarks();else if(mode==='para')drawPara();else if(mode==='arrows')drawArrows();}
   $('.lb-redo',root).onclick=function(){st={r:0,done:false,ans:{}};live={};save();asksEl.innerHTML='';say('');draw();};
   draw();
   if(st.done){if((cfg.asks||[]).length){st.done=false;finishAll();st.done=true;}setTimeout(function(){cfg.onDone&&cfg.onDone(root);},0);}
