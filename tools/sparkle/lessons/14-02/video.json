@@ -1,0 +1,37 @@
+{
+ "lesson": "14.02",
+ "grade": 4,
+ "prefix": "g4math-14-02",
+ "manifestKey": "g4math-14-02",
+ "title": "Multiplying Decimals by a Whole Number, Part 1",
+ "other": [],
+ "pics": {},
+ "redo": [],
+ "slots": {
+  "learn": {
+   "label": "Lesson · the main video: estimate, then ones and tenths on the Group Builder and in columns (tenths first, trade, the little number, then the ones), and a product that ends in zero (produced: Claire + Stevin; Q4, AUDIO PENDING)",
+   "title": "Tenths First, Then Ones",
+   "length": "about 2 min",
+   "want": true,
+   "produced": true,
+   "where": "Lesson tab, Learn it station, top",
+   "parts": [
+    {
+     "label": "Three trays",
+     "tag": "2.7 × 3",
+     "title": "Estimate, tenths, trade, ones",
+     "col": "#1A6B8E",
+     "body": "21 tenths: write 1, carry 2. Then 6 + 2 = 8."
+    },
+    {
+     "label": "Ends in zero",
+     "tag": "1.6 × 5",
+     "title": "8.0 = 8",
+     "col": "#C2415B",
+     "body": "30 tenths trade for 3 wholes. 0 tenths left."
+    }
+   ],
+   "script": "[Stevin] Goedemorgen. At the mint, the bars have whole pounds and tenths. Today we multiply both.\n\n[ON SCREEN: Three trays]\nHazel brings 3 trays of cookies. Each tray weighs 2.7 kg. How much do they weigh in all?\n\nEstimate first. 2.7 is between 2 and 3. 3 × 2 = 6 and 3 × 3 = 9, so the answer is between 6 and 9.\n\nIn columns, write 2.7 on top and 3 below, under the tenths.\n\nTenths first. 3 × 7 tenths = 21 tenths. Only one digit fits in the tenths place, so trade: 20 tenths make 2 wholes. Write 1 in the tenths, and a little 2 above the ones.\n\nThen the ones. 3 × 2 = 6, plus the little 2 = 8. The point goes right under the point: 8.1 kg. And 8.1 is between 6 and 9.\n\nAnother way: 2.7 is 27 tenths. 3 × 27 = 81, so 81 tenths, which is 8.1.\n\n[ON SCREEN: Ends in zero]\nNow 5 bags of 1.6 kg. 5 × 6 tenths = 30 tenths: write 0, carry 3. 5 × 1 = 5, plus 3 = 8. The product is 8.0. No tenths are left, so the zero at the end can go: 8 kg.\n\nWatch out: never write 21 tenths in one place. Trade first.\n\n[Stevin] Estimate, tenths first, trade, then the ones. Your turn: four pitchers of lemonade."
+  }
+ }
+}
