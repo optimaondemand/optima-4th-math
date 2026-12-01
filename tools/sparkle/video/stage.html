@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Unit 13 Learn video stage</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;width:1280px;height:720px;overflow:hidden;font-family:Inter,Arial,sans-serif;-webkit-font-smoothing:antialiased;background:#0E1C42}
+#card{position:absolute;inset:0;background:linear-gradient(135deg,#0E1C42 0%,#1A4A72 55%,#1F6E92 100%);display:flex;align-items:center;justify-content:center;text-align:center;color:#fff}
+#card .em{font-size:84px;line-height:1;margin-bottom:22px}
+#card h1{margin:0 0 16px;font:800 64px Inter;letter-spacing:-.01em}
+#card h2{margin:0 0 26px;font:600 30px Inter;color:#E3EEF8;max-width:1000px}
+#card p{margin:0;font:600 24px Inter;color:#B9CBE0}
+#board{position:absolute;inset:0;background:linear-gradient(180deg,#F3F8FC 0%,#DDEFF8 100%)}
+#hdr{position:absolute;left:0;right:0;top:0;height:72px;background:#0E1C42;display:flex;align-items:center;padding:0 40px}
+#btitle{font:800 32px Inter;color:#fff}
+#pill{margin-left:auto;background:#1A6B8E;color:#fff;font:700 20px Inter;padding:8px 18px;border-radius:999px}
+#area{position:absolute;left:0;right:0;top:72px;height:528px;display:flex;align-items:center}
+#vis{width:820px;height:528px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:0 20px}
+#side{width:460px;height:528px;padding:30px 40px 0 0;display:flex;flex-direction:column;justify-content:center}
+#cap{position:absolute;left:0;right:0;bottom:0;height:120px;background:#0E1C42;display:flex;align-items:center;justify-content:center;padding:0 70px;text-align:center}
+#cap span{font:700 34px Inter;color:#fff;line-height:1.25}
+.chip{background:#fff;border:2px solid #D3DEEA;border-left:8px solid #1A6B8E;border-radius:14px;padding:12px 18px;margin-bottom:14px;box-shadow:0 2px 0 rgba(14,28,66,.06)}
+.chip h4{margin:0 0 4px;font:800 16px Inter;color:#1A6B8E;letter-spacing:.04em;text-transform:uppercase}
+.chip p{margin:0;font:800 28px Inter;color:#0E1C42;line-height:1.25}
+.chip p small{display:block;font:600 19px Inter;color:#4C5B78;margin-top:4px}
+.chip.gold{border-left-color:#F2B705}.chip.gold h4{color:#9A7400}
+.chip.rust{border-left-color:#C2415B}.chip.rust h4{color:#C2415B}
+.chip.green{border-left-color:#2DB87A}.chip.green h4{color:#1E7A4E}
+.eq{font:800 46px Inter;color:#0E1C42;text-align:center}
+.eq .u{font:700 26px Inter;color:#1A6B8E;margin-left:10px}
+.lab{font:700 22px Inter;color:#1A6B8E;text-align:center}
+svg text{font-family:Inter,Arial,sans-serif}
+</style></head><body>
+<div id="card"><div><div class="em"></div><h1></h1><h2></h2><p></p></div></div>
+<div id="board"><div id="hdr"><div id="btitle"></div><div id="pill"></div></div>
+<div id="area"><div id="vis"></div><div id="side"></div></div><div id="cap"><span></span></div></div>
+<script src="engine.js"></script>
+<script src="lesson.js"></script>
+</body></html>
