@@ -166,6 +166,8 @@ def main(code):
         def pat(item):
             dm = re.match(r'\s*(\d+)°\s*$', item)       # Unit 15: an angle read or drawn (55°, also "55 degrees")
             if dm: return re.compile(r'(?<![\d.])' + dm.group(1) + r'\s*(?:°|degrees?\b)')
+            sm = re.match(r'\s*over (\d+), (up|down) (\d+)\s*$', item)   # Unit 16: a dot-paper step pair
+            if sm: return re.compile(r'over\s*' + sm.group(1) + r'\b[,\s]*(?:and\s*)?' + sm.group(2) + r'\s*' + sm.group(3) + r'\b', re.I)
             cm = re.match(r'\s*(\d{1,2}):(\d\d)\s*$', item)   # a clock time
             if cm: return re.compile(r'(?<![\d:])' + cm.group(1) + ':' + cm.group(2) + r'(?!\d)')
             m = re.match(r'\s*([\d.]+)\s*([+−\-×÷])\s*([\d.]+)', item)

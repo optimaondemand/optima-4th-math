@@ -3889,3 +3889,164 @@ function angleBoard(root,cfg){
 }
 K.angleBoard=angleBoard;
 })(OAOKit);
+
+/* ═══════════ UNIT 16 · lines and shapes ═══════════
+     · OAOKit.lineBoard — the real tools on a sheet of paper, moved by hand (Porter, 1 Dec 2026: click and drag).
+       cfg = { key, mode, todo, rounds:[…], asks:[…], onDone }
+       mode 'perp'  (16.01) two segments; drag the SET SQUARE onto the point where they cross: its square corner snaps
+                    there with one edge along the first segment. Does the other segment lie along its other edge?
+                    Segments that don't meet have round end handles: drag an end to stretch the segment along its own
+                    line until they cross. Then choose perpendicular or not.
+                    round = { segs:[[x1,y1,x2,y2],[x1,y1,x2,y2]], perp:true|false, stretch:true, task, yes, no }
+       mode 'marks' (16.01) a shape; drag the little square marks from the tray onto every right angle (they snap to a
+                    corner; drag one off to take it back), test any corner with the set square, then check and type how
+                    many. round = { pts:[[x,y],…], task, q } — right angles are worked out from the shape itself.
+       The board never names the answer: the student checks with the tool, then decides. */
+(function(K){
+'use strict';
+var U=K._u13, snd=K._snd, ls=K._ls, lsSet=K._lsSet, askRow=U.askRow;
+var NS='http://www.w3.org/2000/svg', NAVY='#0E2A4A', DARK='#2b2118', ORANGE='#E0703A', RED='#9e4552', BLUE='#1A6B8E';
+function $(s,r){return (r||document).querySelector(s);}
+function el(tag,at,par){var n=document.createElementNS(NS,tag);for(var k in at)n.setAttribute(k,at[k]);if(par)par.appendChild(n);return n;}
+function style(){U.style();K._u15style&&K._u15style();
+  if(document.getElementById('u16-style'))return;var e=document.createElement('style');e.id='u16-style';
+  e.textContent='.lb-wrap{background:#FFFDF6;border:2px solid #E5DCC8;border-radius:14px;padding:6px;margin:8px 0;touch-action:none;'
+    +'background-image:radial-gradient(#e4dccb 1px,transparent 1px);background-size:18px 18px}'
+    +'.lb-svg{width:100%;max-width:640px;display:block;margin:0 auto;user-select:none;-webkit-user-select:none}'
+    +'.lb-svg [data-grab]{cursor:grab}.lb-svg [data-grab]:focus{outline:none}.lb-svg [data-grab]:focus-visible .lb-ring{stroke:#F2B705;stroke-width:4}'
+    +'.lb-svg text{font-family:Nunito,sans-serif;font-weight:900}.lb-choices{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.lb-choices .ok-btn{margin:0}'
+    +'.lb-round{font:900 14px Nunito,sans-serif;color:#0E2A4A;margin:4px 0}';
+  document.head.appendChild(e);}
+function svgPoint(svg,e){var p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;var m=svg.getScreenCTM();return m?p.matrixTransform(m.inverse()):{x:0,y:0};}
+function dir(s){return Math.atan2(-(s[3]-s[1]),s[2]-s[0])*180/Math.PI;}
+function norm360(d){d=d%360;return d<0?d+360:d;}
+function adiff(a,b){var d=Math.abs(norm360(a)-norm360(b))%180;return d>90?180-d:d;}   /* angle between two lines, 0..90 */
+/* where two segments cross (null if they don't, within their lengths) */
+function cross(a,b){var x1=a[0],y1=a[1],x2=a[2],y2=a[3],x3=b[0],y3=b[1],x4=b[2],y4=b[3],d=(x1-x2)*(y3-y4)-(y1-y2)*(x3-x4);if(Math.abs(d)<1e-9)return null;
+  var t=((x1-x3)*(y3-y4)-(y1-y3)*(x3-x4))/d,u=-((x1-x2)*(y1-y3)-(y1-y2)*(x1-x3))/d;if(t<-0.02||t>1.02||u<-0.02||u>1.02)return null;return [x1+t*(x2-x1),y1+t*(y2-y1)];}
+/* the set square: a right triangle, its square corner at (0,0), legs along +x and -y (up), drawn in its own frame */
+function setSquare(par,leg){var g=el('g',{'data-grab':'sq',tabindex:'0',role:'button','aria-label':'the set square: drag its square corner onto a corner or a crossing'},par);
+  el('path',{d:'M0 0 L'+leg+' 0 L0 '+(-leg)+' Z',fill:'rgba(140,200,225,.55)',stroke:'#2f6f8c','stroke-width':2.5,'class':'lb-ring'},g);
+  el('path',{d:'M'+leg*0.28+' '+(-leg*0.14)+' L'+leg*0.14+' '+(-leg*0.14)+' L'+leg*0.14+' '+(-leg*0.28)+' Z',fill:'#FFFDF6',stroke:'#2f6f8c','stroke-width':1},g);
+  for(var k=10;k<leg;k+=10){el('line',{x1:k,y1:0,x2:k,y2:-4,stroke:'#2f6f8c','stroke-width':1},g);el('line',{x1:0,y1:-k,x2:4,y2:-k,stroke:'#2f6f8c','stroke-width':1},g);}
+  el('rect',{x:-3,y:-3,width:6,height:6,fill:RED},g);return g;}
+
+function lineBoard(root,cfg){
+  style();
+  var key=cfg.key, mode=cfg.mode||'perp', RS=cfg.rounds||[];
+  var st=ls(key,null)||{r:0,done:false,ans:{}};if(st.ans==null)st.ans={};
+  root.classList.add('ok-tool');
+  root.innerHTML='<p class="ok-do" aria-live="polite">'+(cfg.todo||'')+'</p><div class="lb-round"></div><div class="u13-todo"></div>'
+    +'<div class="lb-wrap"></div><p class="u13-hand"></p><div class="lb-choices"></div><div class="u13-asks"></div>'
+    +'<div class="ok-msg" aria-live="polite"></div><div class="ok-row"><button class="ok-btn ok-reset lb-redo" type="button">↺ Start this one over</button></div>';
+  var wrap=$('.lb-wrap',root),todo=$('.u13-todo',root),roundEl=$('.lb-round',root),hand=$('.u13-hand',root),choices=$('.lb-choices',root),asksEl=$('.u13-asks',root),msg=$('.ok-msg',root);
+  function say(t,k){msg.className='ok-msg'+(k?' '+k:'');msg.innerHTML=t||'';}
+  function no(t){say(t,'hint');snd.no&&snd.no();}
+  function save(){lsSet(key,st);}
+  var W=460,Hh=cfg.height||300,svg,live={},grab=null;
+  function cur(){return RS[Math.min(st.r,RS.length-1)]||{};}
+  function finishAll(){if(st.done)return;var list=cfg.asks||[];
+    if(!list.length){st.done=true;save();snd.done&&snd.done();cfg.onDone&&cfg.onDone(root);return;}
+    var rows=list.map(function(q,i){return askRow(asksEl,st,save,'z'+i,q.q,q.a,q.u||'',function(){if(!st.done&&rows.every(function(r){return r.ok();})){st.done=true;save();snd.done&&snd.done();cfg.onDone&&cfg.onDone(root);}},q.hint,q.m,say);});}
+  function nextRound(){st.r++;save();live={};if(st.r>=RS.length){setTimeout(function(){draw();finishAll();},700);return;}setTimeout(draw,900);}
+  function fresh(){wrap.innerHTML='';svg=el('svg',{viewBox:'0 0 '+W+' '+Hh,'class':'lb-svg',role:'img'});wrap.appendChild(svg);choices.innerHTML='';
+    svg.addEventListener('pointerdown',function(e){var t=e.target.closest&&e.target.closest('[data-grab]');if(!t||!svg.contains(t))return;
+      e.preventDefault();grab={what:t.getAttribute('data-grab'),el:t,id:e.pointerId,p0:svgPoint(svg,e)};try{svg.setPointerCapture(e.pointerId);}catch(x){}});
+    svg.addEventListener('pointermove',function(e){if(!grab||e.pointerId!==grab.id)return;e.preventDefault();live.onMove&&live.onMove(grab,svgPoint(svg,e));});
+    function up(e){if(!grab||e.pointerId!==grab.id)return;var g=grab;grab=null;live.onUp&&live.onUp(g,svgPoint(svg,e));}
+    svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',up);}
+  function doneView(t){roundEl.textContent='';todo.innerHTML=t;hand.textContent='';}
+
+  /* ═══ perp: the set square on a crossing ═══ */
+  function drawPerp(){
+    fresh();var r=cur(),LEG=78;
+    if(st.done||st.r>=RS.length){doneView(RS.length>1?'Every pair is checked. ✓':'Checked. ✓');var z=RS[RS.length-1];if(z)z.segs.forEach(function(sg,i){el('line',{x1:sg[0],y1:sg[1],x2:sg[2],y2:sg[3],stroke:i?ORANGE:DARK,'stroke-width':5,'stroke-linecap':'round'},svg);});return;}
+    roundEl.textContent=RS.length>1?'Pair '+(st.r+1)+' of '+RS.length:'';todo.innerHTML=r.task||'';
+    hand.textContent='✋ Drag the set square by its body. Drop its red square corner on the point where the two lines cross.'+(r.stretch?' The lines don\'t meet yet: drag a round end to stretch a line along its own direction.':'');
+    svg.setAttribute('aria-label','Two line segments on paper, and a set square to check the corner where they cross');
+    if(!live.segs)live.segs=r.segs.map(function(s){return s.slice();});
+    var lines=el('g',{},svg),sqG=setSquare(svg,LEG);if(!live.sq)live.sq={x:W-70,y:Hh-20,rot:0,on:false};
+    function placeSq(){sqG.setAttribute('transform','translate('+live.sq.x+' '+live.sq.y+') rotate('+(-live.sq.rot)+')');}
+    function paint(){lines.innerHTML='';live.segs.forEach(function(sg,i){
+        el('line',{x1:sg[0],y1:sg[1],x2:sg[2],y2:sg[3],stroke:i?ORANGE:DARK,'stroke-width':5,'stroke-linecap':'round'},lines);
+        if(r.stretch)[0,1].forEach(function(e){var h=el('g',{'data-grab':'end','data-s':i,'data-e':e,tabindex:'0',role:'button','aria-label':'an end of line '+(i+1)+': drag to stretch it'},lines);
+          el('circle',{cx:sg[e*2],cy:sg[e*2+1],r:9,fill:'#fff',stroke:i?ORANGE:DARK,'stroke-width':2.5,'class':'lb-ring'},h);});});
+      if(r.names)r.names.forEach(function(n){el('text',{x:n[1],y:n[2],'text-anchor':'middle','font-size':15,fill:NAVY},lines).textContent=n[0];});}
+    paint();placeSq();
+    function snapSq(p){var X=cross(live.segs[0],live.segs[1]);
+      if(!X){live.sq={x:W-70,y:Hh-20,rot:0,on:false};if(r.stretch)return no('These two lines don\'t cross on the paper yet. Stretch one of them: drag a round end along its own line.');return;}
+      if(Math.hypot(p.x-X[0],p.y-X[1])>34){live.sq.on=false;return;}
+      // one edge along the dark line, the square corner on the crossing, turned to the side the student dropped it on
+      var a=dir(live.segs[0]),best=null;[a,a+90,a+180,a+270].forEach(function(z){var mid=[X[0]+30*Math.cos((z+45)*Math.PI/180),X[1]-30*Math.sin((z+45)*Math.PI/180)],
+        d=Math.hypot(mid[0]-(p.x+20),mid[1]-(p.y-20));if(!best||d<best.d)best={z:z,d:d};});
+      live.sq={x:X[0],y:X[1],rot:norm360(best.z),on:true};snd.click&&snd.click();
+      var fit=adiff(dir(live.segs[1]),dir(live.segs[0])+90)<1.5;live.fit=fit;
+      say('The set square sits on the crossing, one edge along the dark line. Look at its other edge: does the orange line lie right along it?','good');}
+    live.onMove=function(g,p){if(g.what==='sq'){if(!g.off)g.off=[live.sq.x-g.p0.x,live.sq.y-g.p0.y];live.sq.x=p.x+g.off[0];live.sq.y=p.y+g.off[1];live.sq.on=false;placeSq();}
+      else if(g.what==='end'){var i=+g.el.getAttribute('data-s'),e=+g.el.getAttribute('data-e'),sg=live.segs[i],o=r.segs[i];
+        var dx=o[2]-o[0],dy=o[3]-o[1],L2=dx*dx+dy*dy,ax=e?o[0]:o[2],ay=e?o[1]:o[3],t=((p.x-ax)*dx+(p.y-ay)*dy)/L2*(e?1:-1);
+        var len0=1,tt=Math.max(len0*0.6,Math.min(3,t));if(e){sg[2]=o[0]+dx*tt;sg[3]=o[1]+dy*tt;}else{sg[0]=o[2]-dx*tt;sg[1]=o[3]-dy*tt;}paint();}};
+    live.onUp=function(g,p){if(g.what==='sq'){snapSq({x:live.sq.x,y:live.sq.y});placeSq();}};
+    svg.addEventListener('keydown',function(e){var t=e.target.closest&&e.target.closest('[data-grab="sq"]');if(!t||(e.key!=='Enter'&&e.key!==' '))return;e.preventDefault();var X=cross(live.segs[0],live.segs[1]);if(X){snapSq({x:X[0]+10,y:X[1]-10});placeSq();}});
+    [['perp','Perpendicular'],['not','Not perpendicular']].forEach(function(c){var b=document.createElement('button');b.type='button';b.className='ok-btn';b.textContent=c[1];choices.appendChild(b);
+      b.onclick=function(){if(!live.sq.on)return no(cross(live.segs[0],live.segs[1])?'First put the set square on the crossing, to check the corner.':'The lines don\'t cross yet. Stretch one, then check the corner with the set square.');
+        var ok=(c[0]==='perp')===!!r.perp;if(ok){snd.yes&&snd.yes();say('✅ '+(r.yes||(r.perp?'The orange line lies right along the set square\'s edge: a square corner.':'The orange line leaves the set square\'s edge: not a square corner.')),'good');nextRound();}
+        else no(r.no||(r.perp?'Look again: the orange line lies right along the set square\'s other edge.':'Look again: there is a gap between the orange line and the set square\'s edge.'));};});
+  }
+
+  /* ═══ marks: square marks on every right angle of a shape ═══ */
+  function drawMarks(){
+    fresh();var r=cur(),LEG=60;
+    if(st.done||st.r>=RS.length){doneView(RS.length>1?'Every right angle is marked. ✓':'Marked. ✓');var z=RS[RS.length-1];if(z)el('polygon',{points:z.pts.map(function(p){return p.join(',');}).join(' '),fill:'#F4E6C3',stroke:DARK,'stroke-width':3},svg);return;}
+    roundEl.textContent=RS.length>1?'Shape '+(st.r+1)+' of '+RS.length:'';todo.innerHTML=r.task||'';
+    hand.textContent='✋ Drag a little square from the tray onto each corner that is a right angle. Not sure? Drag the set square onto that corner to test it. Drag a mark off to take it back.';
+    svg.setAttribute('aria-label','A shape, a tray of square marks, and a set square');
+    var P=r.pts,n=P.length;
+    function ang(i){var a=P[(i+n-1)%n],b=P[i],c=P[(i+1)%n];var v1=[a[0]-b[0],a[1]-b[1]],v2=[c[0]-b[0],c[1]-b[1]];
+      var cs=(v1[0]*v2[0]+v1[1]*v2[1])/Math.hypot(v1[0],v1[1])/Math.hypot(v2[0],v2[1]);var cr=v1[0]*v2[1]-v1[1]*v2[0];return {deg:Math.acos(Math.max(-1,Math.min(1,cs)))*180/Math.PI,v1:v1,v2:v2,cr:cr};}
+    // inside angles: the shape's turning direction tells which corners are reflex
+    var area=0;for(var i=0;i<n;i++){area+=P[i][0]*P[(i+1)%n][1]-P[(i+1)%n][0]*P[i][1];}
+    var right=P.map(function(_,i){var A=ang(i);var reflex=(A.cr*area)>0;return !reflex&&Math.abs(A.deg-90)<1.5;});
+    el('polygon',{points:P.map(function(p){return p.join(',');}).join(' '),fill:'#F4E6C3',stroke:DARK,'stroke-width':3,'stroke-linejoin':'round'},svg);
+    var marksG=el('g',{},svg),tray=el('g',{},svg);
+    el('rect',{x:6,y:Hh-42,width:150,height:36,rx:8,fill:'#fff',stroke:'#c9b48a','stroke-width':2},tray);
+    el('text',{x:14,y:Hh-18,'font-size':12,fill:'#5a6478'},tray).textContent='square marks →';
+    if(!live.m)live.m=[];
+    var sqG=setSquare(svg,LEG);if(!live.sq)live.sq={x:W-50,y:Hh-14,rot:0};
+    function placeSq(){sqG.setAttribute('transform','translate('+live.sq.x+' '+live.sq.y+') rotate('+(-live.sq.rot)+')');}
+    function markPath(i){var A=ang(i),u1=[A.v1[0]/Math.hypot(A.v1[0],A.v1[1]),A.v1[1]/Math.hypot(A.v1[0],A.v1[1])],u2=[A.v2[0]/Math.hypot(A.v2[0],A.v2[1]),A.v2[1]/Math.hypot(A.v2[0],A.v2[1])],b=P[i],s=12;
+      return 'M'+(b[0]+u1[0]*s)+' '+(b[1]+u1[1]*s)+' L'+(b[0]+u1[0]*s+u2[0]*s)+' '+(b[1]+u1[1]*s+u2[1]*s)+' L'+(b[0]+u2[0]*s)+' '+(b[1]+u2[1]*s);}
+    function paint(){marksG.innerHTML='';live.m.forEach(function(i){var g=el('g',{'data-grab':'mark','data-i':i,tabindex:'0',role:'button','aria-label':'a square mark on a corner: drag it off to take it back'},marksG);
+        el('path',{d:markPath(i),fill:'none',stroke:RED,'stroke-width':3,'class':'lb-ring'},g);});
+      var tm=el('g',{'data-grab':'new',tabindex:'0',role:'button','aria-label':'a square mark: drag it onto a right angle'},tray);
+      el('rect',{x:124,y:Hh-34,width:20,height:20,fill:'#fff',stroke:RED,'stroke-width':3,'class':'lb-ring'},tm);}
+    paint();placeSq();var ghost=null;
+    function nearest(p){var bi=-1,bd=40;P.forEach(function(q,i){var d=Math.hypot(q[0]-p.x,q[1]-p.y);if(d<bd){bd=d;bi=i;}});return bi;}
+    live.onMove=function(g,p){if(g.what==='sq'){if(!g.off)g.off=[live.sq.x-g.p0.x,live.sq.y-g.p0.y];live.sq.x=p.x+g.off[0];live.sq.y=p.y+g.off[1];live.sq.rot=0;placeSq();}
+      else if(g.what==='new'||g.what==='mark'){if(!ghost)ghost=el('rect',{width:18,height:18,fill:'none',stroke:RED,'stroke-width':3},svg);ghost.setAttribute('x',p.x-9);ghost.setAttribute('y',p.y-9);}};
+    live.onUp=function(g,p){if(ghost){ghost.remove();ghost=null;}
+      if(g.what==='sq'){var i=nearest({x:live.sq.x,y:live.sq.y});if(i<0)return;var A=ang(i);
+        var d1=Math.atan2(-A.v1[1],A.v1[0])*180/Math.PI,d2=Math.atan2(-A.v2[1],A.v2[0])*180/Math.PI;
+        // lay one edge along a side, the square's other edge toward the other side
+        var rot=((norm360(d2-d1)<180)?d1:d2);live.sq={x:P[i][0],y:P[i][1],rot:norm360(rot)};placeSq();snd.click&&snd.click();
+        say(right[i]?'The set square fits this corner exactly: both sides lie along its edges.':'The set square doesn\'t fit this corner: one side leaves its edge.',right[i]?'good':'');return;}
+      if(g.what==='new'){var j=nearest(p);if(j<0)return;if(live.m.indexOf(j)<0){live.m.push(j);snd.click&&snd.click();}paint();return;}
+      if(g.what==='mark'){var k=+g.el.getAttribute('data-i'),j2=nearest(p);live.m.splice(live.m.indexOf(k),1);if(j2>=0&&live.m.indexOf(j2)<0)live.m.push(j2);paint();}};
+    var b=document.createElement('button');b.type='button';b.className='ok-btn';b.textContent='✓ Check my marks';choices.appendChild(b);
+    var asked=false;
+    b.onclick=function(){var miss=right.filter(function(x,i){return x&&live.m.indexOf(i)<0;}).length,extra=live.m.filter(function(i){return !right[i];}).length;
+      if(extra)return no(extra===1?'One mark sits on a corner that is not a right angle. Test it with the set square.':extra+' marks sit on corners that are not right angles. Test them with the set square.');
+      if(miss)return no(miss===1?'One right angle still has no mark. Test every corner with the set square.':miss+' right angles still have no mark.');
+      snd.click&&snd.click();say('Every right angle is marked. Now count them.','good');if(asked)return;asked=true;
+      var cnt=right.filter(Boolean).length;
+      askRow(asksEl,st,save,'r'+st.r,r.q||'Right angles in this shape:',String(cnt),'',function(){snd.yes&&snd.yes();asksEl.innerHTML='';say('✅ '+(r.yes||cnt+' right angles.'),'good');nextRound();},'Count the square marks.',r.m,say);};
+  }
+
+  function draw(){if(!st.done)asksEl.innerHTML='';if(mode==='perp')drawPerp();else if(mode==='marks')drawMarks();}
+  $('.lb-redo',root).onclick=function(){st={r:0,done:false,ans:{}};live={};save();asksEl.innerHTML='';say('');draw();};
+  draw();
+  if(st.done){if((cfg.asks||[]).length){st.done=false;finishAll();st.done=true;}setTimeout(function(){cfg.onDone&&cfg.onDone(root);},0);}
+  var api={state:st,el:root};root._lb=api;return api;
+}
+K.lineBoard=lineBoard;
+})(OAOKit);

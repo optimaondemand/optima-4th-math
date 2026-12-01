@@ -20,7 +20,7 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp
 function R(g,c,x,y,w,h){g.fillStyle=c;g.fillRect(x|0,y|0,w|0,h|0);}
 var POS={leo:{x:256,y:116},sim:{x:70,y:14},joost:{x:208,y:26},salai:{x:188,y:128},bern:{x:296,y:120},atlas:{x:62,y:131},felix:{x:92,y:131},hazel:{x:170,y:131},cora:{x:200,y:131}};
 /* a room may stand people somewhere else (4.13: Stevin's print shop has its floor low in the picture, the Leiden quay high) */
-var ROOMPOS={press:{sim:{x:70,y:98},joost:{x:214,y:110}},mint:{sim:{x:70,y:98},joost:{x:214,y:110}},hill:{bir:{x:96,y:104},nasir:{x:228,y:114}}};
+var ROOMPOS={press:{sim:{x:70,y:98},joost:{x:214,y:110}},mint:{sim:{x:70,y:98},joost:{x:214,y:110}},hill:{bir:{x:96,y:104},nasir:{x:228,y:114}},baghdad:{wafa:{x:60,y:98},layla:{x:214,y:110}}};
 function PS(w){var r=ROOMPOS[(D&&D.room)||''];return (r&&r[w])||POS[w];}
 function fnv(str){var h=0x811c9dc5;for(var i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)>>>0;}return ('0000000'+h.toString(16)).slice(-8);}
 function doneKey(){return (D.key||'cw')+'-cw-done';}
@@ -167,6 +167,10 @@ P.draw=function(){var g=this.g,t=Win.t||0,self=this;
       if(o.sq){var u1=o.r1*Math.PI/180,u2=o.r2*Math.PI/180;for(i3=0;i3<=6;i3++){R(g,'#9e4552',o.x+6*Math.cos(u1)+i3*Math.cos(u2),o.y-6*Math.sin(u1)-i3*Math.sin(u2),1,1);R(g,'#9e4552',o.x+6*Math.cos(u2)+i3*Math.cos(u1),o.y-6*Math.sin(u2)-i3*Math.sin(u1),1,1);}}
       else for(s3=a3;s3<=b3;s3+=3){var rr3=s3*Math.PI/180;R(g,'#e0703a',o.x+ar*Math.cos(rr3),o.y-ar*Math.sin(rr3),1,1);}
       ray(o.r1,'#2b2118');ray(o.r2,o.col||'#9e4552');R(g,'#2b2118',o.x-1,o.y-1,3,3);return;}
+    /* line segments (4.16): o.segs = [[x1,y1,x2,y2,col], …]; o.sq = [x,y,dx1,dy1,dx2,dy2] draws a small square mark */
+    if(o.kind==='segs'){(o.segs||[]).forEach(function(sg){var n=Math.max(Math.abs(sg[2]-sg[0]),Math.abs(sg[3]-sg[1]))*2;for(var q=0;q<=n;q++)R(g,sg[4]||'#2b2118',sg[0]+(sg[2]-sg[0])*q/n,sg[1]+(sg[3]-sg[1])*q/n,2,2);});
+      if(o.sq){var a=o.sq;for(var q2=0;q2<=5;q2++){R(g,'#9e4552',a[0]+a[2]*5+a[4]*q2,a[1]+a[3]*5+a[5]*q2,1,1);R(g,'#9e4552',a[0]+a[4]*5+a[2]*q2,a[1]+a[5]*5+a[3]*q2,1,1);}}
+      return;}
     if(o.kind==='stack'){for(var sy=o.y+o.h-3;sy>=o.y;sy-=3){R(g,'#7a3f22',o.x,sy,o.w,3);R(g,'#c4703f',o.x,sy,o.w,2);R(g,'#de8b55',o.x,sy,o.w,1);}return;}
     R(g,'#3f2716',o.x-1,o.y-1,o.w+2,o.h+2);R(g,'#8a5a32',o.x,o.y,o.w,o.h);R(g,'#fbf6ea',o.x+1,o.y+1,o.w-2,o.h-2);
     if(self.splitOn[k]&&o.split){for(var y=o.y;y<o.y+o.h;y+=2)R(g,'#9e4552',o.x+o.split.at,y,1,1);}});

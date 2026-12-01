@@ -1,0 +1,37 @@
+{
+ "lesson": "16.01",
+ "grade": 4,
+ "prefix": "g4math-16-01",
+ "manifestKey": "g4math-16-01",
+ "title": "Perpendicular Lines",
+ "other": [],
+ "pics": {},
+ "redo": [],
+ "slots": {
+  "learn": {
+   "label": "Lesson · the main video: perpendicular lines meet at a right angle; check with a set square; stretch lines that don't meet (produced: Claire + Abu'l-Wafa; Q4, AUDIO PENDING)",
+   "title": "Square Corners",
+   "length": "about 2 min",
+   "want": true,
+   "produced": true,
+   "where": "Lesson tab, Learn it station, top",
+   "parts": [
+    {
+     "label": "The set square",
+     "tag": "⊥",
+     "title": "Lay a square corner on the crossing",
+     "col": "#E0703A",
+     "body": "One square corner means all four."
+    },
+    {
+     "label": "Stretch it",
+     "tag": "↔",
+     "title": "Lines keep going",
+     "col": "#1A6B8E",
+     "body": "Extend them, then check."
+    }
+   ],
+   "script": "[Abu'l-Wafa] Peace be with you. The craftsmen of Baghdad ask me how to make a true square corner. Here is how to check one.\n\n[ON SCREEN: The set square]\nTwo lines cross. Are they perpendicular? Perpendicular lines meet at a right angle, a square corner. Take a set square, a triangle ruler with one square corner. Put its corner on the point where the lines cross, with one edge along the first line.\n\nNow look at its other edge. Does the second line lie right along it, with no gap? Then the corner is square, and so are the other three corners at that crossing. We mark it with a small square, and write AB is perpendicular to CD.\n\nTurn the paper and the lines are on a slant. They are still perpendicular. Check the corner, not the edge of the page.\n\n[ON SCREEN: Stretch it]\nSometimes two lines stop before they meet. A line keeps going, so stretch them both until they cross. Then check that corner.\n\nYour turn: test the streets of the model town."
+  }
+ }
+}

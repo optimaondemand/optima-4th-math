@@ -94,6 +94,12 @@ var ART = {
   /* the title page of De Thiende, printed in Leiden by Christoffel Plantijn, 1585 */
   /* ── Unit 15 keepsake (al-Biruni on the hill near Nandana, about 1020): a brass astrolabe, its rim marked all the way
      round and its sighting arm across the middle ── */
+  /* ── Unit 16 keepsake (Abu'l-Wafa with the craftsmen of Baghdad, about 990): a compass and a straightedge ── */
+  compass: function () { return mkc(28, 36, function (p) {
+    R('#8a6a2a', 3, 31, 22, 3, p); R('#e6bd55', 3, 31, 22, 1, p);
+    for (var i = 0; i < 24; i++) { R('#7a7f84', 13 - Math.round(i * 0.35), 4 + i, 2, 1, p); R('#7a7f84', 14 + Math.round(i * 0.35), 4 + i, 2, 1, p); }
+    R('#b9892f', 12, 1, 5, 4, p); R('#e6bd55', 13, 1, 3, 1, p); R('#2b2118', 5, 28, 1, 2, p);
+  }); },
   astrolabe: function () { return mkc(30, 36, function (p) {
     R('#7a5a18', 13, 0, 4, 5, p); R('#e6bd55', 14, 1, 2, 3, p);
     for (var a = 0; a < 72; a++) { var t = a / 72 * 6.283, x = 15 + Math.round(13 * Math.cos(t)), y = 20 + Math.round(13 * Math.sin(t)); R('#b9892f', x, y, 2, 2, p); }

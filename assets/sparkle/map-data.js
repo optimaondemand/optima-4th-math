@@ -292,7 +292,7 @@ window.PQ_MAP=[
 "id": "4.16.01",
 "title": "Perpendicular Lines",
 "file": "math-lesson-4-16-01-perpendicular-lines.html",
-"sparkled": false
+"sparkled": true
 },
 {
 "id": "4.16.02",

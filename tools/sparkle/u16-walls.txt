@@ -1,0 +1,19 @@
+# Unit 16 (Lines and Shapes): every Independent Practice, Concept Check and Summative Assessment item the scan can see.
+# A section '# 16.0X' applies to that lesson and every lesson before it; '# 16.99' (the CC and the SA) to every lesson.
+# Items: 'over 3, up 1' (a dot-paper step pair; also its perpendicular 'over 1, down 3').
+# Kept off by hand (figures and words the scan can't see): 16.01 the four pairs A–D, rectangle / right triangle /
+# trapezoid right-angle counts, Theo's "two lines on a slant can't be perpendicular"; 16.02 the pairs A–C, trapezoid /
+# parallelogram / triangle parallel-side counts, the letters H E N V Z T, Kai's gap of 3 cm and 5 cm; 16.04 the chart,
+# the "who am I" riddles, "every square is a rectangle / every rectangle is a square / every rhombus is a parallelogram";
+# 16.05 Theo's diagonal fold of a rectangle, the letters A H S M F O; 16.06 the grid designs, Kai's two wrong squares;
+# CC "perpendicular can also be parallel", a rectangle's pairs; SA "is every square a rhombus", the four shapes' lines of
+# symmetry (square, rectangle, equilateral triangle, parallelogram), Wren's parallelogram with no line of symmetry.
+
+# 16.01
+
+# 16.02
+
+# 16.03
+wall: over 3, up 1 · over 1, down 3 · over 2, up 3 · over 3, down 2 · over 4, up 1 · over 1, down 4 · over 8, up 2 · over 1, up 2 · over 2, down 1 · over 2, up 4 · over 5, up 0 · over 0, up 5 · over 6, up 2
+
+# 16.99
