@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 13 Family Guide · Adding and Subtracting Decimals · 4th Grade Math</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Nunito:wght@400;600;700;800;900&display=swap');
+:root{--navy:#0E1C42;--ink:#3A4A6B;--muted:#5E6C8C;--brown:#3F2716;--wine:#1A6B8E;--wine-bg:#E7F3F9;--gold:#F2B705;--gold-dk:#8A6400;--parch:#F7EFDC;--cream:#FBF6EA;--line:#E6D9BD;
+ --sky-bg:#EAF4FB;--gold-bg:#FFF3D1;--green-bg:#E3F8ED;--plum-bg:#F1ECFA;}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--cream);color:var(--ink);font-family:"Nunito",sans-serif;font-size:18px;line-height:1.6}
+.wrap{max-width:880px;margin:0 auto;padding:24px 16px 48px}
+h1,h2,h3{font-family:"Lora",Georgia,serif;color:var(--navy);margin:0}
+p{margin:0 0 10px} strong{color:var(--navy)}
+.px{font-family:"Lora",Georgia,serif;font-style:italic;font-weight:600;letter-spacing:.03em}
+.hero{background:var(--navy);color:#fff;border:3px solid var(--brown);border-radius:18px;padding:26px 28px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:var(--gold)}
+.hero .brand{font-size:16px;color:#F5D97A;margin-bottom:10px}
+.hero h1{color:#fff;font-size:34px;line-height:1.2;margin-bottom:6px}
+.hero .sub{font-size:19px;color:#DCE6F7;margin-bottom:14px;max-width:560px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;max-width:600px}
+.chip{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:4px 13px;font-size:16px;font-weight:700}
+.hero .town{position:absolute;right:18px;bottom:18px;opacity:.95}
+.print-btn{display:inline-block;margin-top:16px;background:var(--wine);color:#fff;border:2px solid #fff;border-radius:10px;padding:8px 16px;font:800 16px "Nunito",sans-serif;cursor:pointer}
+.card{background:#fff;border:3px solid var(--brown);border-radius:16px;padding:22px 24px;margin-top:18px;box-shadow:0 4px 0 rgba(63,39,22,.12)}
+.card-head{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.card-head .ico{font-size:26px;line-height:1}
+.card-head h2{font-size:24px}
+.card-head .tag{margin-left:auto;font-size:15px;color:var(--wine)}
+ul.how{list-style:none;padding:0;margin:0}
+ul.how li{display:flex;gap:12px;padding:8px 0;border-bottom:1px dashed var(--line)}
+ul.how li:last-child{border-bottom:none}
+ul.how .i{font-size:22px;width:30px;flex-shrink:0;text-align:center}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.box{border-radius:12px;padding:14px 16px}
+.box-label{font-size:15px;margin-bottom:4px}
+.b-sky{background:var(--sky-bg)}.b-sky .box-label{color:#1F6FA0}
+.b-gold{background:var(--gold-bg)}.b-gold .box-label{color:var(--gold-dk)}
+.b-green{background:var(--green-bg)}.b-green .box-label{color:#1F8452}
+.b-wine{background:var(--wine-bg)}.b-wine .box-label{color:var(--wine)}
+.b-parch{background:var(--parch)}.b-parch .box-label{color:var(--brown)}
+table.days{width:100%;border-collapse:collapse}
+.days th{font-size:15px;color:var(--muted);text-align:left;padding:8px 10px;border-bottom:2px solid var(--line);font-family:"Lora",Georgia,serif;font-style:italic;font-weight:600}
+.days td{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.days tr:last-child td{border-bottom:none}
+.ln{font-family:"Lora",Georgia,serif;font-weight:700;font-size:20px;color:var(--navy);white-space:nowrap}
+.ln span{display:block;font-family:"Nunito",sans-serif;font-size:14px;font-weight:700;color:var(--muted);white-space:normal}
+.ttl{font-weight:800;color:var(--navy)}
+.small{font-size:16px;color:var(--muted)}
+.eg{display:inline-block;background:var(--parch);border:1.5px solid var(--line);border-radius:8px;padding:2px 10px;font-weight:800;color:var(--navy);margin-top:4px}
+.chk-row td{background:#F6F1E6}
+.stairs{display:grid;grid-template-columns:1.1fr 1fr;gap:16px;align-items:center}
+.stairs svg{width:100%;height:auto;display:block}
+.stairs svg.mk-svg{max-width:220px;margin:0 auto}
+.rule{display:flex;flex-direction:column;gap:8px}
+.rule div{background:var(--parch);border:2px solid var(--brown);border-radius:10px;padding:8px 12px;font-weight:800;color:var(--navy)}
+.rule div span{color:var(--wine)}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.fact{border:2px solid var(--brown);border-radius:12px;padding:10px 12px;background:#fff}
+.fact h3{font-size:17px;font-style:italic;font-weight:600;color:var(--wine);margin-bottom:4px}
+.fact p{font-size:15px;margin:0;line-height:1.5}
+.words{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.word{background:var(--parch);border-radius:10px;padding:10px 14px}
+.word b{display:block;color:var(--navy);font-size:19px}
+.word span{font-size:16px}
+ol.home{margin:0;padding-left:22px} ol.home li{margin-bottom:10px}
+.mist li{margin-bottom:8px}
+.links a{color:#1F6FA0;font-weight:800}
+.tracker{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stop{border:2px dashed var(--brown);border-radius:12px;padding:10px;text-align:center;font-weight:800;color:var(--navy);font-size:15px;min-height:96px;display:flex;flex-direction:column;justify-content:space-between}
+.stop small{display:block;font-weight:600;color:var(--muted);font-size:14px}
+.stop .bx{width:30px;height:30px;border:2.5px solid var(--brown);border-radius:6px;margin:6px auto 0;background:#fff}
+.stop.boss{background:var(--gold-bg);border-style:solid}
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1;margin:0 .1em;font-size:.9em}
+.frac .num{border-bottom:1.6px solid currentColor;padding:0 .2em .05em}
+.frac .den{padding:.05em .2em 0}
+.note{font-size:14px;color:var(--muted);margin-top:8px}
+.foot{text-align:center;font-size:14px;color:var(--muted);margin-top:24px}
+@media(max-width:640px){.two,.stairs,.words{grid-template-columns:1fr}.facts{grid-template-columns:1fr 1fr}.tracker{grid-template-columns:1fr}.hero{padding:22px 18px}.hero h1{font-size:28px}.hero .town{display:none}.days .hide-sm{display:none}.card{padding:18px 16px}.card-head .tag{font-size:13px;text-align:right}}
+@media print{body{background:#fff;font-size:15px}.print-btn{display:none}.card{box-shadow:none;break-inside:avoid;border-width:2px}.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}.wrap{padding:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div class="brand px">Family Guide · 4th Grade Math</div>
+  <h1>Unit 13: Adding and Subtracting Decimals</h1>
+  <p class="sub">Adding and subtracting tenths and hundredths, making change, and money three ways</p>
+  <div class="chips"><span class="chip">Lessons 13.01–13.07</span><span class="chip">Guide: Simon Stevin</span><span class="chip">Florida B.E.S.T. MA.4.NSO.2.7 · MA.4.FR.2.3 · MA.4.M.2.2 · MA.4.FR.1.2</span></div>
+  <button class="print-btn" type="button" onclick="window.print()">🖨️ Print this guide</button>
+  <svg class="town" width="132" height="70" viewBox="0 0 66 35" aria-hidden="true" shape-rendering="crispEdges"><rect x="0" y="29" width="66" height="6" fill="#7A5A3A"/><rect x="8" y="8" width="24" height="21" fill="#FBF3DC"/><rect x="34" y="8" width="24" height="21" fill="#FBF3DC"/><rect x="32" y="7" width="2" height="23" fill="#7A5A3A"/><rect x="8" y="7" width="50" height="1" fill="#3F2716"/><rect x="12" y="12" width="3" height="1" fill="#0E1C42"/><rect x="17" y="12" width="1" height="1" fill="#0E1C42"/><rect x="20" y="12" width="3" height="1" fill="#0E1C42"/><rect x="12" y="16" width="3" height="1" fill="#0E1C42"/><rect x="17" y="16" width="1" height="1" fill="#0E1C42"/><rect x="20" y="16" width="3" height="1" fill="#0E1C42"/><rect x="11" y="19" width="14" height="1" fill="#0E1C42"/><rect x="12" y="22" width="3" height="1" fill="#1A6B8E"/><rect x="17" y="22" width="1" height="1" fill="#1A6B8E"/><rect x="20" y="22" width="3" height="1" fill="#1A6B8E"/><rect x="38" y="12" width="16" height="12" fill="#7FD0EE"/><rect x="38" y="12" width="16" height="12" fill="none" stroke="#0E1C42" stroke-width="0.6"/><rect x="41" y="12" width="1" height="12" fill="#5B9FBE"/><rect x="44" y="12" width="1" height="12" fill="#5B9FBE"/><rect x="47" y="12" width="1" height="12" fill="#5B9FBE"/><rect x="50" y="12" width="1" height="12" fill="#5B9FBE"/><rect x="56" y="2" width="6" height="6" fill="#F2B705"/><rect x="58" y="4" width="2" height="2" fill="#B5541F"/></svg>
+</header>
+
+<section class="card">
+  <div class="card-head"><span class="ico">🧭</span><h2>How the Lesson Pages Work</h2></div>
+  <ul class="how">
+    <li><span class="i">🗂️</span><span><strong>Three tabs, in order:</strong> Warm-Up → Lesson → Show What You Know. The Lesson tab has three stations: <strong>Learn it</strong>, <strong>Practice together</strong> and <strong>On your own</strong>. A bar at the top shows where your student is, and <strong>Next station</strong> moves on.</span></li>
+    <li><span class="i">📜</span><span><strong>Simon Stevin guides the unit.</strong> Short <strong>workshop windows</strong> show the print shop in Leiden, in 1585, where his little book <em>The Tenth</em> is being printed. One opens the lesson and asks your student to make a guess. One in the middle brings a mistake from his apprentice Joost to find and fix. One at the end closes the lesson. In 13.01–13.04 the windows are voiced. If they're distracting, the <strong>🎬 Workshop windows</strong> button at the top turns them off and keeps the math.</span></li>
+    <li><span class="i">✋</span><span><strong>The tools work by hand, like real pieces on a table.</strong> Your student drags tenths and hundredths (or dimes and pennies) onto a mat, drags ten of a kind onto the next column to <strong>trade</strong> them, and drags one bigger piece onto the next column to <strong>break</strong> it into ten. A pitcher fills when a cup is dragged into it, and a hopper is dragged along a measuring tape. A column form beside the mat follows along, and your student types every digit. The tools never write the answer. A wrong answer gets a note about what probably went wrong. <strong>💡 Need a hint?</strong> gives up to three hints, and the last one shows the same idea with different numbers.</span></li>
+    <li><span class="i">🌊</span><span><strong>Ask Simon Stevin.</strong> He rides a wooden float beside the page (on a phone, it's the <strong>Ask</strong> button in the corner). Tapping him gives a tip for that part of the page and a question or two your student can ask. He gives hints, never answers.</span></li>
+    <li><span class="i">🔤</span><span><strong>New words have a dotted underline.</strong> Tapping one shows what it means, and the day's words are added to the Math Journal as "Words I learned today."</span></li>
+    <li><span class="i">💾</span><span><strong>Work saves as your student goes:</strong> the tools, the jobs and the written answers, in that browser on that computer.</span></li>
+    <li><span class="i">📋</span><span><strong>Turning it in:</strong> the checklist at the bottom of Show What You Know lists every job and question. Press <strong>Gather My Answers</strong>, then <strong>Copy All Answers</strong> (or print or save it as a PDF). Open the lesson's assignment in Canvas, paste the answers or upload the PDF, and press <strong>Submit</strong>. A lesson isn't turned in until it's submitted in Canvas.</span></li>
+    <li><span class="i">🧠</span><span><strong>Each Warm-Up starts with a fact warm-up and a mental math strategy.</strong> The <strong>★ Bonus</strong> is optional.</span></li>
+    <li><span class="i">🔊</span><span><strong>Read aloud</strong> at the top reads the page aloud. <strong>🧮 Math tools</strong> opens online tools your student can use alongside the lesson.</span></li>
+  </ul>
+</section>
+
+<section class="card">
+  <div class="card-head"><span class="ico">🗺️</span><h2>This Unit at a Glance</h2></div>
+  <p>This unit is about <strong>adding and subtracting decimals</strong>. It starts with tenths, which add up just like whole numbers: six tenths and two tenths make eight tenths. When the tenths reach ten, ten tenths are <strong>traded</strong> for one whole. When there aren't enough tenths to take some away, one whole is <strong>broken</strong> into ten tenths. Then the same moves work with hundredths, using dimes and pennies. Your student makes change from one dollar, subtracts hundredths with a <strong>zero filled in</strong> where a place is empty, and finishes with money written three ways.</p>
+  <div class="two">
+    <div class="box b-wine"><div class="box-label px">The big idea</div><p style="margin:0"><strong>Ten in one place makes one in the next.</strong><br>Line up the decimal points, so ones sit over ones and tenths over tenths.<br>Start with the smallest place. Ten tenths trade for one whole; ten hundredths trade for one tenth.<br>Not enough to take away? Break one of the next place into ten.<br>An empty place holds a zero: 7.5 is the same as 7.50.</p></div>
+    <div class="box b-gold"><div class="box-label px">The story</div><p style="margin:0">Your student helps <strong>Simon Stevin</strong> in the print shop of Christoffel Plantijn in Leiden, where his little book <em>The Tenth</em> was really printed in 1585. The book teaches adding and subtracting tenths "with whole numbers," and it was written for wine-gaugers, surveyors and merchants. Visitors bring those exact jobs to the shop: casks to gauge, cloth to measure, a merchant's account in tenths and hundredths. Stevin asked for coins split into tenths and hundredths, but he never saw them. The unit ends with the 1792 half disme, one of the first U.S. coins in the decimal system, about 200 years later. On the lesson pages the same math happens at Mia's class party: punch, a coin jar, the party store, Field Day and shopping.</p></div>
+  </div>
+  <p class="note">The <strong>Math Crew</strong> (Atlas, Felix, Hazel and Cora) shows up in each lesson with four ways to solve the opening problem. Your student picks the way most like their own and says why.</p>
+</section>
+
+<section class="card">
+  <div class="card-head"><span class="ico">📅</span><h2>Lesson by Lesson</h2></div>
+  <table class="days">
+    <thead><tr><th>Lesson</th><th>What we learn</th><th class="hide-sm">An example</th></tr></thead>
+    <tbody>
+      <tr><td class="ln">13.01<span>Adding and subtracting tenths</span></td><td><span class="ttl">Tenths add and subtract like whole numbers.</span><br><span class="small">Count tenths: ones with ones, tenths with tenths. Then line up the decimal points and add or subtract in columns, bringing the point straight down. Story: a wine-gauger needs one number for two casks; at the party, Mia pours punch.</span></td><td class="hide-sm"><span class="eg">1.6 + 1.2 = 2.8</span><div class="small">One whole and one whole make two; six tenths and two tenths make eight tenths. Not 0.08.</div></td></tr>
+      <tr><td class="ln">13.02<span>Adding with regrouping</span></td><td><span class="ttl">Ten tenths make a whole.</span><br><span class="small">When the tenths add up to ten or more, trade ten tenths for one whole and carry it to the ones. Estimate first to check that the answer makes sense. Story: the casks spill past one full measure; at the party, the punch overflows.</span></td><td class="hide-sm"><span class="eg">0.6 + 0.7 = 1.3</span><div class="small">Thirteen tenths is one whole and three tenths: 1.3, not 0.13.</div></td></tr>
+      <tr><td class="ln">13.03<span>Subtracting with regrouping</span></td><td><span class="ttl">Not enough tenths? Break a whole.</span><br><span class="small">When there are not enough tenths on top, break one whole into ten tenths: cross out the ones digit and write one less, cross out the tenths digit and write ten more. Check by adding back. Story: a cask must give more than its loose tenths.</span></td><td class="hide-sm"><span class="eg">1.3 − 0.5 = 0.8</span><div class="small">Break the whole: thirteen tenths take away five tenths is eight tenths. Check: 0.8 + 0.5 = 1.3.</div></td></tr>
+      <tr><td class="ln">13.04<span>Adding hundredths</span></td><td><span class="ttl">Dimes are tenths, pennies are hundredths.</span><br><span class="small">Add the smallest place first. Ten hundredths trade for one tenth, and ten tenths for one whole. If one number has only tenths, write a zero so both have hundredths. Story: a merchant's account; at the party, a coin jar.</span></td><td class="hide-sm"><span class="eg">0.35 + 0.42 = 0.77</span><div class="small">Pennies: 5 + 2 = 7. Dimes: 3 + 4 = 7. Seventy-seven hundredths.</div></td></tr>
+      <tr><td class="ln">13.05<span>Subtracting from 1 and 0.1</span></td><td><span class="ttl">Change from one coin.</span><br><span class="small">Write 1 as 1.00 and break it down: one whole is nine tenths and ten hundredths. Write 0.1 as 0.10. Check by counting up. Story: making change from a single coin; at the party store, change from a dollar.</span></td><td class="hide-sm"><span class="eg">1 − 0.35 = 0.65</span><div class="small">Break the dollar into dimes, and one dime into pennies. Count up to check: 0.35 + 0.65 = 1.</div></td></tr>
+      <tr><td class="ln">13.06<span>Subtracting hundredths</span></td><td><span class="ttl">How much farther?</span><br><span class="small">Line up the points and fill in zeros so both numbers have the same places. Start with the hundredths and break a tenth or a one when a top digit is too small. Count up on a tape to check. Story: measuring two lengths of cloth; at Field Day, the long jump.</span></td><td class="hide-sm"><span class="eg">3.31 − 1.76 = 1.55</span><div class="small">Count up on the tape: 0.04 to 1.80, then to 2.00, 3.00, 3.30 and 3.31. The hops add to 1.55.</div></td></tr>
+      <tr><td class="ln">13.07<span>Money, decimals and fractions</span></td><td><span class="ttl">One amount, three names.</span><br><span class="small">Dollars are ones, dimes are tenths, cents are hundredths, so one amount has three names. Money always has two digits after the point. Add the prices, then count up to make change. Story: the merchant's price board and the first decimal coins; at the party, shopping.</span></td><td class="hide-sm"><span class="eg">$3.75 = 375¢ = 3 <span class="frac"><span class="num">75</span><span class="den">100</span></span> dollars</span><div class="small">The same money written three ways. Fifty cents is $0.50, never $0.5.</div></td></tr>
+      <tr class="chk-row"><td class="ln">Check<span>&amp; Test</span></td><td colspan="2"><span class="ttl">Unit 13 check and test.</span> <span class="small">A concept check after 13.04 covers tenths and adding hundredths. The unit test after 13.07 brings all of it together, including subtracting hundredths and money.</span></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="card">
+  <div class="card-head"><span class="ico">📐</span><h2>How We Teach It</h2></div>
+  <p>Every lesson moves through three steps: <strong>do it</strong> with pieces on a mat, <strong>picture it</strong>, and <strong>write it</strong> in columns. The mat and the column form are linked: when your student trades ten pieces on the mat, a small 1 box opens above the next column, and when they break a piece, the digit above is crossed out and new boxes open.</p>
+  <div class="stairs">
+    <svg viewBox="0 0 94 106" class="mk-svg" role="img" aria-label="4.6 plus 2.7 in columns. The tenths make thirteen, so ten tenths are traded for one whole: a small 1 over the ones. The answer is 7.3." ><text x="37" y="16" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="13" fill="#B5541F">1</text><text x="37" y="40" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="20" fill="#0E2A4A">4</text><text x="55" y="40" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="20" fill="#0E2A4A">.</text><text x="73" y="40" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="20" fill="#0E2A4A">6</text><text x="37" y="66" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="20" fill="#0E2A4A">2</text><text x="55" y="66" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="20" fill="#0E2A4A">.</text><text x="73" y="66" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="20" fill="#0E2A4A">7</text><text x="10" y="66" font-family="Nunito" font-weight="900" font-size="20" fill="#0E2A4A">+</text><line x1="6" y1="74" x2="90" y2="74" stroke="#0E2A4A" stroke-width="2.5"/><text x="37" y="98" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="20" fill="#1A6B8E">7</text><text x="55" y="98" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="20" fill="#1A6B8E">.</text><text x="73" y="98" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="20" fill="#1A6B8E">3</text></svg>
+    <div class="rule"><div><span>1.</span> Line up the decimal points.</div><div><span>2.</span> Start with the smallest place.</div><div><span>3.</span> Ten in one place? Trade it for one in the next place.</div></div>
+  </div>
+  <p style="margin-top:14px"><strong>Stevin's rule.</strong> "Ten in one place makes one in the next." It works for tenths becoming a whole exactly as it does for ones becoming a ten.</p>
+  <div class="stairs" style="margin-top:16px">
+    <svg viewBox="0 0 116 106" class="mk-svg" role="img" aria-label="1.00 minus 0.35 in columns. The 1 is broken into 9 tenths and 10 hundredths. The answer is 0.65." style="max-width:232px"><text x="37" y="16" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="12" fill="#B5541F">0</text><line x1="30" y1="34" x2="44" y2="22" stroke="#9e4552" stroke-width="2"/><text x="73" y="16" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="12" fill="#B5541F">9</text><line x1="66" y1="34" x2="80" y2="22" stroke="#9e4552" stroke-width="2"/><text x="95" y="16" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="12" fill="#B5541F">10</text><line x1="88" y1="34" x2="102" y2="22" stroke="#9e4552" stroke-width="2"/><text x="37" y="40" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="20" fill="#0E2A4A">1</text><text x="55" y="40" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="20" fill="#0E2A4A">.</text><text x="73" y="40" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="20" fill="#0E2A4A">0</text><text x="95" y="40" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="20" fill="#0E2A4A">0</text><text x="37" y="66" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="20" fill="#0E2A4A">0</text><text x="55" y="66" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="20" fill="#0E2A4A">.</text><text x="73" y="66" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="20" fill="#0E2A4A">3</text><text x="95" y="66" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="20" fill="#0E2A4A">5</text><text x="10" y="66" font-family="Nunito" font-weight="900" font-size="20" fill="#0E2A4A">−</text><line x1="6" y1="74" x2="112" y2="74" stroke="#0E2A4A" stroke-width="2.5"/><text x="37" y="98" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="20" fill="#1A6B8E">0</text><text x="55" y="98" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="20" fill="#1A6B8E">.</text><text x="73" y="98" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="20" fill="#1A6B8E">6</text><text x="95" y="98" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="20" fill="#1A6B8E">5</text></svg>
+    <div class="rule"><div><span>1.</span> Write 1 as 1.00 so there are tenths and hundredths to work with.</div><div><span>2.</span> Break the whole into tenths, and a tenth into hundredths.</div><div><span>3.</span> Take away, then check by counting up.</div></div>
+  </div>
+  <p style="margin-top:14px"><strong>Breaking is trading backward.</strong> One whole broken into ten tenths is the same amount in smaller pieces, so the crossed-out digit goes down by one and the next digit goes up by ten.</p>
+  <p><strong>Two ways to find a difference.</strong> Your student can subtract in columns or count up on a measuring tape, hopping to the next tenth, then the next whole, then the rest. Both ways give the same answer, and counting up is how a cashier makes change.</p>
+  <p><strong>Money as decimals.</strong> A dime is one tenth of a dollar and a penny is one hundredth, so $3.75 is 3 dollars, 7 dimes and 5 pennies: 375 cents, or 3 <span class="frac"><span class="num">75</span><span class="den">100</span></span> dollars.</p>
+</section>
+
+<section class="card">
+  <div class="card-head"><span class="ico">🧾</span><h2>The Numbers to Know</h2><span class="tag px">Fridge copy</span></div>
+  <div class="facts">
+    <div class="fact"><h3>Line up</h3><p>Ones over ones,<br>tenths over tenths,<br>points in a line.</p></div>
+    <div class="fact"><h3>Trade</h3><p>10 tenths = 1 whole<br>10 hundredths = 1 tenth<br>0.6 + 0.7 = 1.3</p></div>
+    <div class="fact"><h3>Break</h3><p>1 whole = 10 tenths<br>1 tenth = 10 hundredths<br>1.3 − 0.5 = 0.8</p></div>
+    <div class="fact"><h3>Fill a zero</h3><p>7.5 = 7.50<br>5 = 5.00<br>The zero holds the place.</p></div>
+  </div>
+  <div class="facts" style="margin-top:10px">
+    <div class="fact"><h3>Making 1</h3><p>1 = 9 tenths and 10 hundredths<br>0.35 + 0.65 = 1</p></div>
+    <div class="fact"><h3>Making 0.1</h3><p>0.1 = 0.10 = 10 hundredths<br>0.02 + 0.08 = 0.1</p></div>
+    <div class="fact"><h3>Coins</h3><p>dollar = 1 whole<br>dime = 1 tenth = 10¢<br>penny = 1 hundredth = 1¢</p></div>
+    <div class="fact"><h3>Money</h3><p>Two digits after the point.<br>$0.50 = 50¢ = <span class="frac"><span class="num">50</span><span class="den">100</span></span><br>$3.75 = 375¢</p></div>
+  </div>
+  <p class="note">Check every answer: add back after subtracting, or count up to the top number.</p>
+</section>
+
+<section class="card">
+  <div class="card-head"><span class="ico">🔤</span><h2>Words to Know</h2></div>
+  <div class="words">
+    <div class="word"><b>decimal point</b><span>the dot that separates the whole units from the tenths</span></div>
+    <div class="word"><b>tenths place</b><span>the first place after the decimal point</span></div>
+    <div class="word"><b>hundredths place</b><span>the second place after the decimal point</span></div>
+    <div class="word"><b>regroup</b><span>trade ten of one place for one of the next, or break one into ten of the place to its right</span></div>
+    <div class="word"><b>trade</b><span>swap ten pieces of one place for one piece of the next place, like ten tenths for one whole</span></div>
+    <div class="word"><b>break</b><span>swap one piece for ten pieces of the next smaller place, like one whole for ten tenths</span></div>
+    <div class="word"><b>estimate</b><span>a quick "about" answer, to check that the real answer makes sense</span></div>
+    <div class="word"><b>difference</b><span>the answer to a subtraction problem</span></div>
+    <div class="word"><b>check by adding</b><span>add the answer to the number taken away; you should get back the number you started with</span></div>
+    <div class="word"><b>count up</b><span>start at the smaller number and add jumps until you reach the bigger one</span></div>
+    <div class="word"><b>fill in a zero</b><span>write a 0 in an empty place so both numbers have the same places</span></div>
+    <div class="word"><b>change</b><span>the money you get back when you pay more than something costs</span></div>
+    <div class="word"><b>cent</b><span>one hundredth of a dollar; a penny is 1 cent</span></div>
+    <div class="word"><b>fraction of a dollar</b><span>cents written over 100: 75 cents is 75 hundredths of a dollar</span></div>
+  </div>
+</section>
+
+<section class="card">
+  <div class="card-head"><span class="ico">⚠️</span><h2>Mix-Ups to Watch For</h2><span class="tag px">Joost's mistakes</span></div>
+  <ul class="mist">
+    <li><strong>Tenths become hundredths.</strong> 0.2 + 0.5 is <strong>0.7</strong>, seven tenths, not 0.07. Tenths and tenths make tenths.</li>
+    <li><strong>Too many digits in one place.</strong> 0.6 + 0.7 is not 0.13. Thirteen tenths is one whole and three tenths: <strong>1.3</strong>.</li>
+    <li><strong>Flipping the digits.</strong> In 1.3 − 0.5, don't do 5 − 3. Break a whole first: thirteen tenths take away five is <strong>0.8</strong>. If the answer is bigger than what you started with, something flipped.</li>
+    <li><strong>Lining up the last digits instead of the points.</strong> In 0.29 + 0.5, the 5 goes under the 2, in the tenths. Write 0.5 as 0.50 and the answer is <strong>0.79</strong>.</li>
+    <li><strong>Taking each digit from 10.</strong> 1 − 0.43 is not 0.67. After one tenth is broken into hundredths, only nine tenths are left: <strong>0.57</strong>.</li>
+    <li><strong>Copying a digit down.</strong> In 4.3 − 1.86, the empty hundredths place holds a 0, so 0 − 6 needs a break. The answer is <strong>2.44</strong>, not 2.56.</li>
+    <li><strong>One-digit cents.</strong> Fifty cents is <strong>$0.50</strong>. Seven cents is <strong>$0.07</strong>, not $0.7, which would be seven dimes.</li>
+  </ul>
+</section>
+
+<section class="card">
+  <div class="card-head"><span class="ico">🏠</span><h2>Try It at Home</h2></div>
+  <ol class="home">
+    <li><strong>Measuring cups.</strong> Pour 0.6 liter and then 0.7 liter of water into a big jug marked in tenths. Did it pass one whole liter? By how much?</li>
+    <li><strong>Trade with coins.</strong> Put out 8 dimes and add 5 more. Swap ten dimes for a dollar. Write the amount: $1.30.</li>
+    <li><strong>Break a dollar.</strong> Pay 35 cents out of $1 using real coins. You'll need to swap the dollar for dimes and a dime for pennies. How much is left?</li>
+    <li><strong>Count up like a cashier.</strong> Something costs $3.15 and you pay with $5. Count up: to $3.20, to $4, to $5. Add the jumps for the change.</li>
+    <li><strong>Long jump.</strong> Measure two jumps in meters with a tape measure. Who jumped farther, and by how much? Count up on the tape, then check in columns.</li>
+    <li><strong>Receipt math.</strong> Add two prices from a receipt in columns, pennies first. Then check with the receipt's total.</li>
+    <li><strong>Three names.</strong> Pick a price like $4.60 and say it three ways: $4.60, 460 cents, and 4 and 60 hundredths dollars.</li>
+    <li><strong>Find the mistake.</strong> Write 0.29 + 0.5 = 0.34 and ask your student what went wrong.</li>
+  </ol>
+  <p class="note">The best question to ask at home is Stevin's: <strong>"Is there ten in one place? Then trade it."</strong></p>
+</section>
+
+<section class="card">
+  <div class="card-head"><span class="ico">📎</span><h2>Free Printables and Tools</h2></div>
+  <p class="links">From Singapore Math, the publisher of our Dimensions Math curriculum:</p>
+  <ul class="links">
+    <li><a href="https://singapore-math.s3.us-west-2.amazonaws.com/BLMs/DM_4_LETTERHOME_13.pdf" target="_blank" rel="noopener">Dimensions Math letter home for Chapter 13 (Adding and Subtracting Decimals)</a></li>
+  </ul>
+  <p class="links">Online tools that match the lesson pages:</p>
+  <ul class="links">
+    <li><a href="manipulatives/tool.html?t=discs&amp;st=1" target="_blank" rel="noopener">Number Discs</a></li>
+    <li><a href="manipulatives/tool.html?t=decgrid&amp;st=1" target="_blank" rel="noopener">Decimal Grid</a></li>
+    <li><a href="manipulatives/tool.html?t=money&amp;st=1" target="_blank" rel="noopener">Coins &amp; Bills</a></li>
+    <li><a href="manipulatives/tool.html?t=numberline&amp;st=1" target="_blank" rel="noopener">Number Line</a></li>
+  </ul>
+</section>
+
+<section class="card">
+  <div class="card-head"><span class="ico">✅</span><h2>Unit 13 Tracker</h2><span class="tag px">Plantijn's Print Shop</span></div>
+  <p class="small">Check off each lesson as your student finishes it.</p>
+  <div class="tracker">
+    <div class="stop">13.01 Adding and subtracting tenths<small>The gauger's casks · 3 punch jobs</small><div class="bx"></div></div>
+    <div class="stop">13.02 Adding with regrouping<small>The overflow · 3 overflow jobs</small><div class="bx"></div></div>
+    <div class="stop">13.03 Subtracting with regrouping<small>The short cask · 3 short-cask jobs</small><div class="bx"></div></div>
+    <div class="stop">13.04 Adding hundredths<small>The merchant's purse · 3 coin-jar jobs</small><div class="bx"></div></div>
+    <div class="stop">13.05 Subtracting from 1 and 0.1<small>One whole coin · 3 party-store jobs</small><div class="bx"></div></div>
+    <div class="stop">13.06 Subtracting hundredths<small>Two lengths of cloth · 3 Field Day jobs</small><div class="bx"></div></div>
+    <div class="stop boss">13.07 Money, decimals and fractions<small>The coins came later · 3 shopping jobs</small><div class="bx"></div></div>
+  </div>
+</section>
+
+<p class="foot">Optima Academy Online · 4th Grade Math · Unit 13 Family Guide</p>
+</div>
+</body>
+</html>
