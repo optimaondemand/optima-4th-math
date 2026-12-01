@@ -1,0 +1,37 @@
+{
+ "lesson": "13.07",
+ "grade": 4,
+ "prefix": "g4math-13-07",
+ "manifestKey": "g4math-13-07",
+ "title": "Money, Decimals, and Fractions",
+ "other": [],
+ "pics": {},
+ "redo": [],
+ "slots": {
+  "learn": {
+   "label": "Lesson · the main video: money three ways, then add the cart and make change from $10 (produced: Claire + Stevin; Q4, AUDIO PENDING)",
+   "title": "One Amount, Three Names",
+   "length": "about 2 min",
+   "want": true,
+   "produced": true,
+   "where": "Lesson tab, Learn it station, top",
+   "parts": [
+    {
+     "label": "Three names",
+     "tag": "$2.35",
+     "title": "Dollars, cents, fraction",
+     "col": "#1A6B8E",
+     "body": "Ones, tenths, hundredths. Two digits after the point."
+    },
+    {
+     "label": "The checkout",
+     "tag": "$2.35 + $1.89",
+     "title": "Add, then make change",
+     "col": "#C2415B",
+     "body": "Change from $10.00, checked by counting up."
+    }
+   ],
+   "script": "[Stevin] Goedemorgen. In my book I asked for coins split into tenths and hundredths. Your dimes and cents are exactly that.\n\n[ON SCREEN: Three names]\nA tag says $2.35. That is 2 dollars, 3 dimes and 5 pennies.\n\nThere are three ways to name it. With a dollar sign: $2.35. In cents: each dollar is 100 cents, so 200 and 35 more, 235 cents. As a fraction of a dollar: 2 whole dollars and 35 hundredths, 2 and 35 over 100.\n\nMoney always has two digits after the point. The first is dimes, the second is pennies. Fifty cents is $0.50. Seven cents is $0.07, with a 0 for the dimes.\n\n[ON SCREEN: The checkout]\nMia buys a kite for $2.35 and paint for $1.89. Add like any decimals. Line up the points. Pennies first: 5 and 9 make 14. Write 4 and trade ten pennies for a dime.\n\nDimes: 3 and 8 and the 1 make 12. Write 2 and trade ten dimes for a dollar. Dollars: 2 and 1 and the 1 make 4. The total is $4.24.\n\nShe pays with a $10 bill. Write it as $10.00, so the cents have a place to come from. Break the ten into 9 dollars and 10 dimes, then a dime into 10 pennies.\n\nPennies: 10 take 4 is 6. Dimes: 9 take 2 is 7. Dollars: 9 take 4 is 5. Her change is $5.76.\n\nCount up to check, the way a cashier does: $4.24 and 6 cents is $4.30, and 70 cents is $5.00, and $5 more is $10.00. 6 cents, 70 cents and $5: $5.76.\n\n[Stevin] One amount, three names, and change counted up. Your turn: a balloon bundle for 4 dollars and 60 cents."
+  }
+ }
+}
