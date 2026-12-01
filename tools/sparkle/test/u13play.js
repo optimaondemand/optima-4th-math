@@ -1,4 +1,4 @@
-// Shared play-through helpers for the Unit 13 classical lessons (4.13.01 – 4.13.07).
+// Shared play-through helpers for the Unit 13 and 14 classical lessons (4.13.01 – 4.14.07).
 // A lesson's play.js:  const T=require('../../test/u13play.js'); T.run('13-01','math-lesson-4-13-01-….html',async(t)=>{ … });
 const {chromium}=require('playwright');const path=require('path'),fs=require('fs');
 const REPO=path.resolve(__dirname,'../../..');
@@ -61,6 +61,14 @@ exports.run=async function(code,page,body){
     async hopTo(R,h,up){await t.center(R+' .lj-svg');const c=(await p.$$(R+' .lj-hop'))[0],rc=await c.boundingBox();
       const pt=await p.evaluate(a=>{const el=[...document.querySelectorAll(a.r+' .ok-tool')].find(e=>e._tape)||document.querySelector(a.r);return el._tape.pt(a.h,a.up);},{r:R,h,up:!!up});
       await p.mouse.move(rc.x+rc.width/2,rc.y+rc.height/2);await p.mouse.down();await p.mouse.move(pt.x,pt.y,{steps:10});await p.mouse.up();await p.waitForTimeout(90);},
+    /* the Group Builder (Unit 14): pieces onto plate 1, copy plate 1 onto every empty plate, every plate onto the mat */
+    async gbPut(R,pl,n=1){await t.center(R+' .gb-plates');for(let i=0;i<n;i++)await t.drag(R+' .pt-sup [data-drag="sup"][data-p="'+pl+'"]',R+' .gb-plate[data-i="0"] h6');},
+    async gbCopy(R){await t.center(R+' .gb-plates');for(let k=0;k<12;k++){const e=await p.$(R+' .gb-plate.empty');if(!e)return;await t.drag(R+' .gb-plate[data-i="0"] .gb-grip',e);
+        if(await p.$(R+' .gb-plate.empty')&&/Fix|first/.test(await t.msg(R)))return;}},
+    async gbMat(R){await t.center(R+' .gb-matwrap');for(let k=0;k<12;k++){const g=await p.$(R+' .gb-plate:not(.gone):not(.empty) .gb-grip');if(!g)return;await t.drag(g,R+' .gb-matwrap h6');}},
+    async gbTrades(R){for(let k=0;k<12;k++){let any=false;for(const pl of ['h','t']){const n=await p.$$eval(R+' .pt-col[data-p="'+pl+'"] .pt-slot.on',x=>x.length).catch(()=>0);
+        if(n>=10){await t.trade(R,pl);any=true;break;}}if(!any)return;}},
+    async gb(R,parts){await t.center(R);for(const pl of ['w','t','h'])if(parts[pl])await t.gbPut(R,pl,parts[pl]);await t.gbCopy(R);await t.gbMat(R);await t.gbTrades(R);},
     job:id=>p.evaluate(a=>{try{return !!JSON.parse(localStorage.getItem(a.k+'-world')).world.jobs[a.i];}catch(e){return false;}},{k:key,i:id}),
     async tab(n){await p.evaluate(x=>switchTab(x),n);await p.waitForTimeout(1200);},
     async nextStation(){await p.click('.cw-station:not([hidden]) .cw-st-next, .cw-st-next:visible');await p.waitForTimeout(1200);},

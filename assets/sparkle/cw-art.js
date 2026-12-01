@@ -310,8 +310,41 @@ function press(){return mk(W,H,function(c){
   R('#5a3a22',302,33,2,2,c);for(var cc=0;cc<7;cc++){R('#5a3a22',302-cc,35+cc,1,1,c);R('#5a3a22',303+cc,35+cc,1,1,c);}
 },false);}
 
+/* The mint in Dordrecht, the mint of Holland (4.14): Stevin wrote De Thiende for people like mint-masters, and the pages
+   picture him visiting (no record says he did). Brick wall, a beam ceiling, a long counting table with a great balance
+   scale, shelves of coin bags and silver bars, a barred window, a strongbox, the door on the right as in the print shop
+   (the engine darkens 291,56 -> 24 x 78 when someone comes through). The floor is low in the picture (ROOMPOS.mint). */
+function mint(){return mk(W,H,function(c){
+  for(var y=12;y<132;y++)R(y<70?'#b4785a':'#a86f52',0,y,W,1,c);
+  for(var br=0;br<15;br++){var by=14+br*8,off=(br%2)*9;R('#8f5a40',0,by,W,1,c);for(var bx=off;bx<W;bx+=18)R('#8f5a40',bx,by,1,8,c);}
+  R('#3f2716',0,0,W,12,c);for(var bm=6;bm<W;bm+=40){R('#5a3a22',bm,0,28,10,c);R('#7a5133',bm,0,28,2,c);R('#2e1c10',bm,10,28,2,c);}
+  R('#6f4527',0,120,W,12,c);R('#8a5a32',0,120,W,1,c);
+  for(var fy=132;fy<H;fy++)R(((fy-132)>>2)%2?'#7c7266':'#6f665b',0,fy,W,1,c);
+  for(var row=0;row<12;row++){var yy=132+row*4,of=(row%2)*20;for(var sx=-20+of;sx<W;sx+=40)R('#5b534a',sx,yy,1,4,c);R('#5b534a',0,yy,W,1,c);}
+  // shelves on the left wall: coin bags and silver bars
+  R('#3f2716',8,40,50,3,c);R('#3f2716',8,72,50,3,c);R('#7a5133',8,40,50,1,c);R('#7a5133',8,72,50,1,c);
+  [[11,30],[22,31],[33,29],[45,31]].forEach(function(q){R('#c9b08a',q[0],q[1],9,10,c);R('#a88f68',q[0],q[1]+8,9,2,c);R('#6b4a2a',q[0]+3,q[1]-2,3,3,c);});
+  for(var sb=0;sb<4;sb++){R('#9aa3aa',12+sb*11,64,9,8,c);R('#d4dade',12+sb*11,64,9,2,c);R('#6f777e',12+sb*11,71,9,1,c);}
+  // a barred window high in the wall
+  R('#3f2716',120,28,44,40,c);for(var wy=0;wy<34;wy++)R(wy<14?'#a9cbe0':wy<24?'#c0dbea':'#d8ebf0',123,31+wy,38,1,c);
+  R('#8a8f93',123,52,38,13,c);for(var gb=0;gb<5;gb++)R('#6f7478',125+gb*8,50-gb%2*2,6,4,c);
+  for(var wb=0;wb<5;wb++)R('#2b2118',126+wb*8,31,2,34,c);R('#5a3a22',116,68,52,4,c);R('#7a5133',116,68,52,1,c);
+  // the long counting table with the great balance scale and a few coins
+  R('#4a2e1a',70,96,150,6,c);R('#7a5133',70,96,150,2,c);R('#4a2e1a',74,102,5,30,c);R('#4a2e1a',211,102,5,30,c);
+  R('#3f2716',143,50,4,46,c);R('#6b4a2a',144,50,1,46,c);R('#3f2716',137,94,16,3,c);
+  R('#b9892f',109,52,72,3,c);R('#e6bd55',109,52,72,1,c);R('#b9892f',143,47,4,6,c);
+  R('#6b5a44',113,55,1,24,c);R('#6b5a44',131,55,1,24,c);R('#6b5a44',159,55,1,24,c);R('#6b5a44',177,55,1,24,c);
+  R('#b9892f',109,79,28,4,c);R('#e6bd55',109,79,28,1,c);R('#b9892f',155,79,28,4,c);R('#e6bd55',155,79,28,1,c);
+  // the strongbox under the window side of the room
+  R('#3f2716',228,104,40,28,c);R('#5a3a22',230,106,36,24,c);R('#8a8f93',230,112,36,2,c);R('#8a8f93',230,122,36,2,c);R('#c9a56b',246,115,4,5,c);
+  // the door, and the mint's sign above it: a round coin
+  R('#3f2716',288,50,30,84,c);R('#5a3a22',291,56,24,78,c);for(var dk=0;dk<4;dk++)R('#4a2e1a',294+dk*6,58,1,74,c);
+  R('#c9a56b',309,94,3,3,c);
+  R('#3f2716',292,28,22,20,c);R('#d4dade',296,30,14,14,c);R('#9aa3aa',296,42,14,2,c);R('#9aa3aa',300,34,6,6,c);R('#e8ecef',297,31,4,2,c);
+},false);}
+
 var ROOMS={};
-function room(name){return ROOMS[name]||(ROOMS[name]=({workshop:workshop,garden:garden,court:court,leiden:leiden,press:press})[name]());}
+function room(name){return ROOMS[name]||(ROOMS[name]=({workshop:workshop,garden:garden,court:court,leiden:leiden,press:press,mint:mint})[name]());}
 return {W:W,H:H,R:R,mk:mk,room:room,bench:bench,person:person,portrait:portrait,
   heights:{leo:56,bern:50,salai:44,sim:56,joost:44,atlas:41,felix:41,hazel:41,cora:41},names:{leo:'Leonardo',bern:'Bernardo',salai:'Salaì',sim:'Simon Stevin',joost:'Joost',atlas:'Atlas',felix:'Felix',hazel:'Hazel',cora:'Cora'},colors:{leo:'#9e4552',bern:'#2f5d4a',salai:'#2e5480',sim:'#1A6B8E',joost:'#2f6d78',atlas:'#1F8FB4',felix:'#1E8C5A',hazel:'#B08A0A',cora:'#C2601F'}};
 })();

@@ -163,9 +163,16 @@ def main(code):
         teach5 = (strip(s.replace(tab(s, 'assignment'), '')) + ' ' + ' '.join(v.get('script', '') for v in video['slots'].values()) + ' ' + lesson_js).replace('−', '-')
         swyk5 = strip(tab(s, 'assignment')).replace('−', '-')
         def pat(item):
-            m = re.match(r'\s*([\d.]+)\s*([+−\-])\s*([\d.]+)', item)
+            m = re.match(r'\s*([\d.]+)\s*([+−\-×÷])\s*([\d.]+)', item)
             if not m: return None
-            return re.compile(r'(?<![\d.])' + re.escape(m.group(1)) + r'\s*(?:L|m|dollars)?\s*' + ('\\+' if m.group(2) == '+' else '-') + r'\s*\$?' + re.escape(m.group(3)) + r'(?![\d])')
+            a, o, b = m.groups()
+            def one(x, y, op):
+                return r'(?<![\d.])' + re.escape(x) + r'\s*(?:L|m|kg|dollars)?\s*' + op + r'\s*\$?' + re.escape(y) + r'(?![\d]|\.\d)'
+            if o in '×÷':   # Unit 14: × and ÷ (a product is walled off in either order: 6 × 0.4 and 0.4 × 6)
+                rx = one(a, b, o)
+                if o == '×': rx += '|' + one(b, a, '×')
+                return re.compile(rx)
+            return re.compile(one(a, b, '\\+' if o == '+' else '-'))
         nwall = 0
         for kind in ('wall', 'wall-cc'):
             for line in re.findall(r'^%s:(.*)$' % kind, nt, re.M):

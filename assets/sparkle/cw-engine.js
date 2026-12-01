@@ -20,7 +20,7 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp
 function R(g,c,x,y,w,h){g.fillStyle=c;g.fillRect(x|0,y|0,w|0,h|0);}
 var POS={leo:{x:256,y:116},sim:{x:70,y:14},joost:{x:208,y:26},salai:{x:188,y:128},bern:{x:296,y:120},atlas:{x:62,y:131},felix:{x:92,y:131},hazel:{x:170,y:131},cora:{x:200,y:131}};
 /* a room may stand people somewhere else (4.13: Stevin's print shop has its floor low in the picture, the Leiden quay high) */
-var ROOMPOS={press:{sim:{x:70,y:98},joost:{x:214,y:110}}};
+var ROOMPOS={press:{sim:{x:70,y:98},joost:{x:214,y:110}},mint:{sim:{x:70,y:98},joost:{x:214,y:110}}};
 function PS(w){var r=ROOMPOS[(D&&D.room)||''];return (r&&r[w])||POS[w];}
 function fnv(str){var h=0x811c9dc5;for(var i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)>>>0;}return ('0000000'+h.toString(16)).slice(-8);}
 function doneKey(){return (D.key||'cw')+'-cw-done';}
@@ -150,6 +150,14 @@ P.draw=function(){var g=this.g,t=Win.t||0,self=this;
       for(ti=0;ti<(o.whole||0);ti++){var rx=tx+3,ry=ty+3+ti*(ph/3+2);for(tj=0;tj<10;tj++){R(g,'#2f6f8c',rx+tj*tc,ry,tc-1,ph/3);}}
       for(ti=0;ti<(o.t||0);ti++){var px=tx+cw3+3+(ti%10)*tc,py=ty+3+Math.floor(ti/10)*(ph+2);R(g,'#6fc6e2',px,py,tc-1,ph);}
       if(o.hd!=null)for(ti=0;ti<o.hd;ti++){var qx=tx+2*cw3+3+(ti%10)*tc,qy=ty+3+Math.floor(ti/10)*(tc+1);R(g,'#6fc6e2',qx,qy,tc-1,tc-1);}
+      return;}
+    /* equal groups (4.14): o.n small trays side by side, each holding the same pieces (o.whole rods, o.t tenths, o.hd
+       hundredths), drawn with the unit's pieces. o.w = the whole row (n trays and their gaps), so focus boxes fit. */
+    if(o.kind==='plates'){var pg=3,pw=Math.floor((o.w-((o.n||1)-1)*pg)/(o.n||1)),pi,pk,pxx,pyy;for(pi=0;pi<(o.n||1);pi++){pxx=o.x+pi*(pw+pg);pyy=o.y;
+        R(g,'#3f2716',pxx-1,pyy-1,pw+2,o.h+2);R(g,'#d9c7a0',pxx,pyy,pw,o.h);R(g,'#efe3c6',pxx+1,pyy+1,pw-2,o.h-2);
+        var cx=pxx+2;for(pk=0;pk<(o.whole||0);pk++){for(var rr=0;rr<5;rr++)R(g,'#2f6f8c',cx+rr,pyy+2,1,o.h-4);cx+=6;}
+        for(pk=0;pk<(o.t||0);pk++){R(g,'#6fc6e2',cx,pyy+2,2,o.h-4);cx+=3;}
+        for(pk=0;pk<(o.hd||0);pk++){R(g,'#6fc6e2',cx,pyy+o.h-4,2,2);cx+=3;}}
       return;}
     if(o.kind==='stack'){for(var sy=o.y+o.h-3;sy>=o.y;sy-=3){R(g,'#7a3f22',o.x,sy,o.w,3);R(g,'#c4703f',o.x,sy,o.w,2);R(g,'#de8b55',o.x,sy,o.w,1);}return;}
     R(g,'#3f2716',o.x-1,o.y-1,o.w+2,o.h+2);R(g,'#8a5a32',o.x,o.y,o.w,o.h);R(g,'#fbf6ea',o.x+1,o.y+1,o.w-2,o.h-2);

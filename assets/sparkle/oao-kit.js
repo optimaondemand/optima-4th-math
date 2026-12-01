@@ -2569,7 +2569,7 @@ function dnd(root,o){
 }
 
 /* one typed answer, checked against a decimal (and a list of known mistakes with their own notes) */
-function askRow(host,st,save,id,label,ans,unitTxt,onok,hint,mistakes,say,money){
+function askRow(host,st,save,id,label,ans,unitTxt,onok,hint,mistakes,say,money,exact){
   var row=document.createElement('div');row.className='u13-ask';
   row.innerHTML='<label>'+label+' <input inputmode="decimal" autocomplete="off" aria-label="'+label.replace(/<[^>]+>/g,'')+'"> '+(unitTxt||'')+'</label><button class="ok-btn" type="button">Check</button><span class="u13-fb" aria-live="polite"></span>';
   var inp=row.querySelector('input'),fb=row.querySelector('.u13-fb'),btn=row.querySelector('button'),solved=false;
@@ -2580,6 +2580,9 @@ function askRow(host,st,save,id,label,ans,unitTxt,onok,hint,mistakes,say,money){
     /* money (13.07): two digits after the point, always: $0.50, not $0.5 */
     if(money&&sameNum(inp.value,ans)&&!/\.\d\d$/.test(inp.value.trim())){fb.textContent='✗';fb.style.color='#b23';snd.no&&snd.no();
       say('Right amount, but money is written with two digits after the point: dollars, then dimes and pennies.','hint');return;}
+    /* exact (14.02): the right amount written the asked way, e.g. 15 and not 15.0 */
+    if(exact&&sameNum(inp.value,ans)&&norm(inp.value)!==norm(ans)){var ex=(mistakes||[]).filter(function(x){return norm(x.v)===norm(inp.value);})[0];
+      fb.textContent='✗';fb.style.color='#b23';snd.no&&snd.no();say(ex?ex.text:'Right amount. Now write it the way the question asks.','hint');return;}
     if(sameNum(inp.value,ans)){say('');ok();return;}
     var m=(mistakes||[]).filter(function(x){return sameNum(inp.value,x.v);})[0];
     fb.textContent='✗';fb.style.color='#b23';snd.no&&snd.no();say(m?m.text:(hint||'Not yet. Count what you see, then write it.'),'hint');};
@@ -2993,7 +2996,7 @@ K.asks=function(host,key,list,onAll){style();var st=ls(key,null)||{ans:{}};if(st
   var el=document.createElement('div');el.className='u13-asks';host.appendChild(el);var msg=document.createElement('div');msg.className='ok-msg';msg.setAttribute('aria-live','polite');
   function say(t,k){msg.className='ok-msg'+(k?' '+k:'');msg.textContent=t||'';}
   function save(){lsSet(key,st);}
-  var rows=list.map(function(q,i){return askRow(el,st,save,'b'+i,q.q,q.a,q.u||'',function(){all();},q.hint,q.m,say,q.money);});
+  var rows=list.map(function(q,i){return askRow(el,st,save,'b'+i,q.q,q.a,q.u||'',function(){all();},q.hint,q.m,say,q.money,q.exact);});
   host.appendChild(msg);
   var fired=false;function all(){if(!fired&&rows.every(function(r){return r.ok();})){fired=true;st.done=true;save();onAll&&onAll();}}
   all();return el;};
@@ -3005,5 +3008,227 @@ K.trayColumn=function(trayEl,colEl,trayCfg,colCfg){
     trayCfg.onEvent&&trayCfg.onEvent(type,p,st);}}));
   /* after a reload, replay what the tray already did */
   return {tray:tr,col:cf};
+};
+K._u13={dnd:dnd,askRow:askRow,H:H,dec:dec,sameNum:sameNum,norm:norm,style:style,esc:esc};
+})(OAOKit);
+
+/* ═══════════ UNIT 14 · multiplying and dividing decimals ═══════════
+   Same pieces as Units 12–13 (whole rod, sky-blue tenth, small hundredth square), all moved by hand.
+   None of them writes the answer: they show what can be seen and counted, and the student types every number.
+     · OAOKit.groupTray            — the Group Builder (14.01–14.03): build one plate, drag it onto every empty plate to
+                                     copy it, drag the plates onto the mat, trade ten of a kind by dragging them left
+     · OAOKit.columnForm op:'×'    — vertical multiplication: the decimal on top, the whole number below, carry boxes
+     · OAOKit.groupColumn          — a Group Builder and a × column that move together (a trade opens the carry box) */
+(function(K){
+'use strict';
+var U=K._u13, snd=K._snd, ls=K._ls, lsSet=K._lsSet, dnd=U.dnd, askRow=U.askRow, H=U.H, norm=U.norm;
+function $(s,r){return (r||document).querySelector(s);} function $$(s,r){return [].slice.call((r||document).querySelectorAll(s));}
+var BLUE='#1A6B8E', SKY='#55C8E8', NAVY='#0E2A4A', EDGE='#9fb9c8';
+function style(){U.style();
+  if(document.getElementById('u14-style'))return;var e=document.createElement('style');e.id='u14-style';
+  e.textContent=
+   '.gb-plates{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0}'
+  +'.gb-plate{width:150px;min-height:92px;border:3px solid #c9b48a;border-radius:20px;background:radial-gradient(circle at 50% 40%,#fffdf6,#f1e6cc);padding:6px 8px;box-sizing:border-box}'
+  +'.gb-plate.empty{border-style:dashed;background:#FAFAF6}'
+  +'.gb-plate.gone{opacity:.5;border-style:dotted}'
+  +'.gb-plate h6{margin:0 0 4px;font:900 12px Nunito,sans-serif;color:'+NAVY+';display:flex;justify-content:space-between;align-items:center;gap:4px}'
+  +'.gb-grip{background:#FFF3C4;border:2px solid #F2B705;border-radius:999px;padding:0 7px;font:800 11px Nunito,sans-serif;color:#6b5210;white-space:nowrap}'
+  +'.gb-in{display:flex;flex-wrap:wrap;gap:3px;align-items:flex-end;min-height:48px}'
+  +'.gb-w{display:inline-flex;border:1px solid '+NAVY+';border-radius:2px;overflow:hidden}.gb-w i{display:block;width:3px;height:26px;background:'+BLUE+';border-right:1px solid rgba(255,255,255,.35)}.gb-w i:last-child{border-right:0}'
+  +'.gb-t{display:inline-block;width:12px;height:26px;background:'+SKY+';border:1px solid '+EDGE+';border-radius:1px}'
+  +'.gb-h{display:inline-block;width:12px;height:12px;background:'+SKY+';border:1px solid '+EDGE+';border-radius:1px}'
+  +'.gb-matwrap{border:2px dashed #9fb7cf;background:#F3F7FB;border-radius:12px;padding:6px 8px;margin:8px 0}'
+  +'.gb-matwrap h6{margin:0 0 4px;font:900 13px Nunito,sans-serif;color:'+NAVY+'}'
+  +'.gb-matwrap .pt-mat{margin:4px 0}'
+  /* the × column */
+  +'.cf-x .cf-d.b{color:#B5541F}'
+  ;document.head.appendChild(e);}
+function z(o){o=o||{};return {w:o.w||0,t:o.t||0,h:o.h||0};}
+function split(x){var h=H(x);return {w:Math.floor(h/100),t:Math.floor(h%100/10),h:h%10};}
+
+/* ───────── the Group Builder ─────────
+   cfg = { key, groups:3, each:'0.3' (the amount on one plate), unit:'kg', hundredths:false, plate:'plate' (its word),
+           names:['wholes','tenths','hundredths'], one:['whole','tenth','hundredth'], todo,
+           q:'Mia needs', answer:'1.5', mistakes:[{v,text}], asks:[{q,a,u,m,hint}] (instead of q/answer),
+           onEvent(type, place, st) ('trade' 't'|'h' · 'reset'), onDone }
+   1. Drag pieces from the supply onto plate 1.  2. Drag plate 1 onto each empty plate: it is copied.
+   3. Drag every plate onto the mat: its pieces go into the columns.  4. Ten of a kind? Drag them onto the column to the
+   left to trade.  5. Read the mat and type the product. The plates never say how much they hold as a decimal. */
+function groupTray(root,cfg){
+  style();
+  var key=cfg.key, n=cfg.groups, E=split(cfg.each), unit=cfg.unit||'', PW=cfg.plate||'plate';
+  var hasH=cfg.hundredths!=null?!!cfg.hundredths:E.h>0;
+  var P=hasH?['w','t','h']:['w','t'], IDX={w:0,t:1,h:2};
+  var NM=cfg.names||['wholes','tenths','hundredths'], ONE=cfg.one||['whole','tenth','hundredth'];
+  function fresh(){var pl=[];for(var i=0;i<n;i++)pl.push(i?null:z());var on=[];for(var j=0;j<n;j++)on.push(false);
+    return {pl:pl,on:on,m:z(),ready:false,done:false,ans:{},ev:[]};}
+  var st=ls(key,null);if(!st||!st.pl||st.pl.length!==n)st=fresh();if(st.ans==null)st.ans={};if(st.ev==null)st.ev=[];
+  root.classList.add('ok-tool');
+  var Cap=PW.charAt(0).toUpperCase()+PW.slice(1), PL=cfg.plates||(/(ch|sh|s|x)$/.test(PW)?PW+'es':PW+'s'), CapPL=PL.charAt(0).toUpperCase()+PL.slice(1);
+  root.innerHTML='<p class="ok-do" aria-live="polite">'+(cfg.todo||'')+'</p>'
+    +'<div class="pt-side"><div class="pt-sup" data-drop="sup"><h6>🧺 The supply: drag the pieces you need onto '+PW+' 1</h6><div class="pt-pile"></div></div></div>'
+    +'<div class="gb-plates"></div>'
+    +'<div class="gb-matwrap" data-drop="mat"><h6>The mat: drag each full '+PW+' here</h6><div class="pt-mat'+(hasH?' pt-h3':'')+'" style="grid-template-columns:'+(hasH?'0.8fr 1fr 1fr':'1fr 1.6fr')+'"></div></div>'
+    +'<p class="u13-hand">✋ Build '+PW+' 1. Drag '+PW+' 1 onto each empty '+PW+' to copy it. Then drag every '+PW+' onto the mat. Ten of a kind? Drag them onto the column to the left to trade.</p>'
+    +'<div class="u13-count" aria-live="polite"></div><div class="u13-asks"></div>'
+    +'<div class="ok-msg" aria-live="polite"></div>'
+    +'<div class="ok-row"><button class="ok-btn ok-reset gb-redo" type="button">↺ Start over</button></div>';
+  var plates=$('.gb-plates',root),mat=$('.pt-mat',root),countEl=$('.u13-count',root),asksEl=$('.u13-asks',root),msg=$('.ok-msg',root),sup=$('.pt-sup .pt-pile',root);
+  function say(t,k){msg.className='ok-msg'+(k?' '+k:'');msg.textContent=t||'';}
+  function save(){lsSet(key,st);}
+  function no(t){say(t,'hint');snd.no&&snd.no();}
+  function mini(p,attrs){attrs=attrs||'';if(p==='w'){var s='';for(var i=0;i<10;i++)s+='<i></i>';return '<span class="gb-w"'+attrs+'>'+s+'</span>';}
+    return '<span class="'+(p==='t'?'gb-t':'gb-h')+'"'+attrs+'></span>';}
+  function big(p,attrs){attrs=attrs||'';if(p==='w'){var s='';for(var i=0;i<10;i++)s+='<span></span>';return '<span class="pt-whole"'+attrs+'>'+s+'</span>';}
+    return '<span class="'+(p==='t'?'pt-tenth':'pt-hund')+'"'+attrs+'></span>';}
+  function filled(){return st.pl.every(function(x){return !!x;});}
+  function anyCopy(){return st.pl.slice(1).some(function(x){return !!x;});}
+  function same(a,b){return a.w===b.w&&a.t===b.t&&a.h===b.h;}
+  function nameN(p,k){return k+' '+(k===1?ONE[IDX[p]]:NM[IDX[p]]);}
+  function says(o){var l=P.filter(function(p){return o[p];}).map(function(p){return nameN(p,o[p]);});return !l.length?'nothing':l.length===1?l[0]:l.slice(0,-1).join(', ')+' and '+l[l.length-1];}
+  function draw(){
+    var h='';P.forEach(function(p){h+='<span class="pt-bin">'+big(p,' data-drag="sup" data-p="'+p+'" tabindex="0" role="button" aria-label="one '+ONE[IDX[p]]+': drag it onto '+PW+' 1"')+NM[IDX[p]]+'</span>';});
+    sup.innerHTML=h;
+    plates.innerHTML=st.pl.map(function(x,i){
+      var gone=st.on[i],cls='gb-plate'+(x?'':' empty')+(gone?' gone':''),inner='';
+      if(x&&!gone)P.forEach(function(p){for(var k=0;k<x[p];k++)inner+=mini(p,i===0&&!anyCopy()?' data-drag="pp" data-p="'+p+'" tabindex="0" role="button" aria-label="one '+ONE[IDX[p]]+' on '+PW+' 1: drag it back to take it off"':'');});
+      var grip=x&&!gone&&(x.w||x.t||x.h)?'<span class="gb-grip" data-drag="plate" data-i="'+i+'" tabindex="0" role="button" aria-label="'+Cap+' '+(i+1)+': drag it '+(filled()?'onto the mat':'onto an empty '+PW+' to copy it')+'">✋ drag</span>':'';
+      return '<div class="'+cls+'" data-drop="plate" data-i="'+i+'"><h6><span>'+Cap+' '+(i+1)+'</span>'+grip+'</h6><div class="gb-in">'
+        +(gone?'<span style="color:#8a94a8;font-weight:700;font-size:12px">on the mat ✓</span>':(inner||'<span style="color:#8a94a8;font-weight:700;font-size:12px">'+(i?'empty':'drag pieces here')+'</span>'))+'</div></div>';}).join('');
+    mat.innerHTML=P.map(function(p){var k=st.m[p],i=IDX[p],head='<div class="pt-head">'+NM[i]+'</div>';
+      if(p==='w'){var ws='';for(var q=0;q<k;q++)ws+=big('w',' data-p="w"');return '<div class="pt-col" data-drop="col" data-p="w">'+head+'<div class="pt-well">'+(ws||'<span style="color:#8a94a8;font-weight:700;font-size:13px">none</span>')+'</div></div>';}
+      var rows=Math.max(1,Math.ceil(k/10)),s='';
+      for(var r=0;r<rows;r++){s+='<div class="pt-slots'+(p==='h'?' pt-hslots':'')+'">';
+        for(var c=0;c<10;c++){var kk=r*10+c;s+=kk<k?'<span class="pt-slot on" data-drag="mat" data-p="'+p+'" tabindex="0" role="button" aria-label="one '+ONE[i]+' on the mat"></span>':'<span class="pt-slot"></span>';}s+='</div>';}
+      var ten=k>=10;
+      return '<div class="pt-col'+(ten?' pt-ten':'')+'" data-drop="col" data-p="'+p+'">'+head+s+(ten?'<div class="pt-tennote">Ten '+NM[i]+'! Drag them onto the '+NM[i-1]+' column to trade.</div>':'')+'</div>';}).join('');
+    var nf=st.pl.filter(function(x){return !!x;}).length,non=st.on.filter(Boolean).length;
+    countEl.innerHTML=Cap+' 1: <b>'+says(st.pl[0]||z())+'</b> · '+CapPL+' filled: <b>'+nf+'</b> of '+n+' · On the mat: <b>'+non+'</b> of '+n
+      +(non?' · '+P.map(function(p){return '<b>'+st.m[p]+'</b> '+(st.m[p]===1?ONE[IDX[p]]:NM[IDX[p]]);}).join(' · '):'');}
+  function ghost(el){var d=el.dataset.drag,p=el.dataset.p;
+    if(d==='plate'){var g=el.closest('.gb-plate').cloneNode(true);$$('[data-drag]',g).forEach(function(x){x.removeAttribute('data-drag');});g.style.width='150px';return g;}
+    if(d==='mat'&&p!=='w'&&st.m[p]>=10){var r=el.closest('.pt-slots').cloneNode(true);$$('[data-drag]',r).forEach(function(x){x.removeAttribute('data-drag');});return r;}
+    var c=document.createElement('div');c.innerHTML=d==='pp'?mini(p):big(p);return c.firstChild;}
+  function add(p){if(st.ready)return no('This one is finished. Now write the amount.');
+    if(anyCopy())return no(Cap+' 1 has been copied already. Press Start over to change it.');
+    if(st.pl[0][p]>=9)return no('Ten '+NM[IDX[p]]+' would make one bigger piece. One '+PW+' needs fewer than ten of each kind here.');
+    st.pl[0][p]++;snd.click&&snd.click();save();say('');draw();}
+  function takeOff(p){if(anyCopy())return no(Cap+' 1 has been copied already. Press Start over to change it.');
+    if(st.pl[0][p]>0){st.pl[0][p]--;snd.click&&snd.click();save();say('');draw();}}
+  function copyTo(i,j){var a=st.pl[i];if(!a||!(a.w||a.t||a.h))return no('Put pieces on '+PW+' 1 first.');
+    if(st.pl[j])return no('That '+PW+' is full already. Drag it onto an empty '+PW+'.');
+    if(!same(st.pl[0],E))return no(Cap+' 1 has '+says(st.pl[0])+'. One '+PW+' needs '+cfg.each+' '+unit+'. How many '+(E.h?'hundredths':'tenths')+' is that? Fix '+PW+' 1 first.');
+    st.pl[j]=z(a);snd.merge&&snd.merge();save();say(filled()?'Every '+PW+' is the same. Now drag each one onto the mat.':'Copied. '+(n-st.pl.filter(Boolean).length)+' more to fill.','good');draw();}
+  function toMat(i){if(!filled())return no('Fill every '+PW+' first: drag '+PW+' 1 onto each empty '+PW+'.');
+    if(st.on[i])return;var x=st.pl[i];P.forEach(function(p){st.m[p]+=x[p];});st.on[i]=true;snd.click&&snd.click();save();say('');draw();check();}
+  function trade(p){var i=IDX[p];if(st.ready)return;
+    if(p==='w')return no('There is no bigger column on this mat.');
+    if(st.m[p]<10)return no('You need 10 '+NM[i]+' to make 1 '+ONE[i-1]+'. You have '+st.m[p]+'.');
+    st.m[p]-=10;st.m[P[i-1]]++;st.ev.push(['trade',p]);snd.merge&&snd.merge();save();
+    say('10 '+NM[i]+' → 1 '+ONE[i-1]+'. Same amount, fewer pieces.','good');draw();cfg.onEvent&&cfg.onEvent('trade',p,st);check();}
+  function drop(el,t){if(!t)return;var d=el.dataset.drag,kind=t.dataset.drop;
+    if(d==='sup'){if(kind==='plate'&&+t.dataset.i===0)return add(el.dataset.p);
+      if(kind==='plate')return no('Build '+PW+' 1 first. Then drag '+PW+' 1 onto this '+PW+' to copy it.');
+      if(kind==='mat'||kind==='col')return no('Pieces go onto '+PW+' 1 first.');return;}
+    if(d==='pp'){if(kind==='sup')return takeOff(el.dataset.p);return;}
+    if(d==='plate'){var i=+el.dataset.i;if(kind==='plate'){var j=+t.dataset.i;if(j===i)return;return copyTo(i,j);}
+      if(kind==='mat'||kind==='col')return toMat(i);return;}
+    if(d==='mat'){var p=el.dataset.p;if(kind!=='col')return;var q=t.dataset.p;if(q===p)return;
+      if(IDX[q]===IDX[p]-1)return trade(p);
+      return no(IDX[q]>IDX[p]?'Today the pieces trade up: ten of a kind make one of the column to the left.':'Trade into the column right next to it.');}}
+  function key(el){var d=el.dataset.drag;
+    if(d==='sup')return add(el.dataset.p);
+    if(d==='pp')return takeOff(el.dataset.p);
+    if(d==='plate'){var i=+el.dataset.i;if(!filled()){var j=st.pl.indexOf(null);return copyTo(i,j);}return toMat(i);}
+    if(d==='mat')return trade(el.dataset.p);}
+  dnd(root,{drop:drop,ghost:ghost,key:key});
+  var rows=[];
+  function check(){if(st.ready)return;
+    if(!st.on.every(Boolean))return;
+    if(!P.every(function(p){return p==='w'||st.m[p]<10;}))return say('Ten of a kind can be traded for one bigger piece. Trade before you read the mat.','hint');
+    st.ready=true;save();say(cfg.readySay||'Every '+PW+' is on the mat. Now read the mat and write how much in all.','good');showAsks();}
+  function showAsks(){if(rows.length)return;
+    var list=cfg.asks||[{q:cfg.q||'In all:',a:cfg.answer,u:unit,m:cfg.mistakes,hint:cfg.hint}];
+    if(!list.length){if(!st.done){st.done=true;save();cfg.onDone&&cfg.onDone(root);}return;}   /* asks:[] = the linked × column takes the answer */
+    rows=list.map(function(q,i){return askRow(asksEl,st,save,'a'+i,q.q,q.a,q.u!=null?q.u:unit,function(){all();},q.hint,q.m,say);});all();}
+  function all(){if(!st.done&&rows.length&&rows.every(function(r){return r.ok();})){st.done=true;save();snd.done&&snd.done();cfg.onDone&&cfg.onDone(root);}}
+  $('.gb-redo',root).onclick=function(){st=fresh();save();asksEl.innerHTML='';rows=[];say('');draw();cfg.onEvent&&cfg.onEvent('reset',null,st);};
+  draw();if(st.ready)showAsks();
+  if(st.done)setTimeout(function(){cfg.onDone&&cfg.onDone(root);},0);
+  var api={state:st,el:root};root._gb=api;return api;
+}
+
+/* ───────── the × column ─────────
+   cfg = { key, a:'2.6', b:3, unit, link:true (a carry box opens when the Group Builder trades) | false (always open),
+           okSay, mistakes:[{v,text}], onDone, todo }
+   The decimal sits on top, the whole number below in the last place. The point is fixed. Above each column there is a box
+   for the number carried into it. The student types every carry and every digit of the product. */
+function mulForm(root,cfg){
+  style();
+  var key=cfg.key,b=+cfg.b,unit=cfg.unit||'';
+  function decs(x){var s=String(x),i=s.indexOf('.');return i<0?0:s.length-i-1;}
+  var places=cfg.places||decs(cfg.a),A=Math.round(H(cfg.a)/(places===1?10:1)),R=A*b;
+  var ndig=Math.max(String(A).length,String(R).length,places+1),onesIdx=ndig-places-1;
+  function digits(x){var s=String(x);while(s.length<ndig)s='0'+s;return s.split('').map(Number);}
+  var da=digits(A),dr=digits(R),wa=String(cfg.a).split('.')[0].length;
+  var carry=[],c=0;for(var i=0;i<ndig;i++)carry[i]=0;
+  for(var j=ndig-1;j>=0;j--){var pr=da[j]*b+c;c=Math.floor(pr/10);if(j>0)carry[j-1]=c;}
+  function hname(i){var d=i-onesIdx;return d===0?'ones':d===1?'tenths':d===2?'hundredths':d===-1?'tens':'hundreds';}
+  var st=ls(key,null)||{open:{},v:{},done:false};if(st.open==null)st.open={};if(st.v==null)st.v={};
+  root.classList.add('ok-tool');
+  var tmpl='24px '+da.map(function(_,i){return '50px'+(i===onesIdx?' 12px':'');}).join(' ');
+  function cell(inner,cls){return '<div class="'+(cls||'')+'">'+inner+'</div>';}
+  var h='<div class="cf cf-x"><div class="cf-grid" style="grid-template-columns:'+tmpl+'">';
+  h+=cell('');for(var i2=0;i2<ndig;i2++){h+=cell('<span class="cf-h">'+hname(i2)+'</span>');if(i2===onesIdx)h+=cell('');}
+  h+=cell('');for(var i3=0;i3<ndig;i3++){h+='<div class="cf-tops" data-i="'+i3+'"></div>';if(i3===onesIdx)h+=cell('');}
+  h+=cell('');for(var i4=0;i4<ndig;i4++){var show=i4>=onesIdx||(onesIdx-i4)<wa;h+=cell(show?'<span class="cf-d" data-r="a" data-i="'+i4+'">'+da[i4]+'</span>':'<span class="cf-d"></span>');if(i4===onesIdx)h+=cell('<span class="cf-pt">.</span>');}
+  h+=cell('<span class="cf-op">×</span>');for(var i5=0;i5<ndig;i5++){h+=cell(i5===ndig-1?'<span class="cf-d b">'+b+'</span>':'<span class="cf-d"></span>');if(i5===onesIdx)h+=cell('');}
+  h+='<div class="cf-line"></div>';
+  h+=cell('');for(var i6=0;i6<ndig;i6++){var lead=i6<onesIdx&&dr.slice(0,i6+1).every(function(x){return x===0;});
+    h+=cell('<input data-ans="'+i6+'" inputmode="numeric" maxlength="1" aria-label="product, '+hname(i6)+' digit"'+(lead?' data-opt="1"':'')+'>');if(i6===onesIdx)h+=cell('<span class="cf-pt">.</span>');}
+  h+='</div></div><div class="cf-row"><button type="button" class="ok-btn cf-check">Check</button></div><div class="ok-msg" aria-live="polite"></div>';
+  root.innerHTML=(cfg.todo?'<p class="ok-do">'+cfg.todo+'</p>':'')+h;
+  var msg=$('.ok-msg',root);
+  function say(t,k){msg.className='ok-msg'+(k?' '+k:'');msg.textContent=t||'';}
+  function save(){lsSet(key,st);}
+  function paint(){$$('.cf-tops',root).forEach(function(el){var i=+el.dataset.i,html='';
+      if(i<ndig-1&&(cfg.link?st.open['c'+i]:true))html='<input class="small" data-top="c'+i+'" inputmode="numeric" maxlength="1" aria-label="the number carried into the '+hname(i)+'">';
+      if(el._html!==html){el.innerHTML=html;el._html=html;
+        $$('input',el).forEach(function(inp){var id=inp.dataset.top;if(st.v[id]!=null)inp.value=st.v[id];inp.oninput=function(){st.v[id]=inp.value;inp.classList.remove('bad','ok');save();};});}});}
+  $$('input[data-ans]',root).forEach(function(inp){var id='n'+inp.dataset.ans;if(st.v[id]!=null)inp.value=st.v[id];inp.oninput=function(){st.v[id]=inp.value;inp.classList.remove('bad','ok');save();};});
+  paint();
+  var api={trade:function(p){var into=p==='t'?onesIdx:onesIdx+1;st.open['c'+into]=true;save();paint();},
+    reset:function(){st={open:{},v:{},done:false};save();$$('input',root).forEach(function(x){x.value='';x.classList.remove('ok','bad');});paint();say('');},
+    done:function(){return st.done;}};
+  function check(){var bad=[],first='';
+    for(var i=0;i<ndig-1;i++){var box=$('input[data-top="c'+i+'"]',root),want=carry[i];
+      if(want){if(!box){bad.push(null);first=first||'The '+hname(i+1)+' made ten or more. Trade on the mat, then write the number you carried above the '+hname(i)+'.';}
+        else if(norm(box.value)!==String(want)){bad.push(box);first=first||'How many did you carry into the '+hname(i)+'? Count the trades from the '+hname(i+1)+'.';}else box.classList.add('ok');}
+      else if(box&&box.value&&norm(box.value)!=='0'){bad.push(box);first=first||'Nothing carries into the '+hname(i)+'. Leave that box empty.';}}
+    var ok=true,wrong=[];
+    for(var k=0;k<ndig;k++){var ib=$('input[data-ans="'+k+'"]',root),v=norm(ib.value);
+      if(ib.dataset.opt&&(v===''||v==='0')){ib.classList.add('ok');continue;}
+      if(v!==String(dr[k])){ok=false;wrong.push(k);ib.classList.add('bad');}else ib.classList.add('ok');}
+    if(!ok&&!first){var typed=$$('input[data-ans]',root).map(function(x){return norm(x.value)||'0';}).join('');
+      var asN=parseInt(typed,10)/(places===1?10:100);var m=(cfg.mistakes||[]).filter(function(x){return Math.abs(H(x.v)-Math.round(asN*100))===0;})[0];
+      first=m?m.text:'Look again at the '+hname(wrong[0])+'. Multiply that digit by '+b+', and add any number you carried into it.';}
+    bad.forEach(function(x){if(x)x.classList.add('bad');});
+    if(bad.length||!ok){say(first,'hint');snd.no&&snd.no();return;}
+    st.done=true;save();say('✓ '+(cfg.okSay||'That is it.'),'good');snd.done&&snd.done();cfg.onDone&&cfg.onDone(root);}
+  $('.cf-check',root).onclick=check;
+  if(st.done){$$('input',root).forEach(function(x){x.classList.add('ok');});say('✓ '+(cfg.okSay||'That is it.'),'good');setTimeout(function(){cfg.onDone&&cfg.onDone(root);},0);}
+  root._cf=api;return api;
+}
+
+var baseCol=K.columnForm;
+K.columnForm=function(root,cfg){return cfg&&cfg.op==='×'?mulForm(root,cfg):baseCol(root,cfg);};
+K.groupTray=groupTray;
+/* a Group Builder and a × column that move together: a trade on the mat opens the carry box above the next column */
+K.groupColumn=function(trayEl,colEl,trayCfg,colCfg){
+  var cf=mulForm(colEl,Object.assign({link:true},colCfg));
+  var gb=groupTray(trayEl,Object.assign({},trayCfg,{onEvent:function(type,p,st){
+    if(type==='trade')cf.trade(p);else if(type==='reset')cf.reset();trayCfg.onEvent&&trayCfg.onEvent(type,p,st);}}));
+  (gb.state.ev||[]).forEach(function(e){if(e[0]==='trade')cf.trade(e[1]);});
+  return {tray:gb,col:cf};
 };
 })(OAOKit);

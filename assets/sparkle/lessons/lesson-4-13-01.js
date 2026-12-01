@@ -246,7 +246,7 @@ return {
          {w:'decimal point',d:'the dot between the ones and the tenths'},
          {w:'line up',d:'write numbers in columns so the decimal points sit right on top of each other'},
          {w:'liter',d:'a unit for measuring liquid; a big water bottle holds about one liter'}],
-  intendedWrong:['0.2 L + 0.5 L = 0.07 L','0.2 + 0.5 = 0.07'],
+  intendedWrong:['0.2 L + 0.5 L = 0.07 L','0.2 + 0.5 = 0.07','0.2 + 0.4 = 0.06'],
   models:{mental:bind(modelMental),think:bind(modelThink),guided:bind(modelGuided),table:bind(modelTable),
           fix:bind(modelFix),prove:bind(modelProve),bonus:bind(modelBonus)}
 };

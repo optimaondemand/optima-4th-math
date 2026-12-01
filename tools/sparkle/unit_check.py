@@ -30,6 +30,10 @@ def val(m, i):
 QTY0 = N + r' ?' + UN + r'(?: ' + N + r' ?' + UN + r')?'
 EQS = [re.compile(q1 + r' ?(?:=|is|makes?|equals) ' + q2 + r'(?! ?[×÷+\-])') for q1, q2 in ((QTY0, QTY0), (QTY0, QTY))]
 ar = re.compile(r'(?<![\d,.])' + N + r'(?: ?' + UN + r')? ?([×÷+\-]) ?' + N + r'(?: ?' + UN + r')? ?= ?' + N + r'(?: ?' + UN + r')?(?![\d,])')
+# decimals (Unit 12 on): 'a op b = c' where any of the three has a point, e.g. 3 × 1.8 = 5.4, 0.47 + 0.53 = 1.00
+D = r'(\d+(?:\.\d+)?)'
+DU = r'(?: ?(?:mm|cm|km|kg|mL|m|g|L|dollars?|oz|lb))?'
+dar = re.compile(r'(?<![\d,.$])\$?' + D + DU + r' ?([×÷+\-]) ?\$?' + D + DU + r' ?= ?\$?' + D + DU + r'(?![\d,]|\.\d)')
 INTENDED = []
 COMPOUND_TAIL = re.compile(r'\d ?' + UN + r' ?$')  # '2 kg ' just before a number: that number is the 2nd half of an amount
 
@@ -61,6 +65,18 @@ def check(src, text):
             A, B, C = A * U[ua][1], B * U[ub or ua][1], C * U[uc][1]
         r = {'×': A * B, '÷': A / B if B else None, '+': A + B, '-': A - B}[op]
         if r is not None and r != C:
+            out.append((src, 'ARITHMETIC IS WRONG', m.group(0), t[max(0, m.start() - 50):m.end() + 20]))
+    for m in dar.finditer(t):
+        a, op, b, c = m.groups()
+        if '.' not in a + b + c: continue
+        if re.search(r'[×÷+\-(] ?\$?$', t[max(0, m.start() - 3):m.start()]): continue   # the middle of a longer chain
+        from fractions import Fraction as F
+        A, B, C = F(a), F(b), F(c)
+        r = {'×': A * B, '÷': A / B if B else None, '+': A + B, '-': A - B}[op]
+        if r is not None and r != C:
+            bare = lambda x: re.sub(r'\s|\$|dollars?|kg|mm|cm|km|mL|m\b|g\b|L\b|lb|oz', '', x.replace('−', '-'))
+            if any(bare(x) and bare(x) in bare(m.group(0)) for x in INTENDED):
+                out.append((src, 'INTENDED WRONG (story mistake students fix)', m.group(0), '')); continue
             out.append((src, 'ARITHMETIC IS WRONG', m.group(0), t[max(0, m.start() - 50):m.end() + 20]))
     return out
 def strings(js):
