@@ -564,10 +564,12 @@ window.OAOM_DATA = (function () {
       T('geoboard', { n: 11 }, 'Make a shape with one pair of parallel sides.'),
       T('pattern', { mirror: 'v' }, 'Build a design that matches on both sides of the line.') ],
       L: {
-        '4.16.02': [T('setsquare', { mode: 'move', sel: 's30' }, 'Slide the triangle along the ruler and draw two parallel lines.')],
-        '4.16.04': [T('geoboard', { n: 11 }, 'Make a trapezoid, a parallelogram and a rhombus.'), T('tangram', { pz: 'rect3' }, 'Make the rectangle. Which pieces are quadrilaterals?')],
-        '4.16.05': [T('geoboard', { mirror: 'v', bands: [{ p: [[1, 2], [4, 2], [4, 6]], k: 1, c: 1 }] }, 'Reflect the shape over the line. Check it.')],
-        '4.16.06': [T('pattern', { mirror: 'v' }, 'Make a pattern that is symmetric.')]
+        '4.16.01': [T('setsquare', { mode: 'move', sel: 's45' }, 'Put the square corner of the set square where two lines cross. Is it a square corner?', 'Test it; don\'t trust your eyes.'), T('geoboard', { n: 11, mode: 'line' }, 'Stretch two bands that cross at a square corner. Then make two more on a slant.')],
+        '4.16.02': [T('setsquare', { mode: 'move', sel: 's30' }, 'Slide the triangle along the ruler and draw two parallel lines.', 'Parallel lines stay the same distance apart.')],
+        '4.16.03': [T('geoboard', { n: 11, mode: 'line' }, 'Stretch a band over 5, up 2. Stretch another band with the same steps from a new pin.', 'Same steps, same direction: parallel.'), T('setsquare', { mode: 'draw' }, 'Draw a line. Then draw a line perpendicular to it with the triangle.')],
+        '4.16.04': [T('geoboard', { n: 11 }, 'Make a trapezoid with exactly 2 right angles. Then drag one corner. What is its best name now?', 'Count the clues: parallel sides, right angles, equal sides.'), T('tangram', { pz: 'rect3' }, 'Make the rectangle. Which pieces are quadrilaterals?')],
+        '4.16.05': [T('geoboard', { n: 11 }, 'Stretch a kite. Where would you fold it so the two halves match? Is there a second fold?', 'A fold can lean.')],
+        '4.16.06': [T('geoboard', { mirror: 'v', bands: [{ p: [[1, 2], [4, 2], [4, 6]], k: 1, c: 1 }] }, 'Reflect the shape over the line. Check it.', 'Count from the line, not the edge.'), T('geoboard', { n: 11, mirror: 'h', bands: [{ p: [[2, 1], [7, 3], [3, 4]], k: 1, c: 1 }] }, 'This line goes across. Reflect the shape over it.')]
       } },
     '4.17': { name: 'Cuboids', tools: [
       T('cubes', { n: 5, h: BOX(3, 2, 2) }, 'How many faces, edges and corners does the box have?'),
