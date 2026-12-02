@@ -147,11 +147,11 @@ function modelGuided(m){
             {pts:[[1,1],[5,1],[7,4],[1,4]],drag:true,goal:'none',task:'<b>The pond lot</b>: make it a quadrilateral that is not a trapezoid at all.',
              yes:'No parallel sides at all: it is only a quadrilateral.'}]});
 }
-/* Lesson · Job 2: name three lots: a trapezoid with two right angles, a tilted rhombus, a kite */
+/* Lesson · Job 2: name three lots: a trapezoid with two right angles, a slanted parallelogram (sides not equal), a kite */
 function modelTable(m){
   OAOKit.lineBoard(m,{key:'g4-4-16-04-table',mode:'band',
     rounds:[{pts:[[1,1],[5,1],[8,4],[1,4]],names:true,task:'<b>The bus lot.</b>'},
-            {pts:[[2,0],[6,2],[8,6],[4,4]],names:true,task:'<b>The fountain lot</b>, on a slant.'},
+            {pts:[[2,0],[6,2],[7,5],[3,3]],names:true,task:'<b>The fountain lot</b>, on a slant.'},
             {pts:[[4,0],[6,2],[4,6],[2,2]],names:true,task:'<b>The kite lot.</b>',yes:'Best name: quadrilateral. No pair of parallel sides, so no other name fits.'}],
     onDone:function(){setJob('j2',m);}});
   if(done('g4-4-16-04-table'))setJob('j2',m);

@@ -32,8 +32,8 @@ trapezoid too. Flag for Porter to reword: IP 16.04 Q3(b) and SA Q3(a) say "exact
 - IP Q3 riddles (4 equal sides and no right angles; exactly one pair of parallel sides; 4 right angles but sides not
   all equal): never written as clue lists. The October fountain plaza (= Q3a) is gone.
 - IP Q4 statements (every square is a rectangle; every rectangle is a square; every rhombus is a parallelogram): never
-  written. Judgment call for Porter: Job 2's tilted rhombus gets the name parallelogram because its two pairs are
-  counted; the general statement is left for the IP.
+  written. Job 2's fountain lot is a slanted parallelogram with unequal sides (Porter, 2 Dec 2026: no rhombus named
+  "parallelogram" on the page, so nothing leans on Q4c).
 - IP Q5 (draw a parallelogram that is not a rectangle): no job asks for it. The Think's and Leo's lots are slanted
   parallelograms, given, not drawn.
 - CC Q2 (a rectangle's perpendicular and parallel pairs) and SA Q3 (b: two shapes that always have 4 right angles;

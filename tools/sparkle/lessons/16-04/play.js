@@ -45,11 +45,11 @@ require('../../test/u13play.js').run('16-04','math-lesson-4-16-04-quadrilaterals
   ok(!/\d/.test(await p.textContent('#mk-worked .activity-sub')),'Study It is worked, nothing to type');
   const TB=M('table');
   await t.lbMarkLot(TB,[[1,1],[5,1],[8,4],[1,4]],[0,2],[0,3],[]);await t.lbHang(TB,'trapezoid',['quadrilateral']);await next();
-  await t.lbMarkLot(TB,[[2,0],[6,2],[8,6],[4,4]],[0,1,2,3],[],[0,1,2,3]);await t.lbHang(TB,'parallelogram',['quadrilateral','trapezoid','rhombus']);
+  await t.lbMarkLot(TB,[[2,0],[6,2],[7,5],[3,3]],[0,1,2,3],[],[]);await t.lbHang(TB,'trapezoid',['quadrilateral','parallelogram']);
   ok(/isn't the best name/.test(await t.msg(TB)),'every card fits but the top sign isn\'t the best name: a note');
-  await t.lbGrab(TB,'[data-grab="card"][data-name="rhombus"]',474+98,22+23);await next();
+  await t.lbGrab(TB,'[data-grab="card"][data-name="parallelogram"]',474+98,22+23);await next();
   await t.lbMarkLot(TB,[[4,0],[6,2],[4,6],[2,2]],[],[0],[]);await t.lbHang(TB,'quadrilateral',[]);await next();
-  ok(await t.job('j2'),'job 2 done (bus lot trapezoid, fountain lot rhombus, kite lot quadrilateral)');
+  ok(await t.job('j2'),'job 2 done (bus lot trapezoid, fountain lot parallelogram, kite lot quadrilateral)');
   await t.nextStation();
   const t2=await t.playWin('proof',true);ok(t2&&/Leo/.test(t2),'window "proof" ends with the written job');
   const FX=M('fix'),WL=[[2,1],[5,2],[5,5],[2,4]];
