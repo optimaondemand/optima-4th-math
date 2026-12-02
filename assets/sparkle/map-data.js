@@ -322,7 +322,7 @@ window.PQ_MAP=[
 "id": "4.16.06",
 "title": "Symmetrical Figures and Patterns",
 "file": "math-lesson-4-16-06-symmetrical-figures-patterns.html",
-"sparkled": false
+"sparkled": true
 }
 ]
 },

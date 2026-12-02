@@ -1,0 +1,37 @@
+{
+ "lesson": "16.06",
+ "grade": 4,
+ "prefix": "g4math-16-06",
+ "manifestKey": "g4math-16-06",
+ "title": "Symmetrical Figures and Patterns",
+ "other": [],
+ "pics": {},
+ "redo": [],
+ "slots": {
+  "learn": {
+   "label": "Lesson · the main video: partners the same distance from the line; across and slanted lines; count from the line, not the edge; flip, not slide; fold to check (produced: Claire + Abu'l-Wafa; Q4, AUDIO PENDING)",
+   "title": "Every Square Has a Partner",
+   "length": "about 2 min",
+   "want": true,
+   "produced": true,
+   "where": "Lesson tab, Learn it station, top",
+   "parts": [
+    {
+     "label": "Partners",
+     "tag": "📏",
+     "title": "Count from the line",
+     "col": "#E0703A",
+     "body": "The same distance on the other side."
+    },
+    {
+     "label": "Flip, not slide",
+     "tag": "🪞",
+     "title": "A mirror image",
+     "col": "#1A6B8E",
+     "body": "Near stays near, far stays far."
+    }
+   ],
+   "script": "[Abu'l-Wafa] Peace be with you. The carvers of Baghdad finish one half of a panel, then make the other half match. Here is how to finish any symmetrical figure.\n\n[ON SCREEN: Partners]\nEvery shaded square needs a partner on the other side of the line of symmetry. Where? The same distance from the line. If the line goes up and down, stay in the same row. Count the squares from your square to the line, then count the same number past the line, and shade.\n\nIf the line goes across, stay in the same column and count rows instead. If the line is slanted, fold the paper and see where each square lands.\n\nCareful! Count from the line, not from the edge of the paper. The line is not always in the middle.\n\n[ON SCREEN: Flip, not slide]\nA copy slid across the line is not a mirror image. In a mirror image, squares near the line stay near it, and squares far away stay far away.\n\nWhen you finish, fold on the line. Every shaded square should land on its partner.\n\nYour turn: finish the windows and flags of the model town."
+  }
+ }
+}

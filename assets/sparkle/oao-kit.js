@@ -3910,6 +3910,8 @@ K.angleBoard=angleBoard;
                     ticks), test with the set square and the compass, hang name cards on the signpost.
        mode 'fold'  (16.05) a paper shape: drag a fold line across it; let go and the paper folds over. The student decides:
                     the halves match (crease it) or paper sticks out (unfold it). Then the creases are counted.
+       mode 'mirror'(16.06) grid paper with a dashed line of symmetry: click or drag to shade squares on the open side; drag
+                    along the dashed line to fold the done half over (see-through) and check; click the paper to unfold.
        The board never names the answer: the student checks with the tool, then decides. */
 (function(K){
 'use strict';
@@ -4573,7 +4575,102 @@ function lineBoard(root,cfg){
           need?'Count the dashed creases.':'No fold matched, so how many lines of symmetry?',r.m,say);};}
     if(live.fold!=null){paintFold(C[live.fold],-1);showChoices();}else{paintFlat();showChoices();}
   }
-  function draw(){if(!st.done)asksEl.innerHTML='';if(mode==='perp')drawPerp();else if(mode==='marks')drawMarks();else if(mode==='para')drawPara();else if(mode==='arrows')drawArrows();else if(mode==='dots')drawDots();else if(mode==='slide')drawSlide();else if(mode==='band')drawBand();else if(mode==='fold')drawFold();}
+  /* ═══ mirror (16.06): grid paper with a dashed line of symmetry; shade squares, fold the paper on the line to check ═══
+     round = { cols, rows, line:{v:k} (up and down, between columns k−1 and k) | {h:k} (across, between rows k−1 and k)
+               | {d:1} (slanted, from the top left corner to the bottom right; a square grid), given:[[row,col],…] (the
+               half already shaded, fixed), pre:[[row,col],…] (squares someone else shaded on the open side: they can be
+               erased), judge:true (nothing to shade: fold, then answer Symmetrical / Not symmetrical; sym:true|false),
+               q, a (a number to type after the figure is right), task, yes }
+     Click a square on the open side to shade it, click again to erase; drag across squares to shade (or erase) a row.
+     Press on the dashed line outside the grid and drag along it: the done half folds over onto the open half (it is
+     see-through, so squares that land on each other show darker, and squares without a partner stand alone). Click the
+     paper to unfold it. ✓ Check my figure: every square has its partner. The board never shades for the student. */
+  function drawMirror(){
+    fresh();var r=cur();
+    var n=r.cols,m=r.rows,L=r.line||{v:Math.floor(n/2)},cs=Math.min(30,Math.floor(380/n),Math.floor((Hh-50)/m)),
+      X0=Math.round((W-n*cs)/2),Y0=Math.round((Hh-m*cs)/2),PAPER='#FFFDF6',INK='#6B3FA0',PEN='#2f6f8c';
+    function key(a){return a[0]+','+a[1];}
+    function part(a){var q=a[0],c=a[1];if(L.d)return q===c?q+','+c:c+','+q;if(L.h!=null)return (2*L.h-1-q)+','+c;return q+','+(2*L.v-1-c);}
+    function side(q,c){if(L.d)return q===c?0:(q>c?-1:1);if(L.h!=null)return q<L.h?-1:1;return c<L.v?-1:1;}
+    function inGrid(k){var p=k.split(',').map(Number);return p[0]>=0&&p[0]<m&&p[1]>=0&&p[1]<n;}
+    var G={};(r.given||[]).forEach(function(a){G[key(a)]=1;});
+    var gs=(r.given&&r.given.length)?side(r.given[0][0],r.given[0][1]):-1;
+    /* the line in board units, with tabs past the grid to grab */
+    var ln=L.d?[X0-22,Y0-22,X0+n*cs+22,Y0+m*cs+22]:(L.h!=null?[X0-26,Y0+L.h*cs,X0+n*cs+26,Y0+L.h*cs]:[X0+L.v*cs,Y0-26,X0+L.v*cs,Y0+m*cs+26]);
+    var lang=Math.atan2(ln[3]-ln[1],ln[2]-ln[0])*180/Math.PI;
+    function cellAt(p){var c=Math.floor((p.x-X0)/cs),q=Math.floor((p.y-Y0)/cs);return (c>=0&&c<n&&q>=0&&q<m)?[q,c]:null;}
+    function done(){return st.done||st.r>=RS.length;}
+    if(done()){doneView(RS.length>1?'Every figure is finished. ✓':'Finished. ✓');}
+    else{roundEl.textContent=RS.length>1?'Figure '+(st.r+1)+' of '+RS.length:'';todo.innerHTML=r.task||'';
+      hand.textContent=r.judge?'✋ Press on the dashed line outside the grid and drag along it: the paper folds on the line. Click the paper to unfold it.'
+        :'✋ Click squares on the open side to shade them (click again to erase, or drag across a row). To check, press on the dashed line outside the grid and drag along it: the paper folds. Click the paper to unfold it.';}
+    svg.setAttribute('aria-label','Grid paper with a dashed line of symmetry'+(r.judge?'':', half of a figure shaded, and squares to shade on the other side'));
+    if(!live.S){live.S={};(r.pre||[]).forEach(function(a){live.S[key(a)]=1;});live.folded=false;live.folds=0;}
+    if(done()&&st.lastFig){live.S={};st.lastFig.forEach(function(k){live.S[k]=1;});}
+    var bg=el('rect',{x:0,y:0,width:W,height:Hh,fill:'transparent','data-grab':'fold',tabindex:'0',role:'button','aria-label':'the dashed line: drag along it to fold the paper, or press Enter'},svg);
+    var gridG=el('g',{},svg),flipG=el('g',{'pointer-events':'none'},svg),lineG=el('g',{'pointer-events':'none'},svg),drawG=el('g',{'pointer-events':'none'},svg);
+    function sq(par,q,c,fill,at){return el('rect',Object.assign({x:X0+c*cs+1.5,y:Y0+q*cs+1.5,width:cs-3,height:cs-3,rx:2,fill:fill},at||{}),par);}
+    function paint(){gridG.innerHTML='';
+      el('rect',{x:X0-6,y:Y0-6,width:n*cs+12,height:m*cs+12,rx:6,fill:PAPER,stroke:'#c9b48a','stroke-width':2},gridG);
+      for(var q=0;q<m;q++)for(var c=0;c<n;c++){var k=q+','+c,g=G[k],s=live.S[k];
+        var at={stroke:'#cdd6e4','stroke-width':1,'data-r':q,'data-c':c};
+        if(!g&&!r.judge&&!done()){at['data-grab']='cell';at.tabindex='0';at.role='button';at['aria-label']='row '+(q+1)+', square '+(c+1)+(s?', shaded':'');}
+        el('rect',Object.assign({x:X0+c*cs,y:Y0+q*cs,width:cs,height:cs,fill:g?INK:(s?PEN:'#fff')},at),gridG);}
+      lineG.innerHTML='';el('line',{x1:ln[0],y1:ln[1],x2:ln[2],y2:ln[3],stroke:ORANGE,'stroke-width':3,'stroke-dasharray':'8 6'},lineG);
+      [[ln[0],ln[1]],[ln[2],ln[3]]].forEach(function(e){el('circle',{cx:e[0],cy:e[1],r:6,fill:'#fff',stroke:ORANGE,'stroke-width':2.5},lineG);});}
+    /* the folding half: the done side's paper, its grid and its squares, flipped across the line by s (1 flat … −1 folded) */
+    function flip(s){flipG.innerHTML='';if(s===1)return;
+      var px=(ln[0]+ln[2])/2,py=(ln[1]+ln[3])/2;
+      var g=el('g',{transform:'translate('+px+' '+py+') rotate('+lang+') scale(1 '+s+') rotate('+(-lang)+') translate('+(-px)+' '+(-py)+')',opacity:0.62},flipG);
+      for(var q=0;q<m;q++)for(var c=0;c<n;c++){var sd=side(q,c);if(sd!==gs)continue;var k=q+','+c;
+        el('rect',{x:X0+c*cs,y:Y0+q*cs,width:cs,height:cs,fill:G[k]?INK:(live.S[k]?PEN:'#F4E6C3'),stroke:'#b9a57a','stroke-width':1},g);}}
+    function fold(){if(live.folded)return;live.folded=true;live.folds++;snd.click&&snd.click();
+      say('Folded on the line. Look: does every shaded square land on a shaded square? Click the paper to unfold it.','');showChoices();
+      var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;if(reduce){flip(-1);return;}
+      var t0=null;(function step(ts){if(!live.folded)return;if(t0==null)t0=ts;var u=Math.min(1,(ts-t0)/520);flip(Math.cos(u*Math.PI));if(u<1)requestAnimationFrame(step);})(performance.now());}
+    function unfold(){live.folded=false;flip(1);say('');showChoices();}
+    paint();if(live.folded)flip(-1);if(done())return;
+    var raw=null,mode=null;
+    live.onMove=function(g,p){if(g.what==='fold'){if(live.folded)return;if(!raw)raw=el('line',{stroke:NAVY,'stroke-width':2,'stroke-dasharray':'8 5'},drawG);
+        raw.setAttribute('x1',g.p0.x);raw.setAttribute('y1',g.p0.y);raw.setAttribute('x2',p.x);raw.setAttribute('y2',p.y);return;}
+      if(g.what==='cell'){var a=cellAt(p);if(!a)return;var k=key(a);if(G[k]||side(a[0],a[1])===gs)return;
+        if(mode==='on'&&!live.S[k]){live.S[k]=1;paint();}else if(mode==='off'&&live.S[k]){delete live.S[k];paint();}}};
+    svg.addEventListener('pointerdown',function(e){var t=e.target.closest&&e.target.closest('[data-grab="cell"]');
+      if(t&&live.folded){mode=null;return;}
+      if(!t){mode=null;return;}var k=t.getAttribute('data-r')+','+t.getAttribute('data-c');toggle(k);mode=live.S[k]?'on':'off';});
+    function toggle(k){var p=k.split(',').map(Number);if(live.folded)return no('The paper is folded. Click it to unfold it first.');
+      if(side(p[0],p[1])===gs&&!(L.d&&p[0]===p[1]))return no('This side is already done. Shade the other side of the line.');
+      if(live.S[k])delete live.S[k];else live.S[k]=1;snd.click&&snd.click();paint();}
+    live.onUp=function(g,p){if(raw){raw.remove();raw=null;}
+      if(g.what==='cell'){mode=null;if(live.folded)unfold();return;}
+      if(g.what!=='fold')return;var dx=p.x-g.p0.x,dy=p.y-g.p0.y;
+      if(Math.hypot(dx,dy)<20){if(live.folded)unfold();return;}
+      if(live.folded)return unfold();
+      var a=Math.atan2(dy,dx)*180/Math.PI,da=Math.abs(((a-lang)%180+180)%180);da=Math.min(da,180-da);
+      var mx=(g.p0.x+p.x)/2,my=(g.p0.y+p.y)/2,ux=Math.cos(lang*Math.PI/180),uy=Math.sin(lang*Math.PI/180),dist=Math.abs((mx-ln[0])*uy-(my-ln[1])*ux);
+      if(da>12||dist>24)return no('Fold on the dashed line: that is the line of symmetry. Press on it outside the grid and drag along it.');
+      fold();};
+    svg.addEventListener('keydown',function(e){if(e.key!=='Enter'&&e.key!==' ')return;var t=e.target.closest&&e.target.closest('[data-grab]');if(!t)return;e.preventDefault();
+      if(t.getAttribute('data-grab')==='cell')toggle(t.getAttribute('data-r')+','+t.getAttribute('data-c'));else{if(live.folded)unfold();else fold();}});
+    var asked=false;
+    function target(){var T={};(r.given||[]).forEach(function(a){var k=part(a);if(!G[k]&&inGrid(k))T[k]=1;});return T;}
+    function finish(t){st.lastFig=Object.keys(G).concat(Object.keys(live.S));say('✅ '+t,'good');nextRound();}
+    function showChoices(){choices.innerHTML='';
+      if(r.judge){if(!live.folds)return;[['Symmetrical',true],['Not symmetrical',false]].forEach(function(c){var b=document.createElement('button');b.type='button';b.className='ok-btn';b.textContent=c[0];choices.appendChild(b);
+          b.onclick=function(){if(c[1]!==!!r.sym)return no(c[1]?'Fold it and look again: some shaded squares land on empty paper.':'Fold it and look again: every shaded square lands on a shaded square.');
+            snd.yes&&snd.yes();finish(r.yes||(r.sym?'Every square lands on its partner: symmetrical.':'Some squares land on empty paper: not symmetrical.'));};});return;}
+      var b=document.createElement('button');b.type='button';b.className='ok-btn';b.textContent='✓ Check my figure';choices.appendChild(b);
+      b.onclick=function(){if(live.folded)unfold();var T=target(),extra=Object.keys(live.S).filter(function(k){return !T[k];}).length,miss=Object.keys(T).filter(function(k){return !live.S[k];}).length;
+        if(extra)return no(extra===1?'One square you shaded has no partner on the other side. Fold the paper to find it.':extra+' squares you shaded have no partner on the other side. Fold the paper to find them.');
+        if(miss)return no(miss===1?'One shaded square still needs its partner. Count from the line.':miss+' shaded squares still need their partners. Count from the line.');
+        snd.yes&&snd.yes();
+        if(!r.q)return finish(r.yes||'Every square has its partner: the figure is symmetrical.');
+        say('Every square has its partner. Now answer the question.','good');if(asked)return;asked=true;
+        askRow(asksEl,st,save,'m'+st.r,r.q,String(r.a),'',function(){asksEl.innerHTML='';finish(r.yes||'Every square has its partner.');},r.hint||'Count the shaded squares.',r.m,say);};}
+    root._lbMirror={line:ln,partners:Object.keys(target())};
+    showChoices();
+  }
+  function draw(){if(!st.done)asksEl.innerHTML='';if(mode==='perp')drawPerp();else if(mode==='marks')drawMarks();else if(mode==='para')drawPara();else if(mode==='arrows')drawArrows();else if(mode==='dots')drawDots();else if(mode==='slide')drawSlide();else if(mode==='band')drawBand();else if(mode==='fold')drawFold();else if(mode==='mirror')drawMirror();}
   $('.lb-redo',root).onclick=function(){st={r:0,done:false,ans:{}};live={};save();asksEl.innerHTML='';say('');draw();};
   draw();
   if(st.done){if((cfg.asks||[]).length){st.done=false;finishAll();st.done=true;}setTimeout(function(){cfg.onDone&&cfg.onDone(root);},0);}

@@ -37,6 +37,8 @@ def start(G, C):
     U.__class__ = U16
     for name in ('ST', 'STC', 'TL', 'TLC', 'DP', 'GB', 'FT'):
         G['s'] = re_.sub(r'var %s = \[.*?\n\];' % name, 'var %s = [];' % name, G['s'], flags=re_.S)
+    # 4.16.06: the October mirror grids (mg, the SWYK grid) are built with their designs inline: emptied too
+    G['s'] = re_.sub(r'new MirrorGrid\("(\w+)", \[.*?\](\s*,\s*\d+)?\);', lambda mm: 'new MirrorGrid("%s", []%s);' % (mm.group(1), mm.group(2) or ''), G['s'], flags=re_.S)
     # the October widgets' own functions (st…, tl…, dp…, gb…, ft…) and Show What You Know checks: emptied by brace count
     s = G['s']; out = []; i = 0
     # gatherExtra read the October answer inputs (#sw1, #sw2), which are gone: it threw, and Gather My Answers stopped
@@ -107,3 +109,23 @@ def svg_paper(pts, creases=(), alt='', w=150, h=120, label=None):
     if label:
         g += '<text x="%g" y="%g" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="14" fill="%s">%s</text>' % (label[1], label[2], NAVY, label[0])
     return '<svg viewBox="0 0 %d %d" class="mk-svg" role="img" aria-label="%s" style="max-width:%dpx">%s</svg>' % (w, h, alt or 'A paper shape', w * 2, g)
+
+
+def svg_grid(cols, rows, line, shaded=(), alt='', cs=16, done=(), max_w=None):
+    """Grid paper (twin of OAOKit.lineBoard 'mirror'): line = ('v', k) up and down between columns k-1 and k, ('h', k)
+    across, ('d',) slanted from the top left corner; shaded = [(row, col), …] in purple; done = [(row, col), …] in the
+    pencil blue the student shades with."""
+    m = 8; W = 2 * m + cols * cs; H = 2 * m + rows * cs
+    S = set(map(tuple, shaded)); D = set(map(tuple, done)); g = ''
+    for r in range(rows):
+        for c in range(cols):
+            f = '#6B3FA0' if (r, c) in S else ('#2f6f8c' if (r, c) in D else '#fff')
+            g += '<rect x="%d" y="%d" width="%d" height="%d" fill="%s" stroke="#cdd6e4"/>' % (m + c * cs, m + r * cs, cs, cs, f)
+    if line[0] == 'v':
+        x = m + line[1] * cs; a = (x, 2, x, H - 2)
+    elif line[0] == 'h':
+        y = m + line[1] * cs; a = (2, y, W - 2, y)
+    else:
+        a = (m - 5, m - 5, m + cols * cs + 5, m + rows * cs + 5)
+    g += '<line x1="%d" y1="%d" x2="%d" y2="%d" stroke="%s" stroke-width="2.5" stroke-dasharray="6 4"/>' % (a + (ORANGE,))
+    return '<svg viewBox="0 0 %d %d" class="mk-svg" role="img" aria-label="%s" style="max-width:%dpx">%s</svg>' % (W, H, alt or 'Grid paper', max_w or W * 2, g)

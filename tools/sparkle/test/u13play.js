@@ -143,6 +143,14 @@ exports.run=async function(code,page,body){
     /* crease every line of symmetry of the shape on the board, then ✓ Check my creases */
     async lbCreaseAll(R,check=true){const L=(await t.lbFoldLines(R)).lines;for(const l of L)await t.lbFold(R,l[0],l[1],l[2],l[3],'crease');
       if(check)await t.lbPick(R,'✓ Check my creases');return L.length;},
+    /* 4.16.06 mirror: click squares [[row, col], …] (each click shades or erases) */
+    async lbShade(R,cells){await t.center(R+' .lb-wrap');for(const [r,c] of cells){await p.click(R+' [data-grab="cell"][data-r="'+r+'"][data-c="'+c+'"]');await p.waitForTimeout(40);}},
+    /* fold the grid paper along its dashed line (drag tab to tab), or click the paper to unfold */
+    async lbMirrorFold(R){const L=(await p.evaluate(r=>{const e=[...document.querySelectorAll(r+', '+r+' .ok-tool')].find(x=>x._lbMirror);return e._lbMirror;},R)).line;
+      await t.lbFold(R,L[0],L[1],L[2],L[3]);},
+    async lbMirrorTap(R,x,y){await t.center(R+' .lb-wrap');const a=await t.lbPt(R,x,y);await p.mouse.click(a[0],a[1]);await p.waitForTimeout(200);},
+    /* the squares the open side needs (row,col strings) */
+    lbMirrorParts:R=>p.evaluate(r=>{const e=[...document.querySelectorAll(r+', '+r+' .ok-tool')].find(x=>x._lbMirror);return e._lbMirror.partners.map(k=>k.split(',').map(Number));},R),
     async abPick(R,text){await t.center(R+' .ab-choices');await p.click(R+' .ab-choices button:text-is("'+text+'")');await p.waitForTimeout(250);},
     async put(R,pl,n=1){for(let i=0;i<n;i++){const s=await p.$(R+' .pt-sup [data-drag][data-p="'+pl+'"]');if(!s)return;await t.drag(s,R+' .pt-col[data-p="'+pl+'"] .pt-head');}},
     async takeOut(R,pl,n=1){for(let i=0;i<n;i++){const all=await p.$$(R+' .pt-col[data-p="'+pl+'"] [data-drag]');
