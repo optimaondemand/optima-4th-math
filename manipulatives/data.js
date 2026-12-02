@@ -561,21 +561,23 @@ window.OAOM_DATA = (function () {
       } },
     '4.16': { name: 'Lines and Shapes', tools: [
       T('setsquare', { mode: 'draw' }, 'Draw a pair of perpendicular lines with the triangle.'),
-      T('geoboard', { n: 11 }, 'Make a shape with one pair of parallel sides.'),
-      T('pattern', { mirror: 'v' }, 'Build a design that matches on both sides of the line.') ],
+      T('geoboard', { n: 11 }, 'Stretch two bands that will never cross, however long they get. Then two that cross at a square corner.'),
+      T('tangram', {}, 'Which tangram pieces have a square corner? Which have two sides that never meet?') ],
       L: {
         '4.16.01': [T('setsquare', { mode: 'move', sel: 's45' }, 'Put the square corner of the set square where two lines cross. Is it a square corner?', 'Test it; don\'t trust your eyes.'), T('geoboard', { n: 11, mode: 'line' }, 'Stretch two bands that cross at a square corner. Then make two more on a slant.')],
         '4.16.02': [T('setsquare', { mode: 'move', sel: 's30' }, 'Slide the triangle along the ruler and draw two parallel lines.', 'Parallel lines stay the same distance apart.')],
         '4.16.03': [T('geoboard', { n: 11, mode: 'line' }, 'Stretch a band over 5, up 2. Stretch another band with the same steps from a new pin.', 'Same steps, same direction: parallel.'), T('setsquare', { mode: 'draw' }, 'Draw a line. Then draw a line perpendicular to it with the triangle.')],
         '4.16.04': [T('geoboard', { n: 11 }, 'Make a trapezoid with exactly 2 right angles. Then drag one corner. What is its best name now?', 'Count the clues: parallel sides, right angles, equal sides.'), T('tangram', { pz: 'rect3' }, 'Make the rectangle. Which pieces are quadrilaterals?')],
         '4.16.05': [T('geoboard', { n: 11 }, 'Stretch a kite. Where would you fold it so the two halves match? Is there a second fold?', 'A fold can lean.')],
-        '4.16.06': [T('geoboard', { mirror: 'v', bands: [{ p: [[1, 2], [4, 2], [4, 6]], k: 1, c: 1 }] }, 'Reflect the shape over the line. Check it.', 'Count from the line, not the edge.'), T('geoboard', { n: 11, mirror: 'h', bands: [{ p: [[2, 1], [7, 3], [3, 4]], k: 1, c: 1 }] }, 'This line goes across. Reflect the shape over it.')]
+        '4.16.06': [T('geoboard', { mirror: 'v' }, 'Stretch a shape on one side of the line. Then reflect it over the line and check it.', 'Count from the line, not the edge.'), T('geoboard', { n: 11, mirror: 'h' }, 'This line goes across. Stretch a shape above it, then reflect it below.')]
       } },
     '4.17': { name: 'Cuboids', tools: [
-      T('cubes', { n: 5, h: BOX(3, 2, 2) }, 'How many faces, edges and corners does the box have?'),
-      T('whiteboard', { bg: 'grid' }, 'Draw a net for the box on the grid.', 'Cut out the net on paper and fold it.') ],
+      T('solids', { k: 'rprism', hl: 'edges' }, 'Pick the rectangular prism. Turn it and find the edges that point the same way.', 'The hidden edges count too.'),
+      T('cubes', { n: 5 }, 'Build a box of cubes. How many faces, edges and corners does it have? Turn it to count the hidden ones.') ],
       L: {
-        '4.17.01': [T('cubes', { n: 5, L: 3, W: 2, H: 2 }, 'Tap Build it. Turn the box to see every face.')]
+        '4.17.01': [T('solids', { k: 'rprism', hl: 'faces' }, 'Pick the rectangular prism. Turn it and count every face, even the ones underneath and in back.', 'Each face has a partner across from it.'), T('cubes', { n: 5 }, 'Build a box 4 cubes long, 2 wide and 3 tall. Turn it. How many corners does it have?', 'Count each corner once, not once for every face.')],
+        '4.17.02': [T('solids', { k: 'cube', hl: 'faces' }, 'Pick the cube and turn it. Pick a face: which face is across from it? Find every pair.', 'Faces across from each other never share an edge.'), T('cubes', { n: 5 }, 'Build a box 5 cubes long, 4 wide and 1 tall. Picture cutting it open and laying it flat. How many rectangles would you get? Which ones match?', 'One rectangle for every face, in matching pairs.')],
+        '4.17.03': [T('cubes', { n: 6, cm: true }, 'Build a box 6 cm long, 2 cm wide and 3 cm tall. How much straw would a frame for it need?', '4 lengths, 4 widths and 4 heights.'), T('solids', { k: 'cube', hl: 'edges' }, 'Pick the cube and turn it. All 12 edges match: find the 3 groups of 4.')]
       } },
 
     /* ═════════ GRADE 5 ═════════ */
