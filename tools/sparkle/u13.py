@@ -116,6 +116,18 @@ class U13(u12.U12):
         a2 = "document.querySelectorAll('textarea.journal-box').forEach(function(t){ out += t.dataset.label + '\\n' + (t.value.trim() || '[No answer yet]') + '\\n\\n'; });"
         assert G['s'].count(a2) == 1, 'gather anchor'
         G['s'] = G['s'].replace(a2, L.GATHER_FIX)
+        # The October gatherExtra reads its own answer inputs (#sw1, #sw2 …); the classical panels replace them, so it threw and
+        # Gather My Answers, Copy and Download all stopped on every 13.x–15.x page (Dec 2026 audit). Empty it when an id it
+        # reads is no longer on the page (the per-part answer boxes above are gathered instead).
+        import re as _re
+        m = _re.search(r'function gatherExtra\(\)\s*\{', G['s'])
+        if m:
+            j = m.end(); depth = 1
+            while depth and j < len(G['s']):
+                depth += {'{': 1, '}': -1}.get(G['s'][j], 0); j += 1
+            ids = _re.findall(r'getElementById\(["\']([\w-]+)["\']\)', G['s'][m.start():j])
+            if any(('id="%s"' % i) not in G['s'] and ("id='%s'" % i) not in G['s'] for i in ids):
+                G['s'] = G['s'][:m.start()] + "function gatherExtra(){return '';}" + G['s'][j:]
 
     def whats_next(self, text, sub='Coming up in Unit 13'):
         return ('<div class="activity bl-slate" id="mk-next" style="margin-top:18px;border-left-color:#0E8A8C;"><div class="activity-head">'

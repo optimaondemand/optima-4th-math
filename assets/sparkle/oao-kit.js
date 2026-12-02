@@ -2,6 +2,13 @@
    Shared, lesson-agnostic. A lesson calls OAOKit.discMat(el, cfg) or OAOKit.barStrip(el, cfg) with its own numbers.
    Design rules (audit, Oct 2026): plain pieces, always to scale, labels on the model, one line of directions,
    live symbols beside the model, drag AND tap, fixed place-value colors (1,000 violet · 100 blue · 10 green · 1 orange). */
+/* the journal's record of typed answers (Dec 2026 audit): an answered ask row is cleared from its tool once solved, so
+   Gather My Answers never saw it. Every ask row now writes its question and answer to oao.asklog:<page>, keyed by the
+   model it sits in ([data-mk-model]); cw-layer.js lists them under each job in the journal. */
+function OAOKit_askLog(el,label,val,unit){try{var m=el&&el.closest&&el.closest('[data-mk-model]');if(!m)return;
+  var k='oao.asklog:'+(location.pathname.split('/').pop()||''),L=JSON.parse(localStorage.getItem(k)||'{}'),n=m.getAttribute('data-mk-model'),
+      t=String(label).replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
+  (L[n]=L[n]||{})[t]=String(val).trim()+(unit?' '+String(unit).replace(/<[^>]+>/g,'').trim():'');localStorage.setItem(k,JSON.stringify(L));}catch(e){}}
 var OAOKit = (function(){
 'use strict';
 function fmt(n){return Number(n).toLocaleString('en-US');}
@@ -1966,7 +1973,7 @@ function tenthsStrip(root,cfg){
     var row=document.createElement('div');row.className='ts-ask';
     row.innerHTML='<label>'+label+' <input inputmode="decimal" autocomplete="off" aria-label="'+label.replace(/<[^>]+>/g,'')+'"> '+(unitTxt||'')+'</label><button class="ok-btn" type="button">Check</button><span class="ts-fb" aria-live="polite"></span>';
     var inp=row.querySelector('input'),fb=row.querySelector('.ts-fb'),solved=false;
-    function ok(){solved=true;inp.disabled=true;fb.textContent='✓';fb.style.color='#1E8C5A';row.querySelector('button').disabled=true;if(st.ans==null)st.ans={};st.ans[id]=inp.value;save();onok&&onok();}
+    function ok(){solved=true;OAOKit_askLog(root,label,inp.value,unitTxt);inp.disabled=true;fb.textContent='✓';fb.style.color='#1E8C5A';row.querySelector('button').disabled=true;if(st.ans==null)st.ans={};st.ans[id]=inp.value;save();onok&&onok();}
     if(st.ans&&st.ans[id]!=null&&norm(st.ans[id])===norm(ans)){inp.value=st.ans[id];ok();}
     row.querySelector('button').onclick=function(){if(solved)return;if(!inp.value.trim()){fb.textContent='Type a number';fb.style.color='#b23';return;}
       if(norm(inp.value)===norm(ans)){ok();}else{fb.textContent='✗';fb.style.color='#b23';say(cfg.hint||'Count the shaded parts out of ten, then write it after the dot.','hint');}};
@@ -2109,7 +2116,7 @@ function hundredthsBoard(root,cfg){
     var row=document.createElement('div');row.className='hb-ask';
     row.innerHTML='<label>'+label+' <input inputmode="decimal" autocomplete="off" aria-label="'+label.replace(/<[^>]+>/g,'')+'"> '+(unitTxt||'')+'</label><button class="ok-btn" type="button">Check</button><span class="hb-fb" aria-live="polite"></span>';
     var inp=row.querySelector('input'),fb=row.querySelector('.hb-fb'),solved=false;
-    function ok(){solved=true;inp.disabled=true;fb.textContent='✓';fb.style.color='#1E8C5A';row.querySelector('button').disabled=true;st.ans[id]=inp.value;save();onok&&onok();}
+    function ok(){solved=true;OAOKit_askLog(root,label,inp.value,unitTxt);inp.disabled=true;fb.textContent='✓';fb.style.color='#1E8C5A';row.querySelector('button').disabled=true;st.ans[id]=inp.value;save();onok&&onok();}
     if(st.ans[id]!=null&&same(st.ans[id],ans,exact)){inp.value=st.ans[id];ok();}
     row.querySelector('button').onclick=function(){if(solved)return;
       if(!inp.value.trim()){fb.textContent='Type a number';fb.style.color='#b23';return;}
@@ -2339,7 +2346,7 @@ function tenthsLine(root,cfg){
     var row=document.createElement('div');row.className='tl-ask';
     row.innerHTML='<label>'+label+' <input inputmode="decimal" autocomplete="off" aria-label="'+label.replace(/<[^>]+>/g,'')+'"> '+(unitTxt||'')+'</label><button class="ok-btn" type="button">Check</button><span class="tl-fb" aria-live="polite"></span>';
     var inp=row.querySelector('input'),fb=row.querySelector('.tl-fb'),solved=false;
-    function ok(){solved=true;inp.disabled=true;fb.textContent='✓';fb.style.color='#1E8C5A';row.querySelector('button').disabled=true;st.ans[id]=inp.value;save();onok&&onok();}
+    function ok(){solved=true;OAOKit_askLog(root,label,inp.value,unitTxt);inp.disabled=true;fb.textContent='✓';fb.style.color='#1E8C5A';row.querySelector('button').disabled=true;st.ans[id]=inp.value;save();onok&&onok();}
     if(st.ans[id]!=null&&norm(st.ans[id])===norm(ans)){inp.value=st.ans[id];ok();}
     row.querySelector('button').onclick=function(){if(solved)return;
       if(!inp.value.trim()){fb.textContent='Type a number';fb.style.color='#b23';return;}
@@ -2573,8 +2580,8 @@ function askRow(host,st,save,id,label,ans,unitTxt,onok,hint,mistakes,say,money,e
   var row=document.createElement('div');row.className='u13-ask';
   row.innerHTML='<label>'+label+' <input inputmode="decimal" autocomplete="off" aria-label="'+label.replace(/<[^>]+>/g,'')+'"> '+(unitTxt||'')+'</label><button class="ok-btn" type="button">Check</button><span class="u13-fb" aria-live="polite"></span>';
   var inp=row.querySelector('input'),fb=row.querySelector('.u13-fb'),btn=row.querySelector('button'),solved=false;
-  function ok(){solved=true;inp.disabled=true;btn.disabled=true;fb.textContent='✓';fb.style.color='#1E8C5A';st.ans=st.ans||{};st.ans[id]=inp.value;save();onok&&onok();}
-  if(st.ans&&st.ans[id]!=null&&sameNum(st.ans[id],ans)){inp.value=st.ans[id];solved=true;inp.disabled=true;btn.disabled=true;fb.textContent='✓';fb.style.color='#1E8C5A';}
+  function ok(){solved=true;OAOKit_askLog(host,label,inp.value,unitTxt);inp.disabled=true;btn.disabled=true;fb.textContent='✓';fb.style.color='#1E8C5A';st.ans=st.ans||{};st.ans[id]=inp.value;save();onok&&onok();}
+  if(st.ans&&st.ans[id]!=null&&sameNum(st.ans[id],ans)){inp.value=st.ans[id];OAOKit_askLog(host,label,inp.value,unitTxt);solved=true;inp.disabled=true;btn.disabled=true;fb.textContent='✓';fb.style.color='#1E8C5A';}
   btn.onclick=function(){if(solved)return;
     if(!inp.value.trim()){fb.textContent='Type a number';fb.style.color='#b23';return;}
     /* money (13.07): two digits after the point, always: $0.50, not $0.5 */
@@ -3009,7 +3016,7 @@ K.trayColumn=function(trayEl,colEl,trayCfg,colCfg){
   /* after a reload, replay what the tray already did */
   return {tray:tr,col:cf};
 };
-K._u13={dnd:dnd,askRow:askRow,H:H,dec:dec,sameNum:sameNum,norm:norm,style:style,esc:esc};
+K._u13={dnd:dnd,askRow:askRow,askLog:OAOKit_askLog,H:H,dec:dec,sameNum:sameNum,norm:norm,style:style,esc:esc};
 })(OAOKit);
 
 /* ═══════════ UNIT 14 · multiplying and dividing decimals ═══════════

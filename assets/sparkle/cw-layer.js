@@ -476,6 +476,10 @@ return {init:init,earn:earn,spend:spend,wallet:function(){return W;},saveWallet:
         if (lb !== f && !lb.contains(vis[0])) t += ' ' + vis.map(function (x) { return x.value.trim() || '___'; }).join(', ');
         out.push('   ' + t + (f.classList.contains('ok') ? '  ✓' : '')); });
       var fd = $('.ag-found', el); if (fd && fd.textContent.trim()) out.push('   ' + fd.textContent.replace(/\s+/g, ' ').trim());
+      /* the typed answers in the kit tools' ask rows (cleared once solved): their record, oao.asklog:<page> (Dec 2026 audit) */
+      var log = {}; try { log = JSON.parse(localStorage.getItem('oao.asklog:' + (location.pathname.split('/').pop() || '')) || '{}') || {}; } catch (e) {}
+      (el.matches && el.matches('[data-mk-model]') ? [el] : []).concat($$('[data-mk-model]', el)).forEach(function (m) {
+        var L2 = log[m.getAttribute('data-mk-model')] || {}; Object.keys(L2).forEach(function (q) { out.push('   ' + q + ' ' + L2[q] + '  ✓'); }); });
       return out; };
     if (g) window.gatherAnswers = function () {
       var r = g.apply(this, arguments), o = $('#gatheredOutput'); if (!o) return r;

@@ -498,8 +498,8 @@
 @media(max-width:620px){.three-ways{grid-template-columns:1fr}}
 
 </style>
-<link rel="stylesheet" href="assets/sparkle/pq.css?v=e1d63eef">
-<link rel="stylesheet" href="assets/sparkle/cw.css?v=e1d63eef">
+<link rel="stylesheet" href="assets/sparkle/pq.css?v=aa3c9103">
+<link rel="stylesheet" href="assets/sparkle/cw.css?v=aa3c9103">
 </head>
 <body id="pageTop">
 <div class="page-wrap">
@@ -949,10 +949,7 @@ function checkSwyk2(){
   else rt.innerHTML = "Write 1 as 1.00. Break 1 one into 10 tenths, then break 1 tenth into 10 hundredths. Then subtract.";
   mark("sw2", v === 0.75); showFb("sw2", v === 0.75);
 }
-function gatherExtra(){
-  var a = (document.getElementById("sw1").value || "").trim(), b = (document.getElementById("sw2").value || "").trim();
-  return "Show What You Know — Problem 1 answer\n" + (a || "[No answer yet]") + "\n\nShow What You Know — Problem 2 answer\n" + (b ? b + " m" : "[No answer yet]") + "\n\n";
-}
+function gatherExtra(){return '';}
 function initLesson(){ restoreJournals(); updateProgress(); }
 if(document.readyState === "loading"){ document.addEventListener("DOMContentLoaded", initLesson); } else { initLesson(); }
 
@@ -1160,12 +1157,12 @@ document.addEventListener('DOMContentLoaded', function() {
 </script>
 <!-- OAO math tools for this lesson (manipulatives library) -->
 <script src="manipulatives/lesson-tools.js" defer></script>
-<script src="assets/sparkle/pq-art.js?v=e1d63eef"></script>
-<script src="assets/sparkle/oao-kit.js?v=e1d63eef"></script>
-<script src="assets/sparkle/cw-art.js?v=e1d63eef"></script>
-<script src="assets/sparkle/cw-engine.js?v=e1d63eef"></script>
-<script src="assets/sparkle/cw-layer.js?v=e1d63eef"></script>
-<script src="assets/sparkle/cw-guide.js?v=e1d63eef"></script>
-<script src="assets/sparkle/lessons/lesson-4-13-05.js?v=e1d63eef"></script>
+<script src="assets/sparkle/pq-art.js?v=aa3c9103"></script>
+<script src="assets/sparkle/oao-kit.js?v=aa3c9103"></script>
+<script src="assets/sparkle/cw-art.js?v=aa3c9103"></script>
+<script src="assets/sparkle/cw-engine.js?v=aa3c9103"></script>
+<script src="assets/sparkle/cw-layer.js?v=aa3c9103"></script>
+<script src="assets/sparkle/cw-guide.js?v=aa3c9103"></script>
+<script src="assets/sparkle/lessons/lesson-4-13-05.js?v=aa3c9103"></script>
 <script>document.body.classList.add("cw-page");try{CW.init(CW_DATA);}catch(e){(window.PQ_FAILED=window.PQ_FAILED||[]).push("windows: "+e.message);}PQM.init();try{if(CW_DATA.guide)CWGUIDE.init(CW_DATA.guide);}catch(e){(window.PQ_FAILED=window.PQ_FAILED||[]).push("guide: "+e.message);}try{if(window.PQIntro)PQIntro.init();}catch(e){(window.PQ_FAILED=window.PQ_FAILED||[]).push("intro: "+e.message);}</script>
 </body></html>

@@ -261,6 +261,12 @@ exports.run=async function(code,page,body){
   await p.keyboard.press('Escape');await p.waitForTimeout(200);
   ok((await p.$$eval('.cw-dlg .cwg-man',x=>x.length))===0,'never two guides at once');
   const decor=await p.evaluate(()=>CW_DATA.guide.decor.length);ok(decor===1,'one keepsake on the page');
+  /* Gather My Answers (Dec 2026 audit: it threw on every 13.x-15.x page, and the tools' typed answers never reached it) */
+  const ga=await p.evaluate(()=>{try{gatherAnswers();return document.getElementById('gatheredOutput').value;}catch(e){return 'THREW '+e.message;}});
+  ok(!/^THREW/.test(ga),'Gather My Answers works '+(/^THREW/.test(ga)?ga:''));
+  const jobs=(ga.split(/MY WORKSHOP JOBS/)[1]||'');const typed=await p.evaluate(()=>{let L={};try{L=JSON.parse(localStorage.getItem('oao.asklog:'+location.pathname.split('/').pop())||'{}');}catch(e){}
+    return (PQ_LESSON.jobs||[]).some(j=>{const e=document.querySelector(j.go);return e&&[...(e.matches('[data-mk-model]')?[e]:[]),...e.querySelectorAll('[data-mk-model]')].some(m=>L[m.getAttribute('data-mk-model')]);});});
+  ok(!typed||/^   \S.*✓\s*$/m.test(jobs),'the journal lists the typed answers under the jobs');
   await p.screenshot({path:path.join(OUT,'page.png'),fullPage:true});
   await p.reload();await p.waitForTimeout(1200);
   const pr=await p.textContent('#progressPct').catch(()=>'');ok(/(\d) of \1 jobs/.test(pr),'progress counts jobs, all done after reload: '+pr);

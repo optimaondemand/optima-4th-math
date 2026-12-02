@@ -498,8 +498,8 @@
 @media(max-width:620px){.three-ways{grid-template-columns:1fr}}
 
 </style>
-<link rel="stylesheet" href="assets/sparkle/pq.css?v=8d86daf4">
-<link rel="stylesheet" href="assets/sparkle/cw.css?v=8d86daf4">
+<link rel="stylesheet" href="assets/sparkle/pq.css?v=669b227d">
+<link rel="stylesheet" href="assets/sparkle/cw.css?v=669b227d">
 </head>
 <body id="pageTop">
 <div class="page-wrap">
@@ -931,11 +931,7 @@ function checkSwyk2(){
   else rt.innerHTML = "First add: $1.65 + $0.90. Then subtract the total from $5.00.";
   mark("sw2", v === 2.45); showFb("sw2", v === 2.45);
 }
-function gatherExtra(){
-  var w = (document.getElementById("sw1W").value || "").trim(), n = (document.getElementById("sw1N").value || "").trim(), d = (document.getElementById("sw1D").value || "").trim();
-  var b = (document.getElementById("sw2").value || "").trim();
-  return "Show What You Know — Problem 1 answer\n" + ((w || n || d) ? w + " and " + n + " over " + d + " dollars" : "[No answer yet]") + "\n\nShow What You Know — Problem 2 answer\n" + (b ? "$" + b.replace("$", "") : "[No answer yet]") + "\n\n";
-}
+function gatherExtra(){return '';}
 function initLesson(){ restoreJournals(); updateProgress(); }
 if(document.readyState === "loading"){ document.addEventListener("DOMContentLoaded", initLesson); } else { initLesson(); }
 
@@ -1143,12 +1139,12 @@ document.addEventListener('DOMContentLoaded', function() {
 </script>
 <!-- OAO math tools for this lesson (manipulatives library) -->
 <script src="manipulatives/lesson-tools.js" defer></script>
-<script src="assets/sparkle/pq-art.js?v=8d86daf4"></script>
-<script src="assets/sparkle/oao-kit.js?v=8d86daf4"></script>
-<script src="assets/sparkle/cw-art.js?v=8d86daf4"></script>
-<script src="assets/sparkle/cw-engine.js?v=8d86daf4"></script>
-<script src="assets/sparkle/cw-layer.js?v=8d86daf4"></script>
-<script src="assets/sparkle/cw-guide.js?v=8d86daf4"></script>
-<script src="assets/sparkle/lessons/lesson-4-13-07.js?v=8d86daf4"></script>
+<script src="assets/sparkle/pq-art.js?v=669b227d"></script>
+<script src="assets/sparkle/oao-kit.js?v=669b227d"></script>
+<script src="assets/sparkle/cw-art.js?v=669b227d"></script>
+<script src="assets/sparkle/cw-engine.js?v=669b227d"></script>
+<script src="assets/sparkle/cw-layer.js?v=669b227d"></script>
+<script src="assets/sparkle/cw-guide.js?v=669b227d"></script>
+<script src="assets/sparkle/lessons/lesson-4-13-07.js?v=669b227d"></script>
 <script>document.body.classList.add("cw-page");try{CW.init(CW_DATA);}catch(e){(window.PQ_FAILED=window.PQ_FAILED||[]).push("windows: "+e.message);}PQM.init();try{if(CW_DATA.guide)CWGUIDE.init(CW_DATA.guide);}catch(e){(window.PQ_FAILED=window.PQ_FAILED||[]).push("guide: "+e.message);}try{if(window.PQIntro)PQIntro.init();}catch(e){(window.PQ_FAILED=window.PQ_FAILED||[]).push("intro: "+e.message);}</script>
 </body></html>
