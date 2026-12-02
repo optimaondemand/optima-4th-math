@@ -68,7 +68,7 @@ var CW_DATA = {
         {card:'<b class="h">Honest history</b><span class="hand">Abu\'l-Wafa\'s book for craftsmen shows<br>how to cut squares into pieces<br>and fit them into one larger square.</span>'},
         {focus:['sq']},{tags:['sq:name']},
         {w:'wafa',t:'Every piece still keeps its clues: its parallel sides, its square corners, its equal sides.'},
-        {w:'layla',t:'And when I fold a square tile corner to corner, the halves match.'},
+        {w:'layla',t:'And when I fold a tile, its halves sometimes match exactly.'},
         {w:'wafa',t:'Folds that match. That is our next question.'}],
       end:{lead:'📜 One shape, many names',task:'You named four-sided shapes by their clues. Next: lines of symmetry, where the halves match.',
         go:{tab:'assignment',sel:'#mk-next',label:'See what\'s next ↓'}}}
