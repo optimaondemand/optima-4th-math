@@ -489,27 +489,27 @@ window.OAOM_DATA = (function () {
       } },
     '4.10': { name: 'Measurement', tools: [
       T('ruler', { u: 'cm', a: 0, b: 7.5, len: 7.5 }, 'How long is the ribbon in centimeters? In millimeters?'),
-      T('bar', BAR([R('1 ft', '12 in', 'above', 3)]), 'One foot is 12 inches. What is 1 unit? 2 units?', 'Bar Strip with 12 pieces works well here.'),
-      T('trademat', { u: 'ftin', b0: 3, s0: 8, take: 0 }, 'Add 1 ft 6 in to the mat. Trade 12 inches for 1 foot when you can.', 'The Trade Mat makes the 12-for-1 trade a hand move.') ],
+      T('bar', BAR([R('1 ft', '12 in', 'above', 3)]), 'Pick Equal units and make a bar for 1 foot: 12 inches. How many inches are 2 feet?', 'Bar Strip with 12 pieces works well here.'),
+      T('trademat', { u: 'ftin', b0: 3, s0: 8, take: 0 }, 'Put 3 ft 8 in on the mat. Then add 1 ft 6 in. Trade 12 inches for 1 foot when you can.', 'The Trade Mat makes the 12-for-1 trade a hand move.') ],
       L: {
-        '4.10.02': [T('ruler', { u: 'yd', a: 0, b: 27, len: 27 }, 'How long is the ribbon in inches? In feet and inches?')],
-        '4.10.03': [T('scale', { m: 'dial', u: 'lb', mx: 5, tk: 2, w: 38 }, 'Read the scale in pounds and ounces.', '1 lb = 16 oz.')],
-        '4.10.04': [T('beaker', { u: 'qt', mx: 4, tk: 0.5, a0: 3 }, 'How many quarts? How many cups is that?')],
-        '4.10.05': [T('clock', { t: 615, el: 1, st: 540 }, 'How much time has passed?')],
-        '4.10.06': [T('ruler', { u: 'in', q: 4, a: 0, b: 4.5, len: 4.5 }, 'How long is the ribbon? What fraction of a foot is it?')]
+        '4.10.02': [T('ruler', { u: 'yd', a: 0, b: 27, len: 27 }, 'Drag the ribbon\'s end until it is 27 inches long. How long is that in feet and inches?')],
+        '4.10.03': [T('scale', { m: 'dial', u: 'lb', mx: 5, tk: 2, w: 38 }, 'Put 38 ounces on the scale (Set up: weight on the scale). Read it in pounds and ounces.', '1 lb = 16 oz.')],
+        '4.10.04': [T('beaker', { u: 'qt', mx: 4, tk: 0.5, a0: 3 }, 'Fill the beaker to 3 quarts. How many cups is that?')],
+        '4.10.05': [T('clock', { t: 615, el: 1, st: 540 }, 'Set the start time to 9:00 and move the hands to 10:15. How much time has passed?')],
+        '4.10.06': [T('ruler', { u: 'in', q: 4, a: 0, b: 4.5, len: 4.5 }, 'Stretch the ribbon to 4 1/2 inches. Read the quarter-inch marks to check it. What fraction of a foot is 3 inches?')]
       } },
     '4.11': { name: 'Area and Perimeter', tools: [
-      T('tiles', { cols: 10, rows: 8, unit: 'cm', cells: RECT(6, 4) }, 'Count the tiles. Then find a faster way.', 'Rows × columns leads to length × width.'),
+      T('tiles', { cols: 10, rows: 8, unit: 'cm', cells: RECT(6, 4) }, 'Lay tiles to cover a rectangle 6 across and 4 down. Count them. Then find a faster way.', 'Rows × columns leads to length × width.'),
       T('geoboard', { n: 11 }, 'Make a rectangle with an area of 12 square units.'),
       T('whiteboard', { bg: 'grid' }, 'Draw the shape and label each side.') ],
       L: {
-        '4.11.03': [T('tiles', { cols: 12, rows: 8, unit: 'm', cells: Object.assign(RECT(6, 3), RECT(3, 3, 0, 3)) }, 'Split the shape into two rectangles. Add their areas.')],
+        '4.11.03': [T('tiles', { cols: 12, rows: 8, unit: 'm', cells: Object.assign(RECT(6, 3), RECT(3, 3, 0, 3)) }, 'Lay tiles in an L: 6 rows of 3, and 3 rows of 3 more beside the top 3 rows. Split it into two rectangles. Add their areas.')],
         '4.11.04': [T('tiles', { cols: 12, rows: 8, edge: true, unit: 'm' }, 'Lay tiles to make a rectangle. Count the edges around it.')],
         '4.11.05': [T('tiles', { cols: 12, rows: 8, edge: true, unit: 'cm' }, 'Make two rectangles with a perimeter of 16 cm. Are their areas the same?', 'Same perimeter, different area.')]
       } },
     '4.12': { name: 'Decimals', tools: [
       T('decgrid', { m: 'h', c: 1 }, 'Shade 35 hundredths. Write it as a decimal and as a fraction.'),
-      T('discs', { hi: 1, lo: -2, c: { 0: 1, '-1': 3, '-2': 5 } }, 'What number do the discs show? Break a tenth into hundredths.', '10-value discs with tenths and hundredths.'),
+      T('discs', { hi: 1, lo: -2, c: { 0: 1, '-1': 3, '-2': 5 } }, 'Build 1.35 with discs. Then break a tenth into 10 hundredths. Does the number change?', '10-value discs with tenths and hundredths.'),
       T('numberline', { a: 0, b: 1, parts: 10, mode: 'dec', lab: 'ends' }, 'Name every mark between 0 and 1.') ],
       L: {
         '4.12.01': [T('decgrid', { m: 't', c: 2 }, 'Shade 1 and 3 tenths.')],
@@ -533,7 +533,7 @@ window.OAOM_DATA = (function () {
         '4.13.05': [T('discs', { hi: 0, lo: -2, c: { 0: 1 } }, 'Take away 0.35 from 1. Break the one first.')],
         '4.13.06': [T('numberline', { a: 1, b: 4, parts: 30, mode: 'dec', lab: 'ends' }, 'Count up from 1.76 to 3.31: to the next tenth, then whole meters, then the rest.'),
                     T('discs', { hi: 0, lo: -2, c: {} }, 'Build 5.14, then take away 2.67. Break a tenth, then a one.')],
-        '4.13.07': [T('money', { mode: 'change', pr: 3.65, pd: 5 }, 'Count up from the price to $5.00 to make change.')]
+        '4.13.07': [T('money', { mode: 'change', pr: 3.65, pd: 5 }, 'Pick Make change: the price is $3.65 and $5.00 is paid. Count up from the price to $5.00.')]
       } },
     '4.14': { name: 'Multiplying and Dividing Decimals', tools: [
       T('discs', { hi: 1, lo: -2, c: { '-1': 6 } }, 'Make 0.6 three times. Trade 10 tenths for 1 one when you can.'),
@@ -543,10 +543,10 @@ window.OAOM_DATA = (function () {
         '4.14.01': [T('discs', { hi: 0, lo: -2, c: {} }, 'Make 3 groups of 6 tenths. Trade 10 tenths for 1 one. How much in all?')],
         '4.14.02': [T('discs', { hi: 0, lo: -1, c: {} }, 'Make 3 groups of 1.8. Trade the tenths first, then count the ones.')],
         '4.14.03': [T('discs', { hi: 0, lo: -2, c: {} }, 'Make 3 groups of 1.58. Trade the hundredths, then the tenths.')],
-        '4.14.04': [T('discs', { hi: 0, lo: -1, c: { 0: 1, '-1': 4 } }, 'Share 1.4 into 2 groups. Break the one into 10 tenths first.')],
-        '4.14.05': [T('discs', { hi: 0, lo: -1, c: { 0: 5, '-1': 7 } }, 'Share 5.7 into 3 groups. Break the leftover ones into tenths.')],
-        '4.14.06': [T('discs', { hi: 0, lo: -2, c: { 0: 6, '-1': 2, '-2': 4 } }, 'Share 6.24 into 4 groups. Break the leftovers twice.')],
-        '4.14.07': [T('discs', { hi: 0, lo: -2, c: { 0: 6, '-1': 3 } }, 'Share 6.3 into 2 groups. When 1 tenth is left, break it into hundredths.'),
+        '4.14.04': [T('discs', { hi: 0, lo: -1, c: { 0: 1, '-1': 4 } }, 'Build 1.4, then share it into 2 groups. Break the one into 10 tenths first.')],
+        '4.14.05': [T('discs', { hi: 0, lo: -1, c: { 0: 5, '-1': 7 } }, 'Build 5.7, then share it into 3 groups. Break the leftover ones into tenths.')],
+        '4.14.06': [T('discs', { hi: 0, lo: -2, c: { 0: 6, '-1': 2, '-2': 4 } }, 'Build 6.24, then share it into 4 groups. Break the leftovers twice.')],
+        '4.14.07': [T('discs', { hi: 0, lo: -2, c: { 0: 6, '-1': 3 } }, 'Build 6.3, then share it into 2 groups. When 1 tenth is left, break it into hundredths.'),
                     T('money', { mode: 'count' }, 'Share $6 among 8 people: break the dollars into dimes, then a dime into pennies.')]
       } },
     '4.15': { name: 'Angles', tools: [
@@ -556,8 +556,8 @@ window.OAOM_DATA = (function () {
         '4.15.01': [T('protractor', { show: false }, 'Make an angle. Is it smaller than a square corner, the same, or bigger?', 'Compare it to a square corner.'), T('geoboard', { n: 11, mode: 'line' }, 'Make two angles that open the same, one with long rays and one with short rays.')],
         '4.15.02': [T('protractor', { target: '125' }, 'Make an angle of 125°.', 'Estimate first: less or more than 90°?')],
         '4.15.03': [T('protractor', { target: '47' }, 'Draw a 47° angle.', 'Count up from the 0 on your ray.')],
-        '4.15.04': [T('protractor', { three: true, a: 48, c: 125 }, 'Find both parts and the whole angle.', 'Parts side by side add up to the whole.')],
-        '4.15.05': [T('protractor', { full: true, a: 280 }, 'How big is the reflex angle? Check it with 360°.')]
+        '4.15.04': [T('protractor', { three: true, a: 48, c: 125 }, 'Add a third arm. Make one part 48° and the whole angle 125°. How big is the other part?', 'Parts side by side add up to the whole.')],
+        '4.15.05': [T('protractor', { full: true, a: 280 }, 'Use the circle protractor. Turn the arm to make a reflex angle of 280°. How big is the angle on the other side? Check it with 360°.')]
       } },
     '4.16': { name: 'Lines and Shapes', tools: [
       T('setsquare', { mode: 'draw' }, 'Draw a pair of perpendicular lines with the triangle.'),
