@@ -20,7 +20,7 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp
 function R(g,c,x,y,w,h){g.fillStyle=c;g.fillRect(x|0,y|0,w|0,h|0);}
 var POS={leo:{x:256,y:116},sim:{x:70,y:14},joost:{x:208,y:26},salai:{x:188,y:128},bern:{x:296,y:120},atlas:{x:62,y:131},felix:{x:92,y:131},hazel:{x:170,y:131},cora:{x:200,y:131}};
 /* a room may stand people somewhere else (4.13: Stevin's print shop has its floor low in the picture, the Leiden quay high) */
-var ROOMPOS={press:{sim:{x:70,y:98},joost:{x:214,y:110}},mint:{sim:{x:70,y:98},joost:{x:214,y:110}},hill:{bir:{x:96,y:104},nasir:{x:228,y:114}},baghdad:{wafa:{x:60,y:98},layla:{x:214,y:110}}};
+var ROOMPOS={press:{sim:{x:70,y:98},joost:{x:214,y:110}},mint:{sim:{x:70,y:98},joost:{x:214,y:110}},hill:{bir:{x:96,y:104},nasir:{x:228,y:114}},baghdad:{wafa:{x:60,y:98},layla:{x:214,y:110}},nuremberg:{durer:{x:214,y:98},hans:{x:250,y:110}}};
 function PS(w){var r=ROOMPOS[(D&&D.room)||''];return (r&&r[w])||POS[w];}
 function fnv(str){var h=0x811c9dc5;for(var i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)>>>0;}return ('0000000'+h.toString(16)).slice(-8);}
 function doneKey(){return (D.key||'cw')+'-cw-done';}

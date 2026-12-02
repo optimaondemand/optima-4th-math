@@ -1,0 +1,22 @@
+# Unit 17 (Cuboids): every Independent Practice, Concept Check and Summative Assessment item the scan can see.
+# A section '# 17.0X' applies to that lesson and every lesson before it; '# 17.99' (the CC and the SA) to every lesson.
+# Items: 'box 8 × 5 × 4' (a box's three edges, in any order, with or without cm); '52 cm' (an edge total or a wire).
+# Taught on purpose (Porter, 1 Dec 2026): a cuboid's 6 faces, 12 edges and 8 vertices; a cube is a cuboid with every
+# edge equal; the edge total is 4 lengths + 4 widths + 4 heights (IP 17.01 Q1–Q2, SA Q1–Q2, IP 17.03's directions).
+# Kept off by hand (figures and words the scan can't see): 17.01 the objects cereal box, basketball, brick, soup can,
+# number cube, ice cream cone; Theo's "6 edges because 6 faces"; "is every cube a cuboid / every cuboid a cube"; 17.02
+# the nets A–D, the lettered nets (A–F with C the bottom), Mia's 6-square net, "a cube net that is not the cross";
+# 17.03 Q2's thick-edge counts on its figure, Kai's 9 + 5 + 2, Hazel's and Felix's cube frames; CC the nets A–C and the
+# lettered net (E over C, A B C D, F), the cubes A–C; SA nets A and B, "draw a net for a cube".
+
+# 17.01
+wall: box 8 × 5 × 4
+
+# 17.02
+wall: box 5 × 3 × 2
+
+# 17.03
+wall: box 6 × 4 × 3 · box 9 × 5 × 2 · 52 cm · 60 cm · 72 cm · 48 cm · 16 cm
+
+# 17.99
+wall: box 7 × 4 × 3 · box 6 × 3 × 2 · box 4 × 4 × 4 · box 4 × 4 × 2 · box 3 × 3 × 3 · box 9 × 5 × 2 · 64 cm · 96 cm · 56 cm

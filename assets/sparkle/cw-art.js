@@ -195,6 +195,36 @@ function layla(breath,blink,talk){return mk(26,44,function(c){var cx=13,b=breath
   R('#ab7e58',cx,10+b,1,2,c);R(talk?'#5a2a20':'#8a5038',cx-1,12+b,3,talk?2:1,c);
 },true);}
 
+/* Albrecht Dürer (1471-1528), painter and printmaker of Nuremberg, who in 1525 printed "Instruction in Measurement"
+   (Underweysung der Messung) with the first published nets of solids. His self-portraits show long wavy hair to the
+   shoulders and a beard; here at 54, in a dark coat with a fur collar and a black cap. */
+function durer(breath,blink,talk){return mk(30,56,function(c){var cx=15,b=breath?1:0;
+  R('#2a201a',cx-4,46,3,7,c);R('#2a201a',cx+1,46,3,7,c);R('#140e0a',cx-5,52,4,2,c);R('#140e0a',cx+1,52,4,2,c);
+  for(var y=20;y<48;y++){var hw=6+Math.floor((y-20)/6),yy=y+(y<30?b:0);R('#3a2c3e',cx-hw,yy,hw*2+1,1,c);R('#2a1f2e',cx+hw-2,yy,2,1,c);R('#4e3c54',cx-hw,yy,1,1,c);}
+  R('#7a5a3a',cx-7,19+b,15,4,c);R('#8f6c48',cx-7,19+b,15,1,c);R('#e9e2cf',cx-1,23,3,6,c);
+  R('#3a2c3e',cx-10,22+b,3,15,c);R('#2a1f2e',cx-10,22+b,1,14,c);R('#e0b48e',cx-10,35+b,3,3,c);
+  R('#3a2c3e',cx+7,22+b,3,13,c);R('#e0b48e',cx+7,33+b,3,3,c);
+  R('#a9763c',cx-7,6+b,3,14,c);R('#a9763c',cx+5,6+b,3,14,c);R('#c8924c',cx-7,8+b,1,10,c);R('#8a5e2e',cx+7,8+b,1,11,c);
+  R('#e0b48e',cx-4,6+b,9,10,c);R('#c4966e',cx+4,7+b,1,8,c);
+  for(var by=12;by<19;by++){var bw=4-Math.floor((by-12)/2);R('#9a6a34',cx-bw,by+b,bw*2+1,1,c);}
+  if(blink){R('#c4966e',cx-2,9+b,1,1,c);R('#c4966e',cx+2,9+b,1,1,c);}else{R('#1b120c',cx-2,9+b,1,1,c);R('#1b120c',cx+2,9+b,1,1,c);}
+  R(talk?'#5a2a20':'#7a4a28',cx-1,14+b,3,talk?2:1,c);
+  R('#1a1416',cx-6,1+b,13,5,c);R('#2e2428',cx-5,1+b,11,1,c);R('#a9763c',cx-5,6+b,11,1,c);
+},true);}
+/* Hans, an apprentice in Dürer's print shop (made up for these windows, like Layla and Nasir): a brown cap, a blue
+   smock, a work apron with ink on it. */
+function hans(breath,blink,talk){return mk(26,44,function(c){var cx=13,b=breath?1:0;
+  R('#4a3a2e',cx-3,34,3,7,c);R('#4a3a2e',cx+1,34,3,7,c);R('#2a1c14',cx-4,40,4,2,c);R('#2a1c14',cx+1,40,4,2,c);
+  for(var y=15;y<35;y++){var hw=5+Math.floor((y-15)/8),yy=y+(y<25?b:0);R('#2e5f8a',cx-hw,yy,hw*2+1,1,c);R('#22486a',cx+hw-1,yy,2,1,c);R('#3f78a8',cx-hw,yy,1,1,c);}
+  R('#e8dcc0',cx-4,21,9,13,c);R('#cdbf9f',cx-4,21,9,1,c);R('#1e1e28',cx-2,26,2,2,c);R('#1e1e28',cx+2,29,1,2,c);
+  R('#22486a',cx-8,17+b,3,11,c);R('#e2b48c',cx-8,28+b,3,3,c);R('#22486a',cx+6,17+b,3,11,c);R('#e2b48c',cx+6,28+b,3,3,c);
+  R('#e2b48c',cx-4,5+b,9,10,c);R('#c4966e',cx+4,6+b,1,8,c);
+  R('#c8964c',cx-5,4+b,2,5,c);R('#c8964c',cx+4,4+b,2,5,c);
+  R('#6b4a2a',cx-6,1+b,13,4,c);R('#8a6238',cx-5,1+b,11,1,c);
+  if(blink){R('#c4966e',cx-2,9+b,1,1,c);R('#c4966e',cx+2,9+b,1,1,c);}else{R('#1b120c',cx-2,9+b,1,1,c);R('#1b120c',cx+2,9+b,1,1,c);}
+  R('#c4966e',cx,10+b,1,2,c);R(talk?'#5a2a20':'#a06a50',cx-1,12+b,3,talk?2:1,c);
+},true);}
+
 /* the Math Crew: the year-long companions who visit each unit's guide with the student. Same people as Pixel Quest,
    drawn in the 16-bit style; outfit colors match their card colors (Atlas light blue, Felix green, Hazel yellow, Cora orange). */
 var CREW={
@@ -225,7 +255,7 @@ var PQLOOK={atlas:{skin:['#EBC09A','#CF9A6F'],hair:['#5A3A22','#3E2716'],style:'
   cora:{skin:['#C98E5E','#A86E42'],hair:['#2A1D18','#160E0A'],style:'puffs',shirt:'#E07B39',acc:'glasses',frame:'#5B2E10'}},SHEETS={};
 function pqKid(who){return function(breath){if(!window.PQART)return kid(who)(breath);var sh=SHEETS[who]||(SHEETS[who]=PQART.buildChar(PQLOOK[who]));
   return mk(32,41,function(c){c.imageSmoothingEnabled=false;c.drawImage(sh,0,0,16,20,0,breath?1:0,32,40);},false);};}
-var DRAW={leo:leo,bern:bern,salai:salai,sim:sim,joost:joost,bir:bir,nasir:nasir,wafa:wafa,layla:layla,atlas:pqKid('atlas'),felix:pqKid('felix'),hazel:pqKid('hazel'),cora:pqKid('cora')},CACHE={};
+var DRAW={leo:leo,bern:bern,salai:salai,sim:sim,joost:joost,bir:bir,nasir:nasir,wafa:wafa,layla:layla,durer:durer,hans:hans,atlas:pqKid('atlas'),felix:pqKid('felix'),hazel:pqKid('hazel'),cora:pqKid('cora')},CACHE={};
 function person(who,breath,blink,talk){var k=who+(+!!breath)+(+!!blink)+(+!!talk);return CACHE[k]||(CACHE[k]=DRAW[who](breath,blink,talk));}
 /* a head-and-shoulders portrait into a small canvas (dialogue box, page tips) */
 function portrait(cnv,who,talk){var p=cnv.getContext('2d');p.imageSmoothingEnabled=false;var S=cnv.width;p.clearRect(0,0,S,S);
@@ -468,8 +498,44 @@ function baghdad(){return mk(W,H,function(c){
   R('#3f2716',288,50,30,84,c);R('#5a3a22',291,56,24,78,c);for(var dk=0;dk<4;dk++)R('#4a2e1a',294+dk*6,58,1,74,c);
   R('#c9a56b',309,94,3,3,c);R('#3f2716',295,32,16,16,c);R('#2f7f9e',297,34,12,12,c);R('#f4efe2',300,37,6,6,c);R('#e6bd55',302,39,2,2,c);
 },false);}
+
+/* Dürer's workshop in Nuremberg, 1525 (4.17): plastered walls between dark timber beams, a wooden printing press on the
+   left, paper nets of solids drying on a line, a window of round bullseye panes, a workbench with a wire box frame and
+   a paper box, and the door on the right as in the other rooms (the engine darkens 291,56 -> 24 x 78). */
+function nuremberg(){return mk(W,H,function(c){
+  for(var y=12;y<132;y++)R(y<70?'#e8dcc0':'#e0d2b2',0,y,W,1,c);
+  [0,58,150,222,286].forEach(function(x){R('#4a2e1a',x,12,6,120,c);R('#5f3c22',x+1,12,1,120,c);});
+  R('#4a2e1a',0,70,W,5,c);R('#5f3c22',0,70,W,1,c);
+  for(var k=0;k<4;k++){R('#4a2e1a',6+k*13,76+k*13,6,6,c);R('#4a2e1a',156+k*15,76+k*13,6,6,c);}
+  R('#3f2716',0,0,W,12,c);for(var bm=8;bm<W;bm+=36){R('#5f3c22',bm,0,22,10,c);R('#2e1c10',bm,10,22,2,c);}
+  R('#7a5a3a',0,120,W,12,c);R('#9a7650',0,120,W,1,c);
+  for(var fy=132;fy<H;fy++)R(((fy-132)>>2)%2?'#a8845a':'#9e7a52',0,fy,W,1,c);
+  for(var row=0;row<12;row++){var yy=132+row*4;R('#8a6a44',0,yy,W,1,c);for(var sx=(row%2)*20;sx<W;sx+=40)R('#8a6a44',sx,yy,1,4,c);}
+  // the printing press: two posts, the beam, the screw and the bed
+  R('#5a3a22',12,30,6,100,c);R('#5a3a22',44,30,6,100,c);R('#6f4a2c',10,26,42,7,c);R('#6f4a2c',10,62,42,5,c);
+  R('#8a8f94',28,33,4,30,c);R('#a8b0b6',29,33,1,30,c);R('#5a3a22',18,90,26,6,c);R('#f4ecd8',20,86,22,4,c);R('#4a2e1a',8,96,46,4,c);
+  // paper nets drying on a line: a cross of six squares, a row with flaps, a box net
+  R('#7a5a3a',64,22,82,1,c);
+  [[70,24],[98,24],[124,24]].forEach(function(q,i){var x=q[0],y=q[1];R('#c9a56b',x+5,y-2,2,4,c);
+    if(i===0){R('#fbf6e8',x+4,y+2,6,6,c);R('#fbf6e8',x-2,y+8,24,6,c);R('#fbf6e8',x+4,y+14,6,12,c);}
+    else if(i===1){R('#fbf6e8',x,y+2,8,24,c);R('#fbf6e8',x+8,y+8,6,6,c);R('#fbf6e8',x-6,y+14,6,6,c);}
+    else{R('#fbf6e8',x,y+2,10,6,c);R('#fbf6e8',x,y+8,18,8,c);R('#fbf6e8',x,y+16,10,6,c);}
+    R('#b8a888',x-2,y+27,22,1,c);});
+  // the window of round bullseye panes
+  R('#3f2716',166,26,46,40,c);for(var wy=0;wy<4;wy++)for(var wx=0;wx<5;wx++){R('#a9cbe0',169+wx*9,29+wy*9,7,7,c);R('#d4e8f0',171+wx*9,31+wy*9,3,3,c);}
+  R('#5a3a22',162,64,54,4,c);
+  // the workbench with a wire box frame and a paper box
+  R('#5a3a22',70,98,120,6,c);R('#7a5133',70,98,120,2,c);R('#4a2e1a',74,104,5,28,c);R('#4a2e1a',181,104,5,28,c);
+  var wf='#7a7f84';R(wf,84,84,20,1,c);R(wf,84,96,20,1,c);R(wf,84,84,1,12,c);R(wf,103,84,1,12,c);R(wf,90,79,20,1,c);R(wf,109,79,1,12,c);
+  for(var d=0;d<6;d++){R(wf,84+d,84-d,1,1,c);R(wf,103+d,84-d,1,1,c);R(wf,103+d,96-d,1,1,c);}
+  R('#d98a3a',128,86,22,12,c);R('#f0a85a',128,86,22,2,c);R('#b06a22',150,82,6,16,c);R('#e89a4a',134,82,22,4,c);
+  R('#2b2118',166,92,14,6,c);R('#e8dcc0',168,93,10,3,c);
+  // the door, and a printer's sign above it
+  R('#3f2716',288,50,30,84,c);R('#5a3a22',291,56,24,78,c);for(var dk=0;dk<4;dk++)R('#4a2e1a',294+dk*6,58,1,74,c);
+  R('#c9a56b',309,94,3,3,c);R('#3f2716',293,30,20,16,c);R('#f4ecd8',295,32,16,12,c);R('#2b2118',299,35,8,1,c);R('#2b2118',299,38,8,1,c);R('#2b2118',299,41,5,1,c);
+},false);}
 var ROOMS={};
-function room(name){return ROOMS[name]||(ROOMS[name]=({workshop:workshop,garden:garden,court:court,leiden:leiden,press:press,mint:mint,hill:hill,baghdad:baghdad})[name]());}
+function room(name){return ROOMS[name]||(ROOMS[name]=({workshop:workshop,garden:garden,court:court,leiden:leiden,press:press,mint:mint,hill:hill,baghdad:baghdad,nuremberg:nuremberg})[name]());}
 return {W:W,H:H,R:R,mk:mk,room:room,bench:bench,person:person,portrait:portrait,
-  heights:{leo:56,bern:50,salai:44,sim:56,joost:44,bir:56,nasir:44,wafa:56,layla:44,atlas:41,felix:41,hazel:41,cora:41},names:{leo:'Leonardo',bern:'Bernardo',salai:'Salaì',sim:'Simon Stevin',joost:'Joost',bir:'al-Biruni',nasir:'Nasir',wafa:'Abu\'l-Wafa',layla:'Layla',atlas:'Atlas',felix:'Felix',hazel:'Hazel',cora:'Cora'},colors:{leo:'#9e4552',bern:'#2f5d4a',salai:'#2e5480',sim:'#1A6B8E',joost:'#2f6d78',bir:'#2f5a46',nasir:'#a06a1e',wafa:'#2a3f6e',layla:'#a4472e',atlas:'#1F8FB4',felix:'#1E8C5A',hazel:'#B08A0A',cora:'#C2601F'}};
+  heights:{leo:56,bern:50,salai:44,sim:56,joost:44,bir:56,nasir:44,wafa:56,layla:44,durer:56,hans:44,atlas:41,felix:41,hazel:41,cora:41},names:{leo:'Leonardo',bern:'Bernardo',salai:'Salaì',sim:'Simon Stevin',joost:'Joost',bir:'al-Biruni',nasir:'Nasir',wafa:'Abu\'l-Wafa',layla:'Layla',durer:'Dürer',hans:'Hans',atlas:'Atlas',felix:'Felix',hazel:'Hazel',cora:'Cora'},colors:{leo:'#9e4552',bern:'#2f5d4a',salai:'#2e5480',sim:'#1A6B8E',joost:'#2f6d78',bir:'#2f5a46',nasir:'#a06a1e',wafa:'#2a3f6e',layla:'#a4472e',durer:'#3a2c3e',hans:'#2e5f8a',atlas:'#1F8FB4',felix:'#1E8C5A',hazel:'#B08A0A',cora:'#C2601F'}};
 })();

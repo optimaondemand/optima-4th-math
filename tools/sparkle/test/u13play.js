@@ -151,6 +151,26 @@ exports.run=async function(code,page,body){
     async lbMirrorTap(R,x,y){await t.center(R+' .lb-wrap');const a=await t.lbPt(R,x,y);await p.mouse.click(a[0],a[1]);await p.waitForTimeout(200);},
     /* the squares the open side needs (row,col strings) */
     lbMirrorParts:R=>p.evaluate(r=>{const e=[...document.querySelectorAll(r+', '+r+' .ok-tool')].find(x=>x._lbMirror);return e._lbMirror.partners.map(k=>k.split(',').map(Number));},R),
+    /* Unit 17 · the box board: a point of its picture on the screen; the board's own view (root._bx) */
+    async bxPt(R,x,y){return p.evaluate(([r,x,y])=>{const sv=document.querySelector(r+' .bx-svg');const q=sv.createSVGPoint();q.x=x;q.y=y;
+        const o=q.matrixTransform(sv.getScreenCTM());return [o.x,o.y];},[R,x,y]);},
+    bxApi:(R,f,...a)=>p.evaluate(([r,f,a])=>{const e=[...document.querySelectorAll(r+', '+r+' .ok-tool')].find(x=>x._bx);const v=e._bx[f](...a);return JSON.parse(JSON.stringify(v));},[R,f,a]),
+    async bxDrag(R,x1,y1,x2,y2,steps=12){await t.center(R+' .bx-wrap');const a=await t.bxPt(R,x1,y1),b=await t.bxPt(R,x2,y2);
+      await p.mouse.move(a[0],a[1]);await p.mouse.down();await p.mouse.move(a[0]+(b[0]-a[0])*0.1,a[1]+(b[1]-a[1])*0.1,{steps:2});await p.mouse.move(b[0],b[1],{steps});await p.mouse.up();await p.waitForTimeout(120);},
+    /* turn the box by dragging on the table (board units) */
+    async bxTurn(R,dx,dy){await t.bxDrag(R,40,40,40+dx,40+dy);},
+    /* tag every face, edge or vertex (what = 'faces' | 'edges' | 'vertices'), turning the box to reach the hidden ones; n = stop after n tags */
+    async bxTagAll(R,what,n){const turns=[[0,0],[130,0],[130,0],[0,150],[130,0],[0,-300],[130,0],[0,200]];let made=0;
+      for(const [dx,dy] of turns){if(dx||dy)await t.bxTurn(R,dx,dy);const V=await t.bxApi(R,'view'),tags=await t.bxApi(R,'tags');
+        if(what==='faces')for(let k=0;k<6;k++){if(!V.vis[k]||tags['f'+k])continue;const c=V.M.F[k].v.reduce((a,i)=>[a[0]+V.P[i][0]/4,a[1]+V.P[i][1]/4],[0,0]);
+          await t.bxDrag(R,402,286,c[0],c[1]);if(n&&++made>=n)return made;}
+        if(what==='vertices')for(let i=0;i<8;i++){if(!V.vv[i]||tags['v'+i])continue;await t.bxDrag(R,407,286,V.P[i][0],V.P[i][1]);if(n&&++made>=n)return made;}
+        if(what==='edges')for(let i=0;i<12;i++){const e=V.M.E[i];if(tags['e'+i])continue;if(!V.M.F.some((f,k)=>V.vis[k]&&f.v.includes(e[0])&&f.v.includes(e[1])))continue;
+          const a=V.P[e[0]],b=V.P[e[1]];await t.bxDrag(R,a[0]+(b[0]-a[0])*0.06,a[1]+(b[1]-a[1])*0.06,a[0]+(b[0]-a[0])*0.95,a[1]+(b[1]-a[1])*0.95,16);if(n&&++made>=n)return made;}}
+      return made;},
+    /* stretch edge k ('L' | 'W' | 'H') to v cm by dragging its handle along its edge */
+    async bxStretch(R,k,v){const d=await t.bxApi(R,'dims'),h=await t.bxApi(R,'handle',k),ax=await t.bxApi(R,'axis',k);const n=Math.hypot(ax[0],ax[1]),u=[ax[0]/n,ax[1]/n],s=n/d[k],m=(v-d[k])*s;
+      await t.bxDrag(R,h[0],h[1],h[0]+u[0]*m,h[1]+u[1]*m,14);},
     async abPick(R,text){await t.center(R+' .ab-choices');await p.click(R+' .ab-choices button:text-is("'+text+'")');await p.waitForTimeout(250);},
     async put(R,pl,n=1){for(let i=0;i<n;i++){const s=await p.$(R+' .pt-sup [data-drag][data-p="'+pl+'"]');if(!s)return;await t.drag(s,R+' .pt-col[data-p="'+pl+'"] .pt-head');}},
     async takeOut(R,pl,n=1){for(let i=0;i<n;i++){const all=await p.$$(R+' .pt-col[data-p="'+pl+'"] [data-drag]');

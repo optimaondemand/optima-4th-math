@@ -4678,3 +4678,173 @@ function lineBoard(root,cfg){
 }
 K.lineBoard=lineBoard;
 })(OAOKit);
+
+/* ═══════════ UNIT 17 · cuboids ═══════════
+     · OAOKit.boxBoard — a box in the hand (Porter, 1 Dec 2026: the real thing, by hand; no + / − buttons).
+       cfg = { key, mode, todo, rounds:[…], onDone }
+       mode 'parts' (17.01) a box on the table. Drag the box to turn it and see the hidden sides. round.tag = 'faces' (drag
+                    sticky notes from the tray onto faces), 'edges' (press on an edge and run your finger along it),
+                    'vertices' (drag dot stickers onto corners). Hidden edges are dashed. ✓ Check my tags, then type how many.
+                    round = { L, W, H (cm), tag, task, q, yes }
+       mode 'size'  (17.01) the box is marked every centimeter along its edges. Drag a round handle at the end of an edge
+                    to stretch the box's length, width or height, a centimeter at a time. round = { L, W, H, goal:'cube' | 'twosq' (two
+                    square faces, not a cube) | [l, w, h] (any order), task, q, a, yes } — after the goal is met, a typed question (q, a).
+       The board never names a count or a length: the student tags, counts and types. */
+(function(K){
+'use strict';
+var U=K._u13, snd=K._snd, ls=K._ls, lsSet=K._lsSet, askRow=U.askRow;
+var NS='http://www.w3.org/2000/svg', NAVY='#0E2A4A', DARK='#2b2118', ORANGE='#E0703A', RED='#9e4552', BLUE='#1A6B8E';
+function $(s,r){return (r||document).querySelector(s);}
+function el(tag,at,par){var n=document.createElementNS(NS,tag);for(var k in at)n.setAttribute(k,at[k]);if(par)par.appendChild(n);return n;}
+function style(){U.style();
+  if(document.getElementById('u17-style'))return;var e=document.createElement('style');e.id='u17-style';
+  e.textContent='.bx-wrap{background:#FFFDF6;border:2px solid #E5DCC8;border-radius:14px;padding:6px;margin:8px 0;touch-action:none}'
+    +'.bx-svg{width:100%;max-width:640px;display:block;margin:0 auto;user-select:none;-webkit-user-select:none}'
+    +'.bx-svg [data-grab]{cursor:grab}.bx-svg text{font-family:Nunito,sans-serif;font-weight:900}'
+    +'.bx-choices{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.bx-choices .ok-btn{margin:0}.bx-round{font:900 14px Nunito,sans-serif;color:#0E2A4A;margin:4px 0}';
+  document.head.appendChild(e);}
+function svgPoint(svg,e){var p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;var m=svg.getScreenCTM();return m?p.matrixTransform(m.inverse()):{x:0,y:0};}
+/* the box: vertices i = x*4 + y*2 + z (x along the length, y up the height, z back across the width) */
+function model(L,W,H){var V=[];for(var x=0;x<2;x++)for(var y=0;y<2;y++)for(var z=0;z<2;z++)V.push([(x-.5)*L,(y-.5)*H,(z-.5)*W]);
+  var F=[{v:[0,4,6,2],n:[0,0,-1],nm:'front'},{v:[1,3,7,5],n:[0,0,1],nm:'back'},{v:[0,1,5,4],n:[0,-1,0],nm:'bottom'},{v:[2,6,7,3],n:[0,1,0],nm:'top'},
+         {v:[0,2,3,1],n:[-1,0,0],nm:'left'},{v:[4,5,7,6],n:[1,0,0],nm:'right'}];
+  var E=[];for(var a=0;a<8;a++)for(var b=a+1;b<8;b++){var d=a^b;if(d===1||d===2||d===4)E.push([a,b]);}
+  return {V:V,F:F,E:E};}
+function rot(p,cam){var cy=Math.cos(cam.yaw),sy=Math.sin(cam.yaw),cp=Math.cos(cam.pitch),sp=Math.sin(cam.pitch);
+  var x=p[0]*cy+p[2]*sy,z=-p[0]*sy+p[2]*cy,y=p[1];var y2=y*cp-z*sp,z2=y*sp+z*cp;return [x,y2,z2];}
+function boxBoard(root,cfg){
+  style();
+  var key=cfg.key,mode=cfg.mode||'parts',RS=cfg.rounds||[];
+  var st=ls(key,null)||{r:0,done:false,ans:{}};if(st.ans==null)st.ans={};
+  root.classList.add('ok-tool');
+  root.innerHTML='<p class="ok-do" aria-live="polite">'+(cfg.todo||'')+'</p><div class="bx-round"></div><div class="u13-todo"></div>'
+    +'<div class="bx-wrap"></div><p class="u13-hand"></p><div class="bx-choices"></div><div class="u13-asks"></div>'
+    +'<div class="ok-msg" aria-live="polite"></div><div class="ok-row"><button class="ok-btn ok-reset bx-redo" type="button">↺ Start this one over</button></div>';
+  var wrap=$('.bx-wrap',root),todo=$('.u13-todo',root),roundEl=$('.bx-round',root),hand=$('.u13-hand',root),choices=$('.bx-choices',root),asksEl=$('.u13-asks',root),msg=$('.ok-msg',root);
+  function say(t,k){msg.className='ok-msg'+(k?' '+k:'');msg.innerHTML=t||'';}
+  function no(t){say(t,'hint');snd.no&&snd.no();}
+  function save(){lsSet(key,st);}
+  var W=460,Hh=cfg.height||320,svg,live={},grab=null,api={state:st,el:root};root._bx=api;
+  function cur(){return RS[Math.min(st.r,RS.length-1)]||{};}
+  function nextRound(){st.r++;save();live={};if(st.r>=RS.length){setTimeout(function(){st.done=true;save();draw();snd.done&&snd.done();cfg.onDone&&cfg.onDone(root);},700);return;}setTimeout(draw,900);}
+  function fresh(){wrap.innerHTML='';svg=el('svg',{viewBox:'0 0 '+W+' '+Hh,'class':'bx-svg',role:'img'});wrap.appendChild(svg);choices.innerHTML='';
+    svg.addEventListener('pointerdown',function(e){var t=e.target.closest&&e.target.closest('[data-grab]');if(!t||!svg.contains(t))return;
+      e.preventDefault();grab={what:t.getAttribute('data-grab'),el:t,id:e.pointerId,p0:svgPoint(svg,e),last:svgPoint(svg,e)};try{svg.setPointerCapture(e.pointerId);}catch(x){}live.onDown&&live.onDown(grab);});
+    svg.addEventListener('pointermove',function(e){if(!grab||e.pointerId!==grab.id)return;e.preventDefault();var p=svgPoint(svg,e);live.onMove&&live.onMove(grab,p);grab.last=p;});
+    function up(e){if(!grab||e.pointerId!==grab.id)return;var g=grab;grab=null;live.onUp&&live.onUp(g,svgPoint(svg,e));}
+    svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',up);}
+  function doneView(t){roundEl.textContent='';todo.innerHTML=t;hand.textContent='';}
+
+  /* draw the box (dims in cm) with the camera; returns the projection for hit tests */
+  function render(par,L,Wd,H,cam,o){o=o||{};var M=model(L,Wd,H),s=o.s||Math.min(210/Math.max(L,Wd,H),40),cx=o.cx||200,cy=o.cy||Hh/2;
+    var R=M.V.map(function(p){return rot(p,cam);}),P=R.map(function(q){return [cx+q[0]*s,cy-q[1]*s];});
+    var vis=M.F.map(function(f){return rot(f.n,cam)[2]>1e-6;});
+    var g=el('g',{},par);
+    M.F.forEach(function(f,k){if(!vis[k])return;var sh=[0.93,0.86,0.80,1,0.88,0.82][k];
+      el('polygon',{points:f.v.map(function(i){return P[i][0].toFixed(1)+','+P[i][1].toFixed(1);}).join(' '),fill:o.faceFill?o.faceFill(k,sh):'rgba(240,'+Math.round(200*sh)+','+Math.round(130*sh)+',1)',stroke:'none'},g);});
+    M.E.forEach(function(e,i){var fv=M.F.some(function(f,k){return vis[k]&&f.v.indexOf(e[0])>=0&&f.v.indexOf(e[1])>=0;});if(!fv)return;
+      el('line',{x1:P[e[0]][0],y1:P[e[0]][1],x2:P[e[1]][0],y2:P[e[1]][1],stroke:(o.edgeCol&&o.edgeCol(i))||DARK,'stroke-width':(o.edgeCol&&o.edgeCol(i))?4.5:2.5,'stroke-linecap':'round'},g);});
+    // hidden edges, dashed, seen through the box
+    M.E.forEach(function(e,i){var fv=M.F.some(function(f,k){return vis[k]&&f.v.indexOf(e[0])>=0&&f.v.indexOf(e[1])>=0;});if(fv)return;
+      el('line',{x1:P[e[0]][0],y1:P[e[0]][1],x2:P[e[1]][0],y2:P[e[1]][1],stroke:(o.edgeCol&&o.edgeCol(i))||'#6a5a42','stroke-width':(o.edgeCol&&o.edgeCol(i))?3.5:2,'stroke-dasharray':'6 5',opacity:.75},g);});
+    if(o.ticks)M.E.forEach(function(e){var a=M.V[e[0]],b=M.V[e[1]],len=Math.round(Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]));
+      for(var t=1;t<len;t++){var q=[a[0]+(b[0]-a[0])*t/len,a[1]+(b[1]-a[1])*t/len,a[2]+(b[2]-a[2])*t/len],r=rot(q,cam);el('circle',{cx:cx+r[0]*s,cy:cy-r[1]*s,r:1.8,fill:'#5a4a32'},g);}});
+    var vv=M.V.map(function(_,i){return M.F.some(function(f,k){return vis[k]&&f.v.indexOf(i)>=0;});});
+    return {M:M,P:P,vis:vis,vv:vv,s:s,cx:cx,cy:cy,g:g};}
+  function turn(g,p){if(!live.cam)return;live.cam.yaw+=(p.x-g.last.x)*0.012;live.cam.pitch=Math.max(-1.35,Math.min(1.35,live.cam.pitch-(p.y-g.last.y)*0.012));}
+  function inPoly(p,pts){var c=false;for(var i=0,j=pts.length-1;i<pts.length;j=i++){var a=pts[i],b=pts[j];if(((a[1]>p.y)!==(b[1]>p.y))&&(p.x<(b[0]-a[0])*(p.y-a[1])/(b[1]-a[1])+a[0]))c=!c;}return c;}
+  function dseg(p,a,b){var dx=b[0]-a[0],dy=b[1]-a[1],t=Math.max(0,Math.min(1,((p.x-a[0])*dx+(p.y-a[1])*dy)/(dx*dx+dy*dy||1)));return {d:Math.hypot(a[0]+t*dx-p.x,a[1]+t*dy-p.y),t:t};}
+
+  /* ═══ parts: tag every face, edge or vertex ═══ */
+  function drawParts(){
+    fresh();var r=cur();
+    if(st.done||st.r>=RS.length){doneView(RS.length>1?'Every part is tagged. ✓':'Tagged. ✓');var z=RS[RS.length-1];if(z)render(svg,z.L,z.W,z.H,{yaw:0.6,pitch:0.45});return;}
+    roundEl.textContent=RS.length>1?'Part '+(st.r+1)+' of '+RS.length:'';todo.innerHTML=r.task||'';
+    var T=r.tag||'faces';
+    hand.textContent='✋ Drag the box to turn it over and see every side. '+({faces:'Drag a sticky note from the tray onto each face.',edges:'Press on an edge and run your finger along it, end to end.',vertices:'Drag a dot sticker from the tray onto each corner.'})[T]+' Hidden edges are dashed.';
+    svg.setAttribute('aria-label','A box on the table that turns when you drag it, and a tray of '+({faces:'sticky notes',edges:'nothing: you trace the edges',vertices:'dot stickers'})[T]);
+    if(!live.cam){live.cam={yaw:0.6,pitch:0.45};live.tag={};}
+    var turnArea=el('rect',{x:0,y:0,width:W,height:Hh,fill:'transparent','data-grab':'turn',tabindex:'0',role:'button','aria-label':'the box: drag to turn it; arrow keys turn it too'},svg);
+    var boxG=el('g',{'pointer-events':'none'},svg),fx=el('g',{'pointer-events':'none'},svg),trayG=el('g',{},svg),ghost=null,V=null;
+    var TX=W-58,TY=Hh-46;
+    if(T!=='edges'){el('rect',{x:TX-36,y:TY-24,width:86,height:62,rx:8,fill:'#fff',stroke:'#c9b48a','stroke-width':2},trayG);
+      el('text',{x:TX+7,y:TY-10,'text-anchor':'middle','font-size':10,fill:'#5a6478'},trayG).textContent=T==='faces'?'sticky notes':'dot stickers';
+      var tk=el('g',{'data-grab':'new',tabindex:'0',role:'button','aria-label':T==='faces'?'a sticky note: drag it onto a face':'a dot sticker: drag it onto a corner'},trayG);
+      if(T==='faces'){el('rect',{x:TX-10,y:TY-2,width:30,height:26,fill:'#ffe45c',stroke:'#c9a20a','stroke-width':1.5},tk);el('rect',{x:TX-10,y:TY-2,width:30,height:5,fill:'#f2cf3a'},tk);}
+      else el('circle',{cx:TX+5,cy:TY+12,r:9,fill:'#2DB87A',stroke:'#1e8c5a','stroke-width':2},tk);}
+    function paint(){boxG.innerHTML='';fx.innerHTML='';
+      V=render(boxG,r.L,r.W,r.H,live.cam,{edgeCol:function(i){return T==='edges'&&live.tag['e'+i]?BLUE:null;}});
+      if(T==='faces')V.M.F.forEach(function(f,k){if(!live.tag['f'+k]||!V.vis[k])return;var c=[0,0];f.v.forEach(function(i){c[0]+=V.P[i][0]/4;c[1]+=V.P[i][1]/4;});
+        el('rect',{x:c[0]-9,y:c[1]-8,width:18,height:16,fill:'#ffe45c',stroke:'#c9a20a','stroke-width':1.2},fx);});
+      if(T==='vertices')V.P.forEach(function(q,i){if(!live.tag['v'+i])return;el('circle',{cx:q[0],cy:q[1],r:7,fill:'#2DB87A',stroke:'#1e8c5a','stroke-width':1.5,opacity:V.vv[i]?1:0.35},fx);});}
+    paint();
+    function faceAt(p){for(var k=0;k<6;k++){if(!V.vis[k])continue;if(inPoly(p,V.M.F[k].v.map(function(i){return V.P[i];})))return k;}return -1;}
+    function edgeNear(p){var b=-1,bd=10;V.M.E.forEach(function(e,i){var fv=V.M.F.some(function(f,k){return V.vis[k]&&f.v.indexOf(e[0])>=0&&f.v.indexOf(e[1])>=0;});if(!fv)return;var d=dseg(p,V.P[e[0]],V.P[e[1]]).d;if(d<bd){bd=d;b=i;}});return b;}
+    function vertNear(p){var b=-1,bd=16;V.P.forEach(function(q,i){if(!V.vv[i])return;var d=Math.hypot(q[0]-p.x,q[1]-p.y);if(d<bd){bd=d;b=i;}});return b;}
+    live.onDown=function(g){if(g.what==='turn'&&T==='edges'){var e=edgeNear(g.p0);if(e>=0){g.trace={e:e,lo:1,hi:0};var t0=dseg(g.p0,V.P[V.M.E[e][0]],V.P[V.M.E[e][1]]).t;g.trace.lo=g.trace.hi=t0;}}};
+    live.onMove=function(g,p){
+      if(g.trace){var e=V.M.E[g.trace.e],h=dseg(p,V.P[e[0]],V.P[e[1]]);if(h.d<26){g.trace.lo=Math.min(g.trace.lo,h.t);g.trace.hi=Math.max(g.trace.hi,h.t);}
+        if(!ghost)ghost=el('line',{stroke:BLUE,'stroke-width':6,'stroke-linecap':'round',opacity:.5},svg);var a=V.P[e[0]],b=V.P[e[1]];
+        ghost.setAttribute('x1',a[0]+(b[0]-a[0])*g.trace.lo);ghost.setAttribute('y1',a[1]+(b[1]-a[1])*g.trace.lo);ghost.setAttribute('x2',a[0]+(b[0]-a[0])*g.trace.hi);ghost.setAttribute('y2',a[1]+(b[1]-a[1])*g.trace.hi);return;}
+      if(g.what==='turn'){turn(g,p);paint();return;}
+      if(g.what==='new'){if(!ghost)ghost=T==='faces'?el('rect',{width:18,height:16,fill:'#ffe45c',stroke:'#c9a20a'},svg):el('circle',{r:7,fill:'#2DB87A'},svg);
+        if(T==='faces'){ghost.setAttribute('x',p.x-9);ghost.setAttribute('y',p.y-8);}else{ghost.setAttribute('cx',p.x);ghost.setAttribute('cy',p.y);}}};
+    live.onUp=function(g,p){if(ghost){ghost.remove();ghost=null;}
+      if(g.trace){if(g.trace.hi-g.trace.lo>0.75){var k='e'+g.trace.e;if(live.tag[k])say('You traced this edge already.','');else{live.tag[k]=1;snd.click&&snd.click();say('');}}
+        else if(Math.hypot(p.x-g.p0.x,p.y-g.p0.y)>8)say('Run your finger along the whole edge, from one end to the other.','');paint();return;}
+      if(g.what==='new'){if(T==='faces'){var f=faceAt(p);if(f<0)return;if(live.tag['f'+f])return say('This face has a note already. Turn the box to find a face without one.','');live.tag['f'+f]=1;}
+        else{var v=vertNear(p);if(v<0)return;if(live.tag['v'+v])return say('This corner has a sticker already.','');live.tag['v'+v]=1;}snd.click&&snd.click();say('');paint();}};
+    svg.addEventListener('keydown',function(e){var d={ArrowLeft:[-0.25,0],ArrowRight:[0.25,0],ArrowUp:[0,-0.25],ArrowDown:[0,0.25]}[e.key];if(!d)return;e.preventDefault();live.cam.yaw+=d[0];live.cam.pitch=Math.max(-1.35,Math.min(1.35,live.cam.pitch+d[1]));paint();});
+    var want={faces:6,edges:12,vertices:8}[T],pre={faces:'f',edges:'e',vertices:'v'}[T],asked=false;
+    var b=document.createElement('button');b.type='button';b.className='ok-btn';b.textContent='✓ Check my tags';choices.appendChild(b);
+    b.onclick=function(){var have=Object.keys(live.tag).filter(function(k){return k.charAt(0)===pre;}).length;
+      if(have<want)return no('Some '+T+' have no '+({faces:'note',edges:'trace',vertices:'sticker'})[T]+' yet. Turn the box over: some are hiding in back and underneath.');
+      say('Every one is tagged. Now count them.','good');if(asked)return;asked=true;
+      askRow(asksEl,st,save,'p'+st.r,r.q||({faces:'Faces on the box:',edges:'Edges on the box:',vertices:'Vertices on the box:'})[T],String(want),'',function(){snd.yes&&snd.yes();asksEl.innerHTML='';say('✅ '+(r.yes||'Every '+T.replace(/s$/,'').replace('vertice','vertex')+' counted.'),'good');nextRound();},
+        'Count your '+({faces:'notes',edges:'traced edges',vertices:'stickers'})[T]+'. Turn the box to count the hidden ones too.',r.m,say);};
+    api.tags=function(){return live.tag;};api.view=function(){return V;};api.cam=function(){return live.cam;};
+  }
+
+  /* ═══ size: stretch the box a centimeter at a time ═══ */
+  function drawSize(){
+    fresh();var r=cur();
+    if(st.done||st.r>=RS.length){doneView(RS.length>1?'Every box is made. ✓':'Made. ✓');var z=st.lastDims||RS[RS.length-1];if(z)render(svg,z.L,z.W,z.H,{yaw:0.6,pitch:0.4},{ticks:true});return;}
+    roundEl.textContent=RS.length>1?'Box '+(st.r+1)+' of '+RS.length:'';todo.innerHTML=r.task||'';
+    hand.textContent='✋ The box is marked every centimeter along its edges. Drag a round handle to stretch the length, the width or the height. Drag the box itself to turn it.';
+    svg.setAttribute('aria-label','A box marked every centimeter along its edges, with three round handles to stretch it');
+    if(!live.d){live.d={L:r.L,W:r.W,H:r.H};live.cam={yaw:0.6,pitch:0.4};}
+    el('rect',{x:0,y:0,width:W,height:Hh,fill:'transparent','data-grab':'turn',tabindex:'-1'},svg);
+    var boxG=el('g',{'pointer-events':'none'},svg),hG=el('g',{},svg),V=null,s=26;
+    var BIT={L:4,W:1,H:2};   // the handles sit at the far ends of the three edges from the corner nearest the eye
+    function base(){var M=model(live.d.L,live.d.W,live.d.H),bi=0,bz=-1e9;M.V.forEach(function(v,i){var z=rot(v,live.cam)[2];if(z>bz){bz=z;bi=i;}});return bi;}
+    function pt(i){var M=model(live.d.L,live.d.W,live.d.H),q=rot(M.V[i],live.cam);return [V.cx+q[0]*V.s,V.cy-q[1]*V.s];}
+    function hpos(k){return pt(base()^BIT[k]);}
+    function paint(){boxG.innerHTML='';hG.innerHTML='';V=render(boxG,live.d.L,live.d.W,live.d.H,live.cam,{ticks:true,s:s});
+      ['L','W','H'].forEach(function(k){var q=hpos(k),g=el('g',{'data-grab':'h'+k,tabindex:'0',role:'button','aria-label':'stretch the '+({L:'length',W:'width',H:'height'})[k]+': drag, or use the arrow keys'},hG);
+        el('circle',{cx:q[0],cy:q[1],r:10,fill:'#fff',stroke:ORANGE,'stroke-width':3},g);el('circle',{cx:q[0],cy:q[1],r:3,fill:ORANGE},g);});}
+    paint();
+    function axisDir(k){var b=base(),a=pt(b),e=pt(b^BIT[k]);return [e[0]-a[0],e[1]-a[1]];}
+    live.onMove=function(g,p){if(g.what==='turn'){turn(g,p);paint();return;}
+      var k=g.what.slice(1);if(!g.base){g.base=live.d[k];g.dir=axisDir(k);g.b0=base();}var d=g.dir,n=Math.hypot(d[0],d[1])||1;
+      g.acc=((p.x-g.p0.x)*d[0]+(p.y-g.p0.y)*d[1])/n/Math.max(4,n/g.base);var v=Math.max(1,Math.min(8,Math.round(g.base+g.acc)));if(v!==live.d[k]){live.d[k]=v;snd.click&&snd.click();paint();}};
+    live.onUp=function(){};
+    svg.addEventListener('keydown',function(e){var t=e.target.closest&&e.target.closest('[data-grab^="h"]');if(!t)return;var k=t.getAttribute('data-grab').slice(1),d={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1}[e.key];if(!d)return;e.preventDefault();live.d[k]=Math.max(1,Math.min(8,live.d[k]+d));paint();});
+    var b=document.createElement('button');b.type='button';b.className='ok-btn';b.textContent='✓ Check my box';choices.appendChild(b);var asked=false;
+    b.onclick=function(){var d=live.d,ok;
+      if(r.goal==='cube')ok=d.L===d.W&&d.W===d.H;else if(r.goal==='twosq')ok=(d.L===d.W||d.W===d.H||d.L===d.H)&&!(d.L===d.W&&d.W===d.H);else{var a=[d.L,d.W,d.H].sort(),gg=r.goal.slice().sort();ok=a[0]===gg[0]&&a[1]===gg[1]&&a[2]===gg[2];}
+      if(!ok)return no(r.goal==='cube'?'Not a cube yet. Count the centimeter marks on the length, the width and the height: all three must be the same.':r.goal==='twosq'?'Look at the faces. Exactly two of the three edge lengths must match, so two faces are squares, but not all three.':'Not that box yet. Count the centimeter marks along each edge.');
+      st.lastDims={L:d.L,W:d.W,H:d.H};save();
+      if(!r.q){snd.yes&&snd.yes();say('✅ '+(r.yes||'That\'s the box.'),'good');return nextRound();}
+      say('That\'s the box. Now answer the question.','good');if(asked)return;asked=true;
+      var A=typeof r.a==='function'?r.a(d):r.a;
+      askRow(asksEl,st,save,'s'+st.r,r.q,String(A),r.u||'',function(){snd.yes&&snd.yes();asksEl.innerHTML='';say('✅ '+(r.yes||'Right.'),'good');nextRound();},r.hint||'Count the centimeter marks.',r.m,say);};
+    api.dims=function(){return live.d;};api.handle=function(k){return hpos(k);};api.axis=function(k){return axisDir(k);};api.view=function(){return V;};
+  }
+  function draw(){if(!st.done)asksEl.innerHTML='';if(mode==='parts')drawParts();else if(mode==='size')drawSize();}
+  $('.bx-redo',root).onclick=function(){st={r:0,done:false,ans:{}};live={};save();asksEl.innerHTML='';say('');draw();};
+  draw();
+  if(st.done)setTimeout(function(){cfg.onDone&&cfg.onDone(root);},0);
+  return api;
+}
+K.boxBoard=boxBoard;
+})(OAOKit);
