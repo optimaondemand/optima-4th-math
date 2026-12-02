@@ -9,13 +9,19 @@ together (his book's dissections of squares). The page thread is the model town'
 trapezoid too. Flag for Porter to reword: IP 16.04 Q3(b) and SA Q3(a) say "exactly one pair".
 
 ## Tools
-- `OAOKit.lineBoard` mode `band` (new): a geoboard, 11 × 7 pins. `drag:true` rounds let the student drag a corner of the
-  rubber band pin to pin (a move that would cross the band or lay a corner flat on a line goes back with a note). The
-  student types the clues (pairs of parallel sides, right angles; all 4 sides equal? yes/no) and the board checks them
-  against the shape; then the round's goal (`trap1` one pair only, `rhomb` a rhombus that isn't a square, `none` no
-  parallel sides, `two` exactly 2 right angles); then (`names:true`) every name that fits, then the best name.
-- Sides are compared by their steps, as on 16.03's dot paper (sides with the same two numbers are the same length);
-  no lot has sides whose lengths match with different steps.
+- `OAOKit.lineBoard` mode `band` (new), used like the real objects (Porter, 1 Dec 2026: no remote; the answer and Check
+  buttons are fine, they aren't part of using the manipulative):
+  - a geoboard, 11 × 7 pins; `drag:true` rounds let the student drag a corner of the rubber band pin to pin (a move that
+    would cross the band or lay a corner flat goes back with a note; moving a corner clears the marks);
+  - the lot is marked like a geometry drawing from the tray: arrow marks onto sides with a parallel partner, little squares
+    onto right angles, tick marks onto the sides when all 4 are equal (drag a mark off to take it back);
+  - the tools test it: the set square dropped on a corner fits or doesn't; the compass dropped on a side opens to it, then
+    dropped on another side fits exactly, reaches past the end (shorter) or doesn't reach (longer); off the board, it closes;
+  - name cards are hung on the lot's signpost: the best name on the big top sign, every other name that fits on the boards
+    below (drag a card off the post to take it back). Hanging the top sign, or ✓ Check my lot, checks the marks, then the
+    round's `goal` (`trap1` one pair only, `rhomb` a rhombus that isn't a square, `none` no parallel sides, `two` exactly 2
+    right angles), then the names.
+- No clue form, no dropdown, no name toggle buttons.
 
 ## IP / CC / SA wall-off (the IP wins)
 - IP Q1, the quadrilateral chart (square, rectangle, rhombus, parallelogram, trapezoid × pairs, right angles, all sides
