@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 17 Family Guide · Cuboids · 4th Grade Math</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Nunito:wght@400;600;700;800;900&display=swap');
+:root{--navy:#0E1C42;--ink:#3A4A6B;--muted:#5E6C8C;--brown:#3F2716;--wine:#1A6B8E;--wine-bg:#E7F3F9;--gold:#F2B705;--gold-dk:#8A6400;--parch:#F7EFDC;--cream:#FBF6EA;--line:#E6D9BD;
+ --sky-bg:#EAF4FB;--gold-bg:#FFF3D1;--green-bg:#E3F8ED;--plum-bg:#F1ECFA;}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--cream);color:var(--ink);font-family:"Nunito",sans-serif;font-size:18px;line-height:1.6}
+.wrap{max-width:880px;margin:0 auto;padding:24px 16px 48px}
+h1,h2,h3{font-family:"Lora",Georgia,serif;color:var(--navy);margin:0}
+p{margin:0 0 10px} strong{color:var(--navy)}
+.px{font-family:"Lora",Georgia,serif;font-style:italic;font-weight:600;letter-spacing:.03em}
+.hero{background:var(--navy);color:#fff;border:3px solid var(--brown);border-radius:18px;padding:26px 28px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:var(--gold)}
+.hero .brand{font-size:16px;color:#F5D97A;margin-bottom:10px}
+.hero h1{color:#fff;font-size:34px;line-height:1.2;margin-bottom:6px}
+.hero .sub{font-size:19px;color:#DCE6F7;margin-bottom:14px;max-width:560px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;max-width:600px}
+.chip{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:4px 13px;font-size:16px;font-weight:700}
+.hero .town{position:absolute;right:18px;bottom:18px;opacity:.95}
+.print-btn{display:inline-block;margin-top:16px;background:var(--wine);color:#fff;border:2px solid #fff;border-radius:10px;padding:8px 16px;font:800 16px "Nunito",sans-serif;cursor:pointer}
+.card{background:#fff;border:3px solid var(--brown);border-radius:16px;padding:22px 24px;margin-top:18px;box-shadow:0 4px 0 rgba(63,39,22,.12)}
+.card-head{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.card-head .ico{font-size:26px;line-height:1}
+.card-head h2{font-size:24px}
+.card-head .tag{margin-left:auto;font-size:15px;color:var(--wine)}
+ul.how{list-style:none;padding:0;margin:0}
+ul.how li{display:flex;gap:12px;padding:8px 0;border-bottom:1px dashed var(--line)}
+ul.how li:last-child{border-bottom:none}
+ul.how .i{font-size:22px;width:30px;flex-shrink:0;text-align:center}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.box{border-radius:12px;padding:14px 16px}
+.box-label{font-size:15px;margin-bottom:4px}
+.b-sky{background:var(--sky-bg)}.b-sky .box-label{color:#1F6FA0}
+.b-gold{background:var(--gold-bg)}.b-gold .box-label{color:var(--gold-dk)}
+.b-green{background:var(--green-bg)}.b-green .box-label{color:#1F8452}
+.b-wine{background:var(--wine-bg)}.b-wine .box-label{color:var(--wine)}
+.b-parch{background:var(--parch)}.b-parch .box-label{color:var(--brown)}
+table.days{width:100%;border-collapse:collapse}
+.days th{font-size:15px;color:var(--muted);text-align:left;padding:8px 10px;border-bottom:2px solid var(--line);font-family:"Lora",Georgia,serif;font-style:italic;font-weight:600}
+.days td{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.days tr:last-child td{border-bottom:none}
+.ln{font-family:"Lora",Georgia,serif;font-weight:700;font-size:20px;color:var(--navy);white-space:nowrap}
+.ln span{display:block;font-family:"Nunito",sans-serif;font-size:14px;font-weight:700;color:var(--muted);white-space:normal}
+.ttl{font-weight:800;color:var(--navy)}
+.small{font-size:16px;color:var(--muted)}
+.eg{display:inline-block;background:var(--parch);border:1.5px solid var(--line);border-radius:8px;padding:2px 10px;font-weight:800;color:var(--navy);margin-top:4px}
+.chk-row td{background:#F6F1E6}
+.stairs{display:grid;grid-template-columns:1.1fr 1fr;gap:16px;align-items:center}
+.stairs svg{width:100%;height:auto;display:block}
+.stairs svg.mk-svg{max-width:220px;margin:0 auto}
+.rule{display:flex;flex-direction:column;gap:8px}
+.rule div{background:var(--parch);border:2px solid var(--brown);border-radius:10px;padding:8px 12px;font-weight:800;color:var(--navy)}
+.rule div span{color:var(--wine)}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.fact{border:2px solid var(--brown);border-radius:12px;padding:10px 12px;background:#fff}
+.fact h3{font-size:17px;font-style:italic;font-weight:600;color:var(--wine);margin-bottom:4px}
+.fact p{font-size:15px;margin:0;line-height:1.5}
+.words{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.word{background:var(--parch);border-radius:10px;padding:10px 14px}
+.word b{display:block;color:var(--navy);font-size:19px}
+.word span{font-size:16px}
+ol.home{margin:0;padding-left:22px} ol.home li{margin-bottom:10px}
+.mist li{margin-bottom:8px}
+.links a{color:#1F6FA0;font-weight:800}
+.tracker{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stop{border:2px dashed var(--brown);border-radius:12px;padding:10px;text-align:center;font-weight:800;color:var(--navy);font-size:15px;min-height:96px;display:flex;flex-direction:column;justify-content:space-between}
+.stop small{display:block;font-weight:600;color:var(--muted);font-size:14px}
+.stop .bx{width:30px;height:30px;border:2.5px solid var(--brown);border-radius:6px;margin:6px auto 0;background:#fff}
+.stop.boss{background:var(--gold-bg);border-style:solid}
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1;margin:0 .1em;font-size:.9em}
+.frac .num{border-bottom:1.6px solid currentColor;padding:0 .2em .05em}
+.frac .den{padding:.05em .2em 0}
+.note{font-size:14px;color:var(--muted);margin-top:8px}
+.foot{text-align:center;font-size:14px;color:var(--muted);margin-top:24px}
+@media(max-width:640px){.two,.stairs,.words{grid-template-columns:1fr}.facts{grid-template-columns:1fr 1fr}.tracker{grid-template-columns:1fr}.hero{padding:22px 18px}.hero h1{font-size:28px}.hero .town{display:none}.days .hide-sm{display:none}.card{padding:18px 16px}.card-head .tag{font-size:13px;text-align:right}}
+@media print{body{background:#fff;font-size:15px}.print-btn{display:none}.card{box-shadow:none;break-inside:avoid;border-width:2px}.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}.wrap{padding:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div class="brand px">Family Guide · 4th Grade Math</div>
+  <h1>Unit 17: Cuboids</h1>
+  <p class="sub">The faces, edges and corners of boxes, nets that fold into boxes, straw frames, and the last lesson of the year</p>
+  <div class="chips"><span class="chip">Lessons 17.01–17.03</span><span class="chip">Guide: Albrecht Dürer</span><span class="chip">Florida B.E.S.T. MA.5.GR.1.2 (Grade 5 preview)</span></div>
+  <button class="print-btn" type="button" onclick="window.print()">🖨️ Print this guide</button>
+  <svg class="town" width="132" height="70" viewBox="0 0 66 35" aria-hidden="true" shape-rendering="crispEdges"><rect x="0" y="0" width="66" height="35" fill="#E8DCC0"/><rect x="0" y="28" width="66" height="7" fill="#9E7A52"/><rect x="10" y="14" width="22" height="14" fill="#D98A3A"/><rect x="10" y="14" width="22" height="2" fill="#F0A85A"/><rect x="32" y="10" width="6" height="18" fill="#B06A22"/><rect x="14" y="10" width="24" height="4" fill="#E89A4A"/><rect x="44" y="12" width="6" height="6" fill="#FBF6E8"/><rect x="50" y="18" width="6" height="6" fill="#FBF6E8"/><rect x="44" y="18" width="6" height="6" fill="#FBF6E8"/><rect x="38" y="18" width="6" height="6" fill="#FBF6E8"/><rect x="44" y="24" width="6" height="4" fill="#FBF6E8"/><rect x="56" y="2" width="6" height="6" fill="#F2B705"/></svg>
+</header>
+
+<section class="card">
+  <div class="card-head"><span class="ico">🧭</span><h2>How the Lesson Pages Work</h2></div>
+  <ul class="how">
+    <li><span class="i">🗂️</span><span><strong>Three tabs, in order:</strong> Warm-Up → Lesson → Show What You Know. The Lesson tab has three stations: <strong>Learn it</strong>, <strong>Practice together</strong> and <strong>On your own</strong>. A bar at the top shows where your student is.</span></li>
+    <li><span class="i">📜</span><span><strong>Albrecht Dürer guides the unit.</strong> Short <strong>windows</strong> picture the painter and printmaker in his workshop in Nuremberg in 1525, the year he printed a geometry book with solids drawn flat, to cut out and fold. The book is real; the scenes are imagined, and the windows say so. One window opens each lesson and asks your student to predict; one comes just before the "fix the mistake" job; one closes the lesson.</span></li>
+    <li><span class="i">✋</span><span><strong>The tools work by hand, like a real box on a desk.</strong> Your student turns a box by dragging it, sticks notes on its faces, runs a finger along its edges, puts dots on its corners, stretches a box by its handles, cuts a box open with scissors and lays it flat, folds flat shapes up face by face, places stickers on faces, and lays straws on the edges of a frame after measuring them on a ruler. The tools never give the answer: your student counts, decides and types it.</span></li>
+    <li><span class="i">🧭</span><span><strong>Ask Dürer.</strong> He stands beside the page (on a phone, it's the <strong>Ask</strong> button in the corner). Tapping him gives a tip for that part of the page and a question or two your student can ask.</span></li>
+    <li><span class="i">🔤</span><span><strong>New words have a dotted underline.</strong> Tapping one shows what it means, and the day's words are added to the Math Journal as "Words I learned today."</span></li>
+    <li><span class="i">💾</span><span><strong>Work saves as your student goes:</strong> the tools, the jobs and the written answers, in that browser on that computer.</span></li>
+    <li><span class="i">📋</span><span><strong>Turning it in:</strong> the checklist at the bottom of Show What You Know lists every job and question. Press <strong>Gather My Answers</strong>, then <strong>Copy All Answers</strong> (or print or save it as a PDF), and paste it into the assignment in Canvas.</span></li>
+    <li><span class="i">🧠</span><span><strong>Each Warm-Up starts with a fact warm-up.</strong> The <strong>★ Bonus</strong> is optional.</span></li>
+    <li><span class="i">🔊</span><span><strong>Read aloud</strong> at the top reads the page aloud. <strong>🧮 Math tools</strong> opens online tools your student can use alongside the lesson.</span></li>
+  </ul>
+</section>
+
+<section class="card">
+  <div class="card-head"><span class="ico">🗺️</span><h2>This Unit at a Glance</h2></div>
+  <p>This unit is about <strong>cuboids</strong>, the box shapes all around us, and it looks ahead to Grade 5. Your student counts every part of a box, even the hidden ones, cuts boxes open into flat <strong>nets</strong> and folds nets back into boxes, and builds <strong>frames</strong> from straws to find the total length of a box's edges. The last lesson is also the last lesson of the year, with a celebration.</p>
+  <div class="two">
+    <div class="box b-wine"><div class="box-label px">The big idea</div><p style="margin:0"><strong>Every box has 6 faces, 12 edges and 8 vertices.</strong><br>A net folds into a box when every face finds its own spot.<br>A frame is 3 groups of 4 matching edges.</p></div>
+    <div class="box b-gold"><div class="box-label px">The story</div><p style="margin:0">Your student visits <strong>Albrecht Dürer</strong> (1471–1528), the painter and printmaker of Nuremberg, Germany. In 1525 he printed <em>Instruction in Measurement</em>, a geometry book for artists and craftsmen, with some of the first nets ever printed. His apprentice Hans is made up for the windows. Meanwhile Cora's class runs a <strong>toy drive</strong>: every toy needs a box.</p></div>
+  </div>
+  <p class="note">The <strong>Math Crew</strong> (Cora leads this unit, with Atlas, Felix and Hazel) shows up in each lesson with four ways to solve the opening problem. Your student picks the way most like their own and says why.</p>
+</section>
+
+<section class="card">
+  <div class="card-head"><span class="ico">📅</span><h2>Lesson by Lesson</h2></div>
+  <table class="days">
+    <thead><tr><th>Lesson</th><th>What we learn</th><th class="hide-sm">An example</th></tr></thead>
+    <tbody>
+      <tr><td class="ln">17.01<span>Cuboids</span></td><td><span class="ttl">Every part of a box.</span><br><span class="small">A cuboid has 6 faces (3 pairs of matching faces), 12 edges and 8 vertices, however long, wide or tall it is. Some parts are always hiding, so turn the box. A cube is a cuboid with every edge the same length. Story: Hans paints a printing block; the toy drive's boxes.</span></td><td class="hide-sm"><span class="eg">6 · 12 · 8</span><div class="small">faces · edges · vertices</div></td></tr>
+      <tr><td class="ln">17.02<span>Nets of cuboids</span></td><td><span class="ttl">A box made flat.</span><br><span class="small">A net is a flat shape that folds into a solid: one shape for every face, joined at hinges. A box cut open along 7 of its 12 edges lies flat in one piece. When a net folds, every face needs its own spot, so six squares are not always a cube net. Opposite faces never touch in the net. Story: a paper box sent flat to Venice.</span></td><td class="hide-sm"><span class="eg">6 faces, 5 hinges</span><div class="small">Fold it to check</div></td></tr>
+      <tr><td class="ln">17.03<span>Faces and edges of cuboids</span></td><td><span class="ttl">Three groups of four, and the year's finale.</span><br><span class="small">A box frame is its 12 edges in 3 groups of 4: lengths, widths and heights. Total edge length = 4 × length + 4 × width + 4 × height; a cube's is 12 × one edge. Then every guide of the year hands over one part of a display box (see below).</span></td><td class="hide-sm"><span class="eg">4 × 6 + 4 × 2 + 4 × 3</span><div class="small">= 44 cm of straw</div></td></tr>
+      <tr class="chk-row"><td class="ln">Check<span>&amp; Test</span></td><td colspan="2"><span class="ttl">Unit 17 check and test.</span> <span class="small">A concept check after 17.02 covers cuboids and nets. The unit test after 17.03 covers the whole unit.</span></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="card">
+  <div class="card-head"><span class="ico">🎓</span><h2>The Last Lesson of the Year</h2><span class="tag px">17.03</span></div>
+  <p>Lesson 17.03 closes 4th grade math with a celebration your student can watch for:</p>
+  <ul class="how">
+    <li><span class="i">🎬</span><span><strong>An opening</strong> with every guide of the year, each holding a tool from their unit.</span></li>
+    <li><span class="i">🏆</span><span><strong>The year's display box.</strong> Leonardo da Vinci, Simon Stevin, al-Biruni and Abu'l-Wafa each appear in their own place and hand over one part: the area of the glass, gold trim measured in decimals, the wooden frame in centimeters and meters, and gold cord shared fairly. Then all of them meet in Dürer's workshop. (They lived hundreds of years apart and never met; the window says so.)</span></li>
+    <li><span class="i">🎁</span><span><strong>A keepsake.</strong> Your student makes a box of their own size, colors its faces, puts their name on it and prints its net to cut, fold and keep. Print it at actual size (100%), not "fit to page."</span></li>
+    <li><span class="i">📜</span><span><strong>A Grade 4 Complete certificate</strong> waits on <strong>My Math Map</strong> once all four jobs in 17.03 are done, listing every level of the year and its guide. It is saved in that browser on that computer, like the rest of the work.</span></li>
+  </ul>
+</section>
+
+<section class="card">
+  <div class="card-head"><span class="ico">📐</span><h2>How We Teach It</h2></div>
+  <p>Every lesson moves through three steps: <strong>do it</strong> with the tool by hand, <strong>picture it</strong>, and <strong>write it</strong> down. Counting comes from the box itself every time: turn it, tag it, fold it, measure it.</p>
+  <div class="stairs">
+    <div style="text-align:center"><svg viewBox="0 0 98 128" class="mk-svg" role="img" aria-label="A cross-shaped net of six squares, with fold lines between the squares" style="max-width:196px"><rect x="34.0" y="4.0" width="30.0" height="30.0" fill="#F4E6C3" stroke="#2b2118" stroke-width="2.5"/><rect x="4.0" y="34.0" width="30.0" height="30.0" fill="#F4E6C3" stroke="#2b2118" stroke-width="2.5"/><rect x="34.0" y="34.0" width="30.0" height="30.0" fill="#F4E6C3" stroke="#2b2118" stroke-width="2.5"/><rect x="64.0" y="34.0" width="30.0" height="30.0" fill="#F4E6C3" stroke="#2b2118" stroke-width="2.5"/><rect x="34.0" y="64.0" width="30.0" height="30.0" fill="#F4E6C3" stroke="#2b2118" stroke-width="2.5"/><rect x="34.0" y="94.0" width="30.0" height="30.0" fill="#F4E6C3" stroke="#2b2118" stroke-width="2.5"/></svg></div>
+    <div class="rule"><div><span>1.</span> Keep one face flat on the table as the bottom.</div><div><span>2.</span> Swing each face up on its hinge, one at a time.</div><div><span>3.</span> Does every face find its own spot, with no side left open? Then the flat shape is a net of a closed box.</div></div>
+  </div>
+  <p style="margin-top:14px"><strong>Why fold?</strong> Six squares is the right number for a cube, but the squares also need the right places. Two squares can try to land in the same spot, and then another side stays open.</p>
+  <div class="stairs" style="margin-top:16px">
+    <div style="text-align:center"><svg viewBox="-30 0 234 123" class="mk-svg" role="img" aria-label="A box frame of straws" style="max-width:468px"><polygon points="14.0,89.2 134.0,89.2 134.0,29.2 14.0,29.2" fill="#FFFDF6"/><polygon points="14.0,29.2 134.0,29.2 156.0,14.0 36.0,14.0" fill="#FFFDF6"/><polygon points="134.0,89.2 156.0,74.0 156.0,14.0 134.0,29.2" fill="#FFFDF6"/><line x1="36.0" y1="74.0" x2="156.0" y2="74.0" stroke="#2b2118" stroke-width="2.5" stroke-dasharray="5 4" opacity=".7"/><line x1="36.0" y1="74.0" x2="36.0" y2="14.0" stroke="#2b2118" stroke-width="2.5" stroke-dasharray="5 4" opacity=".7"/><line x1="36.0" y1="74.0" x2="14.0" y2="89.2" stroke="#2b2118" stroke-width="2.5" stroke-dasharray="5 4" opacity=".7"/><line x1="14.0" y1="89.2" x2="134.0" y2="89.2" stroke="#2b2118" stroke-width="2.5"/><line x1="134.0" y1="89.2" x2="134.0" y2="29.2" stroke="#2b2118" stroke-width="2.5"/><line x1="134.0" y1="29.2" x2="14.0" y2="29.2" stroke="#2b2118" stroke-width="2.5"/><line x1="14.0" y1="29.2" x2="14.0" y2="89.2" stroke="#2b2118" stroke-width="2.5"/><line x1="14.0" y1="29.2" x2="36.0" y2="14.0" stroke="#2b2118" stroke-width="2.5"/><line x1="134.0" y1="29.2" x2="156.0" y2="14.0" stroke="#2b2118" stroke-width="2.5"/><line x1="134.0" y1="89.2" x2="156.0" y2="74.0" stroke="#2b2118" stroke-width="2.5"/><line x1="36.0" y1="14.0" x2="156.0" y2="14.0" stroke="#2b2118" stroke-width="2.5"/><line x1="156.0" y1="74.0" x2="156.0" y2="14.0" stroke="#2b2118" stroke-width="2.5"/><text x="74.0" y="105.2" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="13" fill="#0E2A4A">6 cm</text><text x="167.0" y="89.6" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="13" fill="#0E2A4A">2 cm</text><text x="-8.0" y="63.2" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="13" fill="#0E2A4A">3 cm</text></svg></div>
+    <div class="rule"><div><span>1.</span> Find the edges that point the same way: 4 lengths, 4 widths, 4 heights.</div><div><span>2.</span> Multiply each length by 4.</div><div><span>3.</span> Add the three groups: 24 + 8 + 12 = 44 cm of straw.</div></div>
+  </div>
+  <p style="margin-top:14px"><strong>Three groups, not three straws.</strong> One straw of each length is only 3 edges. A frame needs a straw on all 12.</p>
+</section>
+
+<section class="card">
+  <div class="card-head"><span class="ico">🧾</span><h2>The Facts to Know</h2><span class="tag px">Fridge copy</span></div>
+  <div class="facts">
+    <div class="fact"><h3>Cuboid</h3><p>6 faces · 12 edges<br>8 vertices<br>3 pairs of matching faces</p></div>
+    <div class="fact"><h3>Cube</h3><p>a cuboid with<br>every edge the same length<br>6 square faces</p></div>
+    <div class="fact"><h3>Net</h3><p>one shape for every face<br>every face its own spot<br>opposite faces never touch</p></div>
+    <div class="fact"><h3>Frame</h3><p>4 × length + 4 × width<br>+ 4 × height<br>cube: 12 × one edge</p></div>
+  </div>
+</section>
+
+<section class="card">
+  <div class="card-head"><span class="ico">🔤</span><h2>Words to Know</h2></div>
+  <div class="words">
+    <div class="word"><b>cuboid</b><span>a box shape: a solid with 6 faces that are rectangles</span></div>
+    <div class="word"><b>face</b><span>a flat side of a solid</span></div>
+    <div class="word"><b>edge</b><span>a straight line where two faces meet</span></div>
+    <div class="word"><b>vertex</b><span>a corner where edges meet; more than one are vertices</span></div>
+    <div class="word"><b>cube</b><span>a cuboid with every edge the same length</span></div>
+    <div class="word"><b>net</b><span>a flat shape that folds up into a solid</span></div>
+    <div class="word"><b>hinge</b><span>an edge left joined, where one face folds against another</span></div>
+    <div class="word"><b>overlap</b><span>land in the same spot, one on top of the other</span></div>
+    <div class="word"><b>opposite faces</b><span>two faces across from each other, like the top and the bottom</span></div>
+    <div class="word"><b>frame</b><span>a box made of nothing but its edges</span></div>
+    <div class="word"><b>total edge length</b><span>the lengths of all 12 edges of a box, added together</span></div>
+  </div>
+</section>
+
+<section class="card">
+  <div class="card-head"><span class="ico">⚠️</span><h2>Mix-Ups to Watch For</h2><span class="tag px">Leo's mistakes</span></div>
+  <ul class="mist">
+    <li><strong>Counting only what you can see.</strong> A box on a table shows 3 faces at most. Turn it over: the bottom and the back are hiding.</li>
+    <li><strong>Counting corners face by face.</strong> Each corner touches 3 faces, so counting 4 corners on every face counts each corner 3 times. Count the corners themselves.</li>
+    <li><strong>Cutting every edge.</strong> A box cut along all 12 edges falls into loose pieces. A net stays in one piece, held by its hinges.</li>
+    <li><strong>"Six squares, so it folds into a cube."</strong> Fold it, face by face. If two faces land in the same spot, it is not a cube net.</li>
+    <li><strong>One straw of each length.</strong> A frame needs a straw on every edge: 4 of each length.</li>
+    <li><strong>Every edge as long as the box.</strong> Only 4 edges are as long as the box. The widths and the heights are their own groups.</li>
+  </ul>
+</section>
+
+<section class="card">
+  <div class="card-head"><span class="ico">🏠</span><h2>Try It at Home</h2></div>
+  <ol class="home">
+    <li><strong>Box hunt.</strong> Pick a shoe box or a tissue box. Put a sticky note on each face, a dot on each corner, and run a finger along each edge. How many of each?</li>
+    <li><strong>Open it up.</strong> With a grown-up, carefully cut a small empty box along some of its edges until it lies flat in one piece. How many edges did you cut? How many stayed joined?</li>
+    <li><strong>Six squares.</strong> Cut six paper squares the same size and tape them together in a shape. Fold it. Does it close into a cube? Try a different shape.</li>
+    <li><strong>Opposite faces.</strong> Look at a die from a board game. Which number is across from the 1? Across from the 2? What do opposite faces add to?</li>
+    <li><strong>Straw frame.</strong> Build a box frame from straws or pipe cleaners and tape. Measure each straw, then find how much straw the whole frame uses.</li>
+    <li><strong>Find the mistake.</strong> Say: "A box is long, so all 12 straws of its frame should be as long as the box." Ask your student what went wrong.</li>
+  </ol>
+  <p class="note">The best question to ask at home is Dürer's: <strong>"How do you know? Turn it, fold it, measure it."</strong> Every idea in this unit can be checked with a real box.</p>
+</section>
+
+<section class="card">
+  <div class="card-head"><span class="ico">📎</span><h2>Free Printables and Tools</h2></div>
+  <p class="links">From Singapore Math, the publisher of our Dimensions Math curriculum:</p>
+  <ul class="links">
+    <li><a href="https://singapore-math.s3.us-west-2.amazonaws.com/BLMs/DM_4_LETTERHOME_17.pdf" target="_blank" rel="noopener">Dimensions Math letter home for Chapter 17 (Properties of Cuboids)</a></li>
+  </ul>
+  <p class="links">Online tools that match the lesson pages:</p>
+  <ul class="links">
+    <li><a href="manipulatives/tool.html?t=solids&amp;st=1" target="_blank" rel="noopener">Geometric Solids</a></li>
+    <li><a href="manipulatives/tool.html?t=cubes&amp;st=1" target="_blank" rel="noopener">Unit Cubes</a></li>
+    <li><a href="my-math-map.html" target="_blank" rel="noopener">My Math Map (and the Grade 4 Complete certificate)</a></li>
+  </ul>
+</section>
+
+<section class="card">
+  <div class="card-head"><span class="ico">✅</span><h2>Unit 17 Tracker</h2><span class="tag px">The Workshop in Nuremberg</span></div>
+  <p class="small">Check off each lesson as your student finishes it.</p>
+  <div class="tracker">
+    <div class="stop">17.01 Cuboids<small>Every Side of the Block · 3 toy drive jobs</small><div class="bx"></div></div>
+    <div class="stop">17.02 Nets of cuboids<small>A Box to Send Flat · 3 toy drive jobs</small><div class="bx"></div></div>
+    <div class="stop boss">17.03 Faces and edges of cuboids<small>Everyone Together · 4 toy drive jobs and a keepsake</small><div class="bx"></div></div>
+  </div>
+</section>
+
+<p class="foot">Optima Academy Online · 4th Grade Math · Unit 17 Family Guide</p>
+</div>
+</body>
+</html>
