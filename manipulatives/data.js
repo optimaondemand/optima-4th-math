@@ -652,7 +652,8 @@ window.OAOM_DATA = (function () {
         '5.12.05': [T('whiteboard', { bg: 'grid' }, 'Number the y-axis by 21s. Plot (1, 21), (2, 42) and (3, 63) and use the line tool to draw one straight line through them and the origin. Where is the line at 5?'), T('geoboard', { n: 11 }, 'Call the bottom-left peg (0, 0). Stretch a band from (0, 0) through (5, 1) and (10, 2). It climbs 1 for every 5 across. Move one peg and watch the band bend.'), T('numberline', { a: 0, b: 130, parts: 5, mode: 'whole', lab: 'all', hop: 1 }, 'Hop by 26 from 0. Each hop is one step across on a straight-line graph. Where are you after 4 hops?')] } },
     '5.13': { name: 'Ratio', tools: [
       T('bar', BAR([R('Red', '', 'above', 2), R('Blue', '', 'above', 3)]), 'The ratio is 2 to 3. If 1 unit is 6, how many of each?'),
-      T('counters', { mode: 'array', r: 2, c: 5, flip: ['0,0', '0,1', '1,0', '1,1'] }, 'Write the ratio of yellow to red.') ] },
+      T('counters', { mode: 'array', r: 2, c: 5, flip: ['0,0', '0,1', '1,0', '1,1'] }, 'Write the ratio of yellow to red.') ],
+      L: { '5.13.01': [T('bar', BAR([R('Drums', '', 'above', 2), R('Blocks', '', 'above', 9)]), 'One piece for each thing you count: 2 drums and 9 blocks. Write drums : blocks, then blocks : drums. Which number goes first?'), T('linkcubes', null, 'Snap a train of 2 red cubes and a train of 10 blue cubes. Break both trains into trains of 2. How many trains of each? Write red : blue in simplest form.'), T('tiles', null, 'Lay 5 red tiles and 6 blue tiles in two rows. Write red : blue. Then write red : all the tiles. Which one compares a part with the whole?')] } },
     '5.14': { name: 'Rate', tools: [
       T('bar', BAR([R('1 hour', '60 km', 'above', 1), R('3 hours', '?', 'above', 3)]), 'Find the distance for 3 hours.'),
       T('numberline', { a: 0, b: 300, parts: 6, mode: 'whole', lab: 'all', two: 1, parts2: 6 }, 'Use one line for time and one for distance.', 'Double number line.'),
