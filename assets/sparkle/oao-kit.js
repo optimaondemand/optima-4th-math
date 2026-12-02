@@ -3908,6 +3908,8 @@ K.angleBoard=angleBoard;
        mode 'slide' (16.03) no dots: the ruler, the set square slid along it, the pencil drawn along its edge, through P.
        mode 'band'  (16.04) a rubber band on a geoboard: drag its corners pin to pin; mark it (arrows, little squares,
                     ticks), test with the set square and the compass, hang name cards on the signpost.
+       mode 'fold'  (16.05) a paper shape: drag a fold line across it; let go and the paper folds over. The student decides:
+                    the halves match (crease it) or paper sticks out (unfold it). Then the creases are counted.
        The board never names the answer: the student checks with the tool, then decides. */
 (function(K){
 'use strict';
@@ -4468,7 +4470,110 @@ function lineBoard(root,cfg){
     function finish(C){st.last=live.P.map(function(q){return q.slice();});
       say('✅ '+(r.yes||(r.names?'Best name: '+C.best+'.':'That lot has what it needs.')),'good');nextRound();}
   }
-  function draw(){if(!st.done)asksEl.innerHTML='';if(mode==='perp')drawPerp();else if(mode==='marks')drawMarks();else if(mode==='para')drawPara();else if(mode==='arrows')drawArrows();else if(mode==='dots')drawDots();else if(mode==='slide')drawSlide();else if(mode==='band')drawBand();}
+  /* ═══ fold (16.05): a paper shape folded along a line the student drags ═══
+     round = { pts:[[x,y],…] (the paper, board units; one simple polygon), task, yes, name,
+               given:[x1,y1,x2,y2] (a pencil line someone drew on the paper: the claim to test) }
+     Press beside the paper and drag a fold line across it. Let go: the line settles onto the nearest true fold (a line
+     through two of the paper's corners, side middles or its middle point, if one is close), and the paper folds over it.
+     The student looks and decides with the answer buttons: "They match: crease it" (a crease stays, dashed) or "Paper
+     sticks out: unfold it". A round with a pencil line ends when that line is folded and judged; a counting round ends
+     with ✓ Check my creases (every line of symmetry creased, or at least 2 folds tried when there are none) and the
+     count, typed. The board never names the answer: the folded paper shows it, the student decides. */
+  function polyArea(P){var a=0;for(var i=0;i<P.length;i++){var p=P[i],q=P[(i+1)%P.length];a+=p[0]*q[1]-q[0]*p[1];}return a/2;}
+  function polyMid(P){var A=polyArea(P),cx=0,cy=0;for(var i=0;i<P.length;i++){var p=P[i],q=P[(i+1)%P.length],f=p[0]*q[1]-q[0]*p[1];cx+=(p[0]+q[0])*f;cy+=(p[1]+q[1])*f;}return [cx/(6*A),cy/(6*A)];}
+  /* a fold line: through point a, unit direction d; n = the unit normal */
+  function fline(a,b){var dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy);if(dx<-1e-9||(Math.abs(dx)<1e-9&&dy<0)){dx=-dx;dy=-dy;}return {a:a,d:[dx/L,dy/L],n:[-dy/L,dx/L]};}
+  function fside(F,p){return (p[0]-F.a[0])*F.n[0]+(p[1]-F.a[1])*F.n[1];}
+  function fmirror(F,p,s){var k=fside(F,p)*(1-(s==null?-1:s));return [p[0]-k*F.n[0],p[1]-k*F.n[1]];}
+  function fsame(F,G){var ang=Math.abs(F.d[0]*G.n[0]+F.d[1]*G.n[1]);return ang<0.02&&Math.abs(fside(F,G.a))<1.5;}
+  /* the part of polygon P on one side of the fold (Sutherland-Hodgman against one half-plane) */
+  function fclip(P,F,sg){var out=[];for(var i=0;i<P.length;i++){var p=P[i],q=P[(i+1)%P.length],sp=sg*fside(F,p),sq=sg*fside(F,q);
+      if(sp>=0)out.push(p);if((sp>=0)!==(sq>=0)){var t=sp/(sp-sq);out.push([p[0]+t*(q[0]-p[0]),p[1]+t*(q[1]-p[1])]);}}return out;}
+  /* does folding along F lay the paper exactly on itself? (every corner lands on a corner, in the same order) */
+  function fmatch(P,F){var n=P.length,M=P.map(function(p){return fmirror(F,p);});
+    function at(q){for(var j=0;j<n;j++)if(Math.hypot(P[j][0]-q[0],P[j][1]-q[1])<0.8)return j;return -1;}
+    var idx=M.map(at);if(idx.indexOf(-1)>=0)return false;
+    for(var i=0;i<n;i++){var a=idx[i],b=idx[(i+1)%n];if(!((a+1)%n===b||(b+1)%n===a))return false;}return true;}
+  /* every fold worth settling onto: lines through two key points that cut the paper into two real parts */
+  function fcands(P){var K=P.map(function(p){return p.slice();}),n=P.length,A=Math.abs(polyArea(P)),out=[];
+    for(var i=0;i<n;i++){var q=P[(i+1)%n];K.push([(P[i][0]+q[0])/2,(P[i][1]+q[1])/2]);}K.push(polyMid(P));
+    for(var a=0;a<K.length;a++)for(var b=a+1;b<K.length;b++){if(Math.hypot(K[a][0]-K[b][0],K[a][1]-K[b][1])<4)continue;var F=fline(K[a],K[b]);
+      if(out.some(function(G){return fsame(F,G);}))continue;
+      var h1=Math.abs(polyArea(fclip(P,F,1))),h2=Math.abs(polyArea(fclip(P,F,-1)));if(Math.min(h1,h2)<A*0.04)continue;
+      F.sym=fmatch(P,F);out.push(F);}
+    return out;}
+  function drawFold(){
+    fresh();var r=cur();
+    var PAPER='#F4E6C3',BACK='#E2C27E',EDGE='#8a6a2a';
+    function polyEl(P,par,at){return el('polygon',Object.assign({points:P.map(function(p){return p[0].toFixed(1)+','+p[1].toFixed(1);}).join(' ')},at),par);}
+    function ends(F,pad){var P=r.pts,lo=1e9,hi=-1e9;P.forEach(function(p){var t=(p[0]-F.a[0])*F.d[0]+(p[1]-F.a[1])*F.d[1];lo=Math.min(lo,t);hi=Math.max(hi,t);});
+      lo-=pad;hi+=pad;return [F.a[0]+F.d[0]*lo,F.a[1]+F.d[1]*lo,F.a[0]+F.d[0]*hi,F.a[1]+F.d[1]*hi];}
+    if(st.done||st.r>=RS.length){doneView(RS.length>1?'Every shape is folded. ✓':'Folded. ✓');var z=RS[RS.length-1];
+      if(z){polyEl(z.pts,svg,{fill:PAPER,stroke:EDGE,'stroke-width':2.5,'stroke-linejoin':'round'});
+        (st.lastCreases||[]).forEach(function(c){el('line',{x1:c[0],y1:c[1],x2:c[2],y2:c[3],stroke:RED,'stroke-width':2.5,'stroke-dasharray':'7 5'},svg);});}return;}
+    roundEl.textContent=RS.length>1?'Shape '+(st.r+1)+' of '+RS.length:'';todo.innerHTML=r.task||'';
+    hand.textContent='✋ Press beside the paper and drag a fold line across it. Let go, and the paper folds along your line. '
+      +(r.given?'The pencil line is the one to test.':'Try every way to fold it: up and down, across, and on a slant.');
+    svg.setAttribute('aria-label','A paper shape'+(r.name?' ('+r.name+')':'')+' to fold along a line you drag across it');
+    var P=r.pts,C=live.C||(live.C=fcands(P)),G=r.given?fline([r.given[0],r.given[1]],[r.given[2],r.given[3]]):null;
+    if(G&&!C.some(function(F){return fsame(F,G);})){G.sym=fmatch(P,G);C.push(G);}
+    if(!live.creases){live.creases=[];live.tried=[];live.fold=null;}
+    root._lbFold={lines:C.filter(function(F){return F.sym;}).map(function(F){return ends(F,30);}),given:G?ends(G,30):null};
+    var hit=el('rect',{x:0,y:0,width:W,height:Hh,fill:'transparent','data-grab':'fold',tabindex:'0',role:'button',
+      'aria-label':'the paper: drag a fold line across it, or press Enter to fold along the next line through its corners and middles'},svg);
+    var paperG=el('g',{'pointer-events':'none'},svg),creaseG=el('g',{'pointer-events':'none'},svg),penG=el('g',{'pointer-events':'none'},svg),drawG=el('g',{'pointer-events':'none'},svg);
+    function paintFlat(){paperG.innerHTML='';polyEl(P,paperG,{fill:PAPER,stroke:EDGE,'stroke-width':2.5,'stroke-linejoin':'round'});
+      creaseG.innerHTML='';live.creases.forEach(function(k){var e=ends(C[k],0);el('line',{x1:e[0],y1:e[1],x2:e[2],y2:e[3],stroke:RED,'stroke-width':2.5,'stroke-dasharray':'7 5'},creaseG);});
+      penG.innerHTML='';if(G){var e=ends(G,8);el('line',{x1:e[0],y1:e[1],x2:e[2],y2:e[3],stroke:'#6b6f7a','stroke-width':1.6},penG);}}
+    /* fold the smaller half over (s = 1 flat … −1 folded) */
+    function paintFold(F,s){paperG.innerHTML='';creaseG.innerHTML='';penG.innerHTML='';
+      var a=fclip(P,F,1),b=fclip(P,F,-1),mv=Math.abs(polyArea(a))<=Math.abs(polyArea(b))+0.5?a:b,stay=mv===a?b:a;
+      polyEl(stay,paperG,{fill:PAPER,stroke:EDGE,'stroke-width':2.5,'stroke-linejoin':'round'});
+      polyEl(mv.map(function(p){return fmirror(F,p,s);}),paperG,{fill:s<0?BACK:PAPER,'fill-opacity':s<0?0.6:1,stroke:s<0?BLUE:EDGE,'stroke-width':s<0?3:2.5,'stroke-linejoin':'round'});
+      var e=ends(F,0);el('line',{x1:e[0],y1:e[1],x2:e[2],y2:e[3],stroke:EDGE,'stroke-width':1.5,'stroke-dasharray':'3 4'},paperG);}
+    function snap(a,b){var D=fline(a,b),best=null;C.forEach(function(F,k){var ang=Math.acos(Math.min(1,Math.abs(F.d[0]*D.d[0]+F.d[1]*D.d[1])))*180/Math.PI;
+        var m=polyMid(P),t=(m[0]-D.a[0])*D.d[0]+(m[1]-D.a[1])*D.d[1],q=[D.a[0]+D.d[0]*t,D.a[1]+D.d[1]*t],dist=Math.abs(fside(F,q));
+        if(ang>10||dist>18)return;var sc=ang/10+dist/18;if(!best||sc<best.sc)best={k:k,sc:sc};});return best?best.k:-1;}
+    function doFold(k){live.fold=k;if(live.tried.indexOf(k)<0)live.tried.push(k);snd.click&&snd.click();showChoices();
+      var F=C[k],reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      say(live.creases.indexOf(k)>=0?'You creased this fold already. Look again, or unfold it and try another way.':'Folded. Look closely: does every edge and corner land on the other half, or does paper stick out?','');
+      if(reduce){paintFold(F,-1);return;}var t0=null;
+      (function step(ts){if(live.fold!==k)return;if(t0==null)t0=ts;var u=Math.min(1,(ts-t0)/520);paintFold(F,Math.cos(u*Math.PI));if(u<1)requestAnimationFrame(step);})(performance.now());}
+    function unfold(){live.fold=null;paintFlat();showChoices();}
+    var raw=null;
+    live.onMove=function(g,p){if(g.what!=='fold'||live.fold!=null)return;if(!raw)raw=el('line',{stroke:NAVY,'stroke-width':2,'stroke-dasharray':'8 5'},drawG);
+      raw.setAttribute('x1',g.p0.x);raw.setAttribute('y1',g.p0.y);raw.setAttribute('x2',p.x);raw.setAttribute('y2',p.y);};
+    live.onUp=function(g,p){if(raw){raw.remove();raw=null;}if(g.what!=='fold')return;
+      if(live.fold!=null)return no('The paper is folded. First decide: do the halves match, or does paper stick out?');
+      var a=[g.p0.x,g.p0.y],b=[p.x,p.y];if(Math.hypot(b[0]-a[0],b[1]-a[1])<24)return;
+      var F=fline(a,b),h1=Math.abs(polyArea(fclip(P,F,1))),h2=Math.abs(polyArea(fclip(P,F,-1)));
+      if(Math.min(h1,h2)<1)return no('That line misses the paper. Drag it right across the shape.');
+      var k=snap(a,b);if(k<0){F.sym=false;F.free=true;C.push(F);k=C.length-1;}doFold(k);};
+    svg.addEventListener('keydown',function(e){var t=e.target.closest&&e.target.closest('[data-grab="fold"]');if(!t||(e.key!=='Enter'&&e.key!==' '))return;e.preventDefault();
+      if(live.fold!=null)return;var nx=((live.kb==null?-1:live.kb)+1)%C.length;while(C[nx].free&&nx<C.length-1)nx++;live.kb=nx;doFold(nx);});
+    function decide(match){var k=live.fold;if(k==null)return no('Fold the paper first: drag a fold line across it.');var F=C[k];
+      if(match!==F.sym){return no(match?'Look again: some paper sticks out past the other half. The halves don\'t match exactly.'
+                                       :'Look again: every edge and corner lands on the other half. Nothing sticks out.');}
+      snd.yes&&snd.yes();
+      if(match&&live.creases.indexOf(k)<0)live.creases.push(k);
+      var isGiven=G&&fsame(F,G);unfold();
+      if(r.given){if(isGiven)return finish(r.yes||(F.sym?'The halves match exactly: the pencil line is a line of symmetry.':'Paper sticks out: the pencil line is not a line of symmetry.'));
+        return say(match?'Creased. Now fold on the pencil line, the one to test.':'Unfolded. Now fold on the pencil line, the one to test.','good');}
+      say(match?'Creased: a line of symmetry. Is there another fold that matches?':'Unfolded. That fold is not a line of symmetry.',match?'good':'');}
+    function finish(t){st.lastCreases=live.creases.map(function(k){return ends(C[k],0);});say('✅ '+t,'good');nextRound();}
+    var asked=false;
+    function showChoices(){choices.innerHTML='';
+      if(live.fold!=null){[['They match: crease it',true],['Paper sticks out: unfold it',false]].forEach(function(c){var b=document.createElement('button');b.type='button';b.className='ok-btn';b.textContent=c[0];b.onclick=function(){decide(c[1]);};choices.appendChild(b);});return;}
+      if(r.given)return;var b=document.createElement('button');b.type='button';b.className='ok-btn';b.textContent='✓ Check my creases';choices.appendChild(b);
+      b.onclick=function(){var need=C.filter(function(F){return F.sym;}).length,have=live.creases.length;
+        if(!need&&live.tried.length<2)return no('Try at least two different folds before you decide.');
+        if(have<need)return no(have?'Another fold makes the halves match too. Have you tried every way: up and down, across, and on a slant?':'Some fold makes the halves match. Try every way: up and down, across, and on a slant.');
+        say(need?'Every line of symmetry is creased. Now count them.':'No fold you tried makes the halves match. Now write how many lines of symmetry.','good');if(asked)return;asked=true;
+        askRow(asksEl,st,save,'f'+st.r,r.q||'Lines of symmetry:',String(need),'',function(){asksEl.innerHTML='';finish(r.yes||(need===1?'1 line of symmetry.':need+' lines of symmetry.'));},
+          need?'Count the dashed creases.':'No fold matched, so how many lines of symmetry?',r.m,say);};}
+    if(live.fold!=null){paintFold(C[live.fold],-1);showChoices();}else{paintFlat();showChoices();}
+  }
+  function draw(){if(!st.done)asksEl.innerHTML='';if(mode==='perp')drawPerp();else if(mode==='marks')drawMarks();else if(mode==='para')drawPara();else if(mode==='arrows')drawArrows();else if(mode==='dots')drawDots();else if(mode==='slide')drawSlide();else if(mode==='band')drawBand();else if(mode==='fold')drawFold();}
   $('.lb-redo',root).onclick=function(){st={r:0,done:false,ans:{}};live={};save();asksEl.innerHTML='';say('');draw();};
   draw();
   if(st.done){if((cfg.asks||[]).length){st.done=false;finishAll();st.done=true;}setTimeout(function(){cfg.onDone&&cfg.onDone(root);},0);}

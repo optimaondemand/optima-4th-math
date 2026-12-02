@@ -134,6 +134,15 @@ exports.run=async function(code,page,body){
     /* where a piece sits (its translate) */
     lbAt:(R,what)=>p.$eval(R+' [data-grab="'+what+'"]',e=>{const m=/translate\(([-\d.]+) ([-\d.]+)\)/.exec(e.getAttribute('transform'));return [+m[1],+m[2]];}),
     async lbPick(R,text){await t.center(R+' .lb-choices');await p.click(R+' .lb-choices button:text-is("'+text+'")');await p.waitForTimeout(250);},
+    /* 4.16.05 fold: drag a fold line from board point (x1, y1) to (x2, y2) across the paper; verdict 'crease' or 'unfold' then answers */
+    async lbFold(R,x1,y1,x2,y2,verdict){await t.center(R+' .lb-wrap');const a=await t.lbPt(R,x1,y1),b=await t.lbPt(R,x2,y2);
+      await p.mouse.move(a[0],a[1]);await p.mouse.down();await p.mouse.move(a[0]+(b[0]-a[0])*0.05,a[1]+(b[1]-a[1])*0.05,{steps:2});await p.mouse.move(b[0],b[1],{steps:12});await p.mouse.up();await p.waitForTimeout(250);
+      if(verdict)await t.lbPick(R,verdict==='crease'?'They match: crease it':'Paper sticks out: unfold it');},
+    /* the board's own fold lines (root._lbFold): every line of symmetry, and the pencil line */
+    lbFoldLines:R=>p.evaluate(r=>{const e=[...document.querySelectorAll(r+', '+r+' .ok-tool')].find(x=>x._lbFold);return e?e._lbFold:null;},R),
+    /* crease every line of symmetry of the shape on the board, then ✓ Check my creases */
+    async lbCreaseAll(R,check=true){const L=(await t.lbFoldLines(R)).lines;for(const l of L)await t.lbFold(R,l[0],l[1],l[2],l[3],'crease');
+      if(check)await t.lbPick(R,'✓ Check my creases');return L.length;},
     async abPick(R,text){await t.center(R+' .ab-choices');await p.click(R+' .ab-choices button:text-is("'+text+'")');await p.waitForTimeout(250);},
     async put(R,pl,n=1){for(let i=0;i<n;i++){const s=await p.$(R+' .pt-sup [data-drag][data-p="'+pl+'"]');if(!s)return;await t.drag(s,R+' .pt-col[data-p="'+pl+'"] .pt-head');}},
     async takeOut(R,pl,n=1){for(let i=0;i<n;i++){const all=await p.$$(R+' .pt-col[data-p="'+pl+'"] [data-drag]');

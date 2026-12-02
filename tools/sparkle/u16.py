@@ -96,3 +96,14 @@ def svg_dots(segs, cols=8, rows=5, alt='', sp=24, sq=None, names=None):
         g += '<text x="%d" y="%d" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="14" fill="%s">%s</text>' % (x + dx, y + dy + 5, NAVY, t)
     w, h = 2 * m + (cols - 1) * sp, 2 * m + (rows - 1) * sp
     return '<svg viewBox="0 0 %d %d" class="mk-svg" role="img" aria-label="%s" style="max-width:%dpx">%s</svg>' % (w, h, alt or 'Dot paper', w * 2, g)
+
+
+def svg_paper(pts, creases=(), alt='', w=150, h=120, label=None):
+    """A paper shape (twin of OAOKit.lineBoard 'fold'): pts = [(x, y), …]; creases = [(x1, y1, x2, y2), …] drawn as the
+    board draws a crease (red, dashed); label = (text, x, y) written under the shape."""
+    g = '<polygon points="%s" fill="#F4E6C3" stroke="#8a6a2a" stroke-width="2.5" stroke-linejoin="round"/>' % ' '.join('%g,%g' % p for p in pts)
+    for c in creases:
+        g += '<line x1="%g" y1="%g" x2="%g" y2="%g" stroke="%s" stroke-width="2.5" stroke-dasharray="7 5"/>' % (c + (RED,))
+    if label:
+        g += '<text x="%g" y="%g" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="14" fill="%s">%s</text>' % (label[1], label[2], NAVY, label[0])
+    return '<svg viewBox="0 0 %d %d" class="mk-svg" role="img" aria-label="%s" style="max-width:%dpx">%s</svg>' % (w, h, alt or 'A paper shape', w * 2, g)

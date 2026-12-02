@@ -304,19 +304,19 @@ window.PQ_MAP=[
 "id": "4.16.03",
 "title": "Drawing Perpendicular and Parallel Lines",
 "file": "math-lesson-4-16-03-drawing-perpendicular-parallel.html",
-"sparkled": false
+"sparkled": true
 },
 {
 "id": "4.16.04",
 "title": "Quadrilaterals",
 "file": "math-lesson-4-16-04-quadrilaterals.html",
-"sparkled": false
+"sparkled": true
 },
 {
 "id": "4.16.05",
 "title": "Lines of Symmetry",
 "file": "math-lesson-4-16-05-lines-of-symmetry.html",
-"sparkled": false
+"sparkled": true
 },
 {
 "id": "4.16.06",

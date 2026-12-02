@@ -1,0 +1,37 @@
+{
+ "lesson": "16.05",
+ "grade": 4,
+ "prefix": "g4math-16-05",
+ "manifestKey": "g4math-16-05",
+ "title": "Lines of Symmetry",
+ "other": [],
+ "pics": {},
+ "redo": [],
+ "slots": {
+  "learn": {
+   "label": "Lesson · the main video: the fold test; same size and shape is not enough; every way, slanted folds too; count the folds that match (produced: Claire + Abu'l-Wafa; Q4, AUDIO PENDING)",
+   "title": "Folds That Match",
+   "length": "about 2 min",
+   "want": true,
+   "produced": true,
+   "where": "Lesson tab, Learn it station, top",
+   "parts": [
+    {
+     "label": "The fold test",
+     "tag": "📄",
+     "title": "Halves that land",
+     "col": "#E0703A",
+     "body": "Every edge, every corner."
+    },
+    {
+     "label": "Every way",
+     "tag": "🔎",
+     "title": "Straight and slanted",
+     "col": "#1A6B8E",
+     "body": "Count the folds that match."
+    }
+   ],
+   "script": "[Abu'l-Wafa] Peace be with you. The tile-makers of Baghdad want patterns that balance. Here is how to test a shape for balance: fold it.\n\n[ON SCREEN: The fold test]\nFold a shape along a line. If the two halves match exactly, with every edge and every corner landing on the other half, the fold line is a line of symmetry. If any paper sticks out, it is not.\n\nCareful! Two pieces can be the same size and shape and still not match. If you have to turn one piece around to make it fit, the fold will not work. A fold flips a half over; it never turns it. So fold, don't just compare.\n\n[ON SCREEN: Every way]\nNow find them all. Fold up and down. Fold across. Then lean the fold: corner to corner, and side to side. A slanted line of symmetry counts too.\n\nA triangle with just two equal sides folds to match one way, through the corner between those sides. A triangle with no equal sides never matches.\n\nCount the folds that match. A shape can have many lines of symmetry, one, or none.\n\nYour turn: fold the flags and signs of the model town."
+  }
+ }
+}
