@@ -342,7 +342,7 @@ window.PQ_MAP=[
 "id": "4.17.02",
 "title": "Nets of Cuboids",
 "file": "math-lesson-4-17-02-nets-of-cuboids.html",
-"sparkled": false
+"sparkled": true
 },
 {
 "id": "4.17.03",

@@ -4689,6 +4689,10 @@ K.lineBoard=lineBoard;
        mode 'size'  (17.01) the box is marked every centimeter along its edges. Drag a round handle at the end of an edge
                     to stretch the box's length, width or height, a centimeter at a time. round = { L, W, H, goal:'cube' | 'twosq' (two
                     square faces, not a cube) | [l, w, h] (any order), task, q, a, yes } — after the goal is met, a typed question (q, a).
+       mode 'net'   (17.02) cut a box open and fold nets. round = { cut:{L,W,H}, refold } (drag the scissors along edges; seven
+                    cuts free it in one piece; drag each face down flat) or { net:[[c,r],…] | box:[L,W,H]+keep:[[face,face],…],
+                    verdict, opp } (drag each face up on its hinge; faces that land in the same spot show red; opp: a red star
+                    sits on a face, the student drags the blue sticker to the face that lands opposite, then folds to check).
        The board never names a count or a length: the student tags, counts and types. */
 (function(K){
 'use strict';
@@ -4840,7 +4844,161 @@ function boxBoard(root,cfg){
       askRow(asksEl,st,save,'s'+st.r,r.q,String(A),r.u||'',function(){snd.yes&&snd.yes();asksEl.innerHTML='';say('✅ '+(r.yes||'Right.'),'good');nextRound();},r.hint||'Count the centimeter marks.',r.m,say);};
     api.dims=function(){return live.d;};api.handle=function(k){return hpos(k);};api.axis=function(k){return axisDir(k);};api.view=function(){return V;};
   }
-  function draw(){if(!st.done)asksEl.innerHTML='';if(mode==='parts')drawParts();else if(mode==='size')drawSize();}
+
+  /* ═══ net (17.02): cut a box open with the scissors and lay it flat; fold a net up face by face; stickers ═══
+     round = { cut:{L,W,H}, refold, q, a, yes }   the closed box: drag the scissors along an edge to cut it (7 cuts free it,
+                                                  a cut that would cut a face right off is refused), then drag each face
+                                                  down flat; refold: fold it back up into the box
+           | { net:[[c,r],…] (cube squares) | box:[L,W,H] + keep:[['bottom','front'],…] (5 hinges), base, verdict, opp, q, a, yes }
+               drag each face up on its hinge; faces that land in the same spot turn red. verdict: answer buttons once every
+               face is folded ('It closes' / 'Faces overlap'). opp: a red sticker sits on face opp; drag the blue sticker
+               onto the face you think lands opposite, then fold to check. */
+  var FN=['front','back','bottom','top','left','right'];
+  function mat(R,t){return {R:R,t:t};}
+  var I3=[[1,0,0],[0,1,0],[0,0,1]];
+  function mapp(M,p){var R=M.R;return [R[0][0]*p[0]+R[0][1]*p[1]+R[0][2]*p[2]+M.t[0],R[1][0]*p[0]+R[1][1]*p[1]+R[1][2]*p[2]+M.t[1],R[2][0]*p[0]+R[2][1]*p[1]+R[2][2]*p[2]+M.t[2]];}
+  function mdir(M,p){var R=M.R;return [R[0][0]*p[0]+R[0][1]*p[1]+R[0][2]*p[2],R[1][0]*p[0]+R[1][1]*p[1]+R[1][2]*p[2],R[2][0]*p[0]+R[2][1]*p[1]+R[2][2]*p[2]];}
+  function mmul(A,B){var R=[[0,0,0],[0,0,0],[0,0,0]];for(var i=0;i<3;i++)for(var j=0;j<3;j++)for(var k=0;k<3;k++)R[i][j]+=A.R[i][k]*B.R[k][j];return mat(R,mapp(A,B.t));}
+  function mrot(a,u,ph){var c=Math.cos(ph),s=Math.sin(ph),C=1-c,x=u[0],y=u[1],z=u[2];
+    var R=[[c+x*x*C,x*y*C-z*s,x*z*C+y*s],[y*x*C+z*s,c+y*y*C,y*z*C-x*s],[z*x*C-y*s,z*y*C+x*s,c+z*z*C]];
+    var Ra=[R[0][0]*a[0]+R[0][1]*a[1]+R[0][2]*a[2],R[1][0]*a[0]+R[1][1]*a[1]+R[1][2]*a[2],R[2][0]*a[0]+R[2][1]*a[1]+R[2][2]*a[2]];
+    return mat(R,[a[0]-Ra[0],a[1]-Ra[1],a[2]-Ra[2]]);}
+  function sub3(a,b){return [a[0]-b[0],a[1]-b[1],a[2]-b[2]];}
+  function unit(v){var n=Math.hypot(v[0],v[1],v[2])||1;return [v[0]/n,v[1]/n,v[2]/n];}
+  function cen(P){var c=[0,0,0];P.forEach(function(p){c[0]+=p[0]/P.length;c[1]+=p[1]/P.length;c[2]+=p[2]/P.length;});return c;}
+  /* a closed box laid open along its hinges (pairs of face indices into model().F): the flat net, root = the bottom */
+  function unfoldBox(L,Wd,H,hinges){var M=model(L,Wd,H),F=M.F,root=2,A=[],par=[-1,-1,-1,-1,-1,-1],hv=[];
+    A[root]=mmul(mat(I3,[L/2,H/2,Wd/2]),mat(I3,[0,0,0]));var q=[root],seen={2:1};
+    while(q.length){var p=q.shift();hinges.forEach(function(h){var c=h[0]===p?h[1]:h[1]===p?h[0]:-1;if(c<0||seen[c])return;seen[c]=1;q.push(c);par[c]=p;
+      var sh=F[p].v.filter(function(i){return F[c].v.indexOf(i)>=0;}),a=M.V[sh[0]],b=M.V[sh[1]],u=unit(sub3(b,a)),pc=cen(F[p].v.map(function(i){return M.V[i];})),cc=cen(F[c].v.map(function(i){return M.V[i];}));
+      var best=null;[Math.PI/2,-Math.PI/2].forEach(function(ph){var R=mrot(a,u,ph),r=mapp(R,cc),d=Math.hypot(r[0]-pc[0],r[1]-pc[1],r[2]-pc[2]);if(!best||d>best.d)best={d:d,R:R};});
+      A[c]=mmul(A[p],best.R);hv[c]=sh;});}
+    var faces=F.map(function(f,k){return {p:f.v.map(function(i){var w=mapp(A[k],M.V[i]);return [w[0],w[2]];}),nm:f.nm};});
+    var hinge=faces.map(function(_,c){if(par[c]<0)return null;return hv[c].map(function(i){var w=mapp(A[par[c]],M.V[i]);return [w[0],w[2]];});});
+    return {faces:faces,par:par,hinge:hinge,root:root};}
+  /* a net of squares on a grid: the tree grows from the base square through shared sides */
+  function gridNet(cells,base){var faces=cells.map(function(c){return {p:[[c[0],c[1]],[c[0]+1,c[1]],[c[0]+1,c[1]+1],[c[0],c[1]+1]]};}),par=cells.map(function(){return -1;}),hinge=cells.map(function(){return null;});
+    var root=base||0,seen={},q=[root];seen[root]=1;
+    while(q.length){var p=q.shift(),a=cells[p];cells.forEach(function(b,c){if(seen[c]||Math.abs(a[0]-b[0])+Math.abs(a[1]-b[1])!==1)return;seen[c]=1;q.push(c);par[c]=p;
+      hinge[c]=a[0]===b[0]?[[a[0],Math.max(a[1],b[1])],[a[0]+1,Math.max(a[1],b[1])]]:[[Math.max(a[0],b[0]),a[1]],[Math.max(a[0],b[0]),a[1]+1]];});}
+    return {faces:faces,par:par,hinge:hinge,root:root};}
+  function order(N){var o=[N.root],i=0;while(i<o.length){var p=o[i++];N.par.forEach(function(q,c){if(q===p)o.push(c);});}return o;}
+  /* where every face is in the room, for the hinge angles ang[] (0 flat … π/2 folded up) */
+  function place(N,ang){var M=[],o=order(N);
+    o.forEach(function(f){if(f===N.root){M[f]=mat(I3,[0,0,0]);return;}
+      var h=N.hinge[f],a=[h[0][0],0,h[0][1]],b=[h[1][0],0,h[1][1]],u=unit(sub3(b,a)),c=cen(N.faces[f].p.map(function(q){return [q[0],0,q[1]];})),v=sub3(c,a);
+      var sg=(u[2]*v[0]-u[0]*v[2])>0?1:-1;M[f]=mmul(M[N.par[f]],mrot(a,u,sg*ang[f]));});
+    return N.faces.map(function(fc,k){var P=fc.p.map(function(q){return mapp(M[k],[q[0],0,q[1]]);});return {P:P,c:cen(P),n:mdir(M[k],[0,1,0]),M:M[k]};});}
+  function overlaps(W){var o={};for(var i=0;i<W.length;i++)for(var j=i+1;j<W.length;j++){var a=W[i],b=W[j];
+      if(Math.hypot(a.c[0]-b.c[0],a.c[1]-b.c[1],a.c[2]-b.c[2])<0.15&&Math.abs(a.n[0]*b.n[0]+a.n[1]*b.n[1]+a.n[2]*b.n[2])>0.98){o[i]=1;o[j]=1;}}return o;}
+  function drawNet(){
+    fresh();var r=cur(),R90=Math.PI/2;
+    if(st.done||st.r>=RS.length){doneView(RS.length>1?'Every net is done. ✓':'Done. ✓');return;}
+    roundEl.textContent=RS.length>1?(r.cut?'Box ':'Net ')+(st.r+1)+' of '+RS.length:'';todo.innerHTML=r.task||'';
+    if(!live.cam){say('');live.cam={yaw:0.35,pitch:r.cut?0.5:0.95};live.cuts={};live.stick={};
+      if(r.cut){live.phase='cut';}
+      else{live.N=r.net?gridNet(r.net,r.base):unfoldBox(r.box[0],r.box[1],r.box[2],r.keep.map(function(h){return [FN.indexOf(h[0]),FN.indexOf(h[1])];}));
+        live.ang=live.N.faces.map(function(){return 0;});live.phase='fold';if(r.opp!=null)live.stick.red=r.opp;}}
+    var boxG=el('g',{'pointer-events':'none'},svg),fx=el('g',{'pointer-events':'none'},svg),trayG=el('g',{},svg),ghost=null,V=null,Wd=null,PR=null;
+    el('rect',{x:0,y:0,width:W,height:Hh,fill:'transparent','data-grab':'turn',tabindex:'0',role:'button','aria-label':'the board: drag the table to turn it; arrow keys turn it too'},svg).parentNode.insertBefore(svg.lastChild,svg.firstChild);
+    var u=r.cut?r.cut:null,sz=r.cut?Math.min(150/Math.max(u.L,u.W,u.H),30):0;
+    function hands(){hand.textContent=live.phase==='cut'?'✋ Drag the box to turn it. To cut, press on an edge and drag the scissors along it, end to end. Keep every face joined to the box.'
+      :live.phase==='open'?'✋ Drag each face down on its hinge until it lies flat on the table.'
+      :'✋ Drag a face up on its hinge to fold it. Drag the table to look from another side.'+(r.opp!=null?' Drag the blue sticker onto a face first.':'');}
+    hands();
+    svg.setAttribute('aria-label',r.cut?'A closed box on the table, and a pair of scissors to cut along its edges':'A flat net on the table; each face folds up on its hinge');
+    /* the flat net's size and center, fixed for the round */
+    function frame(){var xs=[],zs=[];live.N.faces.forEach(function(f){f.p.forEach(function(q){xs.push(q[0]);zs.push(q[1]);});});
+      var x0=Math.min.apply(0,xs),x1=Math.max.apply(0,xs),z0=Math.min.apply(0,zs),z1=Math.max.apply(0,zs);
+      live.fr={c:[(x0+x1)/2,0,(z0+z1)/2],s:Math.min(300/Math.max(x1-x0,z1-z0,1),70)};}
+    if(live.N&&!live.fr)frame();
+    function proj(p){var q=rot(sub3(p,live.fr.c),live.cam);return [200+q[0]*live.fr.s,Hh/2+30-q[1]*live.fr.s,q[2]];}
+    var tray=null;
+    if(r.opp!=null&&live.phase==='fold'){tray=el('g',{'data-grab':'stk',tabindex:'0',role:'button','aria-label':'the blue sticker: drag it onto a face'},trayG);
+      el('rect',{x:W-62,y:Hh-52,width:52,height:44,rx:8,fill:'#fff',stroke:'#c9b48a','stroke-width':2},tray);
+      el('circle',{cx:W-36,cy:Hh-30,r:10,fill:BLUE,stroke:'#0d4a63','stroke-width':2},tray);}
+    function paint(){boxG.innerHTML='';fx.innerHTML='';V=null;Wd=null;PR=null;if(tray)tray.setAttribute('opacity',live.stick.blue!=null?0.35:1);
+      if(live.phase==='cut'){V=render(boxG,u.L,u.W,u.H,live.cam,{s:sz,cy:Hh/2+10,ticks:true,edgeCol:function(i){return live.cuts[i]?RED:null;}});
+        V.M.E.forEach(function(e,i){if(!live.cuts[i])return;var a=V.P[e[0]],b=V.P[e[1]],m=[(a[0]+b[0])/2,(a[1]+b[1])/2];el('text',{x:m[0],y:m[1]-5,'text-anchor':'middle','font-size':13},fx).textContent='✂';});return;}
+      Wd=place(live.N,live.ang);var ov=overlaps(Wd);live.ov=ov;
+      PR=Wd.map(function(w){return w.P.map(proj);});
+      var ord=Wd.map(function(_,k){return k;}).sort(function(a,b){return cen(PR[a])[2]-cen(PR[b])[2];});
+      ord.forEach(function(k){var w=Wd[k],nz=rot(w.n,live.cam)[2],sh=0.78+0.22*Math.abs(nz);
+        var fill=ov[k]?'rgba(214,72,72,.72)':k===live.N.root?'rgb('+Math.round(216*sh)+','+Math.round(184*sh)+','+Math.round(128*sh)+')':'rgb('+Math.round(240*sh)+','+Math.round(206*sh)+','+Math.round(146*sh)+')';
+        el('polygon',{points:PR[k].map(function(q){return q[0].toFixed(1)+','+q[1].toFixed(1);}).join(' '),fill:fill,stroke:ov[k]?'#8a1c1c':DARK,'stroke-width':ov[k]?3:2,'stroke-linejoin':'round',opacity:ov[k]?0.92:0.97},boxG);
+        if(r.box||live.N.cm)w.P.forEach(function(p0,i){var p1=w.P[(i+1)%4],len=Math.round(Math.hypot(p1[0]-p0[0],p1[1]-p0[1],p1[2]-p0[2]));
+          for(var t=1;t<len;t++){var q=proj([p0[0]+(p1[0]-p0[0])*t/len,p0[1]+(p1[1]-p0[1])*t/len,p0[2]+(p1[2]-p0[2])*t/len]);el('circle',{cx:q[0],cy:q[1],r:1.6,fill:'#5a4a32'},boxG);}});
+        ['red','blue'].forEach(function(s){if(live.stick[s]!==k)return;var c=cen(PR[k]);
+          el('circle',{cx:c[0],cy:c[1],r:9,fill:s==='red'?'#C8102E':BLUE,stroke:'#fff','stroke-width':2,opacity:nz>0.05?1:0.45},boxG);
+          if(s==='red')el('text',{x:c[0],y:c[1]+4,'text-anchor':'middle','font-size':11,fill:'#fff'},boxG).textContent='★';});});
+      Object.keys(ov).forEach(function(k){el('polygon',{points:PR[k].map(function(q){return q[0].toFixed(1)+','+q[1].toFixed(1);}).join(' '),fill:'rgba(214,72,72,.28)',stroke:'#C8102E','stroke-width':3,'stroke-dasharray':'8 5'},fx);});
+      if(Object.keys(ov).length){var oc=cen(PR[+Object.keys(ov)[0]]);el('text',{x:oc[0],y:oc[1]+6,'text-anchor':'middle','font-size':18,'font-weight':900,fill:'#8a1c1c'},fx).textContent='overlap!';}
+    }
+    paint();
+    function faceAt(p){if(!PR)return -1;var best=-1,bz=-1e9;PR.forEach(function(Q,k){if(inPoly(p,Q)){var z=cen(Q)[2];if(z>bz){bz=z;best=k;}}});return best;}
+    function edgeNear(p){var b=-1,bd=10;V.M.E.forEach(function(e,i){var fv=V.M.F.some(function(f,k){return V.vis[k]&&f.v.indexOf(e[0])>=0&&f.v.indexOf(e[1])>=0;});if(!fv)return;var d=dseg(p,V.P[e[0]],V.P[e[1]]).d;if(d<bd){bd=d;b=i;}});return b;}
+    function joined(cuts){var M=V?V.M:model(u.L,u.W,u.H),pa=[0,1,2,3,4,5];function f(x){return pa[x]===x?x:(pa[x]=f(pa[x]));}
+      M.E.forEach(function(e,i){if(cuts[i])return;var fs=[];M.F.forEach(function(F,k){if(F.v.indexOf(e[0])>=0&&F.v.indexOf(e[1])>=0)fs.push(k);});pa[f(fs[0])]=f(fs[1]);});
+      return [0,1,2,3,4,5].every(function(k){return f(k)===f(0);});}
+    function freed(){var M=model(u.L,u.W,u.H),H=[];M.E.forEach(function(e,i){if(live.cuts[i])return;var fs=[];M.F.forEach(function(F,k){if(F.v.indexOf(e[0])>=0&&F.v.indexOf(e[1])>=0)fs.push(k);});H.push(fs);});
+      live.N=unfoldBox(u.L,u.W,u.H,H);live.N.cm=true;live.ang=live.N.faces.map(function(_,k){return k===live.N.root?0:R90;});live.phase='open';live.cam={yaw:0.35,pitch:0.95};frame();
+      snd.yes&&snd.yes();say('The box comes open in one piece! Now drag each face down until it lies flat.','good');hands();paint();}
+    live.onDown=function(g){
+      if(live.phase==='cut'&&g.what==='turn'){var e=edgeNear(g.p0);if(e>=0){var t0=dseg(g.p0,V.P[V.M.E[e][0]],V.P[V.M.E[e][1]]).t;g.trace={e:e,lo:t0,hi:t0};}return;}
+      if(live.phase!=='cut'&&g.what==='turn'){var f=faceAt(g.p0);if(f>=0&&f!==live.N.root){var c=cen(PR[f]);g.fold={f:f,off:[g.p0.x-c[0],g.p0.y-c[1]],a0:live.ang[f]};}}};
+    live.onMove=function(g,p){
+      if(g.trace){var e=V.M.E[g.trace.e],h=dseg(p,V.P[e[0]],V.P[e[1]]);if(h.d<26){g.trace.lo=Math.min(g.trace.lo,h.t);g.trace.hi=Math.max(g.trace.hi,h.t);}
+        if(!ghost){ghost=el('g',{'pointer-events':'none'},svg);el('line',{stroke:RED,'stroke-width':5,'stroke-linecap':'round',opacity:.5,'stroke-dasharray':'7 5'},ghost);el('text',{'font-size':22,'text-anchor':'middle'},ghost).textContent='✂';}
+        var a=V.P[e[0]],b=V.P[e[1]],ln=ghost.firstChild,sc=ghost.lastChild;ln.setAttribute('x1',a[0]+(b[0]-a[0])*g.trace.lo);ln.setAttribute('y1',a[1]+(b[1]-a[1])*g.trace.lo);ln.setAttribute('x2',a[0]+(b[0]-a[0])*g.trace.hi);ln.setAttribute('y2',a[1]+(b[1]-a[1])*g.trace.hi);
+        sc.setAttribute('x',p.x);sc.setAttribute('y',p.y-6);return;}
+      if(g.fold){var f=g.fold.f,tg=[p.x-g.fold.off[0],p.y-g.fold.off[1]],best=live.ang[f],bd=1e9,keep=live.ang[f];
+        for(var k=0;k<=36;k++){live.ang[f]=R90*k/36;var w=place(live.N,live.ang)[f],q=proj(w.c),d=Math.hypot(q[0]-tg[0],q[1]-tg[1]);if(d<bd-0.5){bd=d;best=live.ang[f];}}
+        live.ang[f]=best;if(Math.abs(best-keep)>1e-6)paint();return;}
+      if(g.what==='turn'){turn(g,p);paint();return;}
+      if(g.what==='stk'){if(!ghost)ghost=el('circle',{r:10,fill:BLUE,'pointer-events':'none'},svg);ghost.setAttribute('cx',p.x);ghost.setAttribute('cy',p.y);}};
+    live.onUp=function(g,p){if(ghost){ghost.remove();ghost=null;}
+      if(g.trace){if(g.trace.hi-g.trace.lo>0.75){var k=g.trace.e;
+          if(live.cuts[k])say('You cut this edge already.','');
+          else{var c2={};for(var x in live.cuts)c2[x]=1;c2[k]=1;
+            if(!joined(c2))no('Careful: that cut would cut a face right off. Keep every face joined to the box.');
+            else{live.cuts[k]=1;snd.click&&snd.click();say('');paint();if(Object.keys(live.cuts).length===7)return setTimeout(freed,350);}}}
+        else if(Math.hypot(p.x-g.p0.x,p.y-g.p0.y)>8)say('Run the scissors along the whole edge, from one end to the other.','');paint();return;}
+      if(g.fold){var f=g.fold.f;live.ang[f]=live.ang[f]>R90/2?R90:0;if(live.ang[f]!==g.fold.a0)snd.click&&snd.click();paint();after();return;}
+      if(g.what==='stk'){var fc=faceAt(p);if(fc<0)return;if(fc===live.stick.red)return no('The red star is on that face. Put the blue sticker on a different face.');
+        live.stick.blue=fc;snd.click&&snd.click();say('');paint();after();}};
+    svg.addEventListener('keydown',function(e){var d={ArrowLeft:[-0.25,0],ArrowRight:[0.25,0],ArrowUp:[0,-0.25],ArrowDown:[0,0.25]}[e.key];if(!d)return;e.preventDefault();live.cam.yaw+=d[0];live.cam.pitch=Math.max(-1.35,Math.min(1.35,live.cam.pitch+d[1]));paint();});
+    var asked=false;
+    function all(v){return live.ang.every(function(a,k){return k===live.N.root||a===v;});}
+    function ask(){if(asked)return;asked=true;
+      if(r.q==null){snd.yes&&snd.yes();return nextRound();}
+      askRow(asksEl,st,save,'n'+st.r,r.q,String(r.a),r.u||'',function(){snd.yes&&snd.yes();asksEl.innerHTML='';say('✅ '+(r.yes||'Right.'),'good');nextRound();},r.hint||'Count on the net.',r.m,say);}
+    function verdict(closes){choices.innerHTML='';
+      [['✅ It closes: a cube',true],['❌ Faces overlap: not a cube net',false]].forEach(function(o){var b=document.createElement('button');b.type='button';b.className='ok-btn';b.textContent=o[0];choices.appendChild(b);
+        b.onclick=function(){if(o[1]!==closes)return no(closes?'Look again: does every face have its own spot? Turn the box to see every side.':'Look for red: two faces landed in the same spot. Turn the box: is a side left open?');
+          choices.innerHTML='';say(closes?'Right: every face found its own spot, so the box closes.':'Right: two faces fight for one spot, and another side stays open. Six squares are not always a cube net.','good');ask();};});}
+    function after(){
+      if(live.phase==='open'){if(all(0)){if(r.refold){live.phase='fold';say('Flat! Now fold it back up into the box, one face at a time.','good');hands();return;}say('Flat on the table in one piece: a net.','good');ask();}return;}
+      if(live.phase!=='fold'||!all(R90))return;
+      var ov=Object.keys(live.ov||{}).length,closes=!ov;
+      if(r.opp!=null){if(live.stick.blue==null)return no('Drag the blue sticker onto a face first. Then fold.');
+        var a=Wd[live.stick.red].n,b=Wd[live.stick.blue].n;
+        if(a[0]*b[0]+a[1]*b[1]+a[2]*b[2]<-0.9){say('The stickers face each other across the box: opposite faces. Notice they never touched in the flat net.','good');return ask();}
+        return no('The two stickers are on faces that meet at an edge. Unfold some faces, move the blue sticker, and fold again.');}
+      if(r.verdict)return verdict(closes);
+      if(!closes)return no('Two faces landed in the same spot. Unfold and look again.');
+      say(r.cut?'Folded back into a closed box.':'Every face found its own spot: the box closes.','good');ask();}
+    api.net=function(){return live.N?{par:live.N.par,root:live.N.root,ang:live.ang,phase:live.phase,stick:live.stick,ov:Object.keys(live.ov||{}).map(Number)}:{phase:live.phase};};
+    api.cuts=function(){return Object.keys(live.cuts).map(Number);};
+    api.view=function(){return V;};api.cam=function(){return live.cam;};
+    api.facePt=function(k){return cen(PR[k]).slice(0,2);};
+    /* a point on face k that a finger would actually press (not covered by a nearer face), or null */
+    api.grabPt=function(k){if(!PR)return null;var Q=PR[k];for(var i=0;i<=8;i++)for(var j=0;j<=8;j++){var a=0.1+0.8*i/8,b=0.1+0.8*j/8;
+        var x=(Q[0][0]*(1-a)+Q[1][0]*a)*(1-b)+(Q[3][0]*(1-a)+Q[2][0]*a)*b,y=(Q[0][1]*(1-a)+Q[1][1]*a)*(1-b)+(Q[3][1]*(1-a)+Q[2][1]*a)*b;
+        if(faceAt({x:x,y:y})===k)return [x,y];}return null;};
+    api.foldPt=function(k,deg){var A=live.ang.slice();A[k]=deg*Math.PI/180;return proj(place(live.N,A)[k].c).slice(0,2);};
+    api.tray=function(){return [W-36,Hh-30];};
+  }
+  function draw(){if(!st.done)asksEl.innerHTML='';if(mode==='parts')drawParts();else if(mode==='size')drawSize();else if(mode==='net')drawNet();}
   $('.bx-redo',root).onclick=function(){st={r:0,done:false,ans:{}};live={};save();asksEl.innerHTML='';say('');draw();};
   draw();
   if(st.done)setTimeout(function(){cfg.onDone&&cfg.onDone(root);},0);

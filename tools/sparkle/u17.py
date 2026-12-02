@@ -75,3 +75,17 @@ def svg_box(L, W, H, alt='', labels=True, unit='cm', s=16, cube_mark=False, hidd
     w = 28 + L * s + dx * W + (34 if labels else 0); h = 28 + H * s - dy * W + (20 if labels else 0)
     return ('<svg viewBox="%d 0 %d %d" class="mk-svg" role="img" aria-label="%s" style="max-width:%dpx">%s</svg>'
             % (-(30 if labels else 0), w + (30 if labels else 0), h, alt or 'A box', (w + 30) * 2, g))
+
+
+def svg_net(cells, alt='', s=26, red=(), dims=None, fill='#F4E6C3'):
+    """A flat net of squares (cells = [(col, row), …]) drawn on the page, the twin of OAOKit.boxBoard's 'net' mode.
+    red = the cells to tint red (faces that land in the same spot). dims = (w, h) to draw rectangles of a box instead:
+    a list of (x, y, w, h) in cm is passed as cells then. Nothing is lettered or labeled: the student reads the picture."""
+    rects = [(c[0], c[1], 1, 1) for c in cells] if dims is None else list(cells)
+    x1 = max(r[0] + r[2] for r in rects); y1 = max(r[1] + r[3] for r in rects)
+    g = ''
+    for i, (x, y, w, h) in enumerate(rects):
+        f = '#E9A0A0' if i in red else fill
+        g += '<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="%s" stroke="%s" stroke-width="2.5"/>' % (4 + x * s, 4 + y * s, w * s, h * s, f, DARK)
+    return ('<svg viewBox="0 0 %d %d" class="mk-svg" role="img" aria-label="%s" style="max-width:%dpx">%s</svg>'
+            % (8 + x1 * s, 8 + y1 * s, alt or 'A flat net', (8 + x1 * s) * 2, g))

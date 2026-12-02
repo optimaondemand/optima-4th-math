@@ -517,7 +517,7 @@ function nuremberg(){return mk(W,H,function(c){
   // paper nets drying on a line: a cross of six squares, a row with flaps, a box net
   R('#7a5a3a',64,22,82,1,c);
   [[70,24],[98,24],[124,24]].forEach(function(q,i){var x=q[0],y=q[1];R('#c9a56b',x+5,y-2,2,4,c);
-    if(i===0){R('#fbf6e8',x+4,y+2,6,6,c);R('#fbf6e8',x-2,y+8,24,6,c);R('#fbf6e8',x+4,y+14,6,12,c);}
+    if(i===0){R('#fbf6e8',x+4,y+2,6,6,c);R('#fbf6e8',x-2,y+8,18,6,c);R('#fbf6e8',x+4,y+14,6,12,c);}
     else if(i===1){R('#fbf6e8',x,y+2,8,24,c);R('#fbf6e8',x+8,y+8,6,6,c);R('#fbf6e8',x-6,y+14,6,6,c);}
     else{R('#fbf6e8',x,y+2,10,6,c);R('#fbf6e8',x,y+8,18,8,c);R('#fbf6e8',x,y+16,10,6,c);}
     R('#b8a888',x-2,y+27,22,1,c);});

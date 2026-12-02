@@ -1,0 +1,37 @@
+{
+ "lesson": "17.02",
+ "grade": 4,
+ "prefix": "g4math-17-02",
+ "manifestKey": "g4math-17-02",
+ "title": "Nets of Cuboids",
+ "other": [],
+ "pics": {},
+ "redo": [],
+ "slots": {
+  "learn": {
+   "label": "Lesson · the main video: cut a box open into a net; fold a net face by face; every face needs its own spot; opposite faces never touch in the net (produced: Claire + Dürer; Q4, AUDIO PENDING)",
+   "title": "A Box Made Flat",
+   "length": "about 2 min",
+   "want": true,
+   "produced": true,
+   "where": "Lesson tab, Learn it station, top",
+   "parts": [
+    {
+     "label": "Cut it open",
+     "tag": "✂️",
+     "title": "One flat piece",
+     "col": "#E0703A",
+     "body": "Cut just enough edges."
+    },
+    {
+     "label": "Fold it up",
+     "tag": "📦",
+     "title": "Every face its own spot",
+     "col": "#1A6B8E",
+     "body": "Fold it to check."
+    }
+   ],
+   "script": "[Dürer] Good day. I am Albrecht Dürer of Nuremberg. In my book I draw solids flat, so you can cut them out and fold them up. Today, you will too.\n\n[ON SCREEN: Cut it open]\nTake a closed box and cut along its edges, one edge at a time. If you cut every edge, the box falls into loose pieces. Cut just enough, and it opens up and lies flat in one piece. That flat shape is a net: one shape for every face, joined at the edges you left as hinges.\n\n[ON SCREEN: Fold it up]\nNow fold the net. Swing each face up on its hinge. In a closed box, every face finds its own spot. If two faces land in the same spot, they overlap, and a side is left open. So six squares are not always a cube net. Fold it, face by face, to check.\n\nFaces that end up across from each other, like the top and the bottom, are opposite faces. In the net, they never touch.\n\nYour turn: fold the toy drive's nets."
+  }
+ }
+}

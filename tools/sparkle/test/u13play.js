@@ -168,6 +168,25 @@ exports.run=async function(code,page,body){
         if(what==='edges')for(let i=0;i<12;i++){const e=V.M.E[i];if(tags['e'+i])continue;if(!V.M.F.some((f,k)=>V.vis[k]&&f.v.includes(e[0])&&f.v.includes(e[1])))continue;
           const a=V.P[e[0]],b=V.P[e[1]];await t.bxDrag(R,a[0]+(b[0]-a[0])*0.06,a[1]+(b[1]-a[1])*0.06,a[0]+(b[0]-a[0])*0.95,a[1]+(b[1]-a[1])*0.95,16);if(n&&++made>=n)return made;}}
       return made;},
+    /* 4.17.02 net mode: turn the board from its empty corner (faces can lie anywhere else) */
+    async bxSpin(R,dx,dy){await t.bxDrag(R,8,8,8+dx,8+dy);},
+    /* cut along the edges between the named faces (pairs like ['top','front']), turning the box to reach each one */
+    async bxCut(R,pairs){const FN=['front','back','bottom','top','left','right'],turns=[[0,0],[130,0],[130,0],[0,150],[130,0],[0,-300],[130,0],[0,200],[130,0]];
+      for(const [dx,dy] of turns){if(dx||dy)await t.bxSpin(R,dx,dy);const V=await t.bxApi(R,'view');if(!V)return;
+        for(const [f1,f2] of pairs){const a=V.M.F[FN.indexOf(f1)].v,c=V.M.F[FN.indexOf(f2)].v,e=V.M.E.findIndex(e=>a.includes(e[0])&&a.includes(e[1])&&c.includes(e[0])&&c.includes(e[1]));
+          if((await t.bxApi(R,'cuts')).includes(e))continue;if(!V.M.F.some((f,k)=>V.vis[k]&&f.v.includes(V.M.E[e][0])&&f.v.includes(V.M.E[e][1])))continue;
+          const A=V.P[V.M.E[e][0]],B=V.P[V.M.E[e][1]];await t.bxDrag(R,A[0]+(B[0]-A[0])*0.06,A[1]+(B[1]-A[1])*0.06,A[0]+(B[0]-A[0])*0.95,A[1]+(B[1]-A[1])*0.95,16);
+          if((await t.bxApi(R,'net')).phase!=='cut')return;}
+}},
+    /* fold face k on its hinge to deg (90 = up, 0 = flat), pressing on a part of it a finger can reach */
+    async bxFold(R,k,deg){for(let tr=0;tr<8;tr++){const a=await t.bxApi(R,'grabPt',k);if(!a){await t.bxSpin(R,60,tr%2?30:-30);continue;}
+        const c=await t.bxApi(R,'facePt',k),to=await t.bxApi(R,'foldPt',k,deg);await t.bxDrag(R,a[0],a[1],to[0]+a[0]-c[0],to[1]+a[1]-c[1],14);return true;}return false;},
+    /* fold (90) or lay flat (0) every face, hinge by hinge from the bottom out (or the outside in) */
+    async bxFoldAll(R,deg=90){const N=await t.bxApi(R,'net');const o=[N.root];for(let i=0;i<o.length;i++)N.par.forEach((q,c)=>{if(q===o[i])o.push(c);});
+      for(const k of (deg?o.slice(1):o.slice(1).reverse()))await t.bxFold(R,k,deg);return t.bxApi(R,'net');},
+    /* drag the blue sticker from its tray onto face k */
+    async bxSticker(R,k){const a=await t.bxApi(R,'tray'),b=await t.bxApi(R,'grabPt',k);await t.bxDrag(R,a[0],a[1],b[0],b[1],12);},
+    async bxChoose(R,text){await t.center(R+' .bx-choices');await p.click(R+' .bx-choices button:text-is("'+text+'")');await p.waitForTimeout(250);},
     /* stretch edge k ('L' | 'W' | 'H') to v cm by dragging its handle along its edge */
     async bxStretch(R,k,v){const d=await t.bxApi(R,'dims'),h=await t.bxApi(R,'handle',k),ax=await t.bxApi(R,'axis',k);const n=Math.hypot(ax[0],ax[1]),u=[ax[0]/n,ax[1]/n],s=n/d[k],m=(v-d[k])*s;
       await t.bxDrag(R,h[0],h[1],h[0]+u[0]*m,h[1]+u[1]*m,14);},
