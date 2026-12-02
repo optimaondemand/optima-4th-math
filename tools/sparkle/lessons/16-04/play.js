@@ -1,0 +1,82 @@
+// 4.16.04 play-through: the three workshop windows, rubber-band corners dragged pin to pin on the geoboard, the lots marked
+// by hand (arrows, little squares, ticks), the set square and the compass, name cards hung on the signpost, Leo's "looks equal" mistake, SWYK, bonus, Gather, reload.
+// node tools/sparkle/lessons/16-04/play.js   (screenshots -> tools/sparkle/out/16-04/)
+require('../../test/u13play.js').run('16-04','math-lesson-4-16-04-quadrilaterals.html',async(t)=>{
+  const {p,ok,M}=t;
+  const next=()=>p.waitForTimeout(1100);
+  // ══ Warm-Up ══
+  const t1=await t.playWin('family',true);
+  ok(t1&&/Theo/.test(t1)&&/bench/.test(t1),'window "family" ends with the written job');
+  ok(!!JSON.parse(await p.evaluate(()=>localStorage.getItem('g4-4-16-04-predict'))||'{}').id,'family window: the prediction is saved');
+  ok(/Picture Abu/.test(await p.evaluate(()=>JSON.stringify(CW_DATA.windows.family.script))),'the meeting is pictured, not claimed');
+  const TH=M('think'),RIV=[[1,4],[6,5],[8,2],[3,1]];await t.center(TH);
+  ok(!(await p.$(TH+' [data-grab="corner"]')),'the river lot is given: its corners don\'t move');
+  ok(!(await p.$(TH+' select'))&&!(await p.$(TH+' .lb-wrap ~ * input')),'no clue form, no dropdown: the lot is marked by hand');
+  await t.lbCheckLot(TH);ok(/no arrow yet/.test(await t.msg(TH)),'checking an unmarked lot: the arrows are missing');
+  await t.lbMarkLot(TH,RIV,[0,1,2,3],[],[0]);await t.lbCheckLot(TH);ok(/Ticks go on the sides only when all 4/.test(await t.msg(TH)),'a tick on a lot whose sides aren\'t all equal gets a note');
+  await t.lbGrab(TH,'[data-grab="tick"]',300,385);ok(!(await p.$(TH+' [data-grab="tick"]')),'a tick dragged off the lot comes off');
+  await t.lbGrab(TH,'[data-grab="sq"] .lb-ring',50+36,26+4*36);ok(/doesn't fit this corner/.test(await t.msg(TH)),'the set square dropped on a corner: it doesn\'t fit');
+  await t.lbGrab(TH,'[data-grab="comp"]',50+3.5*36,26+4.5*36);ok(/open to this side/.test(await t.msg(TH)),'the compass dropped on a side opens to it');
+  await t.lbGrab(TH,'[data-grab="comp"] .lb-ring',50+7*36,26+3.5*36);ok(/this side is shorter/.test(await t.msg(TH)),'the compass on the next side: it reaches past the end');
+  await p.locator(TH).screenshot({path:t.OUT+'/compass.png'});
+  await t.lbHang(TH,'rhombus',['quadrilateral']);ok(/not a rhombus: a rhombus needs 4 equal sides/.test(await t.msg(TH)),'a wrong card on the top sign gets what that name needs');
+  await t.lbGrab(TH,'[data-grab="card"][data-name="rhombus"]',300,385);ok(!!(await p.$(TH+' [data-grab="card"][data-name="rhombus"][data-from="tray"]')),'a card dragged off the post goes back to the tray');
+  await t.lbHang(TH,'parallelogram',[]);ok(/One more name fits. A trapezoid/.test(await t.msg(TH)),'Theo\'s answer (not a trapezoid) gets a note');
+  await p.locator(TH).screenshot({path:t.OUT+'/names.png'});
+  await t.lbGrab(TH,'[data-grab="card"][data-name="trapezoid"]',474+98,96+34+14);await t.lbCheckLot(TH);await next();
+  ok(await t.job('j1'),'job 1 done (the river lot: a parallelogram, a trapezoid too)');
+  await p.waitForTimeout(900);ok(await p.$eval('.cw-same36',e=>!e.hidden),'the payoff appears after the Think');
+  ok(await t.write('journal-notice','I notice the river lot has sides that run the same way. I wonder if it is a trapezoid and gets a bench.')===2,'notice box: both chips light');
+  ok(await t.hints('#mk-think',3)===3,'Think hint ladder: 3 rungs');
+  // ══ Lesson ══
+  await t.tab('learn');
+  const GD=M('guided');
+  await t.lbCheckLot(GD);ok(/No two sides run the same way yet/.test(await t.msg(GD)),'the bakery lot before any change: the goal note');
+  await t.lbGrab(GD,'[data-grab="corner"][data-i="3"] circle',50+2*36,26+36);await t.lbMarkLot(GD,[[1,5],[8,5],[7,1],[2,1]],[0,2],[],[]);await t.lbCheckLot(GD);await next();
+  ok(/Lot 2 of 3/.test(await p.textContent(GD+' .lb-round')),'bakery lot: one pair only (a trapezoid, not a parallelogram)');
+  await t.lbGrab(GD,'[data-grab="corner"][data-i="1"] circle',50+2*36,26+6*36);ok(/cross itself/.test(await t.msg(GD)),'a corner that would lay the band flat goes back with a note');
+  await t.lbGrab(GD,'[data-grab="corner"][data-i="3"] circle',50+4*36,26+4*36);const RH=[[2,0],[6,2],[8,6],[4,4]];
+  await t.lbMarkLot(GD,RH,[0,1,2,3],[],[0,1,2,3]);await p.locator(GD).screenshot({path:t.OUT+'/band.png'});await t.lbCheckLot(GD);await next();
+  ok(/Lot 3 of 3/.test(await p.textContent(GD+' .lb-round')),'garden lot: a rhombus that isn\'t a square, marked with arrows and ticks');
+  await t.lbGrab(GD,'[data-grab="corner"][data-i="1"] circle',50+4*36,26);await t.lbMarkLot(GD,[[1,1],[4,0],[7,4],[1,4]],[],[3],[]);await t.lbCheckLot(GD);await next();
+  ok(/Every lot is done/.test(await p.textContent(GD+' .u13-todo')),'pond lot: no parallel sides '+(await t.msg(GD)));
+  ok(/at least one pair/.test(await p.textContent('#mk-key')),'the Key: a trapezoid has at least one pair');
+  await t.nextStation();
+  ok(!/\d/.test(await p.textContent('#mk-worked .activity-sub')),'Study It is worked, nothing to type');
+  const TB=M('table');
+  await t.lbMarkLot(TB,[[1,1],[5,1],[8,4],[1,4]],[0,2],[0,3],[]);await t.lbHang(TB,'trapezoid',['quadrilateral']);await next();
+  await t.lbMarkLot(TB,[[2,0],[6,2],[8,6],[4,4]],[0,1,2,3],[],[0,1,2,3]);await t.lbHang(TB,'parallelogram',['quadrilateral','trapezoid','rhombus']);
+  ok(/isn't the best name/.test(await t.msg(TB)),'every card fits but the top sign isn\'t the best name: a note');
+  await t.lbGrab(TB,'[data-grab="card"][data-name="rhombus"]',474+98,22+23);await next();
+  await t.lbMarkLot(TB,[[4,0],[6,2],[4,6],[2,2]],[],[0],[]);await t.lbHang(TB,'quadrilateral',[]);await next();
+  ok(await t.job('j2'),'job 2 done (bus lot trapezoid, fountain lot rhombus, kite lot quadrilateral)');
+  await t.nextStation();
+  const t2=await t.playWin('proof',true);ok(t2&&/Leo/.test(t2),'window "proof" ends with the written job');
+  const FX=M('fix'),WL=[[2,1],[5,2],[5,5],[2,4]];
+  await t.lbMarkLot(FX,WL,[0,1,2,3],[],[0,1,2,3]);await t.lbCheckLot(FX);ok(/Ticks go on the sides only when all 4/.test(await t.msg(FX)),'Leo\'s "all equal" ticks get a note');
+  for(let k=0;k<4;k++)await t.lbGrab(FX,'[data-grab="tick"]',300,385);
+  await t.lbGrab(FX,'[data-grab="comp"]',50+3.5*36,26+1.5*36);await t.lbGrab(FX,'[data-grab="comp"] .lb-ring',50+5*36,26+3.5*36);
+  ok(/this side is shorter/.test(await t.msg(FX)),'the compass shows the sides are not equal');
+  await t.lbHang(FX,'rhombus',['quadrilateral','trapezoid','parallelogram']);ok(/not a rhombus/.test(await t.msg(FX)),'Leo\'s name (rhombus) gets a note');
+  await t.lbGrab(FX,'[data-grab="card"][data-name="parallelogram"]',474+98,22+23);
+  await t.lbGrab(FX,'[data-grab="card"][data-name="rhombus"]',300,385);await t.lbCheckLot(FX);
+  await p.locator(FX).screenshot({path:t.OUT+'/fix.png'});await next();
+  ok(await t.job('j3'),'job 3 done (the well lot: a parallelogram, not a rhombus)');
+  ok(await t.write('journal-fix','Leo said it looks about 3 long, but looking is not counting. The steps are different, so it is not a rhombus. It is a parallelogram.')===2,'fix box: both chips light');
+  // ══ Show What You Know ══
+  await t.tab('assignment');
+  for(const [id,v] of [['1a','square'],['2a','No, a trapezoid needs at least one pair of parallel sides.']])await p.fill('#ans-'+id,v);
+  const BN=M('bonus');await t.answer(BN,'4');await t.answer(BN,'1');
+  ok(await p.$$eval(BN+' .u13-ask input',x=>x.every(e=>e.disabled)),'bonus: 4, then 1');
+  const PV=M('prove');
+  await t.lbCheckLot(PV);ok(/needs exactly 2/.test(await t.msg(PV)),'the corner lot before building gets a note');
+  await t.lbGrab(PV,'[data-grab="corner"][data-i="3"] circle',50+36,26+5*36);await t.lbMarkLot(PV,[[1,1],[6,1],[7,5],[1,5]],[0,2],[0,3],[]);
+  await t.lbHang(PV,'trapezoid',['quadrilateral']);await next();
+  ok(/Done/.test(await p.textContent(PV+' .u13-todo')),'Prove It: 2 right angles, marked and named a trapezoid');
+  ok(await t.write('journal-prove','The corner lot has 2 right angles and 1 pair of parallel sides. It needs at least one pair, so it is a trapezoid, and a quadrilateral because it has 4 sides.')===3,'prove box: all three chips light');
+  await p.evaluate(()=>gatherAnswers());const ga=await p.$eval('#gatheredOutput',e=>e.value);
+  ok(/square/.test(ga)&&!/undefined/.test(ga),'Gather My Answers collects the answers');
+  const t3=await t.playWin('wrap',true);ok(t3&&/symmetry/.test(t3),'window "wrap" ends looking ahead');
+  t.afterReload=async()=>{ok(await p.$eval('#ans-1a',e=>e.value==='square'),'reload: the Show What You Know boxes restore');
+    ok(/Every lot is done/.test(await p.textContent('[data-mk-model="table"] .u13-todo')),'reload: Job 2 stays finished');};
+});

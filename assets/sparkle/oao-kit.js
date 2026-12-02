@@ -3906,6 +3906,8 @@ K.angleBoard=angleBoard;
        mode 'dots'  (16.03) dot paper: press on a dot and drag the pencil to another dot; type both segments' steps
                     (never shown); same steps = parallel, swap and flip = perpendicular.
        mode 'slide' (16.03) no dots: the ruler, the set square slid along it, the pencil drawn along its edge, through P.
+       mode 'band'  (16.04) a rubber band on a geoboard: drag its corners pin to pin; mark it (arrows, little squares,
+                    ticks), test with the set square and the compass, hang name cards on the signpost.
        The board never names the answer: the student checks with the tool, then decides. */
 (function(K){
 'use strict';
@@ -4156,13 +4158,12 @@ function lineBoard(root,cfg){
   var DS=28,DX=20,DY=18,DC=16,DR=10;
   function dpt(c,r){return [DX+c*DS,DY+r*DS];}
   function steps(dc,dr){var up=-dr;if(dc<0||(dc===0&&up<0)){dc=-dc;up=-up;}return {o:dc,d:up>0?'up':(up<0?'down':''),n:Math.abs(up)};}
+  /* the steps, written the way they are on paper: "over 5, up 2" (one line; Enter or Check) */
   function stepRow(host,label,id,keep){var row=document.createElement('div');row.className='u13-ask lb-steps';row.setAttribute('data-steps',id);
-    row.innerHTML='<span>'+label+' over </span><input type="text" inputmode="numeric" size="2" data-k="o" aria-label="'+label+' dots over">'
-      +'<span>, </span><select data-k="d" aria-label="'+label+' up or down"><option value="up">up</option><option value="down">down</option></select> '
-      +'<input type="text" inputmode="numeric" size="2" data-k="n" aria-label="'+label+' dots up or down">';
-    host.appendChild(row);if(keep){$('[data-k="o"]',row).value=keep.o;$('[data-k="d"]',row).value=keep.d;$('[data-k="n"]',row).value=keep.n;}return row;}
-  function readRow(row){var o=parseInt($('[data-k="o"]',row).value,10),n=parseInt($('[data-k="n"]',row).value,10);
-    return {o:o,d:$('[data-k="d"]',row).value,n:n,ok:!isNaN(o)&&!isNaN(n)};}
+    row.innerHTML='<span>'+label+' </span><input type="text" size="16" data-k="s" placeholder="over …, up or down …" aria-label="'+label+' written like: over, then up or down">';
+    host.appendChild(row);if(keep&&keep.raw)$('[data-k="s"]',row).value=keep.raw;return row;}
+  function readRow(row){var raw=$('[data-k="s"]',row).value,m=/^\s*(?:over\s*)?(\d+)\s*(?:dots?)?\s*[,;]?\s*(?:and\s*)?(up|down)\s*(\d+)\s*(?:dots?)?\s*\.?\s*$/i.exec(raw||'');
+    return m?{o:+m[1],d:m[2].toLowerCase(),n:+m[3],ok:true,raw:raw}:{ok:false,raw:raw};}
   function same(a,b){return a.o===b.o&&a.n===b.n&&(a.n===0||a.d===b.d);}
   function sqMark(par,P,u1,u2){var k=10,a=[P[0]+u1[0]*k,P[1]+u1[1]*k],b=[P[0]+u2[0]*k,P[1]+u2[1]*k];
     el('path',{d:'M'+a[0]+' '+a[1]+' L'+(a[0]+u2[0]*k)+' '+(a[1]+u2[1]*k)+' L'+b[0]+' '+b[1],fill:'none',stroke:RED,'stroke-width':2.5},par);}
@@ -4200,8 +4201,9 @@ function lineBoard(root,cfg){
     function ask(){if(asked)return;asked=true;asksEl.innerHTML='';
       var ra=stepRow(asksEl,NM.join('')+'\'s steps:','ab',live.ka),rm=stepRow(asksEl,'My segment\'s steps:','me',live.km);
       var b=document.createElement('button');b.type='button';b.className='ok-btn';b.textContent='✓ Check';rm.appendChild(b);
+      [ra,rm].forEach(function(rw){$('input',rw).onkeydown=function(e){if(e.key==='Enter')b.onclick();};});
       b.onclick=function(){var A=readRow(ra),M=readRow(rm);live.ka=A;live.km=M;if(!live.d)return no('Draw your segment first: press on a dot and drag.');
-        if(!A.ok||!M.ok)return no('Type both numbers for each segment: dots over, then dots up or down.');
+        if(!A.ok||!M.ok)return no('Write each segment\'s steps the way you would on paper: over, the number of dots, then up or down and the number of dots.');
         var sa=steps(r.ab[2]-r.ab[0],r.ab[3]-r.ab[1]),d=live.d,sm=steps(d[2]-d[0],d[3]-d[1]);
         if(!same(A,sa))return no(A.o===sa.n&&A.n===sa.o?NM.join('')+': over comes first, the dots to the right. Then up or down.':'Count '+NM.join('')+'\'s steps again: from its left end, the dots over, then the dots up or down.');
         if(!same(M,sm))return no('Your steps don\'t match the segment you drew. Count it again from its left end.');
@@ -4308,7 +4310,165 @@ function lineBoard(root,cfg){
       else if(w==='sq'&&live.stage===2){sqAt(perp?0:s);live.onUp({what:'sq'},C(live.sq.x,live.sq.y));}
       else if(w==='pen'&&live.stage===3){var e0=perp?[foot[0],foot[1]]:[live.sq.x,live.sq.y],ed=perp?un:ul,pts=[];for(var k=0;k<=10;k++)pts.push([e0[0]+ed[0]*LEG*k/10,e0[1]+ed[1]*LEG*k/10]);live.onUp({what:'pen',path:pts},C(0,0));}});
   }
-  function draw(){if(!st.done)asksEl.innerHTML='';if(mode==='perp')drawPerp();else if(mode==='marks')drawMarks();else if(mode==='para')drawPara();else if(mode==='arrows')drawArrows();else if(mode==='dots')drawDots();else if(mode==='slide')drawSlide();}
+
+  /* ═══ band: a rubber band on a geoboard, marked and named like a real drawing (16.04) ═══
+     round = { pts:[[c,r]×4] (pins: column, row; row 0 at the top), drag:true (the corners can be moved), goal:'trap1'|
+     'rhomb'|'none'|'two', names:true, task, yes }. Porter (1 Dec 2026): the student uses the real things, no remote.
+     · drag a corner of the rubber band from pin to pin;
+     · mark the lot from the tray: arrow marks onto parallel sides, little squares onto right angles, tick marks onto the
+       sides when all 4 are equal (drag a mark off to take it back);
+     · test with the tools: the set square dropped on a corner fits or doesn't; the compass dropped on a side opens to it,
+       then dropped on another side fits it or doesn't (drop it off the board to close it);
+     · hang name cards on the lot's signpost: the best name on the big top sign, every other name that fits below.
+     Hanging the top sign (or ✓ Check my lot) checks the marks, the goal and the names. */
+  var GS=36,GX=50,GY=26,GC=11,GR=7,BW=680,BH=392;
+  var NAMES=[['quadrilateral','Quadrilateral'],['trapezoid','Trapezoid'],['parallelogram','Parallelogram'],['rectangle','Rectangle'],['rhombus','Rhombus'],['square','Square']];
+  var NEEDS={quadrilateral:'4 sides',trapezoid:'at least one pair of parallel sides',parallelogram:'two pairs of parallel sides',rectangle:'4 right angles',rhombus:'4 equal sides',square:'4 right angles and 4 equal sides'};
+  function gp(q){return [GX+q[0]*GS,GY+q[1]*GS];}
+  function clues(P){var V=[0,1,2,3].map(function(i){var a=P[i],b=P[(i+1)%4];return [b[0]-a[0],b[1]-a[1]];});
+    function par(u,v){return u[0]*v[1]-u[1]*v[0]===0;}
+    var pp=[par(V[0],V[2]),par(V[1],V[3])],partner=[pp[0],pp[1],pp[0],pp[1]],pairs=(pp[0]?1:0)+(pp[1]?1:0),right=[];
+    for(var i=0;i<4;i++){var u=V[(i+3)%4],v=V[i];right.push(u[0]*v[0]+u[1]*v[1]===0);}
+    var L=V.map(function(v){return v[0]*v[0]+v[1]*v[1];}),eq=L.every(function(x){return x===L[0];}),nr=right.filter(Boolean).length;
+    var nm={quadrilateral:true,trapezoid:pairs>=1,parallelogram:pairs===2,rectangle:pairs===2&&nr===4,rhombus:eq,square:eq&&nr===4};
+    var best=['square','rectangle','rhombus','parallelogram','trapezoid','quadrilateral'].filter(function(k){return nm[k];})[0];
+    return {pairs:pairs,partner:partner,right:right,nr:nr,eq:eq,L:L,nm:nm,best:best};}
+  function simple(P){function o(p,q,r){var v=(q[0]-p[0])*(r[1]-p[1])-(q[1]-p[1])*(r[0]-p[0]);return v>0?1:v<0?-1:0;}
+    function seg(a,b,c,d){return o(a,b,c)*o(a,b,d)<0&&o(c,d,a)*o(c,d,b)<0;}
+    for(var i=0;i<4;i++){if(o(P[(i+3)%4],P[i],P[(i+1)%4])===0)return false;}
+    return !seg(P[0],P[1],P[2],P[3])&&!seg(P[1],P[2],P[3],P[0]);}
+  var GOAL={trap1:function(c){return c.pairs===1?'':c.pairs===0?'No two sides run the same way yet. Drag a corner so one pair of sides is parallel.':'Both pairs of sides are parallel now: that is a parallelogram. Keep just one pair.';},
+    rhomb:function(c){return !c.eq?'The four sides are not all the same length yet. Test them with the compass.':c.nr===4?'Four equal sides and four square corners: that is a square. Push it over so the corners are not square.':'';},
+    none:function(c){return c.pairs===0?'':'One pair of sides still runs the same way. Drag a corner so no two sides are parallel.';},
+    two:function(c){return c.nr===2?'':'Your lot has '+c.nr+' right angle'+(c.nr===1?'':'s')+'. It needs exactly 2.';}};
+  function drawBand(){
+    fresh();var r=cur();svg.setAttribute('viewBox','0 0 '+BW+' '+BH);svg.style.maxWidth='720px';
+    el('rect',{x:GX-24,y:GY-18,width:(GC-1)*GS+48,height:(GR-1)*GS+36,rx:10,fill:'#d9b98a',stroke:'#8a6a2a','stroke-width':2},svg);
+    for(var c=0;c<GC;c++)for(var q=0;q<GR;q++){var p0=gp([c,q]);el('circle',{cx:p0[0],cy:p0[1],r:3.5,fill:'#5a3a18'},svg);}
+    var bandG=el('g',{},svg),marksG=el('g',{},svg);
+    function poly(P,par){el('polygon',{points:P.map(gp).map(function(p){return p.join(',');}).join(' '),fill:'rgba(224,112,58,.18)',stroke:ORANGE,'stroke-width':4,'stroke-linejoin':'round'},par);}
+    if(st.done||st.r>=RS.length){doneView(RS.length>1?'Every lot is done. ✓':'Done. ✓');var z=RS[RS.length-1];if(z)poly(st.last||z.pts,bandG);return;}
+    roundEl.textContent=RS.length>1?'Lot '+(st.r+1)+' of '+RS.length:'';todo.innerHTML=r.task||'';
+    hand.textContent='✋ '+(r.drag?'Drag a corner of the rubber band to another pin. ':'')+'Mark the lot: arrows on parallel sides, little squares on right angles, and ticks on the sides if all 4 are equal. '
+      +'Drop the set square on a corner to test it. Drop the compass on one side, then on another, to compare them.'+(r.names?' Then hang name cards on the signpost: the best name on the big top sign.':'');
+    svg.setAttribute('aria-label','A geoboard with a four-sided rubber band, a tray of marks, a set square, a compass'+(r.names?', name cards and a signpost':''));
+    if(!live.P)live.P=r.pts.map(function(q){return q.slice();});
+    if(!live.A){live.A=[];live.S=[];live.T=[];live.comp=null;live.top=null;live.also=[null,null,null,null,null];}
+    function sides(){return [0,1,2,3].map(function(i){var a=gp(live.P[i]),b=gp(live.P[(i+1)%4]);return [a[0],a[1],b[0],b[1]];});}
+    function dseg(p,s){var dx=s[2]-s[0],dy=s[3]-s[1],t=Math.max(0,Math.min(1,((p.x-s[0])*dx+(p.y-s[1])*dy)/(dx*dx+dy*dy)));return Math.hypot(s[0]+t*dx-p.x,s[1]+t*dy-p.y);}
+    function nearSide(p,lim){var b=-1,bd=lim||30;sides().forEach(function(s,i){var d=dseg(p,s);if(d<bd){bd=d;b=i;}});return b;}
+    function nearCorner(p,lim){var b=-1,bd=lim||30;live.P.forEach(function(q,i){var g=gp(q),d=Math.hypot(g[0]-p.x,g[1]-p.y);if(d<bd){bd=d;b=i;}});return b;}
+    /* the tray, the tools, the cards and the signpost */
+    var TY=286;el('rect',{x:8,y:TY-22,width:250,height:44,rx:8,fill:'#fff',stroke:'#c9b48a','stroke-width':2},svg);
+    el('text',{x:14,y:TY-8,'font-size':10,fill:'#5a6478'},svg).textContent='marks';
+    var ta=el('g',{'data-grab':'newa',tabindex:'0',role:'button','aria-label':'an arrow mark: drag it onto a side that has a parallel partner'},svg);
+    el('rect',{x:40,y:TY-14,width:40,height:28,fill:'transparent'},ta);el('path',{d:'M52 '+(TY-8)+' L66 '+TY+' L52 '+(TY+8),fill:'none',stroke:BLUE,'stroke-width':3.5,'class':'lb-ring'},ta);
+    var ts=el('g',{'data-grab':'news',tabindex:'0',role:'button','aria-label':'a little square mark: drag it onto a right angle'},svg);
+    el('rect',{x:100,y:TY-14,width:40,height:28,fill:'transparent'},ts);el('path',{d:'M112 '+(TY-9)+' L112 '+(TY+7)+' L128 '+(TY+7),fill:'none',stroke:RED,'stroke-width':3,'class':'lb-ring'},ts);
+    var tt=el('g',{'data-grab':'newt',tabindex:'0',role:'button','aria-label':'a tick mark: drag it onto a side when all four sides are equal'},svg);
+    el('rect',{x:160,y:TY-14,width:40,height:28,fill:'transparent'},tt);el('line',{x1:180,y1:TY-10,x2:180,y2:TY+10,stroke:'#2DB87A','stroke-width':4,'class':'lb-ring'},tt);
+    el('text',{x:206,y:TY+4,'font-size':9,fill:'#5a6478'},svg).textContent='← drag';
+    var sqG=setSquare(svg,46),HS={x:290,y:TY+18};if(!live.sq)live.sq={x:HS.x,y:HS.y,rot:0};
+    var cpG=el('g',{'data-grab':'comp',tabindex:'0',role:'button','aria-label':'the compass: drop it on a side to open it to that side, then on another side to compare'},svg);var HC={x:390,y:TY+16};if(!live.cp)live.cp={x:HC.x,y:HC.y};
+    var cardsG=el('g',{},svg),postG=el('g',{},svg),ghost=null;
+    var SX=474,SW=196,TOP={x:SX,y:22,w:SW,h:46},SM=[0,1,2,3,4].map(function(k){return {x:SX+14,y:96+k*34,w:SW-28,h:28};});
+    function drawPost(){postG.innerHTML='';if(!r.names)return;
+      el('rect',{x:SX+SW/2-5,y:20,width:10,height:262,fill:'#8a5a32'},postG);
+      el('rect',{x:TOP.x,y:TOP.y,width:TOP.w,height:TOP.h,rx:6,fill:live.top?'#0E2A4A':'#F4E6C3',stroke:'#5a3a18','stroke-width':2.5,'data-slot':'top'},postG);
+      el('text',{x:TOP.x+TOP.w/2,y:TOP.y+29,'text-anchor':'middle','font-size':live.top?18:12,fill:live.top?'#fff':'#8a6a2a'},postG).textContent=live.top?lab(live.top):'best name';
+      SM.forEach(function(s,k){el('rect',{x:s.x,y:s.y,width:s.w,height:s.h,rx:5,fill:live.also[k]?'#FFF6DC':'#efe3c6',stroke:'#8a6a2a','stroke-width':1.5,'stroke-dasharray':live.also[k]?'':'4 3','data-slot':k},postG);
+        if(live.also[k]){var g=el('g',{'data-grab':'card','data-name':live.also[k],'data-from':k,tabindex:'0',role:'button','aria-label':'name card '+live.also[k]},postG);
+          el('rect',{x:s.x,y:s.y,width:s.w,height:s.h,rx:5,fill:'transparent'},g);el('text',{x:s.x+s.w/2,y:s.y+19,'text-anchor':'middle','font-size':13,fill:NAVY},g).textContent=lab(live.also[k]);}
+        else el('text',{x:s.x+s.w/2,y:s.y+18,'text-anchor':'middle','font-size':10,fill:'#a08a5a'},postG).textContent='also called';});
+      if(live.top){var gt=el('g',{'data-grab':'card','data-name':live.top,'data-from':'top',tabindex:'0',role:'button','aria-label':'name card '+live.top+' on the top sign'},postG);el('rect',{x:TOP.x,y:TOP.y,width:TOP.w,height:TOP.h,fill:'transparent'},gt);}}
+    function lab(n){for(var i=0;i<NAMES.length;i++)if(NAMES[i][0]===n)return NAMES[i][1];return n;}
+    function used(n){return live.top===n||live.also.indexOf(n)>=0;}
+    function drawCards(){cardsG.innerHTML='';if(!r.names)return;el('text',{x:10,y:332,'font-size':10,fill:'#5a6478'},cardsG).textContent='name cards: drag one onto the signpost';
+      NAMES.forEach(function(n,i){if(used(n[0]))return;var x=8+i*112,y=340;var g=el('g',{'data-grab':'card','data-name':n[0],'data-from':'tray',tabindex:'0',role:'button','aria-label':'name card '+n[1]+': drag it onto the signpost'},cardsG);
+        el('rect',{x:x,y:y,width:104,height:30,rx:6,fill:'#FFF6DC',stroke:'#8a6a2a','stroke-width':2,'class':'lb-ring'},g);el('text',{x:x+52,y:y+20,'text-anchor':'middle','font-size':13,fill:NAVY},g).textContent=n[1];});}
+    function placeTools(){sqG.setAttribute('transform','translate('+live.sq.x+' '+live.sq.y+') rotate('+(-live.sq.rot)+')');
+      cpG.innerHTML='';var C=live.comp,x=live.cp.x,y=live.cp.y,leg=[0,1];
+      if(C&&C.at!=null){var s=sides()[C.at],dx=s[2]-s[0],dy=s[3]-s[1],Ls=Math.hypot(dx,dy),ux=dx/Ls,uy=dy/Ls,w=C.w;
+        var a=[s[0],s[1]],b=[s[0]+ux*w,s[1]+uy*w],top=[(a[0]+b[0])/2-uy*w*0.35,(a[1]+b[1])/2+ux*w*0.35];
+        if(top[1]>(a[1]+b[1])/2&&Math.abs(uy)<0.9)top=[(a[0]+b[0])/2+uy*w*0.35,(a[1]+b[1])/2-ux*w*0.35];
+        el('line',{x1:top[0],y1:top[1],x2:a[0],y2:a[1],stroke:'#555','stroke-width':3},cpG);el('line',{x1:top[0],y1:top[1],x2:b[0],y2:b[1],stroke:'#555','stroke-width':3},cpG);
+        el('circle',{cx:top[0],cy:top[1],r:6,fill:'#c9a227',stroke:'#555','stroke-width':1.5,'class':'lb-ring'},cpG);el('circle',{cx:b[0],cy:b[1],r:3.5,fill:C.fit===false?RED:'#555'},cpG);
+        el('circle',{cx:top[0],cy:top[1],r:16,fill:'transparent'},cpG);return;}
+      el('line',{x1:x,y1:y-22,x2:x-12,y2:y+12,stroke:'#555','stroke-width':3},cpG);el('line',{x1:x,y1:y-22,x2:x+12,y2:y+12,stroke:'#555','stroke-width':3},cpG);
+      el('circle',{cx:x,cy:y-22,r:6,fill:'#c9a227',stroke:'#555','stroke-width':1.5,'class':'lb-ring'},cpG);el('rect',{x:x-16,y:y-30,width:32,height:46,fill:'transparent'},cpG);
+      el('text',{x:x,y:y+26,'text-anchor':'middle','font-size':9,fill:'#5a6478'},cpG).textContent='compass';}
+    function markPath(i){var P=live.P.map(gp),n=4,b=P[i],a=P[(i+3)%n],c2=P[(i+1)%n],u1=[a[0]-b[0],a[1]-b[1]],u2=[c2[0]-b[0],c2[1]-b[1]],l1=Math.hypot(u1[0],u1[1]),l2=Math.hypot(u2[0],u2[1]),k=12;
+      u1=[u1[0]/l1,u1[1]/l1];u2=[u2[0]/l2,u2[1]/l2];return 'M'+(b[0]+u1[0]*k)+' '+(b[1]+u1[1]*k)+' L'+(b[0]+u1[0]*k+u2[0]*k)+' '+(b[1]+u1[1]*k+u2[1]*k)+' L'+(b[0]+u2[0]*k)+' '+(b[1]+u2[1]*k);}
+    function paint(){bandG.innerHTML='';poly(live.P,bandG);
+      if(r.drag)live.P.forEach(function(q,i){var p=gp(q),g=el('g',{'data-grab':'corner','data-i':i,tabindex:'0',role:'button','aria-label':'a corner of the rubber band: drag it to another pin'},bandG);
+        el('circle',{cx:p[0],cy:p[1],r:10,fill:'#fff',stroke:ORANGE,'stroke-width':3,'class':'lb-ring'},g);});
+      marksG.innerHTML='';var S=sides();
+      live.A.forEach(function(i){var s=S[i],mx=(s[0]+s[2])/2,my=(s[1]+s[3])/2,a=Math.atan2(s[3]-s[1],s[2]-s[0]);if(Math.cos(a)<-1e-6||(Math.abs(Math.cos(a))<1e-6&&Math.sin(a)>0))a+=Math.PI;
+        var g=el('g',{'data-grab':'arrow','data-i':i,tabindex:'0',role:'button','aria-label':'an arrow mark on a side: drag it off to take it back'},marksG);
+        el('path',{d:'M'+(mx-8*Math.cos(a-0.6))+' '+(my-8*Math.sin(a-0.6))+' L'+mx+' '+my+' L'+(mx-8*Math.cos(a+0.6))+' '+(my-8*Math.sin(a+0.6)),fill:'none',stroke:BLUE,'stroke-width':3.5},g);el('circle',{cx:mx,cy:my,r:9,fill:'transparent'},g);});
+      live.T.forEach(function(i){var s=S[i],x=s[0]+(s[2]-s[0])*0.3,y=s[1]+(s[3]-s[1])*0.3,L=Math.hypot(s[2]-s[0],s[3]-s[1]),nx=-(s[3]-s[1])/L*7,ny=(s[2]-s[0])/L*7;
+        var g=el('g',{'data-grab':'tick','data-i':i,tabindex:'0',role:'button','aria-label':'a tick mark on a side: drag it off to take it back'},marksG);
+        el('line',{x1:x-nx,y1:y-ny,x2:x+nx,y2:y+ny,stroke:'#2DB87A','stroke-width':3.5},g);el('circle',{cx:x,cy:y,r:9,fill:'transparent'},g);});
+      live.S.forEach(function(i){var g=el('g',{'data-grab':'sqm','data-i':i,tabindex:'0',role:'button','aria-label':'a little square on a corner: drag it off to take it back'},marksG);
+        el('path',{d:markPath(i),fill:'none',stroke:RED,'stroke-width':3},g);var q=gp(live.P[i]);el('circle',{cx:q[0],cy:q[1],r:10,fill:'transparent'},g);});
+      drawPost();drawCards();placeTools();}
+    paint();
+    function clearMarks(){live.A=[];live.S=[];live.T=[];live.comp=null;live.cp={x:HC.x,y:HC.y};live.sq={x:HS.x,y:HS.y,rot:0};}
+    live.onMove=function(g,p){var w=g.what;
+      if(w==='corner'){var i=+g.el.getAttribute('data-i'),T=live.P.map(gp);T[i]=[p.x,p.y];bandG.querySelector('polygon').setAttribute('points',T.map(function(q){return q.join(',');}).join(' '));
+        var cc=bandG.querySelectorAll('[data-grab="corner"] circle')[i];cc.setAttribute('cx',p.x);cc.setAttribute('cy',p.y);return;}
+      if(w==='sq'){if(!g.off)g.off=[live.sq.x-g.p0.x,live.sq.y-g.p0.y];live.sq={x:p.x+g.off[0],y:p.y+g.off[1],rot:0};placeTools();return;}
+      if(w==='comp'){live.comp=live.comp&&live.comp.w?{w:live.comp.w}:null;live.cp={x:p.x,y:p.y+22};placeTools();return;}
+      if(!ghost){ghost=el('g',{'pointer-events':'none'},svg);
+        if(w==='card'){var nm=g.el.getAttribute('data-name');el('rect',{x:-52,y:-15,width:104,height:30,rx:6,fill:'#FFF6DC',stroke:'#8a6a2a','stroke-width':2},ghost);el('text',{x:0,y:5,'text-anchor':'middle','font-size':13,fill:NAVY},ghost).textContent=lab(nm);g.el.setAttribute('opacity',0.3);}
+        else el('path',{d:w==='newa'||w==='arrow'?'M-5 -7 L6 0 L-5 7':w==='news'||w==='sqm'?'M-7 -7 L-7 7 L7 7':'M0 -9 L0 9',fill:'none',stroke:w==='newa'||w==='arrow'?BLUE:w==='news'||w==='sqm'?RED:'#2DB87A','stroke-width':3.5},ghost);}
+      ghost.setAttribute('transform','translate('+p.x+' '+p.y+')');};
+    live.onUp=function(g,p){if(ghost){ghost.remove();ghost=null;}var w=g.what,k;
+      if(w==='corner'){var i=+g.el.getAttribute('data-i'),c=[Math.max(0,Math.min(GC-1,Math.round((p.x-GX)/GS))),Math.max(0,Math.min(GR-1,Math.round((p.y-GY)/GS)))],N=live.P.map(function(q){return q.slice();});N[i]=c;
+        if(!simple(N)){paint();return no('The rubber band would cross itself or lie flat along a line there. Try another pin.');}
+        var moved=N[i][0]!==live.P[i][0]||N[i][1]!==live.P[i][1];live.P=N;if(moved){snd.click&&snd.click();clearMarks();say('');}paint();return;}
+      if(w==='newa'||w==='arrow'){k=nearSide(p);if(w==='arrow')live.A.splice(live.A.indexOf(+g.el.getAttribute('data-i')),1);if(k>=0&&live.A.indexOf(k)<0){live.A.push(k);snd.click&&snd.click();}paint();return;}
+      if(w==='newt'||w==='tick'){k=nearSide(p);if(w==='tick')live.T.splice(live.T.indexOf(+g.el.getAttribute('data-i')),1);if(k>=0&&live.T.indexOf(k)<0){live.T.push(k);snd.click&&snd.click();}paint();return;}
+      if(w==='news'||w==='sqm'){k=nearCorner(p);if(w==='sqm')live.S.splice(live.S.indexOf(+g.el.getAttribute('data-i')),1);if(k>=0&&live.S.indexOf(k)<0){live.S.push(k);snd.click&&snd.click();}paint();return;}
+      if(w==='sq'){k=nearCorner(p,34);if(k<0){live.sq={x:HS.x,y:HS.y,rot:0};placeTools();return;}
+        var Q=live.P.map(gp),b=Q[k],a=Q[(k+3)%4],c3=Q[(k+1)%4],d1=Math.atan2(-(a[1]-b[1]),a[0]-b[0])*180/Math.PI,d2=Math.atan2(-(c3[1]-b[1]),c3[0]-b[0])*180/Math.PI;
+        live.sq={x:b[0],y:b[1],rot:norm360((norm360(d2-d1)<180)?d1:d2)};placeTools();snd.click&&snd.click();
+        var fit=clues(live.P).right[k];say(fit?'The set square fits this corner exactly: a right angle.':'The set square doesn\'t fit this corner: one side leaves its edge.',fit?'good':'');return;}
+      if(w==='comp'){k=nearSide(p,34);var Ls=clues(live.P).L;
+        if(k<0){live.comp=null;live.cp={x:HC.x,y:HC.y};placeTools();say('The compass is closed and back in the tray.');return;}
+        snd.click&&snd.click();var len=Math.sqrt(Ls[k])*GS;
+        if(!live.comp||!live.comp.w){live.comp={w:len,at:k,fit:null,L2:Ls[k]};say('The compass is open to this side. Now drop it on another side to compare.','good');}
+        else{var same=live.comp.L2===Ls[k];live.comp={w:live.comp.w,at:k,fit:same,L2:live.comp.L2};
+          say(same?'The compass fits this side exactly: the two sides are the same length.':(Ls[k]>live.comp.L2?'The compass doesn\'t reach the end: this side is longer.':'The compass reaches past the end: this side is shorter.'),same?'good':'');}
+        placeTools();return;}
+      if(w==='card'){var nm=g.el.getAttribute('data-name'),from=g.el.getAttribute('data-from');g.el.setAttribute('opacity',1);
+        function inR(s){return p.x>=s.x-6&&p.x<=s.x+s.w+6&&p.y>=s.y-6&&p.y<=s.y+s.h+6;}
+        if(from==='top')live.top=null;else if(from!=='tray')live.also[+from]=null;
+        if(r.names&&inR(TOP)){if(live.top&&live.also.indexOf(null)>=0)live.also[live.also.indexOf(null)]=live.top;live.top=nm;snd.click&&snd.click();paint();check();return;}
+        for(var s2=0;s2<SM.length;s2++)if(r.names&&inR(SM[s2])){live.also[s2]=nm;snd.click&&snd.click();break;}
+        paint();return;}};
+    var b0=document.createElement('button');b0.type='button';b0.className='ok-btn';b0.textContent='✓ Check my lot';choices.appendChild(b0);b0.onclick=check;
+    function check(){var C=clues(live.P),miss,extra;
+      extra=live.A.filter(function(i){return !C.partner[i];}).length;miss=C.partner.filter(function(x,i){return x&&live.A.indexOf(i)<0;}).length;
+      if(extra)return no('An arrow sits on a side with no parallel partner. Which side across from it runs the same way?');
+      if(miss)return no(miss===1?'One side with a parallel partner has no arrow yet.':miss+' sides with a parallel partner have no arrow yet. Compare each side with the side across from it.');
+      extra=live.S.filter(function(i){return !C.right[i];}).length;miss=C.right.filter(function(x,i){return x&&live.S.indexOf(i)<0;}).length;
+      if(extra)return no('A little square sits on a corner that is not a right angle. Test it with the set square.');
+      if(miss)return no(miss===1?'One right angle has no little square yet. Test every corner with the set square.':miss+' right angles have no little square yet. Test every corner with the set square.');
+      if(C.eq&&live.T.length<4)return no('All 4 sides are the same length. Put a tick on every side.');
+      if(!C.eq&&live.T.length)return no('Ticks go on the sides only when all 4 are the same length. Compare the sides with the compass.');
+      if(r.goal){var m=GOAL[r.goal](C);if(m)return no(m);}
+      if(!r.names){snd.click&&snd.click();return finish(C);}
+      if(!live.top)return no('The marks are right. Now hang the best name on the big sign at the top of the post, and every other name that fits below it.');
+      var on=live.also.concat([live.top]).filter(Boolean);
+      var bad=on.filter(function(n){return !C.nm[n];});if(bad.length)return no('This lot is not a '+bad[0]+': a '+bad[0]+' needs '+NEEDS[bad[0]]+'. Take that card off the post.');
+      var lack=NAMES.filter(function(n){return C.nm[n[0]]&&on.indexOf(n[0])<0;});if(lack.length)return no('One more name fits. A '+lack[0][0]+' needs '+NEEDS[lack[0][0]]+'. Does this lot have that? Hang it on the post.');
+      if(live.top!==C.best)return no('Every card on the post fits, but '+lab(live.top)+' isn\'t the best name. Put the name that tells the most on the top sign.');
+      snd.yes&&snd.yes();finish(C);}
+    function finish(C){st.last=live.P.map(function(q){return q.slice();});
+      say('✅ '+(r.yes||(r.names?'Best name: '+C.best+'.':'That lot has what it needs.')),'good');nextRound();}
+  }
+  function draw(){if(!st.done)asksEl.innerHTML='';if(mode==='perp')drawPerp();else if(mode==='marks')drawMarks();else if(mode==='para')drawPara();else if(mode==='arrows')drawArrows();else if(mode==='dots')drawDots();else if(mode==='slide')drawSlide();else if(mode==='band')drawBand();}
   $('.lb-redo',root).onclick=function(){st={r:0,done:false,ans:{}};live={};save();asksEl.innerHTML='';say('');draw();};
   draw();
   if(st.done){if((cfg.asks||[]).length){st.done=false;finishAll();st.done=true;}setTimeout(function(){cfg.onDone&&cfg.onDone(root);},0);}

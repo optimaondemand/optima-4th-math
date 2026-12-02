@@ -108,14 +108,29 @@ exports.run=async function(code,page,body){
     async lbDraw(R,c1,r1,c2,r2){await t.center(R+' .lb-wrap');const a=await t.lbPt(R,20+c1*28,18+r1*28),b=await t.lbPt(R,20+c2*28,18+r2*28);
       await p.mouse.move(a[0],a[1]);await p.mouse.down();await p.mouse.move(a[0]+3,a[1]+3,{steps:2});await p.mouse.move(b[0],b[1],{steps:12});await p.mouse.up();await p.waitForTimeout(150);},
     /* type the dark segment's steps and mine ([over, 'up'|'down', n]), then Check */
-    async lbSteps(R,ab,me){await t.center(R+' .u13-asks');for(const [k,v] of [['ab',ab],['me',me]]){const row=R+' [data-steps="'+k+'"]';
-        await p.fill(row+' [data-k="o"]',String(v[0]));await p.selectOption(row+' [data-k="d"]',v[1]);await p.fill(row+' [data-k="n"]',String(v[2]));}
-      await p.click(R+' [data-steps="me"] button');await p.waitForTimeout(200);},
+    async lbSteps(R,ab,me,enter){await t.center(R+' .u13-asks');for(const [k,v] of [['ab',ab],['me',me]]){const row=R+' [data-steps="'+k+'"]';
+        await p.fill(row+' [data-k="s"]',typeof v==='string'?v:'over '+v[0]+', '+v[1]+' '+v[2]);}
+      if(enter)await p.press(R+' [data-steps="me"] [data-k="s"]','Enter');else await p.click(R+' [data-steps="me"] button');await p.waitForTimeout(200);},
     /* 4.16.03 slide: drag the pencil so its tip goes to (x1, y1), then along to (x2, y2), in one stroke */
     async lbPen(R,x1,y1,x2,y2){await t.center(R+' .lb-wrap');const tr=await p.$eval(R+' [data-grab="pen"]',e=>e.getAttribute('transform'));const m=/translate\(([-\d.]+) ([-\d.]+)\)/.exec(tr);
       const o=await t.lbPt(R,+m[1],+m[2]),a=await t.lbPt(R,x1,y1),b=await t.lbPt(R,x2,y2);const bb=await (await p.$(R+' [data-grab="pen"] .lb-ring')).boundingBox();
       const sx=bb.x+bb.width/2,sy=bb.y+bb.height/2;await p.mouse.move(sx,sy);await p.mouse.down();await p.mouse.move(sx+4,sy-4,{steps:2});
       await p.mouse.move(sx+a[0]-o[0],sy+a[1]-o[1],{steps:8});await p.mouse.move(sx+b[0]-o[0],sy+b[1]-o[1],{steps:16});await p.mouse.up();await p.waitForTimeout(150);},
+    /* 4.16.04 band: drag corner i of the rubber band to pin (c, r) (pins 36 apart from (50, 26)) */
+    async lbCorner(R,i,c,r){await t.center(R+' .lb-wrap');const h=await (await p.$(R+' [data-grab="corner"][data-i="'+i+'"] circle')).boundingBox();const b=await t.lbPt(R,50+c*36,26+r*36);
+      await p.mouse.move(h.x+h.width/2,h.y+h.height/2);await p.mouse.down();await p.mouse.move(h.x+h.width/2+4,h.y+h.height/2+4,{steps:2});await p.mouse.move(b[0],b[1],{steps:10});await p.mouse.up();await p.waitForTimeout(120);},
+    /* 4.16.04 band: drag any part (selector inside the board) so the pointer lets go at board point (x, y) */
+    async lbGrab(R,sel,x,y){await t.center(R+' .lb-wrap');const h=await (await p.$(R+' '+sel)).boundingBox();const b=await t.lbPt(R,x,y);
+      await p.mouse.move(h.x+h.width/2,h.y+h.height/2);await p.mouse.down();await p.mouse.move(h.x+h.width/2+4,h.y+h.height/2-4,{steps:2});await p.mouse.move(b[0],b[1],{steps:10});await p.mouse.up();await p.waitForTimeout(120);},
+    /* mark a lot whose pins are P: arrows on sides A, little squares on corners S, ticks on sides T (side i runs P[i] → P[i+1]) */
+    async lbMarkLot(R,P,A,S,T){const g=q=>[50+q[0]*36,26+q[1]*36],mid=i=>{const a=g(P[i]),b=g(P[(i+1)%4]);return [(a[0]+b[0])/2,(a[1]+b[1])/2];};
+      for(const i of A||[]){const m=mid(i);await t.lbGrab(R,'[data-grab="newa"]',m[0],m[1]);}
+      for(const i of S||[]){const c=g(P[i]);await t.lbGrab(R,'[data-grab="news"]',c[0],c[1]);}
+      for(const i of T||[]){const a=g(P[i]),b=g(P[(i+1)%4]);await t.lbGrab(R,'[data-grab="newt"]',a[0]+(b[0]-a[0])*0.3,a[1]+(b[1]-a[1])*0.3);}},
+    /* hang name cards: top = the best name (big sign), also = the others (small boards) */
+    async lbHang(R,top,also){for(let k=0;k<(also||[]).length;k++)await t.lbGrab(R,'[data-grab="card"][data-name="'+also[k]+'"]',474+98,96+k*34+14);
+      if(top)await t.lbGrab(R,'[data-grab="card"][data-name="'+top+'"][data-from="tray"]',474+98,22+23);await p.waitForTimeout(150);},
+    async lbCheckLot(R){await t.center(R+' .lb-choices');await p.click(R+' .lb-choices button');await p.waitForTimeout(200);},
     /* where a piece sits (its translate) */
     lbAt:(R,what)=>p.$eval(R+' [data-grab="'+what+'"]',e=>{const m=/translate\(([-\d.]+) ([-\d.]+)\)/.exec(e.getAttribute('transform'));return [+m[1],+m[2]];}),
     async lbPick(R,text){await t.center(R+' .lb-choices');await p.click(R+' .lb-choices button:text-is("'+text+'")');await p.waitForTimeout(250);},

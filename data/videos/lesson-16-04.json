@@ -1,0 +1,37 @@
+{
+ "lesson": "16.04",
+ "grade": 4,
+ "prefix": "g4math-16-04",
+ "manifestKey": "g4math-16-04",
+ "title": "Quadrilaterals",
+ "other": [],
+ "pics": {},
+ "redo": [],
+ "slots": {
+  "learn": {
+   "label": "Lesson · the main video: three clues; what each name needs; one shape, many names; the best name (produced: Claire + Abu'l-Wafa; Q4, AUDIO PENDING)",
+   "title": "Names That Keep Their Promises",
+   "length": "about 2 min",
+   "want": true,
+   "produced": true,
+   "where": "Lesson tab, Learn it station, top",
+   "parts": [
+    {
+     "label": "Three clues",
+     "tag": "🔎",
+     "title": "Parallel, square, equal",
+     "col": "#E0703A",
+     "body": "Count all three."
+    },
+    {
+     "label": "One shape, many names",
+     "tag": "🏷️",
+     "title": "The best name",
+     "col": "#1A6B8E",
+     "body": "The best name tells the most."
+    }
+   ],
+   "script": "[Abu'l-Wafa] Peace be with you. The craftsmen ask me what to call their four-sided tiles. A name is a promise. Here is how to choose names that keep their promises.\n\n[ON SCREEN: Three clues]\nEvery four-sided shape is a quadrilateral. To name it better, count three clues. How many pairs of parallel sides? How many right angles? Are all four sides equal?\n\nA trapezoid needs at least one pair of parallel sides. A parallelogram needs two pairs. A rectangle needs four right angles. A rhombus needs four equal sides. And a square needs four right angles and four equal sides.\n\n[ON SCREEN: One shape, many names]\nNow look at this slanted tile. It has two pairs of parallel sides, so it is a parallelogram. But a trapezoid only needs one pair, so it is a trapezoid too. And it has four sides, so it is a quadrilateral. Three names, all true.\n\nWhich name is best? The one that tells the most. Parallelogram tells you about both pairs of sides.\n\nYour turn: build the lots of the model town."
+  }
+ }
+}

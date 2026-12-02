@@ -17,7 +17,9 @@ require('../../test/u13play.js').run('16-03','math-lesson-4-16-03-drawing-perpen
   const TH=M('think');await t.center(TH);
   ok(!/over \d/.test(await p.textContent(TH)),'the board never shows the steps');
   await t.lbDraw(TH,7,5,12,3);ok(await p.$(TH+' [data-steps="me"]'),'a segment drawn dot to dot asks for the steps');
-  await t.lbSteps(TH,[5,'up',2],[5,'up',2]);ok(/own line/.test(await t.msg(TH)),'a segment on Elm Street\'s own line gets a note');
+  await t.lbSteps(TH,'five then two','5 up 2');ok(/the way you would on paper/.test(await t.msg(TH)),'steps that can\'t be read get a note');
+  await t.lbSteps(TH,'over 5, up 2','5 up 2',true);ok(/own line/.test(await t.msg(TH)),'the steps are written on one line, as on paper (Enter checks): a segment on Elm Street\'s own line gets a note');
+  ok(!(await p.$(TH+' select')),'no dropdowns: the steps are written');
   await t.lbDraw(TH,8,8,13,6);await t.lbSteps(TH,[2,'up',5],[5,'up',2]);ok(/over comes first/.test(await t.msg(TH)),'over and up typed the wrong way round get a note');
   await t.lbSteps(TH,[5,'up',2],[5,'up',3]);ok(/don't match/.test(await t.msg(TH)),'steps that don\'t match the drawing get a note');
   await p.locator(TH).screenshot({path:t.OUT+'/dots.png'});
