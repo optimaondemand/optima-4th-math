@@ -8,6 +8,9 @@ LEVELS = {10: ('Metric Market', 'Measurement', 'Brick Golem'), 11: ('Greenhollow
           12: ('Tenthwater Harbor', 'Decimals', 'Fog Kraken'), 13: ('Festival Square', 'Adding and Subtracting Decimals', 'Price-Tag Prankster'),
           14: ("Bakers' Row", 'Multiplying and Dividing Decimals', 'Sourdough Beast'), 15: ('Sunset Skate Park', 'Angles', 'Twister'),
           16: ('Blueprint Town', 'Lines and Shapes', 'Mirror Maze'), 17: ('Toy Workshop', 'Properties of Cuboids', 'Box Fortress')}
+# each level's guide (the classical layer; Level 10 is the Pixel Quest with Opti), for the Grade 4 Complete certificate
+GUIDES = {10: 'Opti the owl and the Math Crew', 11: 'Leonardo da Vinci', 12: 'Simon Stevin', 13: 'Simon Stevin', 14: 'Simon Stevin',
+          15: 'al-Biruni', 16: "Abu'l-Wafa", 17: 'Albrecht Dürer'}
 out = []
 for u, (name, topic, boss) in LEVELS.items():
     ls = []
@@ -18,7 +21,7 @@ for u, (name, topic, boss) in LEVELS.items():
         title = html.unescape(re.sub(r'<[^>]+>', '', t.group(1))).strip() if t else os.path.basename(p)
         ls.append({'id': '4.%s.%s' % (uu, ll), 'title': title, 'file': os.path.basename(p),
                    'sparkled': 'assets/sparkle/' in s})
-    out.append({'unit': u, 'name': name, 'topic': topic, 'boss': boss, 'lessons': ls})
+    out.append({'unit': u, 'name': name, 'topic': topic, 'boss': boss, 'guide': GUIDES.get(u, ''), 'lessons': ls})
 open(os.path.join(REPO, 'assets', 'sparkle', 'map-data.js'), 'w', encoding='utf8').write(
     '/* built by tools/sparkle/build_map.py */\nwindow.PQ_MAP=' + json.dumps(out, ensure_ascii=False, indent=0) + ';\n')
 print('levels:', ', '.join('%d (%d lessons)' % (l['unit'], len(l['lessons'])) for l in out))

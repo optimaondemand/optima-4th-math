@@ -5,6 +5,7 @@ window.PQ_MAP=[
 "name": "Metric Market",
 "topic": "Measurement",
 "boss": "Brick Golem",
+"guide": "Opti the owl and the Math Crew",
 "lessons": [
 {
 "id": "4.10.01",
@@ -55,6 +56,7 @@ window.PQ_MAP=[
 "name": "Greenhollow Gardens",
 "topic": "Area and Perimeter",
 "boss": "Thornwall Maze",
+"guide": "Leonardo da Vinci",
 "lessons": [
 {
 "id": "4.11.01",
@@ -93,6 +95,7 @@ window.PQ_MAP=[
 "name": "Tenthwater Harbor",
 "topic": "Decimals",
 "boss": "Fog Kraken",
+"guide": "Simon Stevin",
 "lessons": [
 {
 "id": "4.12.01",
@@ -149,6 +152,7 @@ window.PQ_MAP=[
 "name": "Festival Square",
 "topic": "Adding and Subtracting Decimals",
 "boss": "Price-Tag Prankster",
+"guide": "Simon Stevin",
 "lessons": [
 {
 "id": "4.13.01",
@@ -199,6 +203,7 @@ window.PQ_MAP=[
 "name": "Bakers' Row",
 "topic": "Multiplying and Dividing Decimals",
 "boss": "Sourdough Beast",
+"guide": "Simon Stevin",
 "lessons": [
 {
 "id": "4.14.01",
@@ -249,6 +254,7 @@ window.PQ_MAP=[
 "name": "Sunset Skate Park",
 "topic": "Angles",
 "boss": "Twister",
+"guide": "al-Biruni",
 "lessons": [
 {
 "id": "4.15.01",
@@ -287,6 +293,7 @@ window.PQ_MAP=[
 "name": "Blueprint Town",
 "topic": "Lines and Shapes",
 "boss": "Mirror Maze",
+"guide": "Abu'l-Wafa",
 "lessons": [
 {
 "id": "4.16.01",
@@ -331,6 +338,7 @@ window.PQ_MAP=[
 "name": "Toy Workshop",
 "topic": "Properties of Cuboids",
 "boss": "Box Fortress",
+"guide": "Albrecht Dürer",
 "lessons": [
 {
 "id": "4.17.01",
@@ -348,7 +356,7 @@ window.PQ_MAP=[
 "id": "4.17.03",
 "title": "Faces and Edges of Cuboids",
 "file": "math-lesson-4-17-03-faces-edges-of-cuboids.html",
-"sparkled": false
+"sparkled": true
 }
 ]
 }

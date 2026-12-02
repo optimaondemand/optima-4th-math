@@ -50,6 +50,7 @@ body{margin:0;background:var(--cream);color:var(--ink);font-family:'Nunito',sans
 .cert-sheet .row{display:flex;justify-content:space-between;margin-top:22px;font-size:15px;color:var(--muted)}
 .cert-sheet .row span{border-top:1.5px solid var(--brown);padding-top:4px;min-width:200px}
 .cert-tools{text-align:center;margin:14px 0}
+.cert-sheet ul.g4{list-style:none;padding:0;margin:4px auto;font-size:15px;text-align:left;display:inline-block;line-height:1.45}
 .cert-tools input{font:800 16px 'Nunito',sans-serif;padding:6px 10px;border:2px solid var(--brown);border-radius:8px}
 .cert-tools button{font:900 15px 'Nunito',sans-serif;border:2px solid var(--brown);border-radius:10px;padding:7px 14px;cursor:pointer;margin-left:6px}
 @media(max-width:600px){.top h1{font-size:23px}.cert-sheet{padding:24px 18px;border-width:8px}.cert-sheet h3{font-size:26px}.cert-sheet .who{font-size:26px}.cert-sheet{aspect-ratio:auto}.cert-sheet .row{gap:10px}.cert-sheet .row span{min-width:0;flex:1}.lessons{grid-template-columns:1fr}}
@@ -97,9 +98,13 @@ M.forEach(function(L,li){
    (clear?'<button class="cert-btn" type="button" data-cert="'+li+'">🎓 Print my Level '+L.unit+' certificate</button>':'')+'</article>';
 });
 document.getElementById('path').innerHTML=html;
-document.getElementById('year').innerHTML='<h2>🏆 Master Wayfinder</h2><p style="margin:0">Clear all '+total+' levels to earn the end-of-year certificate. Levels cleared: <b>'+cleared+' of '+total+'</b>.</p>'+(cleared===total&&total?'<button class="cert-btn" type="button" data-cert="year">🎓 Print my Master Wayfinder certificate</button>':'');
+/* Grade 4 Complete (4.17.03, Dec 2026): unlocked by finishing the year's last lesson; lists every level and its guide */
+var LAST='4.17.03',g4=!!(P[LAST]&&P[LAST].done);
+document.getElementById('year').innerHTML='<h2>🎓 Grade 4 Complete</h2><p style="margin:0 0 12px">'+(g4?'You finished the last lesson of the year. Your Grade 4 certificate is ready.':'Finish the last lesson of the year, <b>4.17.03 Faces and Edges of Cuboids</b>, to unlock your Grade 4 certificate.')+'</p>'+(g4?'<button class="cert-btn" type="button" data-cert="grade4">🎓 Print my Grade 4 Complete certificate</button>':'')+'<h2 style="margin-top:18px">🏆 Master Wayfinder</h2><p style="margin:0">Clear all '+total+' levels to earn the end-of-year certificate. Levels cleared: <b>'+cleared+' of '+total+'</b>.</p>'+(cleared===total&&total?'<button class="cert-btn" type="button" data-cert="year">🎓 Print my Master Wayfinder certificate</button>':'');
 function cert(which){
-  var L=which==='year'?null:M[+which],box=document.getElementById('cert');
+  var L=(which==='year'||which==='grade4')?null:M[+which],box=document.getElementById('cert');
+  var guides=M.map(function(x){return '<li><b>Level '+x.unit+': '+esc(x.name)+'</b> · '+esc(x.topic)+(x.guide?' · with '+esc(x.guide):'')+'</li>';}).join('');
+  if(which==='grade4'){var title='Grade 4 Complete',line='finished 4th grade math, learning beside the guides of the year:</p><ul class="g4">'+guides+'</ul><p>';}else
   var title=L?'Level '+L.unit+' Clear!':'Master Wayfinder',line=L?'cleared <b>Level '+L.unit+': '+esc(L.name)+'</b> and defeated the '+esc(L.boss)+', mastering <b>'+esc(L.topic.toLowerCase())+'</b>.':'cleared every level of the 4th grade math quest, from Metric Market to the Toy Workshop.';
   box.innerHTML='<div class="cert-tools"><label>Name on the certificate: <input id="cn" value="'+esc(name)+'" maxlength="30"></label><button type="button" id="cp">🖨️ Print</button><button type="button" id="cx">Close</button></div>'+
    '<div class="cert-sheet"><div class="k">OPTIMA ACADEMY ONLINE · 4TH GRADE MATH</div><canvas width="16" height="20" aria-hidden="true"></canvas><h3>'+title+'</h3><p>This certifies that</p><div class="who" id="cw">'+(esc(name)||'&nbsp;')+'</div><p>'+line+'</p><p class="px" style="color:#C56C3F">RANK: '+rank.toUpperCase()+'</p>'+

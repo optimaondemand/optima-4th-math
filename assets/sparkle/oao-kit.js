@@ -4693,6 +4693,9 @@ K.lineBoard=lineBoard;
                     cuts free it in one piece; drag each face down flat) or { net:[[c,r],…] | box:[L,W,H]+keep:[[face,face],…],
                     verdict, opp } (drag each face up on its hinge; faces that land in the same spot show red; opp: a red star
                     sits on a face, the student drags the blue sticker to the face that lands opposite, then folds to check).
+       mode 'frame' (17.03) a see-through box marked every cm and a cup of straws lying on a cm ruler: drag a straw onto an
+                    edge (it stays only if it is that edge's length); when all 12 have straws, round.asks come one by one.
+       size goal 'any' (17.03 keepsake and Prove): any box the student stretches.
        The board never names a count or a length: the student tags, counts and types. */
 (function(K){
 'use strict';
@@ -4835,7 +4838,7 @@ function boxBoard(root,cfg){
     svg.addEventListener('keydown',function(e){var t=e.target.closest&&e.target.closest('[data-grab^="h"]');if(!t)return;var k=t.getAttribute('data-grab').slice(1),d={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1}[e.key];if(!d)return;e.preventDefault();live.d[k]=Math.max(1,Math.min(8,live.d[k]+d));paint();});
     var b=document.createElement('button');b.type='button';b.className='ok-btn';b.textContent='✓ Check my box';choices.appendChild(b);var asked=false;
     b.onclick=function(){var d=live.d,ok;
-      if(r.goal==='cube')ok=d.L===d.W&&d.W===d.H;else if(r.goal==='twosq')ok=(d.L===d.W||d.W===d.H||d.L===d.H)&&!(d.L===d.W&&d.W===d.H);else{var a=[d.L,d.W,d.H].sort(),gg=r.goal.slice().sort();ok=a[0]===gg[0]&&a[1]===gg[1]&&a[2]===gg[2];}
+      if(r.goal==='any')ok=true;else if(r.goal==='cube')ok=d.L===d.W&&d.W===d.H;else if(r.goal==='twosq')ok=(d.L===d.W||d.W===d.H||d.L===d.H)&&!(d.L===d.W&&d.W===d.H);else{var a=[d.L,d.W,d.H].sort(),gg=r.goal.slice().sort();ok=a[0]===gg[0]&&a[1]===gg[1]&&a[2]===gg[2];}
       if(!ok)return no(r.goal==='cube'?'Not a cube yet. Count the centimeter marks on the length, the width and the height: all three must be the same.':r.goal==='twosq'?'Look at the faces. Exactly two of the three edge lengths must match, so two faces are squares, but not all three.':'Not that box yet. Count the centimeter marks along each edge.');
       st.lastDims={L:d.L,W:d.W,H:d.H};save();
       if(!r.q){snd.yes&&snd.yes();say('✅ '+(r.yes||'That\'s the box.'),'good');return nextRound();}
@@ -4998,11 +5001,123 @@ function boxBoard(root,cfg){
     api.foldPt=function(k,deg){var A=live.ang.slice();A[k]=deg*Math.PI/180;return proj(place(live.N,A)[k].c).slice(0,2);};
     api.tray=function(){return [W-36,Hh-30];};
   }
-  function draw(){if(!st.done)asksEl.innerHTML='';if(mode==='parts')drawParts();else if(mode==='size')drawSize();else if(mode==='net')drawNet();}
+
+  /* ═══ frame (17.03): build a straw frame on a box, a straw on every edge ═══
+     round = { L, W, H, task, asks:[{q, a, hint}], yes } — the frame is marked every centimeter along its edges; a cup of
+     straws sits on a centimeter ruler (one straw of each length the box needs; the cup never runs out). Drag a straw
+     onto an edge: it stays only if it is that edge's length. When every edge has its straw, the asks come one by one. */
+  function drawFrame(){
+    fresh();var r=cur();
+    if(st.done||st.r>=RS.length){doneView(RS.length>1?'Every frame is built. ✓':'Built. ✓');var z=RS[RS.length-1];if(z)render(svg,z.L,z.W,z.H,{yaw:0.6,pitch:0.42},{s:Math.min(170/Math.max(z.L,z.W,z.H),28),cx:150,faceFill:function(){return 'rgba(244,230,195,.25)';},edgeCol:function(){return ORANGE;}});return;}
+    roundEl.textContent=RS.length>1?'Frame '+(st.r+1)+' of '+RS.length:'';todo.innerHTML=r.task||'';
+    hand.textContent='✋ Drag a straw from the cup onto an edge of the box. Measure first: each straw lies on the ruler, and each edge is marked every centimeter. Drag the table to turn the box.';
+    svg.setAttribute('aria-label','A box drawn as a see-through frame, marked every centimeter, and a cup of straws lying on a centimeter ruler');
+    if(!live.cam){say('');live.cam={yaw:0.6,pitch:0.42};live.put={};}
+    el('rect',{x:0,y:0,width:W,height:Hh,fill:'transparent','data-grab':'turn',tabindex:'0',role:'button','aria-label':'the box: drag to turn it; arrow keys turn it too'},svg);
+    var boxG=el('g',{'pointer-events':'none'},svg),trayG=el('g',{},svg),ghost=null,V=null,s=Math.min(170/Math.max(r.L,r.W,r.H),28);
+    var lens=[r.L,r.W,r.H].filter(function(v,i,a){return a.indexOf(v)===i;}).sort(function(a,b){return b-a;}),COL=['#C8102E','#1A6B8E','#2DB87A'];
+    function colOf(len){return COL[lens.indexOf(len)%3];}
+    var TX=300,TS=Math.min(17,145/Math.max.apply(0,lens)),TY=Hh-40;
+    /* the cup: one straw of each length lying on the ruler, from 0 */
+    el('rect',{x:TX-10,y:TY-30-lens.length*22,width:W-TX+4,height:lens.length*22+72,rx:10,fill:'#fff',stroke:'#c9b48a','stroke-width':2},trayG);
+    el('text',{x:TX,y:TY-38-lens.length*22+22,'font-size':10,fill:'#5a6478'},trayG).textContent='straws (the cup never runs out)';
+    lens.forEach(function(len,k){var y=TY-18-k*22,g=el('g',{'data-grab':'s'+len,tabindex:'0',role:'button','aria-label':'a straw: drag it onto an edge'},trayG);
+      el('rect',{x:TX-2,y:y-9,width:len*TS+6,height:18,fill:'transparent'},g);
+      el('line',{x1:TX,y1:y,x2:TX+len*TS,y2:y,stroke:colOf(len),'stroke-width':6,'stroke-linecap':'butt'},g);
+      el('line',{x1:TX,y1:y-2,x2:TX+len*TS,y2:y-2,stroke:'#fff','stroke-width':1,opacity:.6},g);});
+    /* the ruler, in centimeters */
+    var RL=Math.max.apply(0,lens);el('rect',{x:TX-4,y:TY-2,width:RL*TS+8,height:22,fill:'#F4D78A',stroke:'#8a6a1a','stroke-width':1.5},trayG);
+    for(var c=0;c<=RL;c++){el('line',{x1:TX+c*TS,y1:TY-2,x2:TX+c*TS,y2:TY+8,stroke:'#3f2716','stroke-width':1.2},trayG);el('text',{x:TX+c*TS,y:TY+18,'text-anchor':'middle','font-size':9,fill:'#3f2716'},trayG).textContent=c;}
+    el('text',{x:TX+RL*TS+8,y:TY+18,'font-size':9,fill:'#3f2716'},trayG).textContent='cm';
+    function elen(M,i){var a=M.V[M.E[i][0]],b=M.V[M.E[i][1]];return Math.round(Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]));}
+    function paint(){boxG.innerHTML='';V=render(boxG,r.L,r.W,r.H,live.cam,{s:s,cx:150,ticks:true,faceFill:function(){return 'rgba(244,230,195,.28)';},edgeCol:function(i){return live.put[i]?colOf(elen(V0,i)):null;}});}
+    var V0=model(r.L,r.W,r.H);paint();
+    function edgeNear(p){var b=-1,bd=16;V.M.E.forEach(function(e,i){var d=dseg(p,V.P[e[0]],V.P[e[1]]).d;if(d<bd){bd=d;b=i;}});return b;}
+    live.onMove=function(g,p){if(g.what==='turn'){turn(g,p);paint();return;}
+      var len=+g.what.slice(1);if(!ghost)ghost=el('line',{stroke:colOf(len),'stroke-width':6,opacity:.75,'pointer-events':'none'},svg);
+      ghost.setAttribute('x1',p.x-len*TS/2);ghost.setAttribute('y1',p.y);ghost.setAttribute('x2',p.x+len*TS/2);ghost.setAttribute('y2',p.y);};
+    live.onUp=function(g,p){if(ghost){ghost.remove();ghost=null;}if(g.what==='turn')return;
+      var len=+g.what.slice(1),e=edgeNear(p);if(e<0)return;
+      if(live.put[e])return say('That edge has its straw already.','');
+      var el2=elen(V0,e);if(len!==el2)return no('That straw is '+(len>el2?'too long':'too short')+' for this edge. Count the centimeter marks along the edge.');
+      live.put[e]=1;snd.click&&snd.click();say('');paint();if(Object.keys(live.put).length===12)built();};
+    svg.addEventListener('keydown',function(e){var d={ArrowLeft:[-0.25,0],ArrowRight:[0.25,0],ArrowUp:[0,-0.25],ArrowDown:[0,0.25]}[e.key];if(!d)return;e.preventDefault();live.cam.yaw+=d[0];live.cam.pitch=Math.max(-1.35,Math.min(1.35,live.cam.pitch+d[1]));paint();});
+    var k=0;
+    function built(){say('Every edge has its straw. Now count.','good');k=0;ask();}
+    function ask(){var A=(r.asks||[])[k];if(!A){snd.yes&&snd.yes();say('✅ '+(r.yes||'Frame built.'),'good');return nextRound();}
+      askRow(asksEl,st,save,'f'+st.r+'_'+k,A.q,String(A.a),A.u||'',function(){snd.yes&&snd.yes();k++;ask();},A.hint||'Count the straws of each color.',A.m,say);}
+    api.view=function(){return V;};api.cam=function(){return live.cam;};api.placed=function(){return Object.keys(live.put).map(Number);};
+    api.straw=function(len){var i=lens.indexOf(len);return i<0?null:[TX+len*TS/2,TY-18-i*22];};
+    api.edgeLen=function(i){return elen(V0,i);};
+  }
+  function draw(){if(!st.done)asksEl.innerHTML='';if(mode==='parts')drawParts();else if(mode==='size')drawSize();else if(mode==='net')drawNet();else if(mode==='frame')drawFrame();}
   $('.bx-redo',root).onclick=function(){st={r:0,done:false,ans:{}};live={};save();asksEl.innerHTML='';say('');draw();};
   draw();
   if(st.done)setTimeout(function(){cfg.onDone&&cfg.onDone(root);},0);
   return api;
 }
 K.boxBoard=boxBoard;
+/* OAOKit.boxNet (4.17.03 keepsake) — a printable cut-and-fold net of the student's own box, at real centimeters.
+   cfg = { key, L, W, H (cm), name, labels:{back,front,left,right,bottom}, title }
+   Faces laid out as a cross around the top: back, top, front, bottom in a column; the two ends beside the top.
+   Drag a crayon from the box of crayons onto a face to color it (or tap a crayon, then a face). The student's name goes on
+   the top. 🖨️ Print my net prints only the net, solid lines to cut, dashed lines to fold, at real size (scaled down to
+   fit the page only if it must). */
+function boxNet(root,cfg){
+  var key=cfg.key,st=ls(key,null)||{fill:{}},L=cfg.L,Wd=cfg.W,H=cfg.H,PX=22;
+  var F={back:[H,0,L,H],top:[H,H,L,Wd],front:[H,H+Wd,L,H],bottom:[H,2*H+Wd,L,Wd],left:[0,H,H,Wd],right:[H+L,H,H,Wd]};
+  var NW=L+2*H,NH=2*H+2*Wd,COLS=['#F6C1C1','#FFE08A','#BFE3B4','#B9D7F0','#D9C6EE','#F7C99B'],pick=null;
+  root.classList.add('ok-tool');
+  root.innerHTML='<p class="ok-do">Drag a crayon onto a face to color it. Your name goes on the top.</p>'
+    +'<label style="font-weight:800">Name on the box: <input class="bn-name" maxlength="24" autocomplete="off" style="font:800 15px Nunito,sans-serif;padding:4px 8px;border:2px solid #c9b48a;border-radius:8px"></label>'
+    +'<div class="bx-wrap bn-wrap"></div><div class="ok-row"><button type="button" class="ok-btn bn-print">🖨️ Print my net</button></div><p class="u13-hand bn-note"></p>';
+  var wrap=root.querySelector('.bn-wrap'),nm=root.querySelector('.bn-name'),note=root.querySelector('.bn-note');
+  nm.value=st.name||cfg.name||'';
+  function save(){lsSet(key,st);}
+  function txt(g,x,y,s,size,col){var t=el('text',{x:x,y:y,'text-anchor':'middle','dominant-baseline':'middle','font-size':size,'font-family':'Nunito,sans-serif','font-weight':900,fill:col||'#2b2118','pointer-events':'none'},g);t.textContent=s;return t;}
+  function lab(k){return k==='top'?(st.name||'My box'):((cfg.labels||{})[k]||'');}
+  /* the net itself, in cm units (u = 1 cm) */
+  function net(u,print){var svgN=el('svg',{viewBox:'-0.3 -0.3 '+(NW+0.6)+' '+(NH+0.6)});var g=el('g',{},svgN);
+    Object.keys(F).forEach(function(k){var f=F[k];el('rect',{x:f[0],y:f[1],width:f[2],height:f[3],fill:st.fill[k]||'#FFFDF6','data-face':k},g);
+      var fs=Math.max(0.28,Math.min(0.7,Math.min(f[2],f[3])/4,f[2]/Math.max(4,lab(k).length*0.62)));txt(g,f[0]+f[2]/2,f[1]+f[3]/2,lab(k),fs);});
+    /* cut lines: the outline; fold lines: the shared edges, dashed */
+    var pts=[[H,0],[H+L,0],[H+L,H],[NW,H],[NW,H+Wd],[H+L,H+Wd],[H+L,NH],[H,NH],[H,H+Wd],[0,H+Wd],[0,H],[H,H]];
+    el('polygon',{points:pts.map(function(q){return q.join(',');}).join(' '),fill:'none',stroke:'#2b2118','stroke-width':0.06},g);
+    [[H,H,H+L,H],[H,H+Wd,H+L,H+Wd],[H,2*H+Wd,H+L,2*H+Wd],[H,H,H,H+Wd],[H+L,H,H+L,H+Wd]].forEach(function(s){
+      el('line',{x1:s[0],y1:s[1],x2:s[2],y2:s[3],stroke:'#2b2118','stroke-width':0.04,'stroke-dasharray':'0.25 0.18'},g);});
+    if(print){svgN.setAttribute('width',(NW+0.6)*u+'cm');svgN.setAttribute('height',(NH+0.6)*u+'cm');}
+    return svgN;}
+  function draw(){wrap.innerHTML='';var sv=el('svg',{viewBox:'0 0 460 '+Math.max(220,NH*PX+30),'class':'bx-svg bn-svg',role:'img','aria-label':'Your box laid flat as a net, and a box of crayons'});wrap.appendChild(sv);
+    var n=net(1,false);n.setAttribute('x',8);n.setAttribute('y',8);n.setAttribute('width',(NW+0.6)*PX);n.setAttribute('height',(NH+0.6)*PX);sv.appendChild(n);
+    var cx=Math.min(460-70,NW*PX+40);
+    el('text',{x:cx+20,y:18,'text-anchor':'middle','font-size':10,fill:'#5a6478'},sv).textContent='crayons';
+    COLS.forEach(function(c,i){var g=el('g',{'data-grab':'c'+i,tabindex:'0',role:'button','aria-label':'a crayon: drag it onto a face'},sv);
+      el('rect',{x:cx,y:28+i*30,width:40,height:16,rx:4,fill:c,stroke:pick===i?'#2b2118':'#8a7a5a','stroke-width':pick===i?3:1.5},g);
+      el('polygon',{points:(cx+40)+','+(30+i*30)+' '+(cx+50)+','+(36+i*30)+' '+(cx+40)+','+(42+i*30),fill:c,stroke:'#8a7a5a'},g);});
+    sv.addEventListener('pointerdown',function(e){var t=e.target.closest('[data-grab]');if(!t)return faceTap(e);e.preventDefault();var i=+t.getAttribute('data-grab').slice(1),ghost=null;
+      function mv(ev){var p=pt(sv,ev);if(!ghost)ghost=el('circle',{r:9,fill:COLS[i],stroke:'#2b2118','pointer-events':'none'},sv);ghost.setAttribute('cx',p.x);ghost.setAttribute('cy',p.y);}
+      function up(ev){document.removeEventListener('pointermove',mv);document.removeEventListener('pointerup',up);if(ghost)ghost.remove();
+        var k=faceAt(ev);if(k){color(k,i);}else{pick=pick===i?null:i;draw();}}
+      document.addEventListener('pointermove',mv);document.addEventListener('pointerup',up);});
+    function faceTap(e){if(pick==null)return;var k=faceAt(e);if(k)color(k,pick);}
+  }
+  function pt(sv,e){var p=sv.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(sv.getScreenCTM().inverse());}
+  function faceAt(e){var t=document.elementFromPoint(e.clientX,e.clientY);return t&&root.contains(t)&&t.getAttribute('data-face');}
+  function color(k,i){st.fill[k]=COLS[i];save();snd.click&&snd.click();draw();}
+  nm.oninput=function(){st.name=nm.value.trim();save();draw();};
+  root.querySelector('.bn-print').onclick=function(){var fit=Math.min(1,18.6/(NW+0.6),24.6/(NH+0.6));
+    var pr=document.createElement('div');pr.className='bn-printarea';
+    pr.innerHTML='<h2 style="font:900 20px Nunito,sans-serif;margin:0 0 6px">'+(cfg.title||'My box')+'</h2><p style="font:700 13px Nunito,sans-serif;margin:0 0 10px">Cut on the solid lines. Fold on the dashed lines. Tape the edges.'+(fit<1?' (Printed smaller to fit the page.)':'')+'</p>';
+    pr.appendChild(net(fit,true));document.body.appendChild(pr);document.body.classList.add('bn-printing');
+    var done=function(){document.body.classList.remove('bn-printing');pr.remove();window.removeEventListener('afterprint',done);};
+    window.addEventListener('afterprint',done);st.printed=1;save();note.textContent='Your net is ready to print. Cut, fold and tape it into your box.';
+    try{window.print();}catch(e){}setTimeout(function(){if(document.body.contains(pr)&&!window.matchMedia('print').matches)done();},1500);
+    cfg.onPrint&&cfg.onPrint();};
+  if(!document.getElementById('bn-style')){var s=document.createElement('style');s.id='bn-style';
+    s.textContent='.bn-printarea{display:none}@media print{body.bn-printing>*:not(.bn-printarea){display:none!important}body.bn-printing .bn-printarea{display:block!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}@page{margin:0.5in}}';document.head.appendChild(s);}
+  draw();
+  var api={state:st,el:root,dims:function(){return [NW,NH];},crayon:function(i){var sv=wrap.querySelector('svg'),cx=Math.min(460-70,NW*PX+40);return [cx+20,36+i*30];},face:function(k){var f=F[k];return [8+(f[0]+0.3+f[2]/2)*PX,8+(f[1]+0.3+f[3]/2)*PX];}};
+  root._bn=api;return api;
+}
+K.boxNet=boxNet;
 })(OAOKit);

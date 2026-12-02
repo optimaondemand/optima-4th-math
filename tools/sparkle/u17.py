@@ -47,6 +47,8 @@ def start(G, C):
         body = "return '';" if m.group(1) == 'gatherExtra' else ''
         out.append(s[i:m.start()] + 'function %s(%s){%s}' % (m.group(1), m.group(2), body)); i = j
     G['s'] = ''.join(out) + s[i:]
+    # dead October widget models (4.17.03's Edge Detective built a 6 × 3 × 4 box = IP 17.03 Q1's box): emptied too
+    G['s'] = re_.sub(r'bxModel\(\s*\d+\s*,\s*\d+\s*,\s*\d+\s*\)', 'bxModel(1, 1, 1)', G['s'])
     return U
 
 

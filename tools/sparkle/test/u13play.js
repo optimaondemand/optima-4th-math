@@ -187,6 +187,16 @@ exports.run=async function(code,page,body){
     /* drag the blue sticker from its tray onto face k */
     async bxSticker(R,k){const a=await t.bxApi(R,'tray'),b=await t.bxApi(R,'grabPt',k);await t.bxDrag(R,a[0],a[1],b[0],b[1],12);},
     async bxChoose(R,text){await t.center(R+' .bx-choices');await p.click(R+' .bx-choices button:text-is("'+text+'")');await p.waitForTimeout(250);},
+    /* 4.17.03 frame mode: drag the right straw from the cup onto edge e (trying a few spots along it, turning if it must) */
+    async bxStrawTo(R,e){for(let tr=0;tr<5;tr++){const V=await t.bxApi(R,'view'),len=await t.bxApi(R,'edgeLen',e),s=await t.bxApi(R,'straw',len);
+        const f=[0.5,0.3,0.7,0.2,0.8][tr],a=V.P[V.M.E[e][0]],b=V.P[V.M.E[e][1]];await t.bxDrag(R,s[0],s[1],a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f,10);
+        if((await t.bxApi(R,'placed')).includes(e))return true;if(tr===2)await t.bxSpin(R,50,20);}return false;},
+    /* put a straw on every edge of the frame (n = stop after n) */
+    async bxFrame(R,n){let k=0;for(let e=0;e<12;e++){if((await t.bxApi(R,'placed')).includes(e))continue;await t.bxStrawTo(R,e);if(n&&++k>=n)break;}return (await t.bxApi(R,'placed')).length;},
+    /* the keepsake net (OAOKit.boxNet): drag crayon i onto face k ('top', 'front', …) */
+    async bnPaint(R,i,k){await t.center(R+' .bn-wrap');const at=await p.evaluate(([r,i,k])=>{const e=[...document.querySelectorAll(r+', '+r+' .ok-tool')].find(x=>x._bn);
+        const sv=e.querySelector('.bn-svg'),m=sv.getScreenCTM(),f=(q)=>{const z=sv.createSVGPoint();z.x=q[0];z.y=q[1];const o=z.matrixTransform(m);return [o.x,o.y];};return [f(e._bn.crayon(i)),f(e._bn.face(k))];},[R,i,k]);
+      await p.mouse.move(at[0][0],at[0][1]);await p.mouse.down();await p.mouse.move(at[0][0]+5,at[0][1]+5,{steps:2});await p.mouse.move(at[1][0],at[1][1],{steps:10});await p.mouse.up();await p.waitForTimeout(150);},
     /* stretch edge k ('L' | 'W' | 'H') to v cm by dragging its handle along its edge */
     async bxStretch(R,k,v){const d=await t.bxApi(R,'dims'),h=await t.bxApi(R,'handle',k),ax=await t.bxApi(R,'axis',k);const n=Math.hypot(ax[0],ax[1]),u=[ax[0]/n,ax[1]/n],s=n/d[k],m=(v-d[k])*s;
       await t.bxDrag(R,h[0],h[1],h[0]+u[0]*m,h[1]+u[1]*m,14);},

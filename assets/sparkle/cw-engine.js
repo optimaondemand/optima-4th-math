@@ -20,8 +20,9 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp
 function R(g,c,x,y,w,h){g.fillStyle=c;g.fillRect(x|0,y|0,w|0,h|0);}
 var POS={leo:{x:256,y:116},sim:{x:70,y:14},joost:{x:208,y:26},salai:{x:188,y:128},bern:{x:296,y:120},atlas:{x:62,y:131},felix:{x:92,y:131},hazel:{x:170,y:131},cora:{x:200,y:131}};
 /* a room may stand people somewhere else (4.13: Stevin's print shop has its floor low in the picture, the Leiden quay high) */
-var ROOMPOS={press:{sim:{x:70,y:98},joost:{x:214,y:110}},mint:{sim:{x:70,y:98},joost:{x:214,y:110}},hill:{bir:{x:96,y:104},nasir:{x:228,y:114}},baghdad:{wafa:{x:60,y:98},layla:{x:214,y:110}},nuremberg:{durer:{x:214,y:98},hans:{x:250,y:110}}};
-function PS(w){var r=ROOMPOS[(D&&D.room)||''];return (r&&r[w])||POS[w];}
+var ROOMPOS={press:{sim:{x:70,y:98},joost:{x:214,y:110}},mint:{sim:{x:70,y:98},joost:{x:214,y:110}},hill:{bir:{x:96,y:104},nasir:{x:228,y:114}},baghdad:{wafa:{x:60,y:98},layla:{x:214,y:110}},nuremberg:{durer:{x:214,y:98},hans:{x:250,y:110},leo:{x:46,y:98},sim:{x:88,y:98},bir:{x:130,y:98},wafa:{x:172,y:98}}};
+/* a window may have a room of its own (4.17.03: each guide's send-off window is in that guide's room): def.room, def.t1 */
+function PS(w,win){var r=ROOMPOS[(win&&win.def&&win.def.room)||(D&&D.room)||''];return (r&&r[w])||POS[w];}
 function fnv(str){var h=0x811c9dc5;for(var i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)>>>0;}return ('0000000'+h.toString(16)).slice(-8);}
 function doneKey(){return (D.key||'cw')+'-cw-done';}
 
@@ -40,7 +41,7 @@ function Win(slot,id,def){
   this.dlg=q('.cw-dlg');this.tx=q('.cw-text');this.nm=q('.cw-name');this.nx=q('.cw-next');this.rp=q('.cw-replies');this.wd=q('.cw-wonder');this.wdt=q('.wt');
   this.por=q('.cw-portrait');this.card=q('.cw-card');this.tagsEl=q('.cw-tags');this.task=q('.cw-task');this.titleEl=q('.cw-title');this.cover=q('.cw-cover');this.again=q('.cw-again');
   q('.cw-play span').textContent=def.play||'Step into the workshop';
-  q('.t1').textContent=(D.place&&D.place.t1)||'';q('.t2').textContent=def.title||'';q('.t3').textContent=def.sub||'';
+  q('.t1').textContent=def.t1||(D.place&&D.place.t1)||'';q('.t2').textContent=def.title||'';q('.t3').textContent=def.sub||'';
   this.objs={};(def.objects||[]).forEach(function(o){self.objs[o.id]=o;});
   this.buildTags();
   this.reset();
@@ -60,13 +61,13 @@ var P=Win.prototype;
 /* the page's guide (CW_DATA.guide) is not in the window until the student presses play: then he walks in from the
    side, and he leaves again when he goes back to his lift (Bethany, 3 Nov 2026: never two of him at once) */
 function guideWho(){return D.guide?(D.guide.who||'leo'):null;}
-P.reset=function(){if(this.audio)try{this.audio.pause();}catch(e){}this.people={};var self=this,gw=guideWho();(this.def.people||['leo']).forEach(function(w){if(w===gw&&!self.guideIn)return;self.people[w]={x:PS(w).x,to:PS(w).x};});
+P.reset=function(){if(this.audio)try{this.audio.pause();}catch(e){}this.people={};var self=this,gw=guideWho();(this.def.people||['leo']).forEach(function(w){if(w===gw&&!self.guideIn)return;self.people[w]={x:PS(w,self).x,to:PS(w,self).x};});
   this.focus=null;this.dim=0;this.dimT=0;this.shown={};this.splitOn={};this.visited={};this.exploring=false;this.speaker=null;this.talk=0;this.typing=null;this.waitFn=null;this.lock=false;
   this.camTo();this.card.classList.remove('on');this.task.classList.remove('on');this.task.innerHTML='';this.rp.innerHTML='';this.dlg.classList.remove('on','tasking');this.paintTags();};
 P.guideEnter=function(){var gw=guideWho();if(!gw||this.guideIn||(this.def.people||['leo']).indexOf(gw)<0)return;
-  var self=this;this.wanted=true;var walk=function(){self.guideIn=true;self.people[gw]={x:reduce?PS(gw).x:336,to:PS(gw).x};if(!reduce)self.door=40;self.draw();};
+  var self=this;this.wanted=true;var walk=function(){self.guideIn=true;self.people[gw]={x:reduce?PS(gw,self).x:336,to:PS(gw,self).x};if(!reduce)self.door=40;self.draw();};
   if(window.CWGUIDE&&CWGUIDE.enterWindow)CWGUIDE.enterWindow(this.slot,walk);else walk();};
-P.guideBack=function(){var gw=guideWho();if(!gw||this.guideIn||!this.wanted)return;this.guideIn=true;this.people[gw]={x:PS(gw).x,to:PS(gw).x};this.draw();};  /* scrolled back to a window he was in */
+P.guideBack=function(){var gw=guideWho();if(!gw||this.guideIn||!this.wanted)return;this.guideIn=true;this.people[gw]={x:PS(gw,this).x,to:PS(gw,this).x};this.draw();};  /* scrolled back to a window he was in */
 P.guideLeave=function(){if(this.audio)try{this.audio.pause();}catch(e){}var gw=guideWho();if(!gw||!this.guideIn)return;this.guideIn=false;delete this.people[gw];this.draw();};
 P.start=function(){var self=this;this.guideIn=false;this.reset();this.unlock();this.guideEnter();this.running=true;this.cover.hidden=true;this.again.hidden=false;this.el.classList.add('playing');
   this.el.classList.remove('cine');this.titleEl.classList.add('on');try{this.el.focus({preventScroll:true});}catch(e){}
@@ -85,7 +86,7 @@ function go(g){if(g.tab&&window.switchTab){var a=document.querySelector('.tab-bt
 
 /* ───── drawing ───── */
 P.draw=function(){var g=this.g,t=Win.t||0,self=this;
-  var ROOM=D.room||'workshop';
+  var ROOM=this.def.room||D.room||'workshop';
   g.drawImage(A.room(ROOM),0,0);
   /* the workshop's own light, dust and bench things. They belong to that room only: an outdoor room
      (4.11.04's garden) got the flying machine, candle and inkwell floating in its sky before this check. */
@@ -178,7 +179,7 @@ P.draw=function(){var g=this.g,t=Win.t||0,self=this;
   // people
   Object.keys(this.people).forEach(function(w){var p=self.people[w];if(p.x!==p.to){p.x+=(p.to>p.x?.4:-.4);if(Math.abs(p.to-p.x)<.5)p.x=p.to;}
     var walking=p.x!==p.to,br=walking?Math.floor(t/8)%2:Math.floor((t+(w==='bern'?30:0))/75)%2,bl=(t+(w==='salai'?90:0))%260<8,tk=self.speaker===w&&self.talk?Math.floor(t/7)%2:0;
-    var s=A.person(w,br,bl,tk);g.drawImage(s,Math.round(p.x-s.width/2),PS(w).y);});
+    var s=A.person(w,br,bl,tk);g.drawImage(s,Math.round(p.x-s.width/2),PS(w,self).y);});
   // glow on clickable things (explore)
   if(this.exploring){(this.def.spots||[]).forEach(function(s){var a=.55+.45*Math.sin(t/12),seen=self.visited[s.id];
     g.fillStyle=seen?'rgba(210,190,150,.7)':'rgba(255,214,90,'+a+')';
@@ -229,7 +230,7 @@ P.wonder=function(prompt,done){var self=this;this.lock=true;this.wd.classList.ad
   setTimeout(function(){self.lock=false;self.nx.classList.add('on');self.waitFn=function(){self.dimT=0;self.camTo();done&&done();};},reduce?1500:5200);};
 P.advance=function(){if(!this.running)return;if(this.typing){this.skip();return;}if(this.lock)return;if(this.waitFn){var f=this.waitFn;this.waitFn=null;this.nx.classList.remove('on');f();}};
 P.run=function(steps,done){var self=this,k=0;(function next(){if(!self.running)return;if(k>=steps.length){done&&done();return;}var s=steps[k++],clip=self.id+':'+(s.clip||'');
-  if(s.enter){var p=self.people[s.enter]={x:330,to:PS(s.enter).x};self.door=40;setTimeout(next,reduce?100:1800);return;}
+  if(s.enter){var p=self.people[s.enter]={x:330,to:PS(s.enter,self).x};self.door=40;setTimeout(next,reduce?100:1800);return;}
   if(s.leave){self.people[s.leave].to=340;setTimeout(function(){delete self.people[s.leave];next();},reduce?100:1600);return;}
   if('focus' in s){self.focus=s.focus;next();return;}
   if(s.tags){s.tags.forEach(function(t){self.shown[t]=s.on!==false;});self.paintTags();next();return;}

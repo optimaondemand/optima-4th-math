@@ -1,0 +1,37 @@
+{
+ "lesson": "17.03",
+ "grade": 4,
+ "prefix": "g4math-17-03",
+ "manifestKey": "g4math-17-03",
+ "title": "Faces and Edges of Cuboids",
+ "other": [],
+ "pics": {},
+ "redo": [],
+ "slots": {
+  "learn": {
+   "label": "Lesson · the main video: a frame is 12 edges in 3 groups of 4; total edge length = 4 × length + 4 × width + 4 × height; a cube is 12 × one edge; one of each length is only 3 edges (produced: Claire + Dürer; Q4, AUDIO PENDING)",
+   "title": "Three Groups of Four",
+   "length": "about 2 min",
+   "want": true,
+   "produced": true,
+   "where": "Lesson tab, Learn it station, top",
+   "parts": [
+    {
+     "label": "Three groups of four",
+     "tag": "🥤",
+     "title": "4 lengths, 4 widths, 4 heights",
+     "col": "#E0703A",
+     "body": "12 edges in all."
+    },
+    {
+     "label": "Total edge length",
+     "tag": "📏",
+     "title": "Add the groups",
+     "col": "#1A6B8E",
+     "body": "A cube: 12 × one edge."
+    }
+   ],
+   "script": "[Dürer] Good day, and welcome to the last lesson of the year. Today we build a box out of nothing but its edges: a frame.\n\n[ON SCREEN: Three groups of four]\nA box has 12 edges. Look at the ones that point the same way. Four go along the length, four go across the width, and four stand up for the height. Three groups of four.\n\nSo a straw frame needs a straw on every edge: 4 straws as long as the box, 4 as wide, and 4 as tall. One straw of each length is only 3 edges, and that is not a frame.\n\n[ON SCREEN: Total edge length]\nTo find how much straw the whole frame uses, add the groups: 4 times the length, plus 4 times the width, plus 4 times the height. That is the total edge length.\n\nA cube is easier still. All 12 of its edges match, so its total edge length is 12 times one edge.\n\nYour turn: build the toy drive's frames. And at the end, some old friends are waiting for you."
+  }
+ }
+}
