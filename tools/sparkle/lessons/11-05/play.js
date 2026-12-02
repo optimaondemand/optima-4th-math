@@ -4,7 +4,7 @@
 // node tools/sparkle/lessons/11-05/play.js   (screenshots → tools/sparkle/out/11-05/)
 const {chromium}=require('playwright');const path=require('path'),fs=require('fs');
 const REPO=path.resolve(__dirname,'../../../..'),OUT=path.join(REPO,'tools/sparkle/out/11-05');fs.mkdirSync(OUT,{recursive:true});
-const FILE='file://'+path.join(REPO,'math-lesson-4-11-05-perimeter-pt-2.html');
+const FILE='file://'+path.join(REPO,'math-lesson-4-11-05-perimeter-part-2.html');
 const PAGE=process.env.PAGE_URL||(FILE+'?steps=0');
 let fails=0;function ok(c,m){console.log((c?'ok   ':'FAIL ')+m);if(!c)fails++;}
 (async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1150,height:900},reducedMotion:'reduce'});

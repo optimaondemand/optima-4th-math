@@ -11,7 +11,7 @@ LEVELS = {10: ('Metric Market', 'Measurement', 'Brick Golem'), 11: ('Greenhollow
 out = []
 for u, (name, topic, boss) in LEVELS.items():
     ls = []
-    for p in sorted(glob.glob(os.path.join(REPO, 'math-lesson-4-%02d-*.html' % u))):
+    for p in sorted(f for f in glob.glob(os.path.join(REPO, 'math-lesson-4-%02d-*.html' % u)) if 'This page has moved' not in open(f, encoding='utf8').read(3000)):
         uu, ll = re.search(r'math-lesson-4-(\d\d)-(\d\d)', p).groups()
         s = open(p, encoding='utf8').read()
         t = re.search(r'class="header-title"[^>]*>(.*?)</', s) or re.search(r'<h1[^>]*>(.*?)</h1>', s, re.S)

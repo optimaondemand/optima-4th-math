@@ -290,8 +290,14 @@ body.pq-clean .cwg{display:none}
 
 /* a lane beside the lesson for the guide when the side margin is thin (Canvas) */
 html.cwg-lane body{padding-right:var(--cwg-lane,77px);box-sizing:border-box}
+/* Porter (2 Dec 2026): in Canvas, the lesson moves to the left so the guide has room on the right */
+html.cwg-left .page-wrap{margin-left:6px!important;margin-right:auto!important}
+html.cwg-left body{padding-left:8px}
+/* a tall Canvas frame: the lift rides the band the student can see (cw-guide.js sets its top and height) */
+.oao-tall .cwg-rail{position:absolute;bottom:auto}
+.oao-tall .cwg:not(.cwg-compact) .cwg-panel{position:absolute}
 body.pq-clean{padding-right:0!important}
-@media print{html.cwg-lane body{padding-right:0}}
+@media print{html.cwg-lane body{padding-right:0}html.cwg-left .page-wrap{margin:0 auto!important}}
 /* tip buttons wear their Crew member's color, softly */
 body.cw-page .cw-tipbtn.cw-who{border-color:color-mix(in srgb,var(--who) 55%,#fff);background:color-mix(in srgb,var(--who) 9%,#fff);color:color-mix(in srgb,var(--who) 70%,#2b2118)}
 body.cw-page .cw-tipbtn.cw-who:hover,body.cw-page .cw-tipbtn.cw-who.on{border-color:var(--who);background:color-mix(in srgb,var(--who) 16%,#fff);color:color-mix(in srgb,var(--who) 80%,#000)}

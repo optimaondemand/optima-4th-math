@@ -2,7 +2,7 @@
 // Group Builder linked to the × column with two trades (Your Turn), the honey table in columns with zeros dropped,
 // mistakes with their own notes, SWYK, guide, reload, phone.
 // node tools/sparkle/lessons/14-03/play.js   (screenshots -> tools/sparkle/out/14-03/)
-require('../../test/u13play.js').run('14-03','math-lesson-4-14-03-multiplying-decimals-whole-number-2.html',async(t)=>{
+require('../../test/u13play.js').run('14-03','math-lesson-4-14-03-multiplying-decimals-whole-number-part-2.html',async(t)=>{
   const {p,ok,M}=t;
   const cnt=(R,pl)=>p.$$eval(R+' .pt-col[data-p="'+pl+'"] '+(pl==='w'?'.pt-whole':'.pt-slot.on'),x=>x.length);
   // ══ Warm-Up ══

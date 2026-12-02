@@ -45,7 +45,7 @@ window.PQ_MAP=[
 {
 "id": "4.10.07",
 "title": "Fractions and Measurement — Part 2",
-"file": "math-lesson-4-10-07-fractions-and-measurement-pt-2.html",
+"file": "math-lesson-4-10-07-fractions-and-measurement-part-2.html",
 "sparkled": true
 }
 ]
@@ -59,13 +59,13 @@ window.PQ_MAP=[
 {
 "id": "4.11.01",
 "title": "Area of Rectangles, Part 1",
-"file": "math-lesson-4-11-01-area-of-rectangles-pt-1.html",
+"file": "math-lesson-4-11-01-area-of-rectangles-part-1.html",
 "sparkled": true
 },
 {
 "id": "4.11.02",
 "title": "Area of Rectangles, Part 2",
-"file": "math-lesson-4-11-02-area-of-rectangles-pt-2.html",
+"file": "math-lesson-4-11-02-area-of-rectangles-part-2.html",
 "sparkled": true
 },
 {
@@ -77,13 +77,13 @@ window.PQ_MAP=[
 {
 "id": "4.11.04",
 "title": "Perimeter — Part 1",
-"file": "math-lesson-4-11-04-perimeter-pt-1.html",
+"file": "math-lesson-4-11-04-perimeter-part-1.html",
 "sparkled": true
 },
 {
 "id": "4.11.05",
 "title": "Perimeter — Part 2",
-"file": "math-lesson-4-11-05-perimeter-pt-2.html",
+"file": "math-lesson-4-11-05-perimeter-part-2.html",
 "sparkled": true
 }
 ]
@@ -209,13 +209,13 @@ window.PQ_MAP=[
 {
 "id": "4.14.02",
 "title": "Multiplying Decimals by a Whole Number, Part 1",
-"file": "math-lesson-4-14-02-multiplying-decimals-whole-number-1.html",
+"file": "math-lesson-4-14-02-multiplying-decimals-whole-number-part-1.html",
 "sparkled": true
 },
 {
 "id": "4.14.03",
 "title": "Multiplying Decimals by a Whole Number, Part 2",
-"file": "math-lesson-4-14-03-multiplying-decimals-whole-number-2.html",
+"file": "math-lesson-4-14-03-multiplying-decimals-whole-number-part-2.html",
 "sparkled": true
 },
 {
@@ -227,19 +227,19 @@ window.PQ_MAP=[
 {
 "id": "4.14.05",
 "title": "Dividing Decimals by a Whole Number, Part 1",
-"file": "math-lesson-4-14-05-dividing-decimals-whole-number-1.html",
+"file": "math-lesson-4-14-05-dividing-decimals-whole-number-part-1.html",
 "sparkled": true
 },
 {
 "id": "4.14.06",
 "title": "Dividing Decimals by a Whole Number, Part 2",
-"file": "math-lesson-4-14-06-dividing-decimals-whole-number-2.html",
+"file": "math-lesson-4-14-06-dividing-decimals-whole-number-part-2.html",
 "sparkled": true
 },
 {
 "id": "4.14.07",
 "title": "Dividing Decimals by a Whole Number, Part 3",
-"file": "math-lesson-4-14-07-dividing-decimals-whole-number-3.html",
+"file": "math-lesson-4-14-07-dividing-decimals-whole-number-part-3.html",
 "sparkled": true
 }
 ]
@@ -336,7 +336,7 @@ window.PQ_MAP=[
 "id": "4.17.01",
 "title": "Cuboids",
 "file": "math-lesson-4-17-01-cuboids.html",
-"sparkled": false
+"sparkled": true
 },
 {
 "id": "4.17.02",

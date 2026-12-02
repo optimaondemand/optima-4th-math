@@ -100,6 +100,12 @@ var ART = {
     for (var i = 0; i < 24; i++) { R('#7a7f84', 13 - Math.round(i * 0.35), 4 + i, 2, 1, p); R('#7a7f84', 14 + Math.round(i * 0.35), 4 + i, 2, 1, p); }
     R('#b9892f', 12, 1, 5, 4, p); R('#e6bd55', 13, 1, 3, 1, p); R('#2b2118', 5, 28, 1, 2, p);
   }); },
+  /* ── Unit 17 keepsake (Dürer in Nuremberg, 1525): a paper net of a cube, cut out and ready to fold ── */
+  cubenet: function () { return mkc(30, 36, function (p) {
+    var P = '#fbf6e8', E = '#8a6a2a';
+    [[10, 1], [10, 10], [1, 10], [19, 10], [10, 19], [10, 28]].forEach(function (q) { R(E, q[0], q[1], 9, 8, p); R(P, q[0] + 1, q[1] + 1, 7, 6, p); });
+    R('#E0703A', 11, 11, 7, 6, p);
+  }); },
   astrolabe: function () { return mkc(30, 36, function (p) {
     R('#7a5a18', 13, 0, 4, 5, p); R('#e6bd55', 14, 1, 2, 3, p);
     for (var a = 0; a < 72; a++) { var t = a / 72 * 6.283, x = 15 + Math.round(13 * Math.cos(t)), y = 20 + Math.round(13 * Math.sin(t)); R('#b9892f', x, y, 2, 2, p); }
@@ -346,10 +352,14 @@ function lane() { return railW() + 26; }
 function layout() {
   var LANE = lane(); document.documentElement.style.setProperty('--cwg-lane', LANE + 'px');
   var de = document.documentElement, host = document.querySelector('.tab-panel'), box = host ? host.parentElement : null;
-  de.classList.remove('cwg-lane');
+  de.classList.remove('cwg-lane'); de.classList.remove('cwg-left');
   var gutter = innerWidth - (box ? box.getBoundingClientRect().right : innerWidth);
-  compact = innerWidth < 760 || innerHeight < 420 || tallF();   /* a tall Canvas frame: the lift can't ride the scroll, so he is the Ask button that follows the screen */
-  if (!compact && gutter < LANE && innerWidth < 1100) compact = true;
+  /* Porter (2 Dec 2026): in Canvas the guide must show. Too little room on the right? First move the lesson over to the
+     left (less white space there, all of it on his side); still too little? the lesson gets a little narrower. Only a
+     phone-sized frame makes him the round Ask button. A tall Canvas frame no longer does: his lift rides the part of
+     the lesson the student can see (OAOFrame.vis). */
+  compact = innerWidth < 760 || (innerHeight < 420 && !tallF());
+  if (!compact && gutter < LANE) { de.classList.add('cwg-left'); gutter = innerWidth - (box ? box.getBoundingClientRect().right : innerWidth); }
   if (!compact && gutter < LANE) { de.classList.add('cwg-lane'); gutter = innerWidth - (box ? box.getBoundingClientRect().right : innerWidth); }
   root.classList.toggle('cwg-compact', compact);
   if (!compact) rail.style.right = Math.max(4, Math.min(gutter - railW() - 12, Math.round((gutter - railW()) / 2))) + 'px';   /* close to the lesson */
@@ -362,10 +372,12 @@ function layout() {
   }
   place();
 }
-function railH() { return innerHeight - TOP - BOT; }
+function band() { var v = OAOFrame.vis(); return { top: v.top, h: Math.max(200, v.bottom - v.top) }; }   /* a tall frame: the part the student can see */
+function railH() { return (tallF() ? band().h : innerHeight) - TOP - BOT; }
 function manY() { return padTop() + Math.round(shown * (railH() - MAN_H - padTop() - PAD)); }
 function tallF() { return !!(window.OAOFrame && OAOFrame.tall()); }
 function place() {
+  if (tallF()) { var bd = band(); rail.style.top = Math.round(bd.top) + 'px'; rail.style.height = Math.round(bd.h) + 'px'; } else { rail.style.top = ''; rail.style.height = ''; }
   var y = manY();
   man.style.top = y + 'px'; pop.style.top = (y - 4) + 'px';
   ropes.forEach(function (r) { r.style.height = Math.max(0, y + MAN_H - 8 - 7) + 'px'; });
@@ -374,13 +386,14 @@ function place() {
   if (!panel.hidden) {
     if (compact && tallF()) { var v = OAOFrame.vis(), bh = btn.offsetHeight || 70; panel.style.right = ''; panel.style.top = Math.max(v.top + 10, v.bottom - bh - 24 - panel.offsetHeight) + 'px'; }
     else if (compact) { panel.style.top = ''; panel.style.right = ''; }
+    else if (tallF()) { var b2 = band(); panel.style.top = Math.round(b2.top + Math.min(b2.h - panel.offsetHeight - 10, Math.max(PANEL_MIN, TOP + y - 10))) + 'px'; panel.style.right = (parseInt(rail.style.right, 10) + railW() + 10) + 'px'; }
     else { panel.style.top = Math.min(innerHeight - panel.offsetHeight - 10, Math.max(PANEL_MIN, TOP + y - 10)) + 'px'; panel.style.right = (parseInt(rail.style.right, 10) + railW() + 10) + 'px'; }
   }
 }
 
 /* ── scrolling: climb, react, notice things on the way ── */
 function onScroll() {
-  var max = Math.max(1, document.documentElement.scrollHeight - innerHeight), now = performance.now(), y = scrollY;
+  var tl = tallF(), bd = tl ? band() : null, max = Math.max(1, document.documentElement.scrollHeight - (tl ? bd.h : innerHeight)), now = performance.now(), y = tl ? bd.top : scrollY;
   prog = Math.min(1, Math.max(0, y / max));
   var v = Math.abs(y - lastY) / Math.max(16, now - lastT) * 1000; lastY = y; lastT = now;
   if (prog < 0.01 && !once.top && G.top) { once.top = 1; say(G.top, 2200); }
@@ -468,7 +481,7 @@ function init(data) {
   try { reduce = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
   build(); layout(); lastY = scrollY; lastT = performance.now(); onScroll(); shown = prog;
   addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', layout);
-  if (window.OAOFrame) { var wasT = false; OAOFrame.on(function () { if (tallF() !== wasT) { wasT = tallF(); layout(); } else if (tallF()) place(); }); }
+  if (window.OAOFrame) { var wasT = false; OAOFrame.on(function () { if (tallF() !== wasT) { wasT = tallF(); layout(); } if (tallF()) { onScroll(); place(); } }); }
   var sw = window.switchTab; if (typeof sw === 'function') window.switchTab = function () { var r = sw.apply(this, arguments); close(); setTimeout(function () { onScroll(); layout(); }, 50); return r; };
   drawMan(); requestAnimationFrame(tick);
 }

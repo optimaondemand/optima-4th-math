@@ -4,7 +4,7 @@
 // brings it back, reduced motion never autoplays (Replay shows the still picture), and nothing throws.
 const H=require('./harness.js');const fs=require('fs'),path=require('path');
 (async()=>{const code=process.argv[2];const [uu,ll]=code.split('-');
-const page=fs.readdirSync(H.REPO).find(f=>f.startsWith(`math-lesson-4-${uu}-${ll}-`)&&f.endsWith('.html'));
+const page=fs.readdirSync(H.REPO).find(f=>f.startsWith(`math-lesson-4-${uu}-${ll}-`)&&f.endsWith('.html')&&!fs.readFileSync(require('path').join(H.REPO,f),'utf8').slice(0,3000).includes('This page has moved'));
 const out=path.join(H.REPO,'tools/sparkle/out',code);fs.mkdirSync(out,{recursive:true});let bad=0;
 const log=(ok,m)=>{if(!ok)bad++;console.log((ok?'ok   ':'FAIL ')+m);};
 const on=p=>p.evaluate(()=>!!document.querySelector('.pqi'));

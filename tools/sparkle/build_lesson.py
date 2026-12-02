@@ -40,7 +40,8 @@ def fix_page_wrap(s):
 def main(code):
     uu, ll = code.split('-')
     d = os.path.join(HERE, 'lessons', code)
-    pages = glob.glob(os.path.join(REPO, 'math-lesson-4-%s-%s-*.html' % (uu, ll)))
+    # renamed pages leave a small forwarding page at the old name (Dec 2026, Canvas link names): skip it
+    pages = [f for f in glob.glob(os.path.join(REPO, 'math-lesson-4-%s-%s-*.html' % (uu, ll))) if 'This page has moved' not in open(f, encoding='utf8').read(3000)]
     assert len(pages) == 1, 'need exactly one page for %s, found %s' % (code, pages)
     page = pages[0]
     orig = os.path.join(d, 'original.html')

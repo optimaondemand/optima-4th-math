@@ -58,7 +58,7 @@ function html(p){const b=p.board,tag=p.tag||'';
   for(const P of parts){if(only&&P.pic!==only)continue;const file=path.join(OUT,P.pic+'.png');
     if(P.board.type==='page'){
       const lp=await br.newPage({viewport:{width:1150,height:1400},deviceScaleFactor:2});await lp.route(/^https?:/,r=>r.abort());
-      const lf=fs.readdirSync(REPO).find(f=>f.startsWith('math-lesson-4-'+code+'-')&&f.endsWith('.html'));
+      const lf=fs.readdirSync(REPO).find(f=>f.startsWith('math-lesson-4-'+code+'-')&&f.endsWith('.html')&&!fs.readFileSync(require('path').join(REPO,f),'utf8').slice(0,3000).includes('This page has moved'));
       await lp.goto('file://'+path.join(REPO,lf),{waitUntil:'domcontentloaded'});await lp.waitForTimeout(1200);
       await lp.evaluate(()=>{try{localStorage.clear();}catch(e){}document.body.classList.add('pq-clean');});
       if(P.board.tab)await lp.evaluate(t=>window.switchTab&&switchTab(t),P.board.tab);

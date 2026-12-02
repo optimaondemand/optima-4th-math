@@ -3,7 +3,7 @@
 // node tools/sparkle/lessons/11-04/play.js   (screenshots → tools/sparkle/out/11-04/)
 const {chromium}=require('playwright');const path=require('path'),fs=require('fs');
 const REPO=path.resolve(__dirname,'../../../..'),OUT=path.join(REPO,'tools/sparkle/out/11-04');fs.mkdirSync(OUT,{recursive:true});
-const FILE='file://'+path.join(REPO,'math-lesson-4-11-04-perimeter-pt-1.html');
+const FILE='file://'+path.join(REPO,'math-lesson-4-11-04-perimeter-part-1.html');
 // the walk-through runs with the one-part-at-a-time view off, so every part is reachable;
 // the step view itself is checked at the end (onestep-math.js, ?steps=0 turns it off)
 const PAGE=process.env.PAGE_URL||(FILE+'?steps=0');

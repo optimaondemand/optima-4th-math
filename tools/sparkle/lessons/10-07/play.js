@@ -1,6 +1,6 @@
 // Full play-through of 4.10.07 (every quest incl. the Brick Golem boss, every job, tap and drag, a wrong answer per model, hints, writing, clean mode). node tools/sparkle/lessons/10-07/play.js
 const H=require('../../test/harness.js');const path=require('path');const OUT=path.join(H.REPO,'tools/sparkle/out/10-07');require('fs').mkdirSync(OUT,{recursive:true});
-(async()=>{const {b,p,errs,failed}=await H('math-lesson-4-10-07-fractions-and-measurement-pt-2.html',1150,900);let bad=0;const ok=(c,m)=>{if(!c)bad++;console.log((c?'ok   ':'FAIL ')+m);};
+(async()=>{const {b,p,errs,failed}=await H('math-lesson-4-10-07-fractions-and-measurement-part-2.html',1150,900);let bad=0;const ok=(c,m)=>{if(!c)bad++;console.log((c?'ok   ':'FAIL ')+m);};
 await p.evaluate(()=>{localStorage.setItem('oao.pq.avatar',JSON.stringify({name:'Maya',skin:2,hair:3,style:1,shirt:4}));localStorage.setItem('oao.pq.wallet',JSON.stringify({coins:30,xp:20,gear:{},wear:{},earned:{}}));});await p.reload();await p.waitForTimeout(700);
 const shot=async(q,n)=>{const s=await p.$(`.pq-slot[data-quest="${q}"]`);await s.screenshot({path:path.join(OUT,n)});};
 const adv=async()=>{await p.evaluate(()=>{PQ._advance();PQ._advance();});await p.waitForTimeout(60);};
@@ -167,7 +167,7 @@ ok((await msg('#journal-big + .pq-write .pq-count')).length>0,'word counter');
 await p.evaluate(()=>switchTab('assignment'));await p.fill('#ans-1a','38');await p.dispatchEvent('#ans-1a','input');
 await p.evaluate(()=>gatherAnswers());{const g=await p.$eval('#gatheredOutput',e=>e.value);ok(g.includes('Words I learned today')&&g.indexOf('Today\'s big idea')>0&&g.indexOf('Today\'s big idea')<200&&g.includes('38 in'),'journal: big idea at the top, SWYK boxes gathered, words at the end');}
 // ── board mode for the Learn video's live board
-const p2=await p.context().newPage();await p2.goto('file://'+path.join(H.REPO,'math-lesson-4-10-07-fractions-and-measurement-pt-2.html')+'?board=split');await p2.waitForTimeout(900);
+const p2=await p.context().newPage();await p2.goto('file://'+path.join(H.REPO,'math-lesson-4-10-07-fractions-and-measurement-part-2.html')+'?board=split');await p2.waitForTimeout(900);
 await p2.click('#pq-boardhost .ok-sp-add');await p2.click('#pq-boardhost .ok-cut-btn[data-n="6"]');ok((await p2.$eval('#pq-boardhost .ok-sym',e=>e.textContent)).includes('each part is 2 inches'),'board mode ?board=split: the Splitter alone, taps work');await p2.screenshot({path:path.join(OUT,'board-split.png')});await p2.close();
 ok(await p.evaluate(()=>['j1','j2','j3','j4','j5','j6'].every(j=>PQM.jobDone(j))),'all six jobs done on the page (clean mode can finish without the game)');
 const f=await failed();console.log(JSON.stringify(await p.evaluate(()=>PQM.wallet().coins)),'coins');

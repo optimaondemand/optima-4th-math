@@ -2,7 +2,7 @@
 // Loads the page at 1150 and 390 px, every tab, game ON and clean mode, ?review; screenshots into tools/sparkle/out/<UU-LL>/.
 const H=require('./harness.js');const fs=require('fs'),path=require('path');
 (async()=>{const code=process.argv[2];const [uu,ll]=code.split('-');
-const page=fs.readdirSync(H.REPO).find(f=>f.startsWith(`math-lesson-4-${uu}-${ll}-`)&&f.endsWith('.html'));
+const page=fs.readdirSync(H.REPO).find(f=>f.startsWith(`math-lesson-4-${uu}-${ll}-`)&&f.endsWith('.html')&&!fs.readFileSync(require('path').join(H.REPO,f),'utf8').slice(0,3000).includes('This page has moved'));
 const out=path.join(H.REPO,'tools/sparkle/out',code);fs.mkdirSync(out,{recursive:true});let bad=0;const log=(ok,m)=>{if(!ok)bad++;console.log((ok?'ok   ':'FAIL ')+m);};
 for(const [w,h] of [[1150,900],[390,844]]){const {b,p,errs,failed}=await H(page,w,h,{query:'?review'});
   const tabs=await p.$$eval('.tab-btn',bs=>bs.map(b=>b.dataset.tab));

@@ -13,7 +13,13 @@ FAIL = must fix before showing her. WARN = look at it and decide. Exit code 1 if
  8. Wiring: every model, game window, tip, job target and quest exists
  9. Duplicates across the unit (Math Crew quotes, worked examples) and the lean budget
 """
-import glob, html, json, os, re, subprocess, sys, tempfile
+import glob as _glob, html, json, os, re, subprocess, sys, tempfile
+
+
+class glob:   # lesson pages only: a renamed page leaves a small forwarding page at its old name (Dec 2026)
+    @staticmethod
+    def glob(pat):
+        return [f for f in _glob.glob(pat) if not (f.endswith('.html') and 'This page has moved' in open(f, encoding='utf8').read(3000))]
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(HERE))
@@ -168,6 +174,14 @@ def main(code):
             if dm: return re.compile(r'(?<![\d.])' + dm.group(1) + r'\s*(?:°|degrees?\b)')
             sm = re.match(r'\s*over (\d+), (up|down) (\d+)\s*$', item)   # Unit 16: a dot-paper step pair
             if sm: return re.compile(r'over\s*' + sm.group(1) + r'\b[,\s]*(?:and\s*)?' + sm.group(2) + r'\s*' + sm.group(3) + r'\b', re.I)
+            bm = re.match(r'\s*box\s+(\d+)\s*×\s*(\d+)\s*×\s*(\d+)\s*$', item)   # Unit 17: a box's size, its three edges in any order
+            if bm:
+                import itertools
+                u = r'\s*(?:cm|m|in)?\s*'
+                alts = [r'(?<![\d.])' + (u + r'(?:×|x|by|,|and)\s*').join(pm) + r'(?![\d.])' for pm in set(itertools.permutations(bm.groups()))]
+                return re.compile('|'.join(alts))
+            lm = re.match(r'\s*(\d+) cm\s*$', item)   # Unit 17: an edge total or a wire length (52 cm)
+            if lm: return re.compile(r'(?<![\d.])' + lm.group(1) + r'\s*(?:cm|centimeters)\b')
             cm = re.match(r'\s*(\d{1,2}):(\d\d)\s*$', item)   # a clock time
             if cm: return re.compile(r'(?<![\d:])' + cm.group(1) + ':' + cm.group(2) + r'(?!\d)')
             m = re.match(r'\s*([\d.]+)\s*([+−\-×÷])\s*([\d.]+)', item)

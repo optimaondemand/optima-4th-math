@@ -597,8 +597,8 @@ return {init:init,earn:earn,spend:spend,wallet:function(){return W;},saveWallet:
   }
 
   /* ▶ Start here (Bethany, 10 Nov 2026): not a small pill in the banner. A drawer at the very top of the lesson,
-     before the Essential Question, with Opti's how-to video and the tour. Open on a first visit; after that it stays
-     closed unless the student opens it (the browser remembers). */
+     before the Essential Question, with Opti's how-to video and the tour. It starts collapsed (Porter, 2 Dec 2026); the
+     student opens it. */
   function howTo() {
     if ($('.cw-start')) return;
     var seen = false; try { seen = !!localStorage.getItem(SEEN); } catch (e) {}
@@ -610,7 +610,7 @@ return {init:init,earn:earn,spend:spend,wallet:function(){return W;},saveWallet:
     var intro = $('details.pq-intro'), key = $('.cw-key'), hdr = $('.header');
     var at = intro || (key ? key.nextSibling : hdr && hdr.nextSibling);
     if (!at || !at.parentNode) return; at.parentNode.insertBefore(d, at);
-    d.open = !seen;
+    d.open = false;   /* Porter (2 Dec 2026): Start here starts collapsed, even on a first visit */
     var v = $('video', d), hv = $('.hv', d);
     v.addEventListener('loadedmetadata', function () { hv.hidden = false; });
     v.addEventListener('play', function () { try { localStorage.setItem(SEEN, '1'); } catch (e) {} });

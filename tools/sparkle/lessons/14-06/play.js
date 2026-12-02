@@ -2,7 +2,7 @@
 // by hand), the Share Mat linked to long division (Your Turn), long division to the hundredths (Job 2, incl. a 0 on top),
 // mistakes with their own notes, SWYK, guide, reload, phone.
 // node tools/sparkle/lessons/14-06/play.js   (screenshots -> tools/sparkle/out/14-06/)
-require('../../test/u13play.js').run('14-06','math-lesson-4-14-06-dividing-decimals-whole-number-2.html',async(t)=>{
+require('../../test/u13play.js').run('14-06','math-lesson-4-14-06-dividing-decimals-whole-number-part-2.html',async(t)=>{
   const {p,ok,M}=t;
   const bag=(R,i,pl)=>p.$$eval(R+' .sh-bag[data-i="'+i+'"] '+({w:'.gb-w',t:'.gb-t',h:'.gb-h'}[pl]),x=>x.length);
   // ══ Warm-Up ══

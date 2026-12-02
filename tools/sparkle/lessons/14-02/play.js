@@ -1,7 +1,7 @@
 // 4.14.02 play-through: the three mint windows, the Group Builder (Think, Fix, Prove) by hand, the Group Builder linked to
 // the × column (Your Turn), the weighing table in columns with a dropped zero, mistakes with their own notes, SWYK, guide,
 // reload, phone.   node tools/sparkle/lessons/14-02/play.js   (screenshots -> tools/sparkle/out/14-02/)
-require('../../test/u13play.js').run('14-02','math-lesson-4-14-02-multiplying-decimals-whole-number-1.html',async(t)=>{
+require('../../test/u13play.js').run('14-02','math-lesson-4-14-02-multiplying-decimals-whole-number-part-1.html',async(t)=>{
   const {p,ok,M}=t;
   // ══ Warm-Up ══
   const t1=await t.playWin('bars',true);
