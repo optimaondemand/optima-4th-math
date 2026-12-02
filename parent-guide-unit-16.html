@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 16 Family Guide · Lines and Shapes · 4th Grade Math</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Nunito:wght@400;600;700;800;900&display=swap');
+:root{--navy:#0E1C42;--ink:#3A4A6B;--muted:#5E6C8C;--brown:#3F2716;--wine:#1A6B8E;--wine-bg:#E7F3F9;--gold:#F2B705;--gold-dk:#8A6400;--parch:#F7EFDC;--cream:#FBF6EA;--line:#E6D9BD;
+ --sky-bg:#EAF4FB;--gold-bg:#FFF3D1;--green-bg:#E3F8ED;--plum-bg:#F1ECFA;}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--cream);color:var(--ink);font-family:"Nunito",sans-serif;font-size:18px;line-height:1.6}
+.wrap{max-width:880px;margin:0 auto;padding:24px 16px 48px}
+h1,h2,h3{font-family:"Lora",Georgia,serif;color:var(--navy);margin:0}
+p{margin:0 0 10px} strong{color:var(--navy)}
+.px{font-family:"Lora",Georgia,serif;font-style:italic;font-weight:600;letter-spacing:.03em}
+.hero{background:var(--navy);color:#fff;border:3px solid var(--brown);border-radius:18px;padding:26px 28px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:var(--gold)}
+.hero .brand{font-size:16px;color:#F5D97A;margin-bottom:10px}
+.hero h1{color:#fff;font-size:34px;line-height:1.2;margin-bottom:6px}
+.hero .sub{font-size:19px;color:#DCE6F7;margin-bottom:14px;max-width:560px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;max-width:600px}
+.chip{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:4px 13px;font-size:16px;font-weight:700}
+.hero .town{position:absolute;right:18px;bottom:18px;opacity:.95}
+.print-btn{display:inline-block;margin-top:16px;background:var(--wine);color:#fff;border:2px solid #fff;border-radius:10px;padding:8px 16px;font:800 16px "Nunito",sans-serif;cursor:pointer}
+.card{background:#fff;border:3px solid var(--brown);border-radius:16px;padding:22px 24px;margin-top:18px;box-shadow:0 4px 0 rgba(63,39,22,.12)}
+.card-head{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.card-head .ico{font-size:26px;line-height:1}
+.card-head h2{font-size:24px}
+.card-head .tag{margin-left:auto;font-size:15px;color:var(--wine)}
+ul.how{list-style:none;padding:0;margin:0}
+ul.how li{display:flex;gap:12px;padding:8px 0;border-bottom:1px dashed var(--line)}
+ul.how li:last-child{border-bottom:none}
+ul.how .i{font-size:22px;width:30px;flex-shrink:0;text-align:center}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.box{border-radius:12px;padding:14px 16px}
+.box-label{font-size:15px;margin-bottom:4px}
+.b-sky{background:var(--sky-bg)}.b-sky .box-label{color:#1F6FA0}
+.b-gold{background:var(--gold-bg)}.b-gold .box-label{color:var(--gold-dk)}
+.b-green{background:var(--green-bg)}.b-green .box-label{color:#1F8452}
+.b-wine{background:var(--wine-bg)}.b-wine .box-label{color:var(--wine)}
+.b-parch{background:var(--parch)}.b-parch .box-label{color:var(--brown)}
+table.days{width:100%;border-collapse:collapse}
+.days th{font-size:15px;color:var(--muted);text-align:left;padding:8px 10px;border-bottom:2px solid var(--line);font-family:"Lora",Georgia,serif;font-style:italic;font-weight:600}
+.days td{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.days tr:last-child td{border-bottom:none}
+.ln{font-family:"Lora",Georgia,serif;font-weight:700;font-size:20px;color:var(--navy);white-space:nowrap}
+.ln span{display:block;font-family:"Nunito",sans-serif;font-size:14px;font-weight:700;color:var(--muted);white-space:normal}
+.ttl{font-weight:800;color:var(--navy)}
+.small{font-size:16px;color:var(--muted)}
+.eg{display:inline-block;background:var(--parch);border:1.5px solid var(--line);border-radius:8px;padding:2px 10px;font-weight:800;color:var(--navy);margin-top:4px}
+.chk-row td{background:#F6F1E6}
+.stairs{display:grid;grid-template-columns:1.1fr 1fr;gap:16px;align-items:center}
+.stairs svg{width:100%;height:auto;display:block}
+.stairs svg.mk-svg{max-width:220px;margin:0 auto}
+.rule{display:flex;flex-direction:column;gap:8px}
+.rule div{background:var(--parch);border:2px solid var(--brown);border-radius:10px;padding:8px 12px;font-weight:800;color:var(--navy)}
+.rule div span{color:var(--wine)}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.fact{border:2px solid var(--brown);border-radius:12px;padding:10px 12px;background:#fff}
+.fact h3{font-size:17px;font-style:italic;font-weight:600;color:var(--wine);margin-bottom:4px}
+.fact p{font-size:15px;margin:0;line-height:1.5}
+.words{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.word{background:var(--parch);border-radius:10px;padding:10px 14px}
+.word b{display:block;color:var(--navy);font-size:19px}
+.word span{font-size:16px}
+ol.home{margin:0;padding-left:22px} ol.home li{margin-bottom:10px}
+.mist li{margin-bottom:8px}
+.links a{color:#1F6FA0;font-weight:800}
+.tracker{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stop{border:2px dashed var(--brown);border-radius:12px;padding:10px;text-align:center;font-weight:800;color:var(--navy);font-size:15px;min-height:96px;display:flex;flex-direction:column;justify-content:space-between}
+.stop small{display:block;font-weight:600;color:var(--muted);font-size:14px}
+.stop .bx{width:30px;height:30px;border:2.5px solid var(--brown);border-radius:6px;margin:6px auto 0;background:#fff}
+.stop.boss{background:var(--gold-bg);border-style:solid}
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1;margin:0 .1em;font-size:.9em}
+.frac .num{border-bottom:1.6px solid currentColor;padding:0 .2em .05em}
+.frac .den{padding:.05em .2em 0}
+.note{font-size:14px;color:var(--muted);margin-top:8px}
+.foot{text-align:center;font-size:14px;color:var(--muted);margin-top:24px}
+@media(max-width:640px){.two,.stairs,.words{grid-template-columns:1fr}.facts{grid-template-columns:1fr 1fr}.tracker{grid-template-columns:1fr}.hero{padding:22px 18px}.hero h1{font-size:28px}.hero .town{display:none}.days .hide-sm{display:none}.card{padding:18px 16px}.card-head .tag{font-size:13px;text-align:right}}
+@media print{body{background:#fff;font-size:15px}.print-btn{display:none}.card{box-shadow:none;break-inside:avoid;border-width:2px}.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}.wrap{padding:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div class="brand px">Family Guide · 4th Grade Math</div>
+  <h1>Unit 16: Lines and Shapes</h1>
+  <p class="sub">Perpendicular and parallel lines, drawing them, four-sided shapes and their names, and symmetry</p>
+  <div class="chips"><span class="chip">Lessons 16.01–16.06</span><span class="chip">Guide: Abu'l-Wafa</span><span class="chip">Florida B.E.S.T. MA.3.GR.1.1 · MA.3.GR.1.2 · MA.3.GR.1.3 (Grade 3 review)</span></div>
+  <button class="print-btn" type="button" onclick="window.print()">🖨️ Print this guide</button>
+  <svg class="town" width="132" height="70" viewBox="0 0 66 35" aria-hidden="true" shape-rendering="crispEdges"><rect x="0" y="0" width="66" height="22" fill="#A9D0E4"/><rect x="0" y="22" width="66" height="6" fill="#A9B98A"/><rect x="0" y="28" width="66" height="7" fill="#B49A6C"/><rect x="4" y="8" width="22" height="14" fill="#D9B98A"/><rect x="4" y="6" width="22" height="2" fill="#8A5A32"/><rect x="7" y="11" width="4" height="4" fill="#1A6B8E"/><rect x="19" y="11" width="4" height="4" fill="#1A6B8E"/><rect x="13" y="15" width="4" height="7" fill="#5A3A22"/><rect x="34" y="9" width="14" height="14" fill="#F4E6C3"/><rect x="36" y="11" width="4" height="4" fill="#6B3FA0"/><rect x="42" y="11" width="4" height="4" fill="#6B3FA0"/><rect x="38" y="17" width="6" height="3" fill="#6B3FA0"/><rect x="40" y="8" width="2" height="1" fill="#E0703A"/><rect x="40" y="10" width="2" height="1" fill="#E0703A"/><rect x="40" y="12" width="2" height="1" fill="#E0703A"/><rect x="40" y="14" width="2" height="1" fill="#E0703A"/><rect x="40" y="16" width="2" height="1" fill="#E0703A"/><rect x="40" y="18" width="2" height="1" fill="#E0703A"/><rect x="40" y="20" width="2" height="1" fill="#E0703A"/><rect x="40" y="22" width="2" height="1" fill="#E0703A"/><rect x="56" y="2" width="6" height="6" fill="#F2B705"/></svg>
+</header>
+
+<section class="card">
+  <div class="card-head"><span class="ico">🧭</span><h2>How the Lesson Pages Work</h2></div>
+  <ul class="how">
+    <li><span class="i">🗂️</span><span><strong>Three tabs, in order:</strong> Warm-Up → Lesson → Show What You Know. The Lesson tab has three stations: <strong>Learn it</strong>, <strong>Practice together</strong> and <strong>On your own</strong>. A bar at the top shows where your student is.</span></li>
+    <li><span class="i">📜</span><span><strong>Abu'l-Wafa guides the unit.</strong> Short <strong>windows</strong> picture him, about the year 990, at one of his meetings with the craftsmen of Baghdad: tile-makers, carpenters and builders. The meetings really happened; the scenes are imagined, and the windows say so. One opens the lesson and asks your student to predict; one comes just before the "fix the mistake" job; one closes the lesson.</span></li>
+    <li><span class="i">✋</span><span><strong>The tools work by hand, like the real things on a desk.</strong> Your student drops a set square onto a crossing, stretches a line by its end, lays a ruler across two lines, drags arrows and little squares onto a shape, draws with a pencil from dot to dot, slides a set square along a ruler, stretches a rubber band on a geoboard, tests sides with a compass, hangs name cards on a signpost, folds paper along a line, and shades squares on grid paper. The tools never give the answer: your student checks, decides and types it.</span></li>
+    <li><span class="i">🧭</span><span><strong>Ask Abu'l-Wafa.</strong> He stands beside the page (on a phone, it's the <strong>Ask</strong> button in the corner). Tapping him gives a tip for that part of the page and a question or two your student can ask.</span></li>
+    <li><span class="i">🔤</span><span><strong>New words have a dotted underline.</strong> Tapping one shows what it means, and the day's words are added to the Math Journal as "Words I learned today."</span></li>
+    <li><span class="i">💾</span><span><strong>Work saves as your student goes:</strong> the tools, the jobs and the written answers, in that browser on that computer.</span></li>
+    <li><span class="i">📋</span><span><strong>Turning it in:</strong> the checklist at the bottom of Show What You Know lists every job and question. Press <strong>Gather My Answers</strong>, then <strong>Copy All Answers</strong> (or print or save it as a PDF), and paste it into the assignment in Canvas.</span></li>
+    <li><span class="i">🧠</span><span><strong>Each Warm-Up starts with a fact warm-up.</strong> The <strong>★ Bonus</strong> is optional.</span></li>
+    <li><span class="i">🔊</span><span><strong>Read aloud</strong> at the top reads the page aloud. <strong>🧮 Math tools</strong> opens online tools your student can use alongside the lesson.</span></li>
+  </ul>
+</section>
+
+<section class="card">
+  <div class="card-head"><span class="ico">🗺️</span><h2>This Unit at a Glance</h2></div>
+  <p>This unit is about <strong>lines and shapes</strong>, a review and a step past Grade 3. Your student tests square corners (<strong>perpendicular</strong> lines) and lines that never meet (<strong>parallel</strong> lines), draws both exactly, names four-sided shapes by their clues, and finishes with <strong>symmetry</strong>: folds that match, and figures finished so both halves match.</p>
+  <div class="two">
+    <div class="box b-wine"><div class="box-label px">The big idea</div><p style="margin:0"><strong>Test it, don't trust your eyes.</strong><br>A set square tests a corner. A ruler tests a gap.<br>Clues decide a shape's names.<br>A fold tests symmetry.</p></div>
+    <div class="box b-gold"><div class="box-label px">The story</div><p style="margin:0">Your student visits <strong>Abu'l-Wafa al-Buzjani</strong> (940–998), a Persian mathematician in Baghdad who wrote a book of the geometric constructions craftsmen need: square corners, parallels and shapes, drawn with a straightedge and a compass. His helper Layla, a tile-maker's apprentice, is made up for the windows. Meanwhile Atlas's class builds a <strong>model town</strong>: its streets, lots, flags and windows.</p></div>
+  </div>
+  <p class="note">The <strong>Math Crew</strong> (Atlas leads this unit, with Cora, Felix and Hazel) shows up in each lesson with four ways to solve the opening problem. Your student picks the way most like their own and says why.</p>
+</section>
+
+<section class="card">
+  <div class="card-head"><span class="ico">📅</span><h2>Lesson by Lesson</h2></div>
+  <table class="days">
+    <thead><tr><th>Lesson</th><th>What we learn</th><th class="hide-sm">An example</th></tr></thead>
+    <tbody>
+      <tr><td class="ln">16.01<span>Perpendicular lines</span></td><td><span class="ttl">A square corner, tested.</span><br><span class="small">Perpendicular lines meet at a right angle, a square corner. Test it with a set square, not your eyes; lines on a slant can be perpendicular too, and lines that stop short can be stretched until they cross. Story: Layla's tile frame; streets of the model town.</span></td><td class="hide-sm"><span class="eg">AB ⊥ CD</span><div class="small">A small square marks the corner</div></td></tr>
+      <tr><td class="ln">16.02<span>Parallel lines</span></td><td><span class="ttl">Lines that never meet.</span><br><span class="small">Parallel lines stay the same distance apart. Measure the gap at two places far apart: the same gap means parallel. Two lines that both meet a third at square corners are parallel. Arrows mark parallel sides. Story: a long tile border; the town railway.</span></td><td class="hide-sm"><span class="eg">AB ∥ CD</span><div class="small">Same gap at both ends</div></td></tr>
+      <tr><td class="ln">16.03<span>Drawing perpendicular and parallel lines</span></td><td><span class="ttl">Count the steps.</span><br><span class="small">On dot paper, a segment is described by its steps from the left end: over 5, up 2. Same steps make a parallel; swap the numbers and flip one direction to make a perpendicular. On plain paper, slide a set square along a ruler. Story: the carpenters' way.</span></td><td class="hide-sm"><span class="eg">over 5, up 2 → over 2, down 5</span><div class="small">Swap, then flip</div></td></tr>
+      <tr><td class="ln">16.04<span>Quadrilaterals</span></td><td><span class="ttl">Names that keep their promises.</span><br><span class="small">Count three clues: pairs of parallel sides, right angles, equal sides. A trapezoid needs at least one pair of parallel sides, a parallelogram two pairs, a rectangle 4 right angles, a rhombus 4 equal sides, a square both. One shape can have many names; the best name tells the most.</span></td><td class="hide-sm"><span class="eg">parallelogram, trapezoid too</span><div class="small">The best name tells the most</div></td></tr>
+      <tr><td class="ln">16.05<span>Lines of symmetry</span></td><td><span class="ttl">Folds that match.</span><br><span class="small">A line of symmetry folds a shape into two halves that match exactly. Try every way: up and down, across, and on a slant. A shape can have many, one or none. Two pieces of the same size and shape are not enough. Story: Layla's paper pattern; the model town's flags.</span></td><td class="hide-sm"><span class="eg">Fold, then look</span><div class="small">Paper sticking out = no match</div></td></tr>
+      <tr><td class="ln">16.06<span>Symmetrical figures and patterns</span></td><td><span class="ttl">Every square has a partner.</span><br><span class="small">To finish a symmetrical figure, give every shaded square a partner on the other side of the line, the same distance from the line. Count from the line, not the edge. A mirror image flips; a copy only slides. Story: the carvers' half-finished screen.</span></td><td class="hide-sm"><span class="eg">3 away → 3 away</span><div class="small">Fold to check</div></td></tr>
+      <tr class="chk-row"><td class="ln">Check<span>&amp; Test</span></td><td colspan="2"><span class="ttl">Unit 16 check and test.</span> <span class="small">A concept check after 16.03 covers perpendicular and parallel lines. The unit test after 16.06 covers the whole unit.</span></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="card">
+  <div class="card-head"><span class="ico">📐</span><h2>How We Teach It</h2></div>
+  <p>Every lesson moves through three steps: <strong>do it</strong> with the tool by hand, <strong>picture it</strong>, and <strong>write it</strong> down. Testing comes first every time: a corner, a gap, a side or a fold is checked with a tool before it gets a name.</p>
+  <div class="stairs">
+    <svg viewBox="0 0 260 170" class="mk-svg" role="img" aria-label="Two lines crossing on a slant, with a small square mark at the crossing: a square corner" style="max-width:520px"><line x1="40" y1="140" x2="220" y2="50" stroke="#2b2118" stroke-width="4.5" stroke-linecap="round"/><line x1="85" y1="20" x2="155" y2="160" stroke="#E0703A" stroke-width="4.5" stroke-linecap="round"/><path d="M133.8 93.1 L128.9 83.2 L119.1 88.2" fill="none" stroke="#9e4552" stroke-width="2.5"/></svg>
+    <div class="rule"><div><span>1.</span> Put the set square's square corner where the lines cross, one edge along the first line.</div><div><span>2.</span> Does the other line lie right along its other edge? Then the corner is square: the lines are perpendicular.</div><div><span>3.</span> Mark it with a little square. Turning the paper doesn't change it.</div></div>
+  </div>
+  <p style="margin-top:14px"><strong>Why test?</strong> A corner that looks square from far away may not be, especially on a slant. The set square, the ruler and the compass never guess.</p>
+  <div class="stairs" style="margin-top:16px">
+    <svg viewBox="0 0 192 148" class="mk-svg" role="img" aria-label="Grid paper: a gate pattern on the left of a dashed line, and its partners shaded on the right" style="max-width:384px"><rect x="8" y="8" width="22" height="22" fill="#fff" stroke="#cdd6e4"/><rect x="30" y="8" width="22" height="22" fill="#fff" stroke="#cdd6e4"/><rect x="52" y="8" width="22" height="22" fill="#fff" stroke="#cdd6e4"/><rect x="74" y="8" width="22" height="22" fill="#fff" stroke="#cdd6e4"/><rect x="96" y="8" width="22" height="22" fill="#fff" stroke="#cdd6e4"/><rect x="118" y="8" width="22" height="22" fill="#fff" stroke="#cdd6e4"/><rect x="140" y="8" width="22" height="22" fill="#fff" stroke="#cdd6e4"/><rect x="162" y="8" width="22" height="22" fill="#fff" stroke="#cdd6e4"/><rect x="8" y="30" width="22" height="22" fill="#fff" stroke="#cdd6e4"/><rect x="30" y="30" width="22" height="22" fill="#fff" stroke="#cdd6e4"/><rect x="52" y="30" width="22" height="22" fill="#fff" stroke="#cdd6e4"/><rect x="74" y="30" width="22" height="22" fill="#6B3FA0" stroke="#cdd6e4"/><rect x="96" y="30" width="22" height="22" fill="#2f6f8c" stroke="#cdd6e4"/><rect x="118" y="30" width="22" height="22" fill="#fff" stroke="#cdd6e4"/><rect x="140" y="30" width="22" height="22" fill="#fff" stroke="#cdd6e4"/><rect x="162" y="30" width="22" height="22" fill="#fff" stroke="#cdd6e4"/><rect x="8" y="52" width="22" height="22" fill="#fff" stroke="#cdd6e4"/><rect x="30" y="52" width="22" height="22" fill="#fff" stroke="#cdd6e4"/><rect x="52" y="52" width="22" height="22" fill="#6B3FA0" stroke="#cdd6e4"/><rect x="74" y="52" width="22" height="22" fill="#6B3FA0" stroke="#cdd6e4"/><rect x="96" y="52" width="22" height="22" fill="#2f6f8c" stroke="#cdd6e4"/><rect x="118" y="52" width="22" height="22" fill="#2f6f8c" stroke="#cdd6e4"/><rect x="140" y="52" width="22" height="22" fill="#fff" stroke="#cdd6e4"/><rect x="162" y="52" width="22" height="22" fill="#fff" stroke="#cdd6e4"/><rect x="8" y="74" width="22" height="22" fill="#fff" stroke="#cdd6e4"/><rect x="30" y="74" width="22" height="22" fill="#6B3FA0" stroke="#cdd6e4"/><rect x="52" y="74" width="22" height="22" fill="#fff" stroke="#cdd6e4"/><rect x="74" y="74" width="22" height="22" fill="#fff" stroke="#cdd6e4"/><rect x="96" y="74" width="22" height="22" fill="#fff" stroke="#cdd6e4"/><rect x="118" y="74" width="22" height="22" fill="#fff" stroke="#cdd6e4"/><rect x="140" y="74" width="22" height="22" fill="#2f6f8c" stroke="#cdd6e4"/><rect x="162" y="74" width="22" height="22" fill="#fff" stroke="#cdd6e4"/><rect x="8" y="96" width="22" height="22" fill="#6B3FA0" stroke="#cdd6e4"/><rect x="30" y="96" width="22" height="22" fill="#fff" stroke="#cdd6e4"/><rect x="52" y="96" width="22" height="22" fill="#fff" stroke="#cdd6e4"/><rect x="74" y="96" width="22" height="22" fill="#6B3FA0" stroke="#cdd6e4"/><rect x="96" y="96" width="22" height="22" fill="#2f6f8c" stroke="#cdd6e4"/><rect x="118" y="96" width="22" height="22" fill="#fff" stroke="#cdd6e4"/><rect x="140" y="96" width="22" height="22" fill="#fff" stroke="#cdd6e4"/><rect x="162" y="96" width="22" height="22" fill="#2f6f8c" stroke="#cdd6e4"/><rect x="8" y="118" width="22" height="22" fill="#fff" stroke="#cdd6e4"/><rect x="30" y="118" width="22" height="22" fill="#fff" stroke="#cdd6e4"/><rect x="52" y="118" width="22" height="22" fill="#fff" stroke="#cdd6e4"/><rect x="74" y="118" width="22" height="22" fill="#fff" stroke="#cdd6e4"/><rect x="96" y="118" width="22" height="22" fill="#fff" stroke="#cdd6e4"/><rect x="118" y="118" width="22" height="22" fill="#fff" stroke="#cdd6e4"/><rect x="140" y="118" width="22" height="22" fill="#fff" stroke="#cdd6e4"/><rect x="162" y="118" width="22" height="22" fill="#fff" stroke="#cdd6e4"/><line x1="96" y1="2" x2="96" y2="146" stroke="#E0703A" stroke-width="2.5" stroke-dasharray="6 4"/></svg>
+    <div class="rule"><div><span>1.</span> Pick a shaded square and count the squares to the dashed line.</div><div><span>2.</span> Count the same number past the line, in the same row, and shade its partner.</div><div><span>3.</span> Fold on the line: every square should land on its partner.</div></div>
+  </div>
+  <p style="margin-top:14px"><strong>Flip, not slide.</strong> A mirror image keeps the near squares near the line and the far squares far. A copy slid across the line has the same squares in the wrong places.</p>
+</section>
+
+<section class="card">
+  <div class="card-head"><span class="ico">🧾</span><h2>The Facts to Know</h2><span class="tag px">Fridge copy</span></div>
+  <div class="facts">
+    <div class="fact"><h3>Perpendicular</h3><p>meet at a square corner<br>AB ⊥ CD<br>marked with a little square</p></div>
+    <div class="fact"><h3>Parallel</h3><p>never meet<br>the same gap all along<br>AB ∥ CD, marked with arrows</p></div>
+    <div class="fact"><h3>Steps</h3><p>parallel: the same steps<br>perpendicular: swap the<br>numbers, then flip one</p></div>
+    <div class="fact"><h3>Symmetry</h3><p>fold: the halves match exactly<br>partners: the same distance<br>from the line</p></div>
+  </div>
+  <div class="facts" style="margin-top:10px">
+    <div class="fact"><h3>Trapezoid</h3><p>at least one pair<br>of parallel sides</p></div>
+    <div class="fact"><h3>Parallelogram</h3><p>two pairs<br>of parallel sides</p></div>
+    <div class="fact"><h3>Rectangle · Rhombus</h3><p>4 right angles ·<br>4 equal sides</p></div>
+    <div class="fact"><h3>Square</h3><p>4 right angles<br>and 4 equal sides</p></div>
+  </div>
+  <p class="note">A shape gets every name whose needs it meets, so one shape can have many names. The best name is the one that tells the most. Florida's glossary and our Dimensions Math curriculum both define a trapezoid as having <strong>at least</strong> one pair of parallel sides.</p>
+</section>
+
+<section class="card">
+  <div class="card-head"><span class="ico">🔤</span><h2>Words to Know</h2></div>
+  <div class="words">
+    <div class="word"><b>perpendicular</b><span>meeting at a right angle, a square corner</span></div>
+    <div class="word"><b>parallel</b><span>always the same distance apart, so they never meet</span></div>
+    <div class="word"><b>set square</b><span>a triangle ruler with one square corner, for testing and drawing</span></div>
+    <div class="word"><b>steps</b><span>on dot paper: dots over, then dots up or down, from the left end</span></div>
+    <div class="word"><b>quadrilateral</b><span>a flat shape with 4 straight sides</span></div>
+    <div class="word"><b>trapezoid</b><span>a quadrilateral with at least one pair of parallel sides</span></div>
+    <div class="word"><b>parallelogram</b><span>a quadrilateral with two pairs of parallel sides</span></div>
+    <div class="word"><b>rhombus</b><span>a quadrilateral with 4 equal sides</span></div>
+    <div class="word"><b>best name</b><span>the name that fits and tells the most about the shape</span></div>
+    <div class="word"><b>line of symmetry</b><span>a fold line that makes two halves match exactly</span></div>
+    <div class="word"><b>symmetrical</b><span>having at least one line of symmetry</span></div>
+    <div class="word"><b>slanted</b><span>leaning: not straight up and down, and not straight across</span></div>
+    <div class="word"><b>partner</b><span>the square on the other side of the line, the same distance from it</span></div>
+    <div class="word"><b>mirror image</b><span>a figure flipped over a line: near stays near, far stays far</span></div>
+  </div>
+</section>
+
+<section class="card">
+  <div class="card-head"><span class="ico">⚠️</span><h2>Mix-Ups to Watch For</h2><span class="tag px">Leo's mistakes</span></div>
+  <ul class="mist">
+    <li><strong>"They don't touch, so they can't be perpendicular."</strong> Lines keep going. Stretch them until they cross, then test the corner.</li>
+    <li><strong>"They don't cross on the page, so they're parallel."</strong> Measure the gap at both ends. A gap that grows or shrinks means they meet somewhere off the page.</li>
+    <li><strong>Swapping the steps without flipping.</strong> For a square corner, over 1, up 5 becomes over 5, <strong>down</strong> 1, not over 5, up 1.</li>
+    <li><strong>One name only.</strong> A shape with two pairs of parallel sides is a parallelogram, and a trapezoid too, because a trapezoid needs at least one pair.</li>
+    <li><strong>Trusting your eyes.</strong> Sides that look equal may not be. Open the compass to one side and test the next.</li>
+    <li><strong>Same size and shape is not symmetry.</strong> Two pieces may match only if one is turned around. A fold must make them land on each other.</li>
+    <li><strong>Stopping too soon.</strong> After folding up and down and across, try the slanted folds, corner to corner.</li>
+    <li><strong>Counting from the edge.</strong> When finishing a figure, count from the line. The line may not be in the middle.</li>
+  </ul>
+</section>
+
+<section class="card">
+  <div class="card-head"><span class="ico">🏠</span><h2>Try It at Home</h2></div>
+  <ol class="home">
+    <li><strong>Square corner tester.</strong> Fold any scrap of paper in half, then in half again: the folded corner is a square corner. Test the corners of tables, doors and tiles with it.</li>
+    <li><strong>Never meet.</strong> Find lines that stay the same distance apart: the edges of a ruler, floorboards, stripes. Measure the gap at two places.</li>
+    <li><strong>Steps on graph paper.</strong> Draw a segment, say over 5, up 3. Ask your student to draw one parallel to it and one perpendicular to it, and to say the steps.</li>
+    <li><strong>Name it.</strong> Draw a four-sided shape. Your student counts the three clues and lists every name that fits, best name first.</li>
+    <li><strong>Fold and cut.</strong> Fold paper, cut a shape on the fold, and open it. Where is the line of symmetry? Try cutting a shape that matches two ways.</li>
+    <li><strong>Finish my half.</strong> On graph paper, draw a dashed line and shade a few squares on one side. Your student shades the other half, then folds to check.</li>
+    <li><strong>Find the mistake.</strong> Say: "These two pieces are the same size and shape, so the cut is a line of symmetry." Ask your student what went wrong.</li>
+  </ol>
+  <p class="note">The best question to ask at home is Abu'l-Wafa's: <strong>"How do you know? Test it."</strong> Every idea in this unit has a tool that checks it.</p>
+</section>
+
+<section class="card">
+  <div class="card-head"><span class="ico">📎</span><h2>Free Printables and Tools</h2></div>
+  <p class="links">From Singapore Math, the publisher of our Dimensions Math curriculum:</p>
+  <ul class="links">
+    <li><a href="https://singapore-math.s3.us-west-2.amazonaws.com/BLMs/DM_4_LETTERHOME_16.pdf" target="_blank" rel="noopener">Dimensions Math letter home for Chapter 16 (Lines and Shapes)</a></li>
+  </ul>
+  <p class="links">Online tools that match the lesson pages:</p>
+  <ul class="links">
+    <li><a href="manipulatives/tool.html?t=setsquare&amp;st=1" target="_blank" rel="noopener">Set Squares &amp; Ruler</a></li>
+    <li><a href="manipulatives/tool.html?t=geoboard&amp;st=1" target="_blank" rel="noopener">Geoboard</a></li>
+    <li><a href="manipulatives/tool.html?t=compass&amp;st=1" target="_blank" rel="noopener">Compass</a></li>
+    <li><a href="manipulatives/tool.html?t=pattern&amp;st=1" target="_blank" rel="noopener">Pattern Blocks</a></li>
+  </ul>
+</section>
+
+<section class="card">
+  <div class="card-head"><span class="ico">✅</span><h2>Unit 16 Tracker</h2><span class="tag px">The Workshop in Baghdad</span></div>
+  <p class="small">Check off each lesson as your student finishes it.</p>
+  <div class="tracker">
+    <div class="stop">16.01 Perpendicular lines<small>A Square Corner · 3 model town jobs</small><div class="bx"></div></div>
+    <div class="stop">16.02 Parallel lines<small>Two Edges · 3 model town jobs</small><div class="bx"></div></div>
+    <div class="stop">16.03 Drawing perpendicular and parallel lines<small>Square by Square · 3 model town jobs</small><div class="bx"></div></div>
+    <div class="stop">16.04 Quadrilaterals<small>One Tile, Two Names · 3 model town jobs</small><div class="bx"></div></div>
+    <div class="stop">16.05 Lines of symmetry<small>Folds That Match · 3 model town jobs</small><div class="bx"></div></div>
+    <div class="stop boss">16.06 Symmetrical figures and patterns<small>A Mirror Image · 3 model town jobs</small><div class="bx"></div></div>
+  </div>
+</section>
+
+<p class="foot">Optima Academy Online · 4th Grade Math · Unit 16 Family Guide</p>
+</div>
+</body>
+</html>
