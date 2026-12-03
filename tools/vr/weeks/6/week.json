@@ -1,0 +1,247 @@
+{
+ "week": 6,
+ "lesson": "4.04.01",
+ "lessonTitle": "Mental Math for Multiplication",
+ "title": "The Greenhouse Frames",
+ "emoji": "🪴",
+ "canvasName": "4.04.01 VR · The Greenhouse Frames",
+ "scope": "lesson",
+ "guide": {
+  "key": "felix",
+  "name": "Felix of the Math Crew",
+  "short": "Felix",
+  "role": "The Shortcut Finder",
+  "alt": "Felix from the Math Crew, drawn as a pixel portrait"
+ },
+ "standards": [
+  "MA.4.NSO.2.2",
+  "MA.4.NSO.2.5"
+ ],
+ "details": [
+  "📅 Unit 4 · Multiplication",
+  "📖 Week 6 · goes with Lesson 4.04.01",
+  "🔢 MA.4.NSO.2.2, MA.4.NSO.2.5",
+  "⏱ VR about 12 to 15 minutes · Sketchbook Day about 15 to 18 minutes"
+ ],
+ "map": "Western Town",
+ "mapWord": "Western",
+ "hook": {
+  "head": "Commission 6 · The Greenhouse Frames",
+  "sub": "The general store",
+  "rows": [
+   [
+    "From",
+    "Felix of the Math Crew"
+   ],
+   [
+    "For",
+    "A farmer in town"
+   ]
+  ],
+  "note": "Each frame costs $30. The farmer buys 6 frames. What is the total cost?"
+ },
+ "say": {
+  "brief": "Hi, it is Felix. Times 30 is a fast trick. Let us find the cost of 6 frames."
+ },
+ "stamp": "Seal of Felix · The Greenhouse Frames",
+ "sealLine": "Felix adds your photo to the commission book.",
+ "vr": {
+  "today": "Today you will build 6 × 30 = 180, and your photo will show the cost of 6 frames.",
+  "allowVideo": false,
+  "doneWhen": [
+   "1 row with 8 models: 6 × 30 = 180",
+   "2 zeros: one in 30 and one in 180",
+   "1 equal sign before 180"
+  ],
+  "look": "Multiply by 30 in two steps. First 6 × 3 = 18. Then times 10 puts one zero on the end: 180.",
+  "groups": [
+   {
+    "title": "🔢 The digits",
+    "models": [
+     {
+      "name": "Number Six",
+      "word": "Number Six",
+      "count": 1,
+      "say": "the number 6",
+      "draw": {
+       "num": "6"
+      }
+     },
+     {
+      "name": "Number Three",
+      "word": "Number Three",
+      "count": 1,
+      "say": "the number 3",
+      "draw": {
+       "num": "3"
+      }
+     },
+     {
+      "name": "Number Zero",
+      "word": "Number Zero",
+      "count": 2,
+      "say": "the number 0",
+      "draw": {
+       "num": "0"
+      }
+     },
+     {
+      "name": "Number One",
+      "word": "Number One",
+      "count": 1,
+      "say": "the number 1",
+      "draw": {
+       "num": "1"
+      }
+     },
+     {
+      "name": "Number Eight",
+      "word": "Number Eight",
+      "count": 1,
+      "say": "the number 8",
+      "draw": {
+       "num": "8"
+      }
+     }
+    ]
+   },
+   {
+    "title": "✖️ The signs",
+    "models": [
+     {
+      "name": "Multiplication Sign",
+      "word": "Multiplication Sign",
+      "count": 1,
+      "say": "times sign",
+      "draw": {
+       "sign": "×"
+      }
+     },
+     {
+      "name": "Equal Sign",
+      "word": "Equal Sign",
+      "count": 1,
+      "say": "equal sign",
+      "draw": {
+       "sign": "="
+      }
+     }
+    ]
+   }
+  ],
+  "build": [
+   {
+    "title": "Build 6 × 30",
+    "lines": [
+     "Type <b>Number Six</b> in <b>Filter models</b>.",
+     "Lay out 6, a times sign, then 3 and 0."
+    ]
+   },
+   {
+    "title": "Show the product",
+    "lines": [
+     "Put an equal sign after the 0.",
+     "Lay out 1, 8 and 0 after it."
+    ]
+   }
+  ],
+  "photoFit": "the whole row"
+ },
+ "sketchbook": {
+  "title": "Fill in Felix’s sketchbook",
+  "look": "Each card shows a times fact with a multiple of 10. Some are true. Some have a zero missing or one too many.",
+  "game": {
+   "type": "sort",
+   "title": "True or not true?",
+   "bins": [
+    "True",
+    "Not true"
+   ],
+   "reasons": {
+    "a": "The digits and the zeros are right.",
+    "b": "A zero is missing or there is one too many.",
+    "x": "The first number is bigger."
+   },
+   "cards": [
+    {
+     "t": "40 × 6 = 240",
+     "calc": "40*6 == 240",
+     "hint": "Find 4 × 6. Then add one zero."
+    },
+    {
+     "t": "70 × 5 = 3,500",
+     "calc": "70*5 == 3500",
+     "hint": "Find 7 × 5. How many zeros are in 70?"
+    },
+    {
+     "t": "20 × 9 = 180",
+     "calc": "20*9 == 180",
+     "hint": "Find 2 × 9. Then add one zero."
+    },
+    {
+     "t": "300 × 4 = 120",
+     "calc": "300*4 == 120",
+     "hint": "Find 3 × 4. How many zeros are in 300?"
+    },
+    {
+     "t": "50 × 8 = 400",
+     "calc": "50*8 == 400",
+     "hint": "Find 5 × 8. Then add one zero."
+    },
+    {
+     "t": "60 × 3 = 1,800",
+     "calc": "60*3 == 1800",
+     "hint": "Find 6 × 3. How many zeros are in 60?"
+    }
+   ],
+   "do": "Pick the side, then pick why. Missed cards come back in the Recheck round."
+  },
+  "sentences": [
+   {
+    "lead": "Tell what your build shows.",
+    "starter": "My build shows ___ because ___."
+   },
+   {
+    "lead": "Tell how the zero in 30 shows up in 180.",
+    "starter": "The zero shows up because ___."
+   }
+  ]
+ },
+ "mathWords": [
+  "product",
+  "zero",
+  "zeros",
+  "cost"
+ ],
+ "lessonMechanics": [
+  "deck"
+ ],
+ "bannedNumbers": [
+  "1,243",
+  "1,348",
+  "145",
+  "19,256",
+  "199",
+  "2,438",
+  "23,475",
+  "230",
+  "245",
+  "250",
+  "3,825",
+  "356",
+  "399",
+  "4,206",
+  "4,999",
+  "41,629",
+  "5,172",
+  "52,891",
+  "638",
+  "67,308",
+  "824"
+ ],
+ "bannedFrom": [
+  "math-lesson-4-04-01-independent-practice.txt",
+  "math-4-04-CC-concept-check.txt",
+  "math-4-04-SA-summative-assessment.txt"
+ ]
+}

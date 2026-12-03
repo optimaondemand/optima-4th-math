@@ -1,0 +1,244 @@
+{
+ "week": 12,
+ "lesson": "4.07.03",
+ "lessonTitle": "Adding Mixed Numbers and a Fraction",
+ "title": "The Relay Laps",
+ "emoji": "🏃",
+ "canvasName": "4.07.03 VR · The Relay Laps",
+ "scope": "lesson",
+ "guide": {
+  "key": "hazel",
+  "name": "Hazel of the Math Crew",
+  "short": "Hazel",
+  "role": "The Diagram Maker",
+  "alt": "Hazel from the Math Crew, drawn as a pixel portrait"
+ },
+ "standards": [
+  "MA.4.AR.1.2",
+  "MA.4.FR.2.2"
+ ],
+ "details": [
+  "📅 Unit 7 · Adding and Subtracting Fractions",
+  "📖 Week 12 · goes with Lesson 4.07.03",
+  "🔢 MA.4.AR.1.2, MA.4.FR.2.2",
+  "⏱ VR about 12 to 15 minutes · Sketchbook Day about 15 to 18 minutes"
+ ],
+ "map": "Playground",
+ "mapWord": "Playground",
+ "hook": {
+  "head": "Commission 12 · The Relay Laps",
+  "sub": "The school playground",
+  "rows": [
+   [
+    "From",
+    "Hazel of the Math Crew"
+   ],
+   [
+    "For",
+    "The relay team"
+   ]
+  ],
+  "note": "Mia ran 1 3/4 laps. Then she ran 2/4 of a lap more. How far did she run in all?"
+ },
+ "say": {
+  "brief": "Hi, it is Hazel. When fourths spill over, they make a new whole. Let us add the laps."
+ },
+ "stamp": "Seal of Hazel · The Relay Laps",
+ "sealLine": "Hazel adds your photo to the commission book.",
+ "vr": {
+  "today": "Today you will add 1 3/4 + 2/4 with fraction circles, and your photo will show the sum: 2 1/4.",
+  "allowVideo": false,
+  "doneWhen": [
+   "1 whole circle and 3 fourths, then 1 plus sign",
+   "2 more fourths after the plus sign",
+   "1 equal sign, then 2 1/4 in number models"
+  ],
+  "look": "When the fourths add up to 4 fourths or more, they make a new whole. 3/4 + 2/4 = 5/4. That is 1 whole and 1/4 more.",
+  "groups": [
+   {
+    "title": "🥧 The laps",
+    "models": [
+     {
+      "name": "Fraction Circle - 1",
+      "word": "Fraction Circle",
+      "count": 1,
+      "say": "whole circle, 1 piece with no lines",
+      "draw": {
+       "fc": 1
+      }
+     },
+     {
+      "name": "Fraction Circle - 1/4",
+      "word": "1/4",
+      "count": 5,
+      "say": "1/4 piece of a circle",
+      "draw": {
+       "fc": 4
+      }
+     }
+    ]
+   },
+   {
+    "title": "🔢 The signs and the sum",
+    "models": [
+     {
+      "name": "Plus Sign",
+      "word": "Plus Sign",
+      "count": 1,
+      "say": "plus sign",
+      "draw": {
+       "sign": "+"
+      }
+     },
+     {
+      "name": "Equal Sign",
+      "word": "Equal Sign",
+      "count": 1,
+      "say": "equal sign",
+      "draw": {
+       "sign": "="
+      }
+     },
+     {
+      "name": "Number Two",
+      "word": "Number Two",
+      "count": 1,
+      "say": "the number 2",
+      "draw": {
+       "num": "2"
+      }
+     },
+     {
+      "name": "Number One",
+      "word": "Number One",
+      "count": 1,
+      "say": "the number 1",
+      "draw": {
+       "num": "1"
+      }
+     },
+     {
+      "name": "Divide Bar",
+      "word": "Divide Bar",
+      "count": 1,
+      "say": "fraction bar",
+      "draw": {
+       "sign": "bar"
+      }
+     },
+     {
+      "name": "Number Four",
+      "word": "Number Four",
+      "count": 1,
+      "say": "the number 4",
+      "draw": {
+       "num": "4"
+      }
+     }
+    ]
+   }
+  ],
+  "build": [
+   {
+    "title": "Build 1 3/4",
+    "lines": [
+     "Type <b>Fraction Circle</b> in <b>Filter models</b>.",
+     "Lay down the whole circle with no lines.",
+     "Type <b>1/4</b> and put 3 fourths next to it."
+    ]
+   },
+   {
+    "title": "Add 2/4 more",
+    "lines": [
+     "Put a plus sign after them.",
+     "Lay 2 more fourths after the plus sign."
+    ]
+   },
+   {
+    "title": "Write the sum",
+    "lines": [
+     "Put an equal sign after them.",
+     "Lay out 2, then 1 over a fraction bar over 4."
+    ]
+   }
+  ],
+  "photoFit": "all the circles and the sum"
+ },
+ "sketchbook": {
+  "title": "Fill in Hazel’s sketchbook",
+  "look": "Each card adds a mixed number and a fraction. Find its partner: the sum in simplest form.",
+  "game": {
+   "type": "flip",
+   "title": "Sums in simplest form",
+   "flipQ": "Find each problem and its sum.",
+   "matchQ": "Which sum goes with",
+   "pairs": [
+    {
+     "a": "1 2/3 + 2/3",
+     "ac": "1+2/3+2/3",
+     "b": "2 1/3",
+     "bc": "2+1/3",
+     "hint": "Two thirds and two thirds make 1 whole and 1 third more."
+    },
+    {
+     "a": "2 3/5 + 4/5",
+     "ac": "2+3/5+4/5",
+     "b": "3 2/5",
+     "bc": "3+2/5",
+     "hint": "3/5 + 4/5 = 7/5. That is 1 whole and 2/5."
+    },
+    {
+     "a": "1 5/8 + 7/8",
+     "ac": "1+5/8+7/8",
+     "b": "2 1/2",
+     "bc": "2+1/2",
+     "hint": "5/8 + 7/8 = 12/8. That is 1 whole and 4/8."
+    },
+    {
+     "a": "3 1/2 + 1/2",
+     "ac": "3+1/2+1/2",
+     "b": "4",
+     "bc": "4",
+     "hint": "Two halves make 1 whole."
+    },
+    {
+     "a": "2 3/4 + 3/4",
+     "ac": "2+3/4+3/4",
+     "b": "3 1/2",
+     "bc": "3+1/2",
+     "hint": "3/4 + 3/4 = 6/4. That is 1 whole and 2/4."
+    }
+   ],
+   "do": "Find every pair. Then each pair comes back in the Recheck round."
+  },
+  "sentences": [
+   {
+    "lead": "Tell what your build shows.",
+    "starter": "My build shows ___ because ___."
+   },
+   {
+    "lead": "Tell where the new whole came from.",
+    "starter": "The new whole came from ___ because ___."
+   }
+  ]
+ },
+ "mathWords": [
+  "laps",
+  "lap",
+  "sum",
+  "simplest"
+ ],
+ "lessonMechanics": [
+  "deck"
+ ],
+ "bannedNumbers": [
+  "4.07",
+  "4/3",
+  "9/8"
+ ],
+ "bannedFrom": [
+  "math-lesson-4-07-03-independent-practice.txt",
+  "math-4-07-CC-concept-check.txt",
+  "math-4-07-SA-summative-assessment.txt"
+ ]
+}

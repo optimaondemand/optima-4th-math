@@ -1,0 +1,244 @@
+{
+ "week": 8,
+ "lesson": "4.05.01",
+ "lessonTitle": "Mental Math for Division",
+ "title": "Sharing the Apples",
+ "emoji": "🍎",
+ "canvasName": "4.05.01 VR · Sharing the Apples",
+ "scope": "lesson",
+ "guide": {
+  "key": "hazel",
+  "name": "Hazel of the Math Crew",
+  "short": "Hazel",
+  "role": "The Diagram Maker",
+  "alt": "Hazel from the Math Crew, drawn as a pixel portrait"
+ },
+ "standards": [
+  "MA.4.NSO.2.4",
+  "MA.4.NSO.2.5"
+ ],
+ "details": [
+  "📅 Unit 5 · Division",
+  "📖 Week 8 · goes with Lesson 4.05.01",
+  "🔢 MA.4.NSO.2.4, MA.4.NSO.2.5",
+  "⏱ VR about 12 to 15 minutes · Sketchbook Day about 15 to 18 minutes"
+ ],
+ "map": "Medieval Town (Sunny)",
+ "mapWord": "Sunny",
+ "hook": {
+  "head": "Commission 8 · Sharing the Apples",
+  "sub": "The town market",
+  "rows": [
+   [
+    "From",
+    "Hazel of the Math Crew"
+   ],
+   [
+    "For",
+    "Two market stalls"
+   ]
+  ],
+  "note": "24 apples must be shared by 2 stalls. Split 24 into 20 and 4 to share it fast."
+ },
+ "say": {
+  "brief": "Hi, it is Hazel. Splitting a number makes sharing easy. Let us share 24 apples."
+ },
+ "stamp": "Seal of Hazel · Sharing the Apples",
+ "sealLine": "Hazel adds your photo to the commission book.",
+ "vr": {
+  "today": "Today you will build 24 ÷ 2 = 12, and your photo will show one stall’s share: 1 ten and 2 ones.",
+  "allowVideo": false,
+  "doneWhen": [
+   "1 row: 24 ÷ 2 = 12",
+   "1 share under it: 1 ten disc and 2 one discs"
+  ],
+  "look": "To <b>divide</b> is to share into equal groups. Split 24 into 20 and 4, then share each part: 20 ÷ 2 = 10 and 4 ÷ 2 = 2. Each stall gets 12.",
+  "groups": [
+   {
+    "title": "🔢 The row",
+    "models": [
+     {
+      "name": "Number Two",
+      "word": "Number Two",
+      "count": 3,
+      "say": "the number 2",
+      "draw": {
+       "num": "2"
+      }
+     },
+     {
+      "name": "Number Four",
+      "word": "Number Four",
+      "count": 1,
+      "say": "the number 4",
+      "draw": {
+       "num": "4"
+      }
+     },
+     {
+      "name": "Divide Sign",
+      "word": "Divide Sign",
+      "count": 1,
+      "say": "divide sign",
+      "draw": {
+       "sign": "÷"
+      }
+     },
+     {
+      "name": "Equal Sign",
+      "word": "Equal Sign",
+      "count": 1,
+      "say": "equal sign",
+      "draw": {
+       "sign": "="
+      }
+     },
+     {
+      "name": "Number One",
+      "word": "Number One",
+      "count": 1,
+      "say": "the number 1",
+      "draw": {
+       "num": "1"
+      }
+     }
+    ]
+   },
+   {
+    "title": "🪙 One share",
+    "models": [
+     {
+      "name": "Place Value Disc 10",
+      "word": "Disc 10",
+      "count": 1,
+      "say": "disc that says 10",
+      "draw": {
+       "disc": "10"
+      }
+     },
+     {
+      "name": "Place Value Disc 1",
+      "word": "Disc 1",
+      "count": 2,
+      "say": "disc that says 1",
+      "draw": {
+       "disc": "1"
+      }
+     }
+    ]
+   }
+  ],
+  "build": [
+   {
+    "title": "Write the division",
+    "lines": [
+     "Type <b>Number Two</b> in <b>Filter models</b>.",
+     "Lay out 2, 4, a divide sign and 2.",
+     "Add an equal sign, then 1 and 2."
+    ]
+   },
+   {
+    "title": "Show one share",
+    "lines": [
+     "Type <b>Disc 10</b> in <b>Filter models</b>.",
+     "Put 1 ten disc under the row.",
+     "Put 2 discs that say 1 next to it."
+    ]
+   }
+  ],
+  "photoFit": "the row and the share"
+ },
+ "sketchbook": {
+  "title": "Fill in Hazel’s sketchbook",
+  "look": "Split each number into easy parts. Share each part. Then add the parts.",
+  "game": {
+   "type": "flip",
+   "title": "Share it fast",
+   "flipQ": "Find each division and its answer.",
+   "matchQ": "Which answer goes with",
+   "pairs": [
+    {
+     "a": "39 ÷ 3",
+     "ac": "39/3",
+     "b": "13",
+     "bc": "13",
+     "hint": "Split 39 into 30 and 9. Share each part by 3."
+    },
+    {
+     "a": "84 ÷ 4",
+     "ac": "84/4",
+     "b": "21",
+     "bc": "21",
+     "hint": "Split 84 into 80 and 4. Share each part by 4."
+    },
+    {
+     "a": "55 ÷ 5",
+     "ac": "55/5",
+     "b": "11",
+     "bc": "11",
+     "hint": "Split 55 into 50 and 5. Share each part by 5."
+    },
+    {
+     "a": "66 ÷ 3",
+     "ac": "66/3",
+     "b": "22",
+     "bc": "22",
+     "hint": "Split 66 into 60 and 6. Share each part by 3."
+    },
+    {
+     "a": "96 ÷ 3",
+     "ac": "96/3",
+     "b": "32",
+     "bc": "32",
+     "hint": "Split 96 into 90 and 6. Share each part by 3."
+    }
+   ],
+   "do": "Find every pair. Then each pair comes back in the Recheck round."
+  },
+  "sentences": [
+   {
+    "lead": "Tell what your build shows.",
+    "starter": "My build shows ___ because ___."
+   },
+   {
+    "lead": "Tell how splitting 24 made it easy to share.",
+    "starter": "Splitting helped because ___."
+   }
+  ]
+ },
+ "mathWords": [
+  "share",
+  "split",
+  "apples",
+  "stall"
+ ],
+ "lessonMechanics": [
+  "deck"
+ ],
+ "bannedNumbers": [
+  "1,248",
+  "2,560",
+  "2025",
+  "234",
+  "3,945",
+  "4,975",
+  "4.05",
+  "540",
+  "556",
+  "7,489",
+  "7,761",
+  "715",
+  "720",
+  "743",
+  "750",
+  "8,375",
+  "840",
+  "848",
+  "9,875",
+  "9,971"
+ ],
+ "bannedFrom": [
+  "math-4-05-CC-concept-check.txt",
+  "math-4-05-SA-summative-assessment.txt"
+ ]
+}

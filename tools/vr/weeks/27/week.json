@@ -1,0 +1,254 @@
+{
+ "week": 27,
+ "lesson": "4.14.06",
+ "lessonTitle": "Dividing Decimals by a Whole Number, Part 2",
+ "title": "Rice for the Voyage",
+ "emoji": "🚢",
+ "canvasName": "4.14.06 VR · Rice for the Voyage",
+ "scope": "lesson",
+ "guide": {
+  "key": "sim",
+  "name": "Simon Stevin",
+  "short": "Stevin",
+  "role": "Engineer of Leiden",
+  "alt": "Simon Stevin, drawn as a pixel portrait"
+ },
+ "standards": [
+  "MA.4.FR.2.4",
+  "MA.5.NSO.2.4"
+ ],
+ "details": [
+  "📅 Unit 14 · Multiplication and Division of Decimals",
+  "📖 Week 27 · goes with Lesson 4.14.06",
+  "🔢 MA.4.FR.2.4, MA.5.NSO.2.4",
+  "⏱ VR about 12 to 15 minutes · Sketchbook Day about 15 to 18 minutes"
+ ],
+ "map": "Immigrant Steam Ship (Day)",
+ "mapWord": "Steam Ship",
+ "hook": {
+  "head": "Commission 27 · Rice for the Voyage",
+  "sub": "The harbor",
+  "rows": [
+   [
+    "From",
+    "Simon Stevin"
+   ],
+   [
+    "For",
+    "The ship’s cook"
+   ]
+  ],
+  "note": "The cook has 2.6 kg of rice. It must go into 2 sacks, the same in each. How much goes in each sack?"
+ },
+ "say": {
+  "brief": "Good day! To share a decimal, share the ones, then the tenths. Let us fill the sacks."
+ },
+ "stamp": "Seal of Stevin · Rice for the Voyage",
+ "sealLine": "Stevin adds your photo to the commission book.",
+ "vr": {
+  "today": "Today you will share 2.6 kg of rice into 2 sacks, and your photo will show 1.3 kg in each.",
+  "allowVideo": false,
+  "doneWhen": [
+   "2 groups, each 1 one disc and 3 tenth discs",
+   "1 equal sign after the groups",
+   "1 chart with 1 and 3: 1.3"
+  ],
+  "look": "To divide 2.6 by 2, share it into 2 equal groups. Share the ones first, then the tenths. Each group gets 1 one and 3 tenths, or 1.3.",
+  "groups": [
+   {
+    "title": "🪙 The rice",
+    "models": [
+     {
+      "name": "Place Value Disc 1",
+      "word": "Disc 1",
+      "count": 2,
+      "say": "disc that says 1",
+      "draw": {
+       "disc": "1"
+      }
+     },
+     {
+      "name": "Place Value Disc 0.1",
+      "word": "Disc 0.1",
+      "count": 6,
+      "say": "disc that says 0.1",
+      "draw": {
+       "disc": "0.1"
+      }
+     }
+    ]
+   },
+   {
+    "title": "🔢 Each sack",
+    "models": [
+     {
+      "name": "Equal Sign",
+      "word": "Equal Sign",
+      "count": 1,
+      "say": "equal sign",
+      "draw": {
+       "sign": "="
+      }
+     },
+     {
+      "name": "Place Value Chart (Decimals)",
+      "word": "Chart (Decimals)",
+      "count": 1,
+      "say": "decimal place value chart",
+      "draw": {
+       "chart": "dec"
+      }
+     },
+     {
+      "name": "Number One",
+      "word": "Number One",
+      "count": 1,
+      "say": "the number 1",
+      "draw": {
+       "num": "1"
+      }
+     },
+     {
+      "name": "Number Three",
+      "word": "Number Three",
+      "count": 1,
+      "say": "the number 3",
+      "draw": {
+       "num": "3"
+      }
+     }
+    ]
+   }
+  ],
+  "build": [
+   {
+    "title": "Share the ones",
+    "lines": [
+     "Type <b>Disc 1</b> and bring out 2 discs that say 1.",
+     "Put 1 in each of 2 groups."
+    ]
+   },
+   {
+    "title": "Share the tenths",
+    "lines": [
+     "Type <b>Disc 0.1</b> and bring out 6 tenth discs.",
+     "Put 3 in each group."
+    ]
+   },
+   {
+    "title": "Write one sack",
+    "lines": [
+     "Put an equal sign after the groups.",
+     "Type <b>Chart (Decimals)</b> and lay the chart down.",
+     "Put 1 in the ones and 3 in the tenths."
+    ]
+   }
+  ],
+  "photoFit": "both groups, the sign and the chart"
+ },
+ "sketchbook": {
+  "title": "Fill in Stevin’s sketchbook",
+  "look": "Share the ones first. If a one is left over, break it into 10 tenths before you share the tenths.",
+  "game": {
+   "type": "sort",
+   "title": "Break a one?",
+   "bins": [
+    "Break a one",
+    "No break needed"
+   ],
+   "reasons": {
+    "a": "A one is left over, so trade it for 10 tenths.",
+    "b": "The ones share evenly, with none left.",
+    "x": "The tenths are bigger than the ones."
+   },
+   "cards": [
+    {
+     "t": "3.9 ÷ 3",
+     "calc": "Rm(3,3) > 0",
+     "hint": "Share 3 ones into 3 groups. Is any one left?"
+    },
+    {
+     "t": "5.2 ÷ 4",
+     "calc": "Rm(5,4) > 0",
+     "hint": "Share 5 ones into 4 groups. Is any one left?"
+    },
+    {
+     "t": "8.4 ÷ 2",
+     "calc": "Rm(8,2) > 0",
+     "hint": "Share 8 ones into 2 groups. Is any one left?"
+    },
+    {
+     "t": "7.5 ÷ 5",
+     "calc": "Rm(7,5) > 0",
+     "hint": "Share 7 ones into 5 groups. Is any one left?"
+    },
+    {
+     "t": "9.3 ÷ 3",
+     "calc": "Rm(9,3) > 0",
+     "hint": "Share 9 ones into 3 groups. Is any one left?"
+    },
+    {
+     "t": "4.8 ÷ 3",
+     "calc": "Rm(4,3) > 0",
+     "hint": "Share 4 ones into 3 groups. Is any one left?"
+    }
+   ],
+   "do": "Pick the side, then pick why. Missed cards come back in the Recheck round."
+  },
+  "sentences": [
+   {
+    "lead": "Tell what your build shows.",
+    "starter": "My build shows ___ because ___."
+   },
+   {
+    "lead": "Tell why you share the ones first.",
+    "starter": "I share the ones first because ___."
+   }
+  ]
+ },
+ "mathWords": [
+  "rice",
+  "sack",
+  "sacks",
+  "kg"
+ ],
+ "lessonMechanics": [
+  "deck"
+ ],
+ "bannedNumbers": [
+  "0.07",
+  "0.09",
+  "0.56",
+  "0.72",
+  "1.25",
+  "1.5",
+  "1.75",
+  "12.60",
+  "2.08",
+  "2.1",
+  "2.4",
+  "3.27",
+  "3.48",
+  "3.6",
+  "3.7",
+  "4.14",
+  "4.2",
+  "4.20",
+  "4.38",
+  "4.86",
+  "5.16",
+  "5.6",
+  "6.32",
+  "6.48",
+  "6.75",
+  "7.65",
+  "8.19",
+  "8.7",
+  "9.45"
+ ],
+ "bannedFrom": [
+  "math-lesson-4-14-06-independent-practice.txt",
+  "math-4-14-CC-concept-check.txt",
+  "math-4-14-SA-summative-assessment.txt"
+ ]
+}

@@ -1,0 +1,350 @@
+{
+ "week": 25,
+ "lesson": "4.13.07",
+ "lessonTitle": "Money, Decimals, and Fractions",
+ "title": "Change from Five Dollars",
+ "emoji": "💵",
+ "canvasName": "4.13.07 VR · Change from Five Dollars",
+ "scope": "lesson",
+ "guide": {
+  "key": "sim",
+  "name": "Simon Stevin",
+  "short": "Stevin",
+  "role": "Engineer of Leiden",
+  "alt": "Simon Stevin, drawn as a pixel portrait"
+ },
+ "standards": [
+  "MA.4.FR.1.2",
+  "MA.4.M.2.2"
+ ],
+ "details": [
+  "📅 Unit 13 · Addition and Subtraction of Decimals",
+  "📖 Week 25 · goes with Lesson 4.13.07",
+  "🔢 MA.4.FR.1.2, MA.4.M.2.2",
+  "⏱ VR about 12 to 15 minutes · Sketchbook Day about 15 to 18 minutes"
+ ],
+ "map": "Arabia (Day)",
+ "mapWord": "Arabia",
+ "hook": {
+  "head": "Commission 25 · Change from Five Dollars",
+  "sub": "A busy market",
+  "rows": [
+   [
+    "From",
+    "Simon Stevin"
+   ],
+   [
+    "For",
+    "The party shopping list"
+   ]
+  ],
+  "note": "A lamp costs $4.40. You pay with a $5 bill. How much change do you get?"
+ },
+ "say": {
+  "brief": "Good day! Money is a decimal you can hold. Let us find the change."
+ },
+ "stamp": "Seal of Stevin · Change from Five Dollars",
+ "sealLine": "Stevin adds your photo to the commission book.",
+ "vr": {
+  "today": "Today you will pay $5 for a $4.40 lamp, and your photo will show the change: 60 cents.",
+  "allowVideo": false,
+  "doneWhen": [
+   "1 five dollar bill, 1 minus sign, then 4, 4 and 0 for $4.40",
+   "1 equal sign",
+   "2 quarters and 1 dime: 60 cents"
+  ],
+  "look": "<b>Change</b> is the money you get back. $5.00 − $4.40 = $0.60. That is 60 cents: 2 quarters and 1 dime.",
+  "groups": [
+   {
+    "title": "🔢 The price",
+    "models": [
+     {
+      "name": "Five Dollar Bill (Optima Domi)",
+      "word": "Five Dollar",
+      "count": 1,
+      "say": "five dollar bill",
+      "draw": {
+       "bill": "5"
+      }
+     },
+     {
+      "name": "Minus Sign",
+      "word": "Minus Sign",
+      "count": 1,
+      "say": "minus sign",
+      "draw": {
+       "sign": "−"
+      }
+     },
+     {
+      "name": "Number Four",
+      "word": "Number Four",
+      "count": 2,
+      "say": "the number 4",
+      "draw": {
+       "num": "4"
+      }
+     },
+     {
+      "name": "Number Zero",
+      "word": "Number Zero",
+      "count": 1,
+      "say": "the number 0",
+      "draw": {
+       "num": "0"
+      }
+     },
+     {
+      "name": "Equal Sign",
+      "word": "Equal Sign",
+      "count": 1,
+      "say": "equal sign",
+      "draw": {
+       "sign": "="
+      }
+     }
+    ]
+   },
+   {
+    "title": "🪙 The change",
+    "models": [
+     {
+      "name": "Optima Domi Twenty Five Cent",
+      "word": "Twenty Five",
+      "count": 2,
+      "say": "quarter (25 cents)",
+      "draw": {
+       "coin": "25"
+      }
+     },
+     {
+      "name": "Optima Domi Ten Cent",
+      "word": "Ten Cent",
+      "count": 1,
+      "say": "dime (10 cents)",
+      "draw": {
+       "coin": "10"
+      }
+     }
+    ]
+   }
+  ],
+  "build": [
+   {
+    "title": "Pay for the lamp",
+    "lines": [
+     "Type <b>Five Dollar</b> and bring out the bill.",
+     "Put a minus sign after it.",
+     "Lay out 4, 4 and 0 for $4.40."
+    ]
+   },
+   {
+    "title": "Show the change",
+    "lines": [
+     "Put an equal sign after the 0.",
+     "Type <b>Twenty Five</b> and lay out 2 quarters.",
+     "Type <b>Ten Cent</b> and add 1 dime."
+    ]
+   }
+  ],
+  "photoFit": "the bill, the price and the change"
+ },
+ "sketchbook": {
+  "title": "Fill in Stevin’s sketchbook",
+  "look": "A price can be written with a dollar sign, in cents, or as a fraction of a dollar. One card on each board is a different amount.",
+  "game": {
+   "type": "odd",
+   "title": "Find the odd one out",
+   "cards": [
+    {
+     "q": "Which one is not equal to the others?",
+     "tiles": [
+      {
+       "t": "$0.45",
+       "calc": "45"
+      },
+      {
+       "t": "45¢",
+       "calc": "45"
+      },
+      {
+       "t": "45/100 of a dollar",
+       "calc": "45"
+      },
+      {
+       "t": "$4.50",
+       "calc": "450"
+      }
+     ],
+     "hint": "Change each one to cents.",
+     "sum": "$0.45 = 45¢, not @"
+    },
+    {
+     "q": "Which one is not equal to the others?",
+     "tiles": [
+      {
+       "t": "$0.07",
+       "calc": "7"
+      },
+      {
+       "t": "7¢",
+       "calc": "7"
+      },
+      {
+       "t": "7/100 of a dollar",
+       "calc": "7"
+      },
+      {
+       "t": "$0.70",
+       "calc": "70"
+      }
+     ],
+     "hint": "Which digit is in the tenths place?",
+     "sum": "$0.07 = 7¢, not @"
+    },
+    {
+     "q": "Which one is not equal to the others?",
+     "tiles": [
+      {
+       "t": "$1.25",
+       "calc": "125"
+      },
+      {
+       "t": "125¢",
+       "calc": "125"
+      },
+      {
+       "t": "1 25/100 dollars",
+       "calc": "125"
+      },
+      {
+       "t": "$12.50",
+       "calc": "1250"
+      }
+     ],
+     "hint": "$1 is 100 cents.",
+     "sum": "$1.25 = 125¢, not @"
+    },
+    {
+     "q": "Which one is not equal to the others?",
+     "tiles": [
+      {
+       "t": "$0.90",
+       "calc": "90"
+      },
+      {
+       "t": "90¢",
+       "calc": "90"
+      },
+      {
+       "t": "9/10 of a dollar",
+       "calc": "90"
+      },
+      {
+       "t": "9¢",
+       "calc": "9"
+      }
+     ],
+     "hint": "9 tenths of a dollar is 90 cents.",
+     "sum": "$0.90 = 90¢, not @"
+    },
+    {
+     "q": "Which one is not equal to the others?",
+     "tiles": [
+      {
+       "t": "$0.30",
+       "calc": "30"
+      },
+      {
+       "t": "30¢",
+       "calc": "30"
+      },
+      {
+       "t": "3/10 of a dollar",
+       "calc": "30"
+      },
+      {
+       "t": "$0.03",
+       "calc": "3"
+      }
+     ],
+     "hint": "3 tenths of a dollar is 30 cents.",
+     "sum": "$0.30 = 30¢, not @"
+    }
+   ],
+   "do": "Three cards are equal. Tap the odd one out."
+  },
+  "sentences": [
+   {
+    "lead": "Tell what your build shows.",
+    "starter": "My build shows ___ because ___."
+   },
+   {
+    "lead": "Tell how you know the change is 60 cents.",
+    "starter": "I know the change is 60 cents because ___."
+   }
+  ]
+ },
+ "mathWords": [
+  "price",
+  "lamp",
+  "bill"
+ ],
+ "lessonMechanics": [
+  "deck",
+  "sort"
+ ],
+ "bannedNumbers": [
+  "0.06",
+  "0.08",
+  "0.10",
+  "0.27",
+  "0.35",
+  "0.36",
+  "0.38",
+  "0.46",
+  "0.57",
+  "1.45",
+  "1.48",
+  "1.5",
+  "1.95",
+  "2.39",
+  "2.4",
+  "2.48",
+  "2.5",
+  "2.65",
+  "2.7",
+  "2.75",
+  "2.85",
+  "3.27",
+  "3.4",
+  "3.40",
+  "3.45",
+  "3.5",
+  "3.6",
+  "3.7",
+  "308",
+  "4.0",
+  "4.08",
+  "4.13",
+  "4.2",
+  "4.20",
+  "4.6",
+  "4.75",
+  "4.8",
+  "5.6",
+  "5.8",
+  "6.40",
+  "6.8",
+  "7.15",
+  "7.30",
+  "7.9",
+  "8.2",
+  "9.3"
+ ],
+ "bannedFrom": [
+  "math-lesson-4-13-07-independent-practice.txt",
+  "math-4-13-CC-concept-check.txt",
+  "math-4-13-SA-summative-assessment.txt"
+ ]
+}

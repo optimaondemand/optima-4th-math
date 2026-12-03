@@ -1,0 +1,305 @@
+{
+ "week": 11,
+ "lesson": "4.06.06",
+ "lessonTitle": "Fractions and Division",
+ "title": "The Banquet Share",
+ "emoji": "🍞",
+ "canvasName": "4.06.06 VR · The Banquet Share",
+ "scope": "lesson",
+ "guide": {
+  "key": "cora",
+  "name": "Cora of the Math Crew",
+  "short": "Cora",
+  "role": "The Checker",
+  "alt": "Cora from the Math Crew, drawn as a pixel portrait"
+ },
+ "standards": [
+  "MA.4.NSO.2.4",
+  "MA.5.FR.1.1"
+ ],
+ "details": [
+  "📅 Unit 6 · Fractions",
+  "📖 Week 11 · goes with Lesson 4.06.06",
+  "🔢 MA.4.NSO.2.4, MA.5.FR.1.1",
+  "⏱ VR about 12 to 15 minutes · Sketchbook Day about 15 to 18 minutes"
+ ],
+ "map": "Roman Villa",
+ "mapWord": "Villa",
+ "hook": {
+  "head": "Commission 11 · The Banquet Share",
+  "sub": "A Roman villa",
+  "rows": [
+   [
+    "From",
+    "Cora of the Math Crew"
+   ],
+   [
+    "For",
+    "The banquet table"
+   ]
+  ],
+  "note": "8 round loaves must be shared by 3 guests. Each guest gets the same amount. How much does each guest get?"
+ },
+ "say": {
+  "brief": "Hi, it is Cora. A fraction can show a division. Let us share the loaves and check each share."
+ },
+ "stamp": "Seal of Cora · The Banquet Share",
+ "sealLine": "Cora adds your photo to the commission book.",
+ "vr": {
+  "today": "Today you will share 8 loaves among 3 guests, and your photo will show one guest’s share.",
+  "allowVideo": false,
+  "doneWhen": [
+   "1 row: 8 ÷ 3 =",
+   "2 whole circles after the row",
+   "2 third pieces next to them: 2 2/3"
+  ],
+  "look": "A fraction is a division. 8 ÷ 3 means 8 shared by 3, so each share is 8/3. That is 2 whole loaves and 2/3 of a loaf.",
+  "groups": [
+   {
+    "title": "🔢 The division",
+    "models": [
+     {
+      "name": "Number Eight",
+      "word": "Number Eight",
+      "count": 1,
+      "say": "the number 8",
+      "draw": {
+       "num": "8"
+      }
+     },
+     {
+      "name": "Divide Sign",
+      "word": "Divide Sign",
+      "count": 1,
+      "say": "divide sign",
+      "draw": {
+       "sign": "÷"
+      }
+     },
+     {
+      "name": "Number Three",
+      "word": "Number Three",
+      "count": 1,
+      "say": "the number 3",
+      "draw": {
+       "num": "3"
+      }
+     },
+     {
+      "name": "Equal Sign",
+      "word": "Equal Sign",
+      "count": 1,
+      "say": "equal sign",
+      "draw": {
+       "sign": "="
+      }
+     }
+    ]
+   },
+   {
+    "title": "🍞 One share",
+    "models": [
+     {
+      "name": "Fraction Circle - 1",
+      "word": "Fraction Circle",
+      "count": 2,
+      "say": "whole circle, 1 piece with no lines",
+      "draw": {
+       "fc": 1
+      }
+     },
+     {
+      "name": "Fraction Circle - 1/3",
+      "word": "1/3",
+      "count": 2,
+      "say": "1/3 piece of a circle",
+      "draw": {
+       "fc": 3
+      }
+     }
+    ]
+   }
+  ],
+  "build": [
+   {
+    "title": "Write the division",
+    "lines": [
+     "Type <b>Number Eight</b> in <b>Filter models</b>.",
+     "Lay out 8, a divide sign, 3 and an equal sign."
+    ]
+   },
+   {
+    "title": "Show one guest’s share",
+    "lines": [
+     "Type <b>Fraction Circle</b> in <b>Filter models</b>.",
+     "Put 2 whole circles after the equal sign.",
+     "Type <b>1/3</b> and put 2 third pieces next to them."
+    ]
+   }
+  ],
+  "photoFit": "the row and the whole share"
+ },
+ "sketchbook": {
+  "title": "Fill in Cora’s sketchbook",
+  "look": "Each card is a share written as a division. Change each one to a mixed number. Then put them in order.",
+  "game": {
+   "type": "order",
+   "title": "Order the shares",
+   "dir": "asc",
+   "cards": [
+    {
+     "q": "Put the shares in order, least to greatest.",
+     "items": [
+      {
+       "t": "5 ÷ 2",
+       "calc": "5/2"
+      },
+      {
+       "t": "7 ÷ 4",
+       "calc": "7/4"
+      },
+      {
+       "t": "9 ÷ 3",
+       "calc": "9/3"
+      },
+      {
+       "t": "8 ÷ 5",
+       "calc": "8/5"
+      }
+     ],
+     "hint": "Write each one as a mixed number first.",
+     "sumLead": "Least to greatest: "
+    },
+    {
+     "q": "Put the shares in order, least to greatest.",
+     "items": [
+      {
+       "t": "1 ÷ 4",
+       "calc": "1/4"
+      },
+      {
+       "t": "1 ÷ 2",
+       "calc": "1/2"
+      },
+      {
+       "t": "3 ÷ 4",
+       "calc": "3/4"
+      },
+      {
+       "t": "2 ÷ 3",
+       "calc": "2/3"
+      }
+     ],
+     "hint": "Each share is less than 1 whole. Picture each one on a circle.",
+     "sumLead": "Least to greatest: "
+    },
+    {
+     "q": "Put the shares in order, least to greatest.",
+     "items": [
+      {
+       "t": "10 ÷ 3",
+       "calc": "10/3"
+      },
+      {
+       "t": "7 ÷ 2",
+       "calc": "7/2"
+      },
+      {
+       "t": "15 ÷ 4",
+       "calc": "15/4"
+      },
+      {
+       "t": "16 ÷ 5",
+       "calc": "16/5"
+      }
+     ],
+     "hint": "Each share is 3 and a bit. Compare the bits.",
+     "sumLead": "Least to greatest: "
+    },
+    {
+     "q": "Put the shares in order, least to greatest.",
+     "items": [
+      {
+       "t": "4 ÷ 5",
+       "calc": "4/5"
+      },
+      {
+       "t": "5 ÷ 4",
+       "calc": "5/4"
+      },
+      {
+       "t": "6 ÷ 6",
+       "calc": "6/6"
+      },
+      {
+       "t": "3 ÷ 5",
+       "calc": "3/5"
+      }
+     ],
+     "hint": "Which shares are less than 1 whole?",
+     "sumLead": "Least to greatest: "
+    },
+    {
+     "q": "Put the shares in order, least to greatest.",
+     "items": [
+      {
+       "t": "11 ÷ 2",
+       "calc": "11/2"
+      },
+      {
+       "t": "17 ÷ 3",
+       "calc": "17/3"
+      },
+      {
+       "t": "21 ÷ 4",
+       "calc": "21/4"
+      },
+      {
+       "t": "27 ÷ 5",
+       "calc": "27/5"
+      }
+     ],
+     "hint": "Each share is 5 and a bit. Compare the bits.",
+     "sumLead": "Least to greatest: "
+    }
+   ],
+   "do": "Tap the cards in order. A wrong tap starts the card again."
+  },
+  "sentences": [
+   {
+    "lead": "Tell what your build shows.",
+    "starter": "My build shows ___ because ___."
+   },
+   {
+    "lead": "Tell why 8 ÷ 3 is the same as 8/3.",
+    "starter": "8 ÷ 3 is the same as 8/3 because ___."
+   }
+  ]
+ },
+ "mathWords": [
+  "share",
+  "loaves",
+  "loaf",
+  "guest",
+  "guests"
+ ],
+ "lessonMechanics": [
+  "deck"
+ ],
+ "pacingNote": "pacing-g4.json lists this as 4.06.05 Fractions and Division; the repo page is 4.06.06 (Porter, 2 Dec 2026: follow the titles).",
+ "bannedNumbers": [
+  "13/4",
+  "14/4",
+  "22/6",
+  "30/12",
+  "32/6",
+  "4.06",
+  "7/3",
+  "8/8",
+  "9/4"
+ ],
+ "bannedFrom": [
+  "math-4-06-CC-concept-check.txt",
+  "math-4-06-SA-summative-assessment.txt"
+ ]
+}

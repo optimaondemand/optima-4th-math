@@ -1,0 +1,225 @@
+{
+ "week": 30,
+ "lesson": "4.16.03",
+ "lessonTitle": "Drawing Perpendicular and Parallel Lines",
+ "title": "The Street Plan",
+ "emoji": "🗺️",
+ "canvasName": "4.16.03 VR · The Street Plan",
+ "scope": "lesson",
+ "guide": {
+  "key": "wafa",
+  "name": "Abu'l-Wafa",
+  "short": "Abu'l-Wafa",
+  "role": "Geometer of Baghdad",
+  "alt": "Abu'l-Wafa, drawn as a pixel portrait"
+ },
+ "standards": [
+  "MA.3.GR.1.1"
+ ],
+ "details": [
+  "📅 Unit 16 · Lines and Shapes",
+  "📖 Week 30 · goes with Lesson 4.16.03",
+  "🔢 MA.3.GR.1.1",
+  "⏱ VR about 12 to 15 minutes · Sketchbook Day about 15 to 18 minutes"
+ ],
+ "map": "Ziggurat in Mesopotamia",
+ "mapWord": "Ziggurat",
+ "hook": {
+  "head": "Commission 30 · The Street Plan",
+  "sub": "Baghdad, about 990",
+  "rows": [
+   [
+    "From",
+    "Abu'l-Wafa"
+   ],
+   [
+    "For",
+    "The city builders"
+   ]
+  ],
+  "note": "Two new streets must run side by side and never meet. A third street must cross both at square corners."
+ },
+ "say": {
+  "brief": "Peace be with you. I drew exact lines for builders. Let us plan the streets."
+ },
+ "stamp": "Seal of Abu'l-Wafa · The Street Plan",
+ "sealLine": "Abu'l-Wafa adds your photo to the commission book.",
+ "vr": {
+  "today": "Today you will build parallel and perpendicular streets, and your photo will show the square corners.",
+  "allowVideo": false,
+  "doneWhen": [
+   "2 Blue Lines that never meet",
+   "1 Red Line crossing both, with 1 cube in a square corner at each crossing",
+   "1 Green Line on a slant, 1 protractor and 1 eight: 8 right angles"
+  ],
+  "look": "<b>Parallel</b> lines never meet, so they stay the same distance apart. <b>Perpendicular</b> lines meet at a right angle. A right angle is a square corner, 90°.",
+  "groups": [
+   {
+    "title": "📏 The streets",
+    "models": [
+     {
+      "name": "Blue Line",
+      "word": "Blue Line",
+      "count": 2,
+      "say": "blue line",
+      "draw": {
+       "line": "Blue"
+      }
+     },
+     {
+      "name": "Red Line",
+      "word": "Red Line",
+      "count": 1,
+      "say": "red line",
+      "draw": {
+       "line": "Red"
+      }
+     },
+     {
+      "name": "Green Line",
+      "word": "Green Line",
+      "count": 1,
+      "say": "green line",
+      "draw": {
+       "line": "Green"
+      }
+     }
+    ]
+   },
+   {
+    "title": "📐 The checks",
+    "models": [
+     {
+      "name": "Centimeter Cube",
+      "word": "Centimeter Cube",
+      "count": 2,
+      "say": "cube for a square corner",
+      "draw": {
+       "cube": 1
+      }
+     },
+     {
+      "name": "Protractor Optima Domi",
+      "word": "Protractor",
+      "count": 1,
+      "say": "protractor",
+      "draw": {
+       "protractor": 1
+      }
+     },
+     {
+      "name": "Number Eight",
+      "word": "Number Eight",
+      "count": 1,
+      "say": "the number 8",
+      "draw": {
+       "num": "8"
+      }
+     }
+    ]
+   }
+  ],
+  "build": [
+   {
+    "title": "Lay the parallel streets",
+    "lines": [
+     "Type <b>Blue Line</b> and lay 2 lines side by side.",
+     "Keep them the same distance apart."
+    ]
+   },
+   {
+    "title": "Cross them at square corners",
+    "lines": [
+     "Type <b>Red Line</b> and lay it across both.",
+     "Check a corner with the <b>Protractor</b>: 90.",
+     "Put a <b>Centimeter Cube</b> in one corner at each crossing."
+    ]
+   },
+   {
+    "title": "Add a slanted street",
+    "lines": [
+     "Type <b>Green Line</b> and lay it across on a slant.",
+     "Put an 8 by the Red Line for its 8 right angles."
+    ]
+   }
+  ],
+  "photoFit": "all 4 lines, the cubes and the 8"
+ },
+ "sketchbook": {
+  "title": "Fill in Abu'l-Wafa’s sketchbook",
+  "look": "Two streets that meet at 90° are perpendicular. Sort each one, then pick why.",
+  "game": {
+   "type": "sort",
+   "title": "Perpendicular or not?",
+   "bins": [
+    "Perpendicular",
+    "Not perpendicular"
+   ],
+   "reasons": {
+    "a": "The streets meet at 90°, a square corner.",
+    "b": "The streets meet, but not at 90°.",
+    "x": "The streets are long."
+   },
+   "cards": [
+    {
+     "t": "Oak Street meets Elm Street at 90°",
+     "calc": "90 == 90",
+     "hint": "Is it exactly 90°?"
+    },
+    {
+     "t": "Mill Road meets River Road at 85°",
+     "calc": "85 == 90",
+     "hint": "Is it exactly 90°?"
+    },
+    {
+     "t": "Gate Street meets Wall Street at 120°",
+     "calc": "120 == 90",
+     "hint": "Is it exactly 90°?"
+    },
+    {
+     "t": "Silk Road meets Bridge Road at 90°",
+     "calc": "90 == 90",
+     "hint": "Is it exactly 90°?"
+    },
+    {
+     "t": "Palm Street meets Well Street at 60°",
+     "calc": "60 == 90",
+     "hint": "Is it exactly 90°?"
+    },
+    {
+     "t": "Book Street meets Ink Street at 91°",
+     "calc": "91 == 90",
+     "hint": "Is it exactly 90°?"
+    }
+   ],
+   "do": "Pick the side, then pick why. Missed cards come back in the Recheck round."
+  },
+  "sentences": [
+   {
+    "lead": "Tell what your build shows.",
+    "starter": "My build shows ___ because ___."
+   },
+   {
+    "lead": "Tell how you know the Red Line is perpendicular.",
+    "starter": "I know it is perpendicular because ___."
+   }
+  ]
+ },
+ "mathWords": [
+  "street",
+  "streets",
+  "crossing",
+  "slant"
+ ],
+ "lessonMechanics": [
+  "deck"
+ ],
+ "bannedNumbers": [
+  "4.16"
+ ],
+ "bannedFrom": [
+  "math-lesson-4-16-03-independent-practice.txt",
+  "math-4-16-CC-concept-check.txt",
+  "math-4-16-SA-summative-assessment.txt"
+ ]
+}

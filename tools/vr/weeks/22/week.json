@@ -1,0 +1,326 @@
+{
+ "week": 22,
+ "lesson": "4.12.05",
+ "lessonTitle": "Expressing Decimals as a Fraction in Simplest Form",
+ "title": "The Carpenter's Beam",
+ "emoji": "🪚",
+ "canvasName": "4.12.05 VR · The Carpenter's Beam",
+ "scope": "lesson",
+ "guide": {
+  "key": "sim",
+  "name": "Simon Stevin",
+  "short": "Stevin",
+  "role": "Engineer of Leiden",
+  "alt": "Simon Stevin, drawn as a pixel portrait"
+ },
+ "standards": [
+  "MA.4.FR.1.2"
+ ],
+ "details": [
+  "📅 Unit 12 · Decimals",
+  "📖 Week 22 · goes with Lesson 4.12.05",
+  "🔢 MA.4.FR.1.2",
+  "⏱ VR about 12 to 15 minutes · Sketchbook Day about 15 to 18 minutes"
+ ],
+ "map": "Medieval Town (Sunny)",
+ "mapWord": "Sunny",
+ "hook": {
+  "head": "Commission 22 · The Carpenter's Beam",
+  "sub": "Leiden, Holland",
+  "rows": [
+   [
+    "From",
+    "Simon Stevin"
+   ],
+   [
+    "For",
+    "The carpenters’ guild"
+   ]
+  ],
+  "note": "The beam must be 0.25 of a rod. The carpenter wants it as a fraction in simplest form."
+ },
+ "say": {
+  "brief": "Good day! Carpenters like simple fractions. Let us turn 0.25 into one."
+ },
+ "stamp": "Seal of Stevin · The Carpenter's Beam",
+ "sealLine": "Stevin adds your photo to the commission book.",
+ "vr": {
+  "today": "Today you will build 0.25 with discs, and your photo will show 0.25 = 1/4.",
+  "allowVideo": false,
+  "doneWhen": [
+   "2 tenth discs and 5 hundredth discs",
+   "1 equal sign, then 1/4 in number models",
+   "1 fourth piece of a circle at the end"
+  ],
+  "look": "0.25 is 25 hundredths, or 25/100. <b>Simplest form</b> means the smallest numbers that name the same amount. 25/100 = 1/4, because 4 groups of 25 make 100.",
+  "groups": [
+   {
+    "title": "🪙 The discs",
+    "models": [
+     {
+      "name": "Place Value Disc 0.1",
+      "word": "Disc 0.1",
+      "count": 2,
+      "say": "disc that says 0.1",
+      "draw": {
+       "disc": "0.1"
+      }
+     },
+     {
+      "name": "Place Value Disc 0.01",
+      "word": "Disc 0.01",
+      "count": 5,
+      "say": "disc that says 0.01",
+      "draw": {
+       "disc": "0.01"
+      }
+     }
+    ]
+   },
+   {
+    "title": "🔢 The fraction",
+    "models": [
+     {
+      "name": "Equal Sign",
+      "word": "Equal Sign",
+      "count": 1,
+      "say": "equal sign",
+      "draw": {
+       "sign": "="
+      }
+     },
+     {
+      "name": "Number One",
+      "word": "Number One",
+      "count": 1,
+      "say": "the number 1",
+      "draw": {
+       "num": "1"
+      }
+     },
+     {
+      "name": "Divide Bar",
+      "word": "Divide Bar",
+      "count": 1,
+      "say": "fraction bar",
+      "draw": {
+       "sign": "bar"
+      }
+     },
+     {
+      "name": "Number Four",
+      "word": "Number Four",
+      "count": 1,
+      "say": "the number 4",
+      "draw": {
+       "num": "4"
+      }
+     },
+     {
+      "name": "Fraction Circle - 1/4",
+      "word": "1/4",
+      "count": 1,
+      "say": "1/4 piece of a circle",
+      "draw": {
+       "fc": 4
+      }
+     }
+    ]
+   }
+  ],
+  "build": [
+   {
+    "title": "Build 0.25",
+    "lines": [
+     "Type <b>Disc 0.1</b> and bring out 2 tenth discs.",
+     "Type <b>Disc 0.01</b> and put 5 hundredth discs next to them."
+    ]
+   },
+   {
+    "title": "Write it in simplest form",
+    "lines": [
+     "Put an equal sign after the discs.",
+     "Lay out 1 over a fraction bar over 4."
+    ]
+   },
+   {
+    "title": "Show 1/4 of a whole",
+    "lines": [
+     "Type <b>1/4</b> in <b>Filter models</b>.",
+     "Put 1 fourth piece at the end."
+    ]
+   }
+  ],
+  "photoFit": "the discs, the fraction and the piece"
+ },
+ "sketchbook": {
+  "title": "Fill in Stevin’s sketchbook",
+  "look": "A decimal can be written as a fraction. Three cards on each board name the same amount. One does not.",
+  "game": {
+   "type": "odd",
+   "title": "Find the odd one out",
+   "cards": [
+    {
+     "q": "Which one is not equal to the others?",
+     "tiles": [
+      {
+       "t": "0.5",
+       "calc": "5/10"
+      },
+      {
+       "t": "5/10",
+       "calc": "5/10"
+      },
+      {
+       "t": "1/2",
+       "calc": "1/2"
+      },
+      {
+       "t": "1/5",
+       "calc": "1/5"
+      }
+     ],
+     "hint": "Write each one as tenths.",
+     "sum": "0.5 = 5/10, not @"
+    },
+    {
+     "q": "Which one is not equal to the others?",
+     "tiles": [
+      {
+       "t": "0.75",
+       "calc": "75/100"
+      },
+      {
+       "t": "75/100",
+       "calc": "75/100"
+      },
+      {
+       "t": "3/4",
+       "calc": "3/4"
+      },
+      {
+       "t": "7/5",
+       "calc": "7/5"
+      }
+     ],
+     "hint": "Write each one as hundredths.",
+     "sum": "0.75 = 75/100, not @"
+    },
+    {
+     "q": "Which one is not equal to the others?",
+     "tiles": [
+      {
+       "t": "0.2",
+       "calc": "2/10"
+      },
+      {
+       "t": "20/100",
+       "calc": "20/100"
+      },
+      {
+       "t": "1/5",
+       "calc": "1/5"
+      },
+      {
+       "t": "1/2",
+       "calc": "1/2"
+      }
+     ],
+     "hint": "0.2 is 2 tenths. How many fifths is that?",
+     "sum": "0.2 = 20/100, not @"
+    },
+    {
+     "q": "Which one is not equal to the others?",
+     "tiles": [
+      {
+       "t": "0.6",
+       "calc": "6/10"
+      },
+      {
+       "t": "60/100",
+       "calc": "60/100"
+      },
+      {
+       "t": "3/5",
+       "calc": "3/5"
+      },
+      {
+       "t": "6/100",
+       "calc": "6/100"
+      }
+     ],
+     "hint": "0.6 is 6 tenths, not 6 hundredths.",
+     "sum": "0.6 = 60/100, not @"
+    },
+    {
+     "q": "Which one is not equal to the others?",
+     "tiles": [
+      {
+       "t": "0.05",
+       "calc": "5/100"
+      },
+      {
+       "t": "5/100",
+       "calc": "5/100"
+      },
+      {
+       "t": "1/20",
+       "calc": "1/20"
+      },
+      {
+       "t": "1/5",
+       "calc": "1/5"
+      }
+     ],
+     "hint": "0.05 is 5 hundredths. How many groups of 5 make 100?",
+     "sum": "0.05 = 5/100, not @"
+    }
+   ],
+   "do": "Three cards are equal. Tap the odd one out."
+  },
+  "sentences": [
+   {
+    "lead": "Tell what your build shows.",
+    "starter": "My build shows ___ because ___."
+   },
+   {
+    "lead": "Tell how you know 25/100 = 1/4.",
+    "starter": "I know 25/100 = 1/4 because ___."
+   }
+  ]
+ },
+ "mathWords": [
+  "beam",
+  "simplest",
+  "hundredths"
+ ],
+ "lessonMechanics": [
+  "deck"
+ ],
+ "bannedNumbers": [
+  "0.02",
+  "0.03",
+  "0.04",
+  "0.23",
+  "0.40",
+  "0.44",
+  "0.65",
+  "1.55",
+  "1.75",
+  "12.43",
+  "12.7",
+  "14.07",
+  "14.7",
+  "14.70",
+  "2.4",
+  "4.12",
+  "5.09",
+  "6.26",
+  "75.84"
+ ],
+ "bannedFrom": [
+  "math-lesson-4-12-05-independent-practice.txt",
+  "math-4-12-CC-concept-check.txt",
+  "math-4-12-SA-summative-assessment.txt"
+ ]
+}

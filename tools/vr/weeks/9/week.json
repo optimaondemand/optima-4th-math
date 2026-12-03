@@ -1,0 +1,263 @@
+{
+ "week": 9,
+ "lesson": "4.05.04",
+ "lessonTitle": "Word Problems",
+ "title": "Eggs for the Boat",
+ "emoji": "🥚",
+ "canvasName": "4.05.04 VR · Eggs for the Boat",
+ "scope": "lesson",
+ "guide": {
+  "key": "atlas",
+  "name": "Atlas of the Math Crew",
+  "short": "Atlas",
+  "role": "The Builder",
+  "alt": "Atlas from the Math Crew, drawn as a pixel portrait"
+ },
+ "standards": [
+  "MA.4.AR.1.1",
+  "MA.4.AR.2.2",
+  "MA.4.NSO.2.4"
+ ],
+ "details": [
+  "📅 Unit 5 · Division",
+  "📖 Week 9 · goes with Lesson 4.05.04",
+  "🔢 MA.4.AR.1.1, MA.4.AR.2.2, MA.4.NSO.2.4",
+  "⏱ VR about 12 to 15 minutes · Sketchbook Day about 15 to 18 minutes"
+ ],
+ "map": "Island Town",
+ "mapWord": "Island",
+ "hook": {
+  "head": "Commission 9 · Eggs for the Boat",
+  "sub": "The island dock",
+  "rows": [
+   [
+    "From",
+    "Atlas of the Math Crew"
+   ],
+   [
+    "For",
+    "The supply boat"
+   ]
+  ],
+  "note": "10 eggs go on the boat, and a carton holds 4 eggs. Every egg must go. How many cartons are needed?"
+ },
+ "say": {
+  "brief": "Hi, it is Atlas. Some stories need one more group for the leftovers. Let us pack the eggs."
+ },
+ "stamp": "Seal of Atlas · Eggs for the Boat",
+ "sealLine": "Atlas adds your photo to the commission book.",
+ "vr": {
+  "today": "Today you will pack 10 eggs into cartons of 4, and your photo will show 3 cartons needed.",
+  "allowVideo": false,
+  "doneWhen": [
+   "1 Orange rod on top: the 10 eggs",
+   "2 Purple rods and 1 Red rod under it",
+   "1 row: 10 ÷ 4, then 1 Number Three to the side"
+  ],
+  "look": "A <b>remainder</b> is what is left after you make equal groups. 10 eggs make 2 full cartons of 4, with 2 left. Every egg must go, so you need 1 more carton.",
+  "groups": [
+   {
+    "title": "📏 The rods",
+    "models": [
+     {
+      "name": "Cuisenaire Rod – Orange",
+      "word": "Cuisenaire",
+      "count": 1,
+      "say": "Orange rod, 10 units long",
+      "draw": {
+       "cuis": "Orange"
+      }
+     },
+     {
+      "name": "Cuisenaire Rod – Purple",
+      "word": "Cuisenaire",
+      "count": 2,
+      "say": "Purple rod, 4 units long",
+      "draw": {
+       "cuis": "Purple"
+      }
+     },
+     {
+      "name": "Cuisenaire Rod – Red",
+      "word": "Cuisenaire",
+      "count": 1,
+      "say": "Red rod, 2 units long",
+      "draw": {
+       "cuis": "Red"
+      }
+     }
+    ]
+   },
+   {
+    "title": "🔢 The row",
+    "models": [
+     {
+      "name": "Number One",
+      "word": "Number One",
+      "count": 1,
+      "say": "the number 1",
+      "draw": {
+       "num": "1"
+      }
+     },
+     {
+      "name": "Number Zero",
+      "word": "Number Zero",
+      "count": 1,
+      "say": "the number 0",
+      "draw": {
+       "num": "0"
+      }
+     },
+     {
+      "name": "Divide Sign",
+      "word": "Divide Sign",
+      "count": 1,
+      "say": "divide sign",
+      "draw": {
+       "sign": "÷"
+      }
+     },
+     {
+      "name": "Number Four",
+      "word": "Number Four",
+      "count": 1,
+      "say": "the number 4",
+      "draw": {
+       "num": "4"
+      }
+     },
+     {
+      "name": "Number Three",
+      "word": "Number Three",
+      "count": 1,
+      "say": "the number 3",
+      "draw": {
+       "num": "3"
+      }
+     }
+    ]
+   }
+  ],
+  "build": [
+   {
+    "title": "Lay the 10 eggs",
+    "lines": [
+     "Type <b>Cuisenaire</b> in <b>Filter models</b>.",
+     "Lay the Orange rod down."
+    ]
+   },
+   {
+    "title": "Fill the cartons",
+    "lines": [
+     "Lay 2 Purple rods under the Orange rod.",
+     "Put the Red rod after them for the 2 left."
+    ]
+   },
+   {
+    "title": "Write it and answer",
+    "lines": [
+     "Lay out 1, 0, a divide sign and 4.",
+     "Set a 3 to the side for 3 cartons."
+    ]
+   }
+  ],
+  "photoFit": "the rods, the row and the 3"
+ },
+ "sketchbook": {
+  "title": "Fill in Atlas’s sketchbook",
+  "look": "Some cartons come out full. Some have a remainder. Sort each one, then pick why.",
+  "game": {
+   "type": "sort",
+   "title": "One more carton?",
+   "bins": [
+    "Needs 1 more",
+    "Fits exactly"
+   ],
+   "reasons": {
+    "a": "There is a remainder to pack.",
+    "b": "There is no remainder.",
+    "x": "The cartons are big."
+   },
+   "cards": [
+    {
+     "t": "28 eggs, cartons of 6",
+     "calc": "Rm(28,6) > 0",
+     "hint": "Skip count by 6. Do you land on 28?"
+    },
+    {
+     "t": "30 eggs, cartons of 6",
+     "calc": "Rm(30,6) > 0",
+     "hint": "Skip count by 6. Do you land on 30?"
+    },
+    {
+     "t": "35 eggs, cartons of 4",
+     "calc": "Rm(35,4) > 0",
+     "hint": "Skip count by 4. Do you land on 35?"
+    },
+    {
+     "t": "24 eggs, cartons of 8",
+     "calc": "Rm(24,8) > 0",
+     "hint": "Skip count by 8. Do you land on 24?"
+    },
+    {
+     "t": "50 eggs, cartons of 7",
+     "calc": "Rm(50,7) > 0",
+     "hint": "Skip count by 7. Do you land on 50?"
+    },
+    {
+     "t": "45 eggs, cartons of 9",
+     "calc": "Rm(45,9) > 0",
+     "hint": "Skip count by 9. Do you land on 45?"
+    }
+   ],
+   "do": "Pick the side, then pick why. Missed cards come back in the Recheck round."
+  },
+  "sentences": [
+   {
+    "lead": "Tell what your build shows.",
+    "starter": "My build shows ___ because ___."
+   },
+   {
+    "lead": "Tell why 3 cartons are needed, not 2.",
+    "starter": "We need 3 cartons because ___."
+   }
+  ]
+ },
+ "mathWords": [
+  "remainder",
+  "cartons",
+  "carton",
+  "eggs",
+  "leftovers"
+ ],
+ "lessonMechanics": [
+  "deck"
+ ],
+ "bannedNumbers": [
+  "1,248",
+  "2,560",
+  "2025",
+  "234",
+  "3,945",
+  "4,975",
+  "4.05",
+  "540",
+  "556",
+  "7,489",
+  "7,761",
+  "715",
+  "720",
+  "743",
+  "750",
+  "8,375",
+  "840",
+  "848",
+  "9,875",
+  "9,971"
+ ],
+ "bannedFrom": [
+  "math-4-05-CC-concept-check.txt",
+  "math-4-05-SA-summative-assessment.txt"
+ ]
+}

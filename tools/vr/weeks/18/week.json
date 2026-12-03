@@ -1,0 +1,324 @@
+{
+ "week": 18,
+ "lesson": "4.10.05",
+ "lessonTitle": "Units of Time",
+ "title": "The Clock Tower",
+ "emoji": "🕰️",
+ "canvasName": "4.10.05 VR · The Clock Tower",
+ "scope": "lesson",
+ "guide": {
+  "key": "felix",
+  "name": "Felix of the Math Crew",
+  "short": "Felix",
+  "role": "The Shortcut Finder",
+  "alt": "Felix from the Math Crew, drawn as a pixel portrait"
+ },
+ "standards": [
+  "MA.4.M.1.2",
+  "MA.4.M.2.1"
+ ],
+ "details": [
+  "📅 Unit 10 · Measurement",
+  "📖 Week 18 · goes with Lesson 4.10.05",
+  "🔢 MA.4.M.1.2, MA.4.M.2.1",
+  "⏱ VR about 12 to 15 minutes · Sketchbook Day about 15 to 18 minutes"
+ ],
+ "map": "Historical City (Day)",
+ "mapWord": "Historical",
+ "hook": {
+  "head": "Commission 18 · The Clock Tower",
+  "sub": "The old city square",
+  "rows": [
+   [
+    "From",
+    "Felix of the Math Crew"
+   ],
+   [
+    "For",
+    "Otto the clockmaker"
+   ]
+  ],
+  "note": "The night train takes 155 minutes. The new board shows hours and minutes. How long is the trip?"
+ },
+ "say": {
+  "brief": "Hi, it is Felix. Every 60 minutes makes 1 hour. Let us turn minutes into hours fast."
+ },
+ "stamp": "Seal of Felix · The Clock Tower",
+ "sealLine": "Felix adds your photo to the commission book.",
+ "vr": {
+  "today": "Today you will show 155 minutes with 2 clocks, and your photo will show 155 = 120 + 35.",
+  "allowVideo": false,
+  "doneWhen": [
+   "2 clocks: 2 hours, or 120 minutes",
+   "1 row: 155 = 120 + 35",
+   "So the trip is 2 hours 35 minutes"
+  ],
+  "look": "1 <b>hour</b> is 60 minutes. Each clock stands for 1 full hour. 2 hours are 120 minutes, so 155 minutes is 2 hours and 35 minutes.",
+  "groups": [
+   {
+    "title": "🕰️ The hours",
+    "models": [
+     {
+      "name": "Analog Clock",
+      "word": "Clock",
+      "count": 2,
+      "say": "clock, 1 hour",
+      "draw": {
+       "clock": 1
+      }
+     }
+    ]
+   },
+   {
+    "title": "🔢 The row",
+    "models": [
+     {
+      "name": "Number One",
+      "word": "Number One",
+      "count": 2,
+      "say": "the number 1",
+      "draw": {
+       "num": "1"
+      }
+     },
+     {
+      "name": "Number Five",
+      "word": "Number Five",
+      "count": 3,
+      "say": "the number 5",
+      "draw": {
+       "num": "5"
+      }
+     },
+     {
+      "name": "Equal Sign",
+      "word": "Equal Sign",
+      "count": 1,
+      "say": "equal sign",
+      "draw": {
+       "sign": "="
+      }
+     },
+     {
+      "name": "Number Two",
+      "word": "Number Two",
+      "count": 1,
+      "say": "the number 2",
+      "draw": {
+       "num": "2"
+      }
+     },
+     {
+      "name": "Number Zero",
+      "word": "Number Zero",
+      "count": 1,
+      "say": "the number 0",
+      "draw": {
+       "num": "0"
+      }
+     },
+     {
+      "name": "Plus Sign",
+      "word": "Plus Sign",
+      "count": 1,
+      "say": "plus sign",
+      "draw": {
+       "sign": "+"
+      }
+     },
+     {
+      "name": "Number Three",
+      "word": "Number Three",
+      "count": 1,
+      "say": "the number 3",
+      "draw": {
+       "num": "3"
+      }
+     }
+    ]
+   }
+  ],
+  "build": [
+   {
+    "title": "Set out the hours",
+    "lines": [
+     "Type <b>Clock</b> in <b>Filter models</b>.",
+     "Put 2 clocks side by side."
+    ]
+   },
+   {
+    "title": "Write the minutes",
+    "lines": [
+     "Under the clocks, lay out 1, 5 and 5.",
+     "Add an equal sign, then 1, 2 and 0.",
+     "Add a plus sign, then 3 and 5."
+    ]
+   }
+  ],
+  "photoFit": "both clocks and the row"
+ },
+ "sketchbook": {
+  "title": "Fill in Felix’s sketchbook",
+  "look": "Change each time to minutes, or to seconds. Then put them in order.",
+  "game": {
+   "type": "order",
+   "title": "Order the times",
+   "dir": "asc",
+   "cards": [
+    {
+     "q": "Put the times in order, shortest to longest.",
+     "items": [
+      {
+       "t": "1 h 50 min",
+       "calc": "H(1,50)"
+      },
+      {
+       "t": "100 min",
+       "calc": "100"
+      },
+      {
+       "t": "2 h",
+       "calc": "H(2,0)"
+      },
+      {
+       "t": "1 h 45 min",
+       "calc": "H(1,45)"
+      }
+     ],
+     "hint": "1 hour is 60 minutes. Change each one to minutes.",
+     "sumLead": "Shortest to longest: "
+    },
+    {
+     "q": "Put the times in order, shortest to longest.",
+     "items": [
+      {
+       "t": "3 h",
+       "calc": "H(3,0)"
+      },
+      {
+       "t": "175 min",
+       "calc": "175"
+      },
+      {
+       "t": "2 h 59 min",
+       "calc": "H(2,59)"
+      },
+      {
+       "t": "185 min",
+       "calc": "185"
+      }
+     ],
+     "hint": "3 hours is 180 minutes.",
+     "sumLead": "Shortest to longest: "
+    },
+    {
+     "q": "Put the times in order, shortest to longest.",
+     "items": [
+      {
+       "t": "90 min",
+       "calc": "90"
+      },
+      {
+       "t": "1 h 20 min",
+       "calc": "H(1,20)"
+      },
+      {
+       "t": "1 h 35 min",
+       "calc": "H(1,35)"
+      },
+      {
+       "t": "85 min",
+       "calc": "85"
+      }
+     ],
+     "hint": "1 hour is 60 minutes. Add the extra minutes.",
+     "sumLead": "Shortest to longest: "
+    },
+    {
+     "q": "Put the times in order, shortest to longest.",
+     "items": [
+      {
+       "t": "1 day",
+       "calc": "H(24,0)"
+      },
+      {
+       "t": "20 h",
+       "calc": "H(20,0)"
+      },
+      {
+       "t": "1,500 min",
+       "calc": "1500"
+      },
+      {
+       "t": "23 h 30 min",
+       "calc": "H(23,30)"
+      }
+     ],
+     "hint": "1 day is 24 hours, or 1,440 minutes.",
+     "sumLead": "Shortest to longest: "
+    },
+    {
+     "q": "Put the times in order, shortest to longest.",
+     "items": [
+      {
+       "t": "2 min",
+       "calc": "120"
+      },
+      {
+       "t": "100 s",
+       "calc": "100"
+      },
+      {
+       "t": "1 min 50 s",
+       "calc": "110"
+      },
+      {
+       "t": "130 s",
+       "calc": "130"
+      }
+     ],
+     "hint": "1 minute is 60 seconds. Change each one to seconds.",
+     "sumLead": "Shortest to longest: "
+    }
+   ],
+   "do": "Tap the cards in order. A wrong tap starts the card again."
+  },
+  "sentences": [
+   {
+    "lead": "Tell what your build shows.",
+    "starter": "My build shows ___ because ___."
+   },
+   {
+    "lead": "Tell why 155 minutes is more than 2 hours.",
+    "starter": "155 minutes is more than 2 hours because ___."
+   }
+  ]
+ },
+ "mathWords": [
+  "clock",
+  "clocks",
+  "h",
+  "min",
+  "s",
+  "day",
+  "trip"
+ ],
+ "lessonMechanics": [
+  "deck",
+  "sort"
+ ],
+ "bannedNumbers": [
+  "160",
+  "190",
+  "4.10",
+  "450",
+  "5,280",
+  "5,450",
+  "650"
+ ],
+ "bannedFrom": [
+  "math-lesson-4-10-05-independent-practice.txt",
+  "math-4-10-CC-concept-check.txt",
+  "math-4-10-SA-summative-assessment.txt"
+ ]
+}

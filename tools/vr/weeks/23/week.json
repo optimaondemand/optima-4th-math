@@ -1,0 +1,273 @@
+{
+ "week": 23,
+ "lesson": "4.12.08",
+ "lessonTitle": "Rounding Decimals",
+ "title": "The Water Gauge",
+ "emoji": "🌊",
+ "canvasName": "4.12.08 VR · The Water Gauge",
+ "scope": "lesson",
+ "guide": {
+  "key": "sim",
+  "name": "Simon Stevin",
+  "short": "Stevin",
+  "role": "Engineer of Leiden",
+  "alt": "Simon Stevin, drawn as a pixel portrait"
+ },
+ "standards": [
+  "MA.5.NSO.1.5"
+ ],
+ "details": [
+  "📅 Unit 12 · Decimals",
+  "📖 Week 23 · goes with Lesson 4.12.08",
+  "🔢 MA.5.NSO.1.5",
+  "⏱ VR about 12 to 15 minutes · Sketchbook Day about 15 to 18 minutes"
+ ],
+ "map": "Lighthouse (Night)",
+ "mapWord": "Lighthouse",
+ "hook": {
+  "head": "Commission 23 · The Water Gauge",
+  "sub": "Leiden, Holland",
+  "rows": [
+   [
+    "From",
+    "Simon Stevin"
+   ],
+   [
+    "For",
+    "The city water report"
+   ]
+  ],
+  "note": "The gauge reads 2.36 rods. The city wants it to the nearest tenth."
+ },
+ "say": {
+  "brief": "Good evening! The city needs a round number. Let us round 2.36 to the nearest tenth."
+ },
+ "stamp": "Seal of Stevin · The Water Gauge",
+ "sealLine": "Stevin adds your photo to the commission book.",
+ "vr": {
+  "today": "Today you will round 2.36 to the nearest tenth, and your photo will show 2.36 ≈ 2.4.",
+  "allowVideo": false,
+  "doneWhen": [
+   "2 charts: 2.36 on the left, 2.4 on the right",
+   "1 approximately sign (≈) between them",
+   "1 number line with 1 red ray at the 6th mark"
+  ],
+  "look": "To <b>round</b> to the nearest tenth, find the 2 tenths the number sits between. 2.36 is between 2.3 and 2.4, past the halfway mark of 2.35. The sign ≈ means <b>about</b>.",
+  "groups": [
+   {
+    "title": "🔢 The charts",
+    "models": [
+     {
+      "name": "Place Value Chart (Decimals)",
+      "word": "Chart (Decimals)",
+      "count": 2,
+      "say": "decimal place value chart",
+      "draw": {
+       "chart": "dec"
+      }
+     },
+     {
+      "name": "Number Two",
+      "word": "Number Two",
+      "count": 2,
+      "say": "the number 2",
+      "draw": {
+       "num": "2"
+      }
+     },
+     {
+      "name": "Number Three",
+      "word": "Number Three",
+      "count": 1,
+      "say": "the number 3",
+      "draw": {
+       "num": "3"
+      }
+     },
+     {
+      "name": "Number Six",
+      "word": "Number Six",
+      "count": 1,
+      "say": "the number 6",
+      "draw": {
+       "num": "6"
+      }
+     },
+     {
+      "name": "Number Four",
+      "word": "Number Four",
+      "count": 1,
+      "say": "the number 4",
+      "draw": {
+       "num": "4"
+      }
+     },
+     {
+      "name": "Approximate",
+      "word": "Approximate",
+      "count": 1,
+      "say": "approximately sign (≈)",
+      "draw": {
+       "sign": "≈"
+      }
+     }
+    ]
+   },
+   {
+    "title": "📏 The number line",
+    "models": [
+     {
+      "name": "Number Line 10",
+      "word": "Number Line 10",
+      "count": 1,
+      "say": "number line with 10 parts",
+      "draw": {
+       "nline": 10
+      }
+     },
+     {
+      "name": "Red Ray",
+      "word": "Red Ray",
+      "count": 1,
+      "say": "red ray",
+      "draw": {
+       "ray": "Red"
+      }
+     }
+    ]
+   }
+  ],
+  "build": [
+   {
+    "title": "Build 2.36",
+    "lines": [
+     "Type <b>Chart (Decimals)</b> in <b>Filter models</b>.",
+     "Lay one chart down.",
+     "Put 2, 3 and 6 in the ones, tenths and hundredths."
+    ]
+   },
+   {
+    "title": "Show where 2.36 sits",
+    "lines": [
+     "Type <b>Number Line 10</b> and lay it under the chart.",
+     "Its ends are 2.3 and 2.4.",
+     "Point a Red Ray at the 6th mark."
+    ]
+   },
+   {
+    "title": "Round it",
+    "lines": [
+     "Put the ≈ sign after the chart.",
+     "Lay a second chart after it.",
+     "Put 2 and 4 in its ones and tenths."
+    ]
+   }
+  ],
+  "photoFit": "both charts, the sign and the number line"
+ },
+ "sketchbook": {
+  "title": "Fill in Stevin’s sketchbook",
+  "look": "Look at the hundredths digit. 5 or more rounds up. Less than 5 rounds down.",
+  "game": {
+   "type": "sort",
+   "title": "Round up or down?",
+   "bins": [
+    "Round up",
+    "Round down"
+   ],
+   "reasons": {
+    "a": "The hundredths digit is 5 or more.",
+    "b": "The hundredths digit is less than 5.",
+    "x": "The tenths digit is big."
+   },
+   "cards": [
+    {
+     "t": "4.58 to the nearest tenth",
+     "calc": "8 >= 5",
+     "hint": "Look at the 8. Is it 5 or more?"
+    },
+    {
+     "t": "1.42 to the nearest tenth",
+     "calc": "2 >= 5",
+     "hint": "Look at the 2. Is it 5 or more?"
+    },
+    {
+     "t": "6.75 to the nearest tenth",
+     "calc": "5 >= 5",
+     "hint": "Halfway rounds up."
+    },
+    {
+     "t": "3.04 to the nearest tenth",
+     "calc": "4 >= 5",
+     "hint": "Look at the 4. Is it 5 or more?"
+    },
+    {
+     "t": "7.91 to the nearest tenth",
+     "calc": "1 >= 5",
+     "hint": "Look at the 1. Is it 5 or more?"
+    },
+    {
+     "t": "0.67 to the nearest tenth",
+     "calc": "7 >= 5",
+     "hint": "Look at the 7. Is it 5 or more?"
+    }
+   ],
+   "do": "Pick the side, then pick why. Missed cards come back in the Recheck round."
+  },
+  "sentences": [
+   {
+    "lead": "Tell what your build shows.",
+    "starter": "My build shows ___ because ___."
+   },
+   {
+    "lead": "Tell why 2.36 rounds up and not down.",
+    "starter": "2.36 rounds up because ___."
+   }
+  ]
+ },
+ "mathWords": [
+  "gauge",
+  "nearest",
+  "halfway",
+  "about"
+ ],
+ "lessonMechanics": [
+  "deck",
+  "order"
+ ],
+ "bannedNumbers": [
+  "0.02",
+  "0.03",
+  "0.04",
+  "0.40",
+  "0.44",
+  "0.65",
+  "1.5",
+  "1.55",
+  "1.6",
+  "12.43",
+  "12.7",
+  "14.07",
+  "14.7",
+  "14.70",
+  "23.78",
+  "3.42",
+  "3.5",
+  "4.0",
+  "4.05",
+  "4.1",
+  "4.12",
+  "5.09",
+  "5.97",
+  "6.2",
+  "6.26",
+  "6.3",
+  "6.89",
+  "75.84"
+ ],
+ "bannedFrom": [
+  "math-lesson-4-12-08-independent-practice.txt",
+  "math-4-12-CC-concept-check.txt",
+  "math-4-12-SA-summative-assessment.txt"
+ ]
+}

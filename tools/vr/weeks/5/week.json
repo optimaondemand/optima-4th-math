@@ -1,0 +1,219 @@
+{
+ "week": 5,
+ "lesson": "4.03.03",
+ "lessonTitle": "Factors",
+ "title": "The Seedling Rows",
+ "emoji": "🌱",
+ "canvasName": "4.03.03 VR · The Seedling Rows",
+ "scope": "lesson",
+ "guide": {
+  "key": "atlas",
+  "name": "Atlas of the Math Crew",
+  "short": "Atlas",
+  "role": "The Builder",
+  "alt": "Atlas from the Math Crew, drawn as a pixel portrait"
+ },
+ "standards": [
+  "MA.4.AR.3.1"
+ ],
+ "details": [
+  "📅 Unit 3 · Multiples and Factors",
+  "📖 Week 5 · goes with Lesson 4.03.03",
+  "🔢 MA.4.AR.3.1",
+  "⏱ VR about 12 to 15 minutes · Sketchbook Day about 15 to 18 minutes"
+ ],
+ "map": "Farm Town (Micro)",
+ "mapWord": "Farm",
+ "hook": {
+  "head": "Commission 5 · The Seedling Rows",
+  "sub": "A small farm town",
+  "rows": [
+   [
+    "From",
+    "Atlas of the Math Crew"
+   ],
+   [
+    "For",
+    "The farm garden"
+   ]
+  ],
+  "note": "The farm has 12 seedlings. They must go in equal rows. Find every way to plant them."
+ },
+ "say": {
+  "brief": "Hi, it is Atlas again. Every way to plant the rows is a factor pair. Let us find them all."
+ },
+ "stamp": "Seal of Atlas · The Seedling Rows",
+ "sealLine": "Atlas adds your photo to the commission book.",
+ "vr": {
+  "today": "Today you will build the 3 factor pairs of 12, and your photo will show all 3 rows.",
+  "allowVideo": false,
+  "doneWhen": [
+   "3 rows, one for each factor pair",
+   "3 times signs, one in each row",
+   "Each row multiplies to 12"
+  ],
+  "look": "A <b>factor</b> divides a number with nothing left over. A <b>factor pair</b> is 2 factors that multiply to make the number. 2 × 6 = 12, so 2 and 6 are a factor pair of 12.",
+  "groups": [
+   {
+    "title": "🔢 The factors",
+    "models": [
+     {
+      "name": "Number One",
+      "word": "Number One",
+      "count": 2,
+      "say": "the number 1",
+      "draw": {
+       "num": "1"
+      }
+     },
+     {
+      "name": "Number Two",
+      "word": "Number Two",
+      "count": 2,
+      "say": "the number 2",
+      "draw": {
+       "num": "2"
+      }
+     },
+     {
+      "name": "Number Six",
+      "word": "Number Six",
+      "count": 1,
+      "say": "the number 6",
+      "draw": {
+       "num": "6"
+      }
+     },
+     {
+      "name": "Number Three",
+      "word": "Number Three",
+      "count": 1,
+      "say": "the number 3",
+      "draw": {
+       "num": "3"
+      }
+     },
+     {
+      "name": "Number Four",
+      "word": "Number Four",
+      "count": 1,
+      "say": "the number 4",
+      "draw": {
+       "num": "4"
+      }
+     }
+    ]
+   },
+   {
+    "title": "✖️ The sign",
+    "models": [
+     {
+      "name": "Multiplication Sign",
+      "word": "Multiplication Sign",
+      "count": 3,
+      "say": "times sign",
+      "draw": {
+       "sign": "×"
+      }
+     }
+    ]
+   }
+  ],
+  "build": [
+   {
+    "title": "Build the first pair",
+    "lines": [
+     "Type <b>Number One</b> in <b>Filter models</b>.",
+     "Lay out 1, a times sign, then 1 and 2 for 12."
+    ]
+   },
+   {
+    "title": "Build the second pair",
+    "lines": [
+     "Under it, lay out 2, a times sign and 6."
+    ]
+   },
+   {
+    "title": "Build the third pair",
+    "lines": [
+     "Under that, lay out 3, a times sign and 4.",
+     "Check that each row makes 12."
+    ]
+   }
+  ],
+  "photoFit": "all 3 rows"
+ },
+ "sketchbook": {
+  "title": "Fill in Atlas’s sketchbook",
+  "look": "Each number has a factor pair on the board. The two numbers in a pair multiply to make the number.",
+  "game": {
+   "type": "flip",
+   "title": "Numbers and factor pairs",
+   "flipQ": "Find each number and one of its factor pairs.",
+   "matchQ": "Which factor pair makes",
+   "pairs": [
+    {
+     "a": "18",
+     "ac": "18",
+     "b": "3 × 6",
+     "bc": "3*6",
+     "hint": "Multiply each pair. Which one makes 18?"
+    },
+    {
+     "a": "20",
+     "ac": "20",
+     "b": "4 × 5",
+     "bc": "4*5",
+     "hint": "Multiply each pair. Which one makes 20?"
+    },
+    {
+     "a": "14",
+     "ac": "14",
+     "b": "2 × 7",
+     "bc": "2*7",
+     "hint": "Multiply each pair. Which one makes 14?"
+    },
+    {
+     "a": "27",
+     "ac": "27",
+     "b": "3 × 9",
+     "bc": "3*9",
+     "hint": "Multiply each pair. Which one makes 27?"
+    },
+    {
+     "a": "35",
+     "ac": "35",
+     "b": "5 × 7",
+     "bc": "5*7",
+     "hint": "Multiply each pair. Which one makes 35?"
+    }
+   ],
+   "do": "Find every pair. Then each pair comes back in the Recheck round."
+  },
+  "sentences": [
+   {
+    "lead": "Tell what your build shows.",
+    "starter": "My build shows ___ because ___."
+   },
+   {
+    "lead": "Tell how you know you found every factor pair.",
+    "starter": "I know I found them all because ___."
+   }
+  ]
+ },
+ "mathWords": [
+  "factor",
+  "factors",
+  "pair",
+  "rows"
+ ],
+ "lessonMechanics": [
+  "deck"
+ ],
+ "bannedNumbers": [],
+ "bannedFrom": [
+  "math-lesson-4-03-03-independent-practice.txt",
+  "math-4-03-CC-concept-check.txt",
+  "math-4-03-SA-summative-assessment.txt"
+ ]
+}

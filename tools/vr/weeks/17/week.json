@@ -1,0 +1,320 @@
+{
+ "week": 17,
+ "lesson": "4.10.02",
+ "lessonTitle": "Customary Units of Length",
+ "title": "Gus's Rope",
+ "emoji": "🪢",
+ "canvasName": "4.10.02 VR · Gus's Rope",
+ "scope": "lesson",
+ "guide": {
+  "key": "atlas",
+  "name": "Atlas of the Math Crew",
+  "short": "Atlas",
+  "role": "The Builder",
+  "alt": "Atlas from the Math Crew, drawn as a pixel portrait"
+ },
+ "standards": [
+  "MA.4.M.1.2"
+ ],
+ "details": [
+  "📅 Unit 10 · Measurement",
+  "📖 Week 17 · goes with Lesson 4.10.02",
+  "🔢 MA.4.M.1.2",
+  "⏱ VR about 12 to 15 minutes · Sketchbook Day about 15 to 18 minutes"
+ ],
+ "map": "Tranquil Forest",
+ "mapWord": "Tranquil Forest",
+ "hook": {
+  "head": "Commission 17 · Gus's Rope",
+  "sub": "The forest bridge",
+  "rows": [
+   [
+    "From",
+    "Atlas of the Math Crew"
+   ],
+   [
+    "For",
+    "Gus at the foot bridge"
+   ]
+  ],
+  "note": "Gus has a rope 41 inches long. He needs it in feet and inches. How long is it?"
+ },
+ "say": {
+  "brief": "Hi, it is Atlas. A ruler is 1 foot, or 12 inches. Let us lay rulers along the rope."
+ },
+ "stamp": "Seal of Atlas · Gus's Rope",
+ "sealLine": "Atlas adds your photo to the commission book.",
+ "vr": {
+  "today": "Today you will show 41 inches with 1 foot rulers, and your photo will show 41 = 36 + 5.",
+  "allowVideo": false,
+  "doneWhen": [
+   "3 rulers end to end: 36 inches",
+   "1 row: 41 = 36 + 5",
+   "So the rope is 3 feet 5 inches"
+  ],
+  "look": "1 <b>foot</b> is 12 inches. Each ruler is 1 foot. 3 rulers are 36 inches, so 41 inches is 3 feet and 5 more inches.",
+  "groups": [
+   {
+    "title": "📏 The rulers",
+    "models": [
+     {
+      "name": "Ruler Optima Domi",
+      "word": "Ruler",
+      "count": 3,
+      "say": "ruler, 1 foot long",
+      "draw": {
+       "ruler": 1
+      }
+     }
+    ]
+   },
+   {
+    "title": "🔢 The row",
+    "models": [
+     {
+      "name": "Number Four",
+      "word": "Number Four",
+      "count": 1,
+      "say": "the number 4",
+      "draw": {
+       "num": "4"
+      }
+     },
+     {
+      "name": "Number One",
+      "word": "Number One",
+      "count": 1,
+      "say": "the number 1",
+      "draw": {
+       "num": "1"
+      }
+     },
+     {
+      "name": "Equal Sign",
+      "word": "Equal Sign",
+      "count": 1,
+      "say": "equal sign",
+      "draw": {
+       "sign": "="
+      }
+     },
+     {
+      "name": "Number Three",
+      "word": "Number Three",
+      "count": 1,
+      "say": "the number 3",
+      "draw": {
+       "num": "3"
+      }
+     },
+     {
+      "name": "Number Six",
+      "word": "Number Six",
+      "count": 1,
+      "say": "the number 6",
+      "draw": {
+       "num": "6"
+      }
+     },
+     {
+      "name": "Plus Sign",
+      "word": "Plus Sign",
+      "count": 1,
+      "say": "plus sign",
+      "draw": {
+       "sign": "+"
+      }
+     },
+     {
+      "name": "Number Five",
+      "word": "Number Five",
+      "count": 1,
+      "say": "the number 5",
+      "draw": {
+       "num": "5"
+      }
+     }
+    ]
+   }
+  ],
+  "build": [
+   {
+    "title": "Lay the feet",
+    "lines": [
+     "Type <b>Ruler</b> in <b>Filter models</b>.",
+     "Lay 3 rulers end to end."
+    ]
+   },
+   {
+    "title": "Write the inches",
+    "lines": [
+     "Under the rulers, lay out 4 and 1.",
+     "Add an equal sign, then 3 and 6.",
+     "Add a plus sign and a 5."
+    ]
+   }
+  ],
+  "photoFit": "all 3 rulers and the row"
+ },
+ "sketchbook": {
+  "title": "Fill in Atlas’s sketchbook",
+  "look": "Change each length to inches. Three cards on each board are equal. One is not.",
+  "game": {
+   "type": "odd",
+   "title": "Find the odd one out",
+   "cards": [
+    {
+     "q": "Which length is not equal to the others?",
+     "tiles": [
+      {
+       "t": "2 ft 3 in",
+       "calc": "2*12+3"
+      },
+      {
+       "t": "27 in",
+       "calc": "27"
+      },
+      {
+       "t": "24 in + 3 in",
+       "calc": "24+3"
+      },
+      {
+       "t": "23 in",
+       "calc": "23"
+      }
+     ],
+     "hint": "1 foot is 12 inches. Change each one to inches.",
+     "sum": "2 ft 3 in = 27 in, not @"
+    },
+    {
+     "q": "Which length is not equal to the others?",
+     "tiles": [
+      {
+       "t": "4 ft",
+       "calc": "4*12"
+      },
+      {
+       "t": "48 in",
+       "calc": "48"
+      },
+      {
+       "t": "36 in + 12 in",
+       "calc": "36+12"
+      },
+      {
+       "t": "40 in",
+       "calc": "40"
+      }
+     ],
+     "hint": "4 feet is 4 twelves.",
+     "sum": "4 ft = 48 in, not @"
+    },
+    {
+     "q": "Which length is not equal to the others?",
+     "tiles": [
+      {
+       "t": "1 ft 9 in",
+       "calc": "12+9"
+      },
+      {
+       "t": "21 in",
+       "calc": "21"
+      },
+      {
+       "t": "12 in + 9 in",
+       "calc": "12+9"
+      },
+      {
+       "t": "19 in",
+       "calc": "19"
+      }
+     ],
+     "hint": "1 foot is 12 inches. Add the 9.",
+     "sum": "1 ft 9 in = 21 in, not @"
+    },
+    {
+     "q": "Which length is not equal to the others?",
+     "tiles": [
+      {
+       "t": "3 ft 2 in",
+       "calc": "3*12+2"
+      },
+      {
+       "t": "38 in",
+       "calc": "38"
+      },
+      {
+       "t": "36 in + 2 in",
+       "calc": "36+2"
+      },
+      {
+       "t": "32 in",
+       "calc": "32"
+      }
+     ],
+     "hint": "3 feet is 36 inches.",
+     "sum": "3 ft 2 in = 38 in, not @"
+    },
+    {
+     "q": "Which length is not equal to the others?",
+     "tiles": [
+      {
+       "t": "5 ft 1 in",
+       "calc": "5*12+1"
+      },
+      {
+       "t": "61 in",
+       "calc": "61"
+      },
+      {
+       "t": "60 in + 1 in",
+       "calc": "60+1"
+      },
+      {
+       "t": "51 in",
+       "calc": "51"
+      }
+     ],
+     "hint": "5 feet is 60 inches, not 50.",
+     "sum": "5 ft 1 in = 61 in, not @"
+    }
+   ],
+   "do": "Three cards are equal. Tap the odd one out."
+  },
+  "sentences": [
+   {
+    "lead": "Tell what your build shows.",
+    "starter": "My build shows ___ because ___."
+   },
+   {
+    "lead": "Tell why you used 3 rulers and not 4.",
+    "starter": "I used 3 rulers because ___."
+   }
+  ]
+ },
+ "mathWords": [
+  "ruler",
+  "rulers",
+  "rope",
+  "ft",
+  "in"
+ ],
+ "lessonMechanics": [
+  "deck",
+  "order",
+  "sort"
+ ],
+ "bannedNumbers": [
+  "190",
+  "4.10",
+  "450",
+  "5,280",
+  "5,450",
+  "650"
+ ],
+ "bannedFrom": [
+  "math-lesson-4-10-02-independent-practice.txt",
+  "math-4-10-CC-concept-check.txt",
+  "math-4-10-SA-summative-assessment.txt"
+ ]
+}

@@ -1,0 +1,314 @@
+{
+ "week": 29,
+ "lesson": "4.15.05",
+ "lessonTitle": "Reflex Angles",
+ "title": "The Hilltop Sighting",
+ "emoji": "⛰️",
+ "canvasName": "4.15.05 VR · The Hilltop Sighting",
+ "scope": "lesson",
+ "guide": {
+  "key": "bir",
+  "name": "al-Biruni",
+  "short": "al-Biruni",
+  "role": "Sky Measurer",
+  "alt": "al-Biruni, drawn as a pixel portrait"
+ },
+ "standards": [
+  "MA.4.GR.1.1",
+  "MA.4.GR.1.3"
+ ],
+ "details": [
+  "📅 Unit 15 · Angles",
+  "📖 Week 29 · goes with Lesson 4.15.05",
+  "🔢 MA.4.GR.1.1, MA.4.GR.1.3",
+  "⏱ VR about 12 to 15 minutes · Sketchbook Day about 15 to 18 minutes"
+ ],
+ "map": "Mount Olympus",
+ "mapWord": "Olympus",
+ "hook": {
+  "head": "Commission 29 · The Hilltop Sighting",
+  "sub": "A mountain top",
+  "rows": [
+   [
+    "From",
+    "al-Biruni"
+   ],
+   [
+    "For",
+    "The hill survey"
+   ]
+  ],
+  "note": "From the hilltop, two paths make a 60° angle. Go the long way round. How big is that angle?"
+ },
+ "say": {
+  "brief": "Peace be with you. An angle can go the long way round. Let us find this one."
+ },
+ "stamp": "Seal of al-Biruni · The Hilltop Sighting",
+ "sealLine": "al-Biruni adds your photo to the commission book.",
+ "vr": {
+  "today": "Today you will build a 60° angle, and your photo will show its reflex angle: 360 − 60 = 300.",
+  "allowVideo": false,
+  "doneWhen": [
+   "2 rays from 1 point with a 60° gap",
+   "1 row: 360 − 60 = 300",
+   "4 zeros in the row"
+  ],
+  "look": "A <b>reflex angle</b> is more than 180° and less than 360°. It goes the long way round. A full turn is 360°, so take the small angle away from 360°.",
+  "groups": [
+   {
+    "title": "📐 The angle",
+    "models": [
+     {
+      "name": "Blue Ray",
+      "word": "Blue Ray",
+      "count": 1,
+      "say": "blue ray",
+      "draw": {
+       "ray": "Blue"
+      }
+     },
+     {
+      "name": "Red Ray",
+      "word": "Red Ray",
+      "count": 1,
+      "say": "red ray",
+      "draw": {
+       "ray": "Red"
+      }
+     }
+    ]
+   },
+   {
+    "title": "🔢 The row",
+    "models": [
+     {
+      "name": "Number Three",
+      "word": "Number Three",
+      "count": 2,
+      "say": "the number 3",
+      "draw": {
+       "num": "3"
+      }
+     },
+     {
+      "name": "Number Six",
+      "word": "Number Six",
+      "count": 2,
+      "say": "the number 6",
+      "draw": {
+       "num": "6"
+      }
+     },
+     {
+      "name": "Number Zero",
+      "word": "Number Zero",
+      "count": 4,
+      "say": "the number 0",
+      "draw": {
+       "num": "0"
+      }
+     },
+     {
+      "name": "Minus Sign",
+      "word": "Minus Sign",
+      "count": 1,
+      "say": "minus sign",
+      "draw": {
+       "sign": "−"
+      }
+     },
+     {
+      "name": "Equal Sign",
+      "word": "Equal Sign",
+      "count": 1,
+      "say": "equal sign",
+      "draw": {
+       "sign": "="
+      }
+     }
+    ]
+   }
+  ],
+  "build": [
+   {
+    "title": "Build the 60° angle",
+    "lines": [
+     "Type <b>Blue Ray</b> and lay it down.",
+     "Type <b>Red Ray</b>.",
+     "Start it at the same point, with a small 60° gap."
+    ]
+   },
+   {
+    "title": "Write the reflex angle",
+    "lines": [
+     "Lay out 3, 6, 0, a minus sign, then 6 and 0.",
+     "Add an equal sign, then 3, 0 and 0."
+    ]
+   }
+  ],
+  "photoFit": "both rays and the row"
+ },
+ "sketchbook": {
+  "title": "Fill in al-Biruni’s sketchbook",
+  "look": "Each reflex angle is a full turn take away the small angle. Three cards on each board are equal.",
+  "game": {
+   "type": "odd",
+   "title": "Find the odd one out",
+   "cards": [
+    {
+     "q": "Which one is not equal to the others?",
+     "tiles": [
+      {
+       "t": "360° − 100°",
+       "calc": "360-100"
+      },
+      {
+       "t": "260°",
+       "calc": "260"
+      },
+      {
+       "t": "180° + 80°",
+       "calc": "180+80"
+      },
+      {
+       "t": "100°",
+       "calc": "100"
+      }
+     ],
+     "hint": "A full turn is 360°. Take the small angle away.",
+     "sum": "360° − 100° = 260°, not @"
+    },
+    {
+     "q": "Which one is not equal to the others?",
+     "tiles": [
+      {
+       "t": "360° − 45°",
+       "calc": "360-45"
+      },
+      {
+       "t": "315°",
+       "calc": "315"
+      },
+      {
+       "t": "270° + 45°",
+       "calc": "270+45"
+      },
+      {
+       "t": "45°",
+       "calc": "45"
+      }
+     ],
+     "hint": "Which card is the small angle, not the reflex one?",
+     "sum": "360° − 45° = 315°, not @"
+    },
+    {
+     "q": "Which one is not equal to the others?",
+     "tiles": [
+      {
+       "t": "360° − 145°",
+       "calc": "360-145"
+      },
+      {
+       "t": "215°",
+       "calc": "215"
+      },
+      {
+       "t": "180° + 35°",
+       "calc": "180+35"
+      },
+      {
+       "t": "145°",
+       "calc": "145"
+      }
+     ],
+     "hint": "Which card is less than 180°?",
+     "sum": "360° − 145° = 215°, not @"
+    },
+    {
+     "q": "Which one is not equal to the others?",
+     "tiles": [
+      {
+       "t": "360° − 20°",
+       "calc": "360-20"
+      },
+      {
+       "t": "340°",
+       "calc": "340"
+      },
+      {
+       "t": "270° + 70°",
+       "calc": "270+70"
+      },
+      {
+       "t": "320°",
+       "calc": "320"
+      }
+     ],
+     "hint": "Find 360 − 20 first.",
+     "sum": "360° − 20° = 340°, not @"
+    },
+    {
+     "q": "Which one is not equal to the others?",
+     "tiles": [
+      {
+       "t": "360° − 95°",
+       "calc": "360-95"
+      },
+      {
+       "t": "265°",
+       "calc": "265"
+      },
+      {
+       "t": "180° + 85°",
+       "calc": "180+85"
+      },
+      {
+       "t": "275°",
+       "calc": "275"
+      }
+     ],
+     "hint": "Find 360 − 95 first.",
+     "sum": "360° − 95° = 265°, not @"
+    }
+   ],
+   "do": "Three cards are equal. Tap the odd one out."
+  },
+  "sentences": [
+   {
+    "lead": "Tell what your build shows.",
+    "starter": "My build shows ___ because ___."
+   },
+   {
+    "lead": "Tell why you took 60 away from 360.",
+    "starter": "I took 60 from 360 because ___."
+   }
+  ]
+ },
+ "mathWords": [
+  "reflex",
+  "paths",
+  "hilltop",
+  "full"
+ ],
+ "lessonMechanics": [
+  "deck",
+  "sort"
+ ],
+ "bannedNumbers": [
+  "110",
+  "120",
+  "130",
+  "140",
+  "150",
+  "160",
+  "170",
+  "190",
+  "250",
+  "4.15"
+ ],
+ "bannedFrom": [
+  "math-lesson-4-15-05-independent-practice.txt",
+  "math-4-15-CC-concept-check.txt",
+  "math-4-15-SA-summative-assessment.txt"
+ ]
+}

@@ -1,0 +1,236 @@
+{
+ "week": 2,
+ "lesson": "4.01.07",
+ "lessonTitle": "Calculations and Place Value",
+ "title": "The Paper's Estimate",
+ "emoji": "📰",
+ "canvasName": "4.01.07 VR · The Paper's Estimate",
+ "scope": "lesson",
+ "guide": {
+  "key": "cora",
+  "name": "Cora of the Math Crew",
+  "short": "Cora",
+  "role": "The Checker",
+  "alt": "Cora from the Math Crew, drawn as a pixel portrait"
+ },
+ "standards": [
+  "MA.4.NSO.1.1"
+ ],
+ "details": [
+  "📅 Unit 1 · Numbers to 1,000,000",
+  "📖 Week 2 · goes with Lesson 4.01.07",
+  "🔢 MA.4.NSO.1.1",
+  "⏱ VR about 12 to 15 minutes · Sketchbook Day about 15 to 18 minutes"
+ ],
+ "map": "Optima News",
+ "mapWord": "News",
+ "hook": {
+  "head": "Commission 2 · The Paper's Estimate",
+  "sub": "The newsroom",
+  "rows": [
+   [
+    "From",
+    "Cora of the Math Crew"
+   ],
+   [
+    "For",
+    "The city paper"
+   ]
+  ],
+  "note": "The home crowd was 6,840 and the away crowd was 2,170. The paper says the home crowd was about 5,000 bigger. Is that a good estimate?"
+ },
+ "say": {
+  "brief": "Hi, I am Cora. I check every answer. Let us check the paper with rounded numbers."
+ },
+ "stamp": "Seal of Cora · The Paper's Estimate",
+ "sealLine": "Cora adds your photo to the commission book.",
+ "vr": {
+  "today": "Today you will show 7 thousands take away 2 thousands, and your photo will show the estimate: 5 thousand discs.",
+  "allowVideo": false,
+  "doneWhen": [
+   "1 row: 7 − 2 = 5",
+   "5 discs that say 1000, lined up after the row"
+  ],
+  "look": "To <b>round</b> to the nearest thousand, find the closest thousand. 6,840 rounds to 7,000. 2,170 rounds to 2,000. An <b>estimate</b> is a close answer you find fast.",
+  "groups": [
+   {
+    "title": "🔢 The thousands row",
+    "models": [
+     {
+      "name": "Number Seven",
+      "word": "Number Seven",
+      "count": 1,
+      "say": "the number 7",
+      "draw": {
+       "num": "7"
+      }
+     },
+     {
+      "name": "Minus Sign",
+      "word": "Minus Sign",
+      "count": 1,
+      "say": "minus sign",
+      "draw": {
+       "sign": "−"
+      }
+     },
+     {
+      "name": "Number Two",
+      "word": "Number Two",
+      "count": 1,
+      "say": "the number 2",
+      "draw": {
+       "num": "2"
+      }
+     },
+     {
+      "name": "Equal Sign",
+      "word": "Equal Sign",
+      "count": 1,
+      "say": "equal sign",
+      "draw": {
+       "sign": "="
+      }
+     },
+     {
+      "name": "Number Five",
+      "word": "Number Five",
+      "count": 1,
+      "say": "the number 5",
+      "draw": {
+       "num": "5"
+      }
+     }
+    ]
+   },
+   {
+    "title": "🪙 The discs",
+    "models": [
+     {
+      "name": "Place Value Disc 1000",
+      "word": "Disc 1000",
+      "count": 5,
+      "say": "disc that says 1000",
+      "draw": {
+       "disc": "1000"
+      }
+     }
+    ]
+   }
+  ],
+  "build": [
+   {
+    "title": "Write the estimate in thousands",
+    "lines": [
+     "Type <b>Number Seven</b> in <b>Filter models</b>.",
+     "Lay out 7, a minus sign, 2, an equal sign and 5."
+    ]
+   },
+   {
+    "title": "Show the 5 thousands",
+    "lines": [
+     "Type <b>Disc 1000</b> in <b>Filter models</b>.",
+     "Bring out 5 discs.",
+     "Line them up after the 5."
+    ]
+   }
+  ],
+  "photoFit": "the row and all 5 discs"
+ },
+ "sketchbook": {
+  "title": "Fill in Cora’s sketchbook",
+  "look": "An estimate is a check. If the exact answer is close to the estimate, it makes sense. If it is far away, check again.",
+  "game": {
+   "type": "sort",
+   "title": "Makes sense or check again?",
+   "bins": [
+    "Makes sense",
+    "Check again"
+   ],
+   "reasons": {
+    "a": "The answer is less than 1,000 away from the estimate.",
+    "b": "The answer is 1,000 or more away from the estimate.",
+    "x": "The answer has big digits."
+   },
+   "cards": [
+    {
+     "t": "Estimate 5,000 · Answer 4,670",
+     "calc": "5000 - 4670 < 1000",
+     "hint": "How far is 4,670 from 5,000?"
+    },
+    {
+     "t": "Estimate 3,000 · Answer 30,120",
+     "calc": "30120 - 3000 < 1000",
+     "hint": "Count the digits in each number."
+    },
+    {
+     "t": "Estimate 8,000 · Answer 7,880",
+     "calc": "8000 - 7880 < 1000",
+     "hint": "How far is 7,880 from 8,000?"
+    },
+    {
+     "t": "Estimate 2,000 · Answer 5,910",
+     "calc": "5910 - 2000 < 1000",
+     "hint": "Is 5,910 near 2,000?"
+    },
+    {
+     "t": "Estimate 9,000 · Answer 900",
+     "calc": "9000 - 900 < 1000",
+     "hint": "Count the digits in each number."
+    },
+    {
+     "t": "Estimate 6,000 · Answer 6,240",
+     "calc": "6240 - 6000 < 1000",
+     "hint": "How far is 6,240 from 6,000?"
+    }
+   ],
+   "do": "Pick the side, then pick why. Missed cards come back in the Recheck round."
+  },
+  "sentences": [
+   {
+    "lead": "Tell what your build shows.",
+    "starter": "My build shows ___ because ___."
+   },
+   {
+    "lead": "Tell how rounding helped you check the paper.",
+    "starter": "Rounding helped because ___."
+   }
+  ]
+ },
+ "mathWords": [
+  "estimate",
+  "round",
+  "rounds",
+  "thousand"
+ ],
+ "lessonMechanics": [
+  "deck"
+ ],
+ "bannedNumbers": [
+  "18,750",
+  "248,503",
+  "248,791",
+  "290,406",
+  "300,508",
+  "305,008",
+  "320",
+  "4.01",
+  "47,802",
+  "478,290",
+  "478,920",
+  "482",
+  "482,719",
+  "487,029",
+  "487,290",
+  "6,250",
+  "612,074",
+  "685,412",
+  "73,050",
+  "738,562",
+  "75,030"
+ ],
+ "bannedFrom": [
+  "math-4-01-CC-concept-check.txt",
+  "math-4-01-SA-summative-assessment.txt"
+ ]
+}

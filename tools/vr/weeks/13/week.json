@@ -1,0 +1,237 @@
+{
+ "week": 13,
+ "lesson": "4.07.06",
+ "lessonTitle": "Subtracting Mixed Numbers",
+ "title": "Ribbon off the Roll",
+ "emoji": "🎀",
+ "canvasName": "4.07.06 VR · Ribbon off the Roll",
+ "scope": "lesson",
+ "guide": {
+  "key": "atlas",
+  "name": "Atlas of the Math Crew",
+  "short": "Atlas",
+  "role": "The Builder",
+  "alt": "Atlas from the Math Crew, drawn as a pixel portrait"
+ },
+ "standards": [
+  "MA.4.AR.1.2",
+  "MA.4.FR.2.2"
+ ],
+ "details": [
+  "📅 Unit 7 · Adding and Subtracting Fractions",
+  "📖 Week 13 · goes with Lesson 4.07.06",
+  "🔢 MA.4.AR.1.2, MA.4.FR.2.2",
+  "⏱ VR about 12 to 15 minutes · Sketchbook Day about 15 to 18 minutes"
+ ],
+ "map": "Medieval Town (Rainy)",
+ "mapWord": "Rainy",
+ "hook": {
+  "head": "Commission 13 · Ribbon off the Roll",
+  "sub": "The tailor shop",
+  "rows": [
+   [
+    "From",
+    "Atlas of the Math Crew"
+   ],
+   [
+    "For",
+    "The tailor"
+   ]
+  ],
+  "note": "The tailor has 2 1/4 yards of ribbon. She cuts off 3/4 of a yard. How much ribbon is left?"
+ },
+ "say": {
+  "brief": "Hi, it is Atlas. Sometimes you must break a whole to take away. Let us cut the ribbon."
+ },
+ "stamp": "Seal of Atlas · Ribbon off the Roll",
+ "sealLine": "Atlas adds your photo to the commission book.",
+ "vr": {
+  "today": "Today you will take 3/4 from 2 1/4, and your photo will show what is left: 1 1/2.",
+  "allowVideo": false,
+  "doneWhen": [
+   "1 whole circle and 2 fourths left in front",
+   "3 fourths moved behind 1 minus sign",
+   "1 row: = 1 1/2"
+  ],
+  "look": "You cannot take 3/4 from 1/4. So <b>break</b> 1 whole into 4 fourths. Now 2 1/4 is 1 whole and 5 fourths.",
+  "groups": [
+   {
+    "title": "🥧 The ribbon",
+    "models": [
+     {
+      "name": "Fraction Circle - 1",
+      "word": "Fraction Circle",
+      "count": 1,
+      "say": "whole circle, 1 piece with no lines",
+      "draw": {
+       "fc": 1
+      }
+     },
+     {
+      "name": "Fraction Circle - 1/4",
+      "word": "1/4",
+      "count": 5,
+      "say": "1/4 piece of a circle",
+      "draw": {
+       "fc": 4
+      }
+     }
+    ]
+   },
+   {
+    "title": "🔢 The signs and what is left",
+    "models": [
+     {
+      "name": "Minus Sign",
+      "word": "Minus Sign",
+      "count": 1,
+      "say": "minus sign",
+      "draw": {
+       "sign": "−"
+      }
+     },
+     {
+      "name": "Equal Sign",
+      "word": "Equal Sign",
+      "count": 1,
+      "say": "equal sign",
+      "draw": {
+       "sign": "="
+      }
+     },
+     {
+      "name": "Number One",
+      "word": "Number One",
+      "count": 2,
+      "say": "the number 1",
+      "draw": {
+       "num": "1"
+      }
+     },
+     {
+      "name": "Divide Bar",
+      "word": "Divide Bar",
+      "count": 1,
+      "say": "fraction bar",
+      "draw": {
+       "sign": "bar"
+      }
+     },
+     {
+      "name": "Number Two",
+      "word": "Number Two",
+      "count": 1,
+      "say": "the number 2",
+      "draw": {
+       "num": "2"
+      }
+     }
+    ]
+   }
+  ],
+  "build": [
+   {
+    "title": "Build 2 1/4 with a whole broken",
+    "lines": [
+     "Type <b>Fraction Circle</b> in <b>Filter models</b>.",
+     "Lay down 1 whole circle.",
+     "Type <b>1/4</b> and lay 5 fourths next to it."
+    ]
+   },
+   {
+    "title": "Take away 3/4",
+    "lines": [
+     "Put a minus sign behind the pieces.",
+     "Move 3 fourths behind the minus sign."
+    ]
+   },
+   {
+    "title": "Write what is left",
+    "lines": [
+     "Put an equal sign in front.",
+     "Lay out 1, then 1 over a fraction bar over 2."
+    ]
+   }
+  ],
+  "photoFit": "all the pieces and the row"
+ },
+ "sketchbook": {
+  "title": "Fill in Atlas’s sketchbook",
+  "look": "Look at the fractions only. Do you have enough parts to take away? If not, break a whole first.",
+  "game": {
+   "type": "sort",
+   "title": "Break a whole first?",
+   "bins": [
+    "Break a whole",
+    "No break needed"
+   ],
+   "reasons": {
+    "a": "The fraction you take away is bigger than the fraction you have.",
+    "b": "You have enough parts to take away.",
+    "x": "The whole number is big."
+   },
+   "cards": [
+    {
+     "t": "3 1/5 − 4/5",
+     "calc": "4/5 > 1/5",
+     "hint": "Compare 1/5 and 4/5."
+    },
+    {
+     "t": "4 5/6 − 1/6",
+     "calc": "1/6 > 5/6",
+     "hint": "Compare 5/6 and 1/6."
+    },
+    {
+     "t": "5 2/8 − 7/8",
+     "calc": "7/8 > 2/8",
+     "hint": "Compare 2/8 and 7/8."
+    },
+    {
+     "t": "3 7/10 − 3/10",
+     "calc": "3/10 > 7/10",
+     "hint": "Compare 7/10 and 3/10."
+    },
+    {
+     "t": "6 1/3 − 2/3",
+     "calc": "2/3 > 1/3",
+     "hint": "Compare 1/3 and 2/3."
+    },
+    {
+     "t": "2 3/4 − 1/4",
+     "calc": "1/4 > 3/4",
+     "hint": "Compare 3/4 and 1/4."
+    }
+   ],
+   "do": "Pick the side, then pick why. Missed cards come back in the Recheck round."
+  },
+  "sentences": [
+   {
+    "lead": "Tell what your build shows.",
+    "starter": "My build shows ___ because ___."
+   },
+   {
+    "lead": "Tell why you broke a whole.",
+    "starter": "I broke a whole because ___."
+   }
+  ]
+ },
+ "mathWords": [
+  "break",
+  "broke",
+  "ribbon",
+  "yards"
+ ],
+ "lessonMechanics": [
+  "deck",
+  "order"
+ ],
+ "bannedNumbers": [
+  "4.07",
+  "9/8"
+ ],
+ "bannedFrom": [
+  "math-lesson-4-07-06-independent-practice.txt",
+  "math-4-07-CC-concept-check.txt",
+  "math-4-07-SA-summative-assessment.txt"
+ ]
+}

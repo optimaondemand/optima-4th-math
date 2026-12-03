@@ -1,0 +1,363 @@
+{
+ "week": 4,
+ "lesson": "4.02.05",
+ "lessonTitle": "Word Problems",
+ "title": "How Many More Fans",
+ "emoji": "🎾",
+ "canvasName": "4.02.05 VR · How Many More Fans",
+ "scope": "lesson",
+ "guide": {
+  "key": "hazel",
+  "name": "Hazel of the Math Crew",
+  "short": "Hazel",
+  "role": "The Diagram Maker",
+  "alt": "Hazel from the Math Crew, drawn as a pixel portrait"
+ },
+ "standards": [
+  "MA.3.NSO.2.1",
+  "MA.4.AR.2.1"
+ ],
+ "details": [
+  "📅 Unit 2 · Addition and Subtraction",
+  "📖 Week 4 · goes with Lesson 4.02.05",
+  "🔢 MA.3.NSO.2.1, MA.4.AR.2.1",
+  "⏱ VR about 12 to 15 minutes · Sketchbook Day about 15 to 18 minutes"
+ ],
+ "map": "Tennis Court",
+ "mapWord": "Tennis",
+ "hook": {
+  "head": "Commission 4 · How Many More Fans",
+  "sub": "The tennis club",
+  "rows": [
+   [
+    "From",
+    "Hazel of the Math Crew"
+   ],
+   [
+    "For",
+    "The club newsletter"
+   ]
+  ],
+  "note": "Court 1 had 9,000 fans. Court 2 had 4,000 fans. How many more fans did Court 1 have?"
+ },
+ "say": {
+  "brief": "Hi, I am Hazel. I draw bars to see a story. Let us build a bar model of the two crowds."
+ },
+ "stamp": "Seal of Hazel · How Many More Fans",
+ "sealLine": "Hazel adds your photo to the commission book.",
+ "vr": {
+  "today": "Today you will build a bar model of two crowds, and your photo will show 5,000 more fans.",
+  "allowVideo": false,
+  "doneWhen": [
+   "1 Blue rod on top: 9,000 fans",
+   "1 Purple rod and 1 Yellow rod under it, end to end",
+   "1 row: 9 − 4 = 5"
+  ],
+  "look": "A <b>bar model</b> shows numbers as bars. Each unit on a rod stands for 1,000 fans. The Yellow rod fills the gap, so it shows how many more.",
+  "groups": [
+   {
+    "title": "📏 The bars",
+    "models": [
+     {
+      "name": "Cuisenaire Rod – Blue",
+      "word": "Cuisenaire",
+      "count": 1,
+      "say": "Blue rod, 9 units long",
+      "draw": {
+       "cuis": "Blue"
+      }
+     },
+     {
+      "name": "Cuisenaire Rod – Purple",
+      "word": "Cuisenaire",
+      "count": 1,
+      "say": "Purple rod, 4 units long",
+      "draw": {
+       "cuis": "Purple"
+      }
+     },
+     {
+      "name": "Cuisenaire Rod – Yellow",
+      "word": "Cuisenaire",
+      "count": 1,
+      "say": "Yellow rod, 5 units long",
+      "draw": {
+       "cuis": "Yellow"
+      }
+     }
+    ]
+   },
+   {
+    "title": "🔢 The thousands row",
+    "models": [
+     {
+      "name": "Number Nine",
+      "word": "Number Nine",
+      "count": 1,
+      "say": "the number 9",
+      "draw": {
+       "num": "9"
+      }
+     },
+     {
+      "name": "Minus Sign",
+      "word": "Minus Sign",
+      "count": 1,
+      "say": "minus sign",
+      "draw": {
+       "sign": "−"
+      }
+     },
+     {
+      "name": "Number Four",
+      "word": "Number Four",
+      "count": 1,
+      "say": "the number 4",
+      "draw": {
+       "num": "4"
+      }
+     },
+     {
+      "name": "Equal Sign",
+      "word": "Equal Sign",
+      "count": 1,
+      "say": "equal sign",
+      "draw": {
+       "sign": "="
+      }
+     },
+     {
+      "name": "Number Five",
+      "word": "Number Five",
+      "count": 1,
+      "say": "the number 5",
+      "draw": {
+       "num": "5"
+      }
+     }
+    ]
+   }
+  ],
+  "build": [
+   {
+    "title": "Lay the two bars",
+    "lines": [
+     "Type <b>Cuisenaire</b> in <b>Filter models</b>.",
+     "Lay the Blue rod down.",
+     "Lay the Purple rod under it, lined up on the left."
+    ]
+   },
+   {
+    "title": "Fill the gap",
+    "lines": [
+     "Put the Yellow rod after the Purple rod.",
+     "Check that the two rows are the same length."
+    ]
+   },
+   {
+    "title": "Write it in thousands",
+    "lines": [
+     "Lay out 9, a minus sign, 4, an equal sign and 5.",
+     "Set the row under the bars."
+    ]
+   }
+  ],
+  "photoFit": "the bars and the row"
+ },
+ "sketchbook": {
+  "title": "Fill in Hazel’s sketchbook",
+  "look": "Each card asks how many more. Find each gap first. Then put the gaps in order.",
+  "game": {
+   "type": "order",
+   "title": "Order the gaps",
+   "dir": "asc",
+   "cards": [
+    {
+     "q": "Put the gaps in order, least to greatest.",
+     "items": [
+      {
+       "t": "7,000 − 2,500",
+       "calc": "7000-2500"
+      },
+      {
+       "t": "6,000 − 2,000",
+       "calc": "6000-2000"
+      },
+      {
+       "t": "9,000 − 4,200",
+       "calc": "9000-4200"
+      },
+      {
+       "t": "5,000 − 600",
+       "calc": "5000-600"
+      }
+     ],
+     "hint": "Find each gap. All of them are between 4,000 and 5,000.",
+     "sumLead": "Least to greatest: "
+    },
+    {
+     "q": "Put the gaps in order, least to greatest.",
+     "items": [
+      {
+       "t": "3,000 − 1,999",
+       "calc": "3000-1999"
+      },
+      {
+       "t": "2,500 − 1,600",
+       "calc": "2500-1600"
+      },
+      {
+       "t": "4,000 − 2,950",
+       "calc": "4000-2950"
+      },
+      {
+       "t": "1,200 − 250",
+       "calc": "1200-250"
+      }
+     ],
+     "hint": "Count up from the smaller number to find each gap.",
+     "sumLead": "Least to greatest: "
+    },
+    {
+     "q": "Put the gaps in order, least to greatest.",
+     "items": [
+      {
+       "t": "8,000 − 7,990",
+       "calc": "8000-7990"
+      },
+      {
+       "t": "500 − 470",
+       "calc": "500-470"
+      },
+      {
+       "t": "1,000 − 980",
+       "calc": "1000-980"
+      },
+      {
+       "t": "300 − 260",
+       "calc": "300-260"
+      }
+     ],
+     "hint": "Each gap is small. Count up by tens.",
+     "sumLead": "Least to greatest: "
+    },
+    {
+     "q": "Put the gaps in order, least to greatest.",
+     "items": [
+      {
+       "t": "10,000 − 3,000",
+       "calc": "10000-3000"
+      },
+      {
+       "t": "9,500 − 3,000",
+       "calc": "9500-3000"
+      },
+      {
+       "t": "8,000 − 900",
+       "calc": "8000-900"
+      },
+      {
+       "t": "7,600 − 1,000",
+       "calc": "7600-1000"
+      }
+     ],
+     "hint": "Find each gap in hundreds.",
+     "sumLead": "Least to greatest: "
+    },
+    {
+     "q": "Put the gaps in order, least to greatest.",
+     "items": [
+      {
+       "t": "6,000 − 5,998",
+       "calc": "6000-5998"
+      },
+      {
+       "t": "4,005 − 4,000",
+       "calc": "4005-4000"
+      },
+      {
+       "t": "2,000 − 1,997",
+       "calc": "2000-1997"
+      },
+      {
+       "t": "700 − 699",
+       "calc": "700-699"
+      }
+     ],
+     "hint": "Count up from the smaller number. Each gap is less than 10.",
+     "sumLead": "Least to greatest: "
+    }
+   ],
+   "do": "Tap the cards in order. A wrong tap starts the card again."
+  },
+  "sentences": [
+   {
+    "lead": "Tell what your build shows.",
+    "starter": "My build shows ___ because ___."
+   },
+   {
+    "lead": "Tell what the Yellow rod stands for.",
+    "starter": "The Yellow rod stands for ___ because ___."
+   }
+  ]
+ },
+ "mathWords": [
+  "bar",
+  "gap",
+  "rod",
+  "more",
+  "fans"
+ ],
+ "lessonMechanics": [
+  "deck"
+ ],
+ "bannedNumbers": [
+  "1,267",
+  "1,475",
+  "1,678",
+  "12,845",
+  "145,376",
+  "17,569",
+  "2,345",
+  "2,419",
+  "2,468",
+  "2,475",
+  "2,847",
+  "2,890",
+  "2,998",
+  "23,456",
+  "27,489",
+  "3,153",
+  "3,180",
+  "3,247",
+  "3,654",
+  "3,847",
+  "3,996",
+  "3,997",
+  "36,275",
+  "4,003",
+  "4,209",
+  "4,250",
+  "4,287",
+  "4,755",
+  "4.02",
+  "45,082",
+  "47,398",
+  "478",
+  "5,003",
+  "5,167",
+  "5,628",
+  "6,234",
+  "6,950",
+  "7,853",
+  "8,420",
+  "8,968",
+  "80,205",
+  "803",
+  "89,648"
+ ],
+ "bannedFrom": [
+  "math-4-02-CC-concept-check.txt",
+  "math-4-02-SA-summative-assessment.txt"
+ ]
+}

@@ -1,0 +1,278 @@
+{
+ "week": 24,
+ "lesson": "4.13.04",
+ "lessonTitle": "Adding Hundredths",
+ "title": "The Party Coin Jar",
+ "emoji": "🪙",
+ "canvasName": "4.13.04 VR · The Party Coin Jar",
+ "scope": "lesson",
+ "guide": {
+  "key": "sim",
+  "name": "Simon Stevin",
+  "short": "Stevin",
+  "role": "Engineer of Leiden",
+  "alt": "Simon Stevin, drawn as a pixel portrait"
+ },
+ "standards": [
+  "MA.4.FR.2.3",
+  "MA.4.NSO.2.7"
+ ],
+ "details": [
+  "📅 Unit 13 · Addition and Subtraction of Decimals",
+  "📖 Week 24 · goes with Lesson 4.13.04",
+  "🔢 MA.4.FR.2.3, MA.4.NSO.2.7",
+  "⏱ VR about 12 to 15 minutes · Sketchbook Day about 15 to 18 minutes"
+ ],
+ "map": "National Bank",
+ "mapWord": "National Bank",
+ "hook": {
+  "head": "Commission 24 · The Party Coin Jar",
+  "sub": "Leiden, Holland",
+  "rows": [
+   [
+    "From",
+    "Simon Stevin"
+   ],
+   [
+    "For",
+    "The party fund"
+   ]
+  ],
+  "note": "The jar holds $0.26. Then $0.50 more goes in. How much money is in the jar now?"
+ },
+ "say": {
+  "brief": "Good day! Line up the points when you add decimals. Let us count the jar."
+ },
+ "stamp": "Seal of Stevin · The Party Coin Jar",
+ "sealLine": "Stevin adds your photo to the commission book.",
+ "vr": {
+  "today": "Today you will add $0.26 and $0.50 with coins, and your photo will show the sum: 0.76.",
+  "allowVideo": false,
+  "doneWhen": [
+   "1 quarter and 1 penny, then 1 plus sign",
+   "2 quarters after the plus sign",
+   "1 equal sign, then a chart with 7 and 6"
+  ],
+  "look": "0.5 is 5 tenths, or 50 hundredths. Line up the decimal points, so 0.26 + 0.50 = 0.76. A <b>quarter</b> is 25 cents, or $0.25.",
+  "groups": [
+   {
+    "title": "🪙 The coins",
+    "models": [
+     {
+      "name": "Optima Domi Twenty Five Cent",
+      "word": "Twenty Five",
+      "count": 3,
+      "say": "quarter (25 cents)",
+      "draw": {
+       "coin": "25"
+      }
+     },
+     {
+      "name": "Optima Domi One Cent",
+      "word": "One Cent",
+      "count": 1,
+      "say": "penny (1 cent)",
+      "draw": {
+       "coin": "1"
+      }
+     }
+    ]
+   },
+   {
+    "title": "🔢 The sum",
+    "models": [
+     {
+      "name": "Plus Sign",
+      "word": "Plus Sign",
+      "count": 1,
+      "say": "plus sign",
+      "draw": {
+       "sign": "+"
+      }
+     },
+     {
+      "name": "Equal Sign",
+      "word": "Equal Sign",
+      "count": 1,
+      "say": "equal sign",
+      "draw": {
+       "sign": "="
+      }
+     },
+     {
+      "name": "Place Value Chart (Decimals)",
+      "word": "Chart (Decimals)",
+      "count": 1,
+      "say": "decimal place value chart",
+      "draw": {
+       "chart": "dec"
+      }
+     },
+     {
+      "name": "Number Seven",
+      "word": "Number Seven",
+      "count": 1,
+      "say": "the number 7",
+      "draw": {
+       "num": "7"
+      }
+     },
+     {
+      "name": "Number Six",
+      "word": "Number Six",
+      "count": 1,
+      "say": "the number 6",
+      "draw": {
+       "num": "6"
+      }
+     }
+    ]
+   }
+  ],
+  "build": [
+   {
+    "title": "Build $0.26",
+    "lines": [
+     "Type <b>Twenty Five</b> and bring out 1 quarter.",
+     "Type <b>One Cent</b> and put 1 penny next to it.",
+     "Put a plus sign after them."
+    ]
+   },
+   {
+    "title": "Add $0.50",
+    "lines": [
+     "Put 2 quarters after the plus sign."
+    ]
+   },
+   {
+    "title": "Write the sum",
+    "lines": [
+     "Put an equal sign after the quarters.",
+     "Type <b>Chart (Decimals)</b> and lay the chart down.",
+     "Put a 7 in the tenths and a 6 in the hundredths."
+    ]
+   }
+  ],
+  "photoFit": "all the coins and the chart"
+ },
+ "sketchbook": {
+  "title": "Fill in Stevin’s sketchbook",
+  "look": "Each card adds two decimals. Find its partner: the sum.",
+  "game": {
+   "type": "flip",
+   "title": "Add the decimals",
+   "flipQ": "Find each problem and its sum.",
+   "matchQ": "Which sum goes with",
+   "pairs": [
+    {
+     "a": "0.3 + 0.42",
+     "ac": "3/10+42/100",
+     "b": "0.72",
+     "bc": "72/100",
+     "hint": "0.3 is 30 hundredths. Add 42 hundredths."
+    },
+    {
+     "a": "0.6 + 0.08",
+     "ac": "6/10+8/100",
+     "b": "0.68",
+     "bc": "68/100",
+     "hint": "0.6 is 60 hundredths. Add 8 hundredths."
+    },
+    {
+     "a": "0.24 + 0.5",
+     "ac": "24/100+5/10",
+     "b": "0.74",
+     "bc": "74/100",
+     "hint": "0.5 is 50 hundredths."
+    },
+    {
+     "a": "0.19 + 0.2",
+     "ac": "19/100+2/10",
+     "b": "0.39",
+     "bc": "39/100",
+     "hint": "0.2 is 20 hundredths."
+    },
+    {
+     "a": "0.7 + 0.25",
+     "ac": "7/10+25/100",
+     "b": "0.95",
+     "bc": "95/100",
+     "hint": "0.7 is 70 hundredths."
+    }
+   ],
+   "do": "Find every pair. Then each pair comes back in the Recheck round."
+  },
+  "sentences": [
+   {
+    "lead": "Tell what your build shows.",
+    "starter": "My build shows ___ because ___."
+   },
+   {
+    "lead": "Tell why 0.5 is the same as 0.50.",
+    "starter": "0.5 is the same as 0.50 because ___."
+   }
+  ]
+ },
+ "mathWords": [
+  "jar",
+  "coins",
+  "ledger"
+ ],
+ "lessonMechanics": [
+  "deck",
+  "sort"
+ ],
+ "bannedNumbers": [
+  "0.06",
+  "0.10",
+  "0.27",
+  "0.35",
+  "0.36",
+  "0.38",
+  "0.43",
+  "0.45",
+  "0.46",
+  "0.57",
+  "0.65",
+  "1.27",
+  "1.34",
+  "1.45",
+  "1.48",
+  "1.5",
+  "1.95",
+  "2.4",
+  "2.48",
+  "2.5",
+  "2.52",
+  "2.7",
+  "2.75",
+  "2.85",
+  "2.86",
+  "3.4",
+  "3.40",
+  "3.45",
+  "3.48",
+  "3.5",
+  "3.6",
+  "3.7",
+  "4.0",
+  "4.08",
+  "4.13",
+  "4.2",
+  "4.6",
+  "4.75",
+  "4.8",
+  "5.6",
+  "5.8",
+  "6.8",
+  "7.15",
+  "7.9",
+  "8.2",
+  "9.3"
+ ],
+ "bannedFrom": [
+  "math-lesson-4-13-04-independent-practice.txt",
+  "math-4-13-CC-concept-check.txt",
+  "math-4-13-SA-summative-assessment.txt"
+ ]
+}

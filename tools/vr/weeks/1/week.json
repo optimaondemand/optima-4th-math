@@ -1,0 +1,244 @@
+{
+ "week": 1,
+ "lesson": "4.01.04",
+ "lessonTitle": "Comparing and Ordering Numbers",
+ "title": "The Arena Crowds",
+ "emoji": "🏟️",
+ "canvasName": "4.01.04 VR · The Arena Crowds",
+ "scope": "lesson",
+ "guide": {
+  "key": "atlas",
+  "name": "Atlas of the Math Crew",
+  "short": "Atlas",
+  "role": "The Builder",
+  "alt": "Atlas from the Math Crew, drawn as a pixel portrait"
+ },
+ "standards": [
+  "MA.4.NSO.1.3"
+ ],
+ "details": [
+  "📅 Unit 1 · Numbers to 1,000,000",
+  "📖 Week 1 · goes with Lesson 4.01.04",
+  "🔢 MA.4.NSO.1.3",
+  "⏱ VR about 12 to 15 minutes · Sketchbook Day about 15 to 18 minutes"
+ ],
+ "map": "A City of Rome",
+ "mapWord": "Rome",
+ "hook": {
+  "head": "Commission 1 · The Arena Crowds",
+  "sub": "A big stone arena",
+  "rows": [
+   [
+    "From",
+    "Atlas of the Math Crew"
+   ],
+   [
+    "For",
+    "The arena record book"
+   ]
+  ],
+  "note": "One game drew 40,315 fans. The next game drew 40,153. Which crowd was bigger?"
+ },
+ "say": {
+  "brief": "Hi, I am Atlas. I stack numbers place over place. Let us find the bigger crowd together."
+ },
+ "stamp": "Seal of Atlas · The Arena Crowds",
+ "sealLine": "Atlas adds your photo to the commission book.",
+ "vr": {
+  "today": "Today you will build 40,315 > 40,153 with number models, and your photo will show which crowd was bigger.",
+  "allowVideo": false,
+  "doneWhen": [
+   "5 number models on the left: 4 0 3 1 5",
+   "5 number models on the right: 4 0 1 5 3",
+   "1 Greater Than sign between them, open side toward 40,315"
+  ],
+  "look": "To <b>compare</b> means to find which number is bigger. Read both numbers from the left. The first place where the digits are different decides.",
+  "groups": [
+   {
+    "title": "🔢 The digits",
+    "models": [
+     {
+      "name": "Number Four",
+      "word": "Number Four",
+      "count": 2,
+      "say": "the number 4",
+      "draw": {
+       "num": "4"
+      }
+     },
+     {
+      "name": "Number Zero",
+      "word": "Number Zero",
+      "count": 2,
+      "say": "the number 0",
+      "draw": {
+       "num": "0"
+      }
+     },
+     {
+      "name": "Number Three",
+      "word": "Number Three",
+      "count": 2,
+      "say": "the number 3",
+      "draw": {
+       "num": "3"
+      }
+     },
+     {
+      "name": "Number One",
+      "word": "Number One",
+      "count": 2,
+      "say": "the number 1",
+      "draw": {
+       "num": "1"
+      }
+     },
+     {
+      "name": "Number Five",
+      "word": "Number Five",
+      "count": 2,
+      "say": "the number 5",
+      "draw": {
+       "num": "5"
+      }
+     }
+    ]
+   },
+   {
+    "title": "⚖️ The sign",
+    "models": [
+     {
+      "name": "Greater Than",
+      "word": "Greater Than",
+      "count": 1,
+      "say": "greater than sign",
+      "draw": {
+       "sign": ">"
+      }
+     }
+    ]
+   }
+  ],
+  "build": [
+   {
+    "title": "Build the first crowd",
+    "lines": [
+     "Type <b>Number Four</b> in <b>Filter models</b>.",
+     "Find the other digits the same way.",
+     "Lay out 4, 0, 3, 1 and 5 in a row.",
+     "Leave a big gap after the 5."
+    ]
+   },
+   {
+    "title": "Build the second crowd",
+    "lines": [
+     "Lay out 4, 0, 1, 5 and 3 after the gap.",
+     "Check that it reads 40,153."
+    ]
+   },
+   {
+    "title": "Put the sign in the gap",
+    "lines": [
+     "Type <b>Greater Than</b> in <b>Filter models</b>.",
+     "Set it in the gap.",
+     "Turn it so the open side faces 40,315."
+    ]
+   }
+  ],
+  "photoFit": "both numbers and the sign"
+ },
+ "sketchbook": {
+  "title": "Fill in Atlas’s sketchbook",
+  "look": "A number can be written with digits or with words. Each pair on the board shows one number both ways.",
+  "game": {
+   "type": "flip",
+   "title": "Words and numbers",
+   "flipQ": "Find each number and its words.",
+   "matchQ": "Which number is",
+   "pairs": [
+    {
+     "a": "forty thousand, five hundred",
+     "ac": "40500",
+     "b": "40,500",
+     "bc": "40500",
+     "hint": "Forty thousand is 4 ten thousands. Then look for 5 hundreds."
+    },
+    {
+     "a": "four thousand, five hundred",
+     "ac": "4500",
+     "b": "4,500",
+     "bc": "4500",
+     "hint": "Four thousand has only 4 digits in all."
+    },
+    {
+     "a": "forty thousand, fifty",
+     "ac": "40050",
+     "b": "40,050",
+     "bc": "40050",
+     "hint": "Fifty is 5 tens. Find the 5 in the tens place."
+    },
+    {
+     "a": "four hundred thousand, five hundred",
+     "ac": "400500",
+     "b": "400,500",
+     "bc": "400500",
+     "hint": "Four hundred thousand has 6 digits."
+    },
+    {
+     "a": "forty thousand, five",
+     "ac": "40005",
+     "b": "40,005",
+     "bc": "40005",
+     "hint": "Five is 5 ones. Find the 5 in the ones place."
+    }
+   ],
+   "do": "Find every pair. Then each pair comes back in the Recheck round."
+  },
+  "sentences": [
+   {
+    "lead": "Tell what your build shows.",
+    "starter": "My build shows ___ because ___."
+   },
+   {
+    "lead": "Tell which place decided the bigger crowd.",
+    "starter": "The ___ place decided it because ___."
+   }
+  ]
+ },
+ "mathWords": [
+  "compare",
+  "greater",
+  "crowd"
+ ],
+ "lessonMechanics": [
+  "deck",
+  "order"
+ ],
+ "bannedNumbers": [
+  "18,750",
+  "248,503",
+  "248,791",
+  "290,406",
+  "300,508",
+  "305,008",
+  "320",
+  "4.01",
+  "47,802",
+  "478,290",
+  "478,920",
+  "482",
+  "482,719",
+  "487,029",
+  "487,290",
+  "6,250",
+  "612,074",
+  "685,412",
+  "73,050",
+  "738,562",
+  "75,030"
+ ],
+ "bannedFrom": [
+  "math-4-01-CC-concept-check.txt",
+  "math-4-01-SA-summative-assessment.txt"
+ ]
+}

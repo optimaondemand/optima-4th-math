@@ -1,0 +1,232 @@
+{
+ "week": 28,
+ "lesson": "4.15.02",
+ "lessonTitle": "Measuring Angles",
+ "title": "The Star Sighting",
+ "emoji": "✨",
+ "canvasName": "4.15.02 VR · The Star Sighting",
+ "scope": "lesson",
+ "guide": {
+  "key": "bir",
+  "name": "al-Biruni",
+  "short": "al-Biruni",
+  "role": "Sky Measurer",
+  "alt": "al-Biruni, drawn as a pixel portrait"
+ },
+ "standards": [
+  "MA.4.GR.1.2"
+ ],
+ "details": [
+  "📅 Unit 15 · Angles",
+  "📖 Week 28 · goes with Lesson 4.15.02",
+  "🔢 MA.4.GR.1.2",
+  "⏱ VR about 12 to 15 minutes · Sketchbook Day about 15 to 18 minutes"
+ ],
+ "map": "Arabia (Night)",
+ "mapWord": "Arabia",
+ "hook": {
+  "head": "Commission 28 · The Star Sighting",
+  "sub": "Ghazni, Central Asia",
+  "rows": [
+   [
+    "From",
+    "al-Biruni"
+   ],
+   [
+    "For",
+    "The star chart"
+   ]
+  ],
+  "note": "Two sight lines meet at my eye: one to the horizon and one to a star. How big is the angle between them?"
+ },
+ "say": {
+  "brief": "Peace be with you. I measured the sky with angles. Let us build one and measure it."
+ },
+ "stamp": "Seal of al-Biruni · The Star Sighting",
+ "sealLine": "al-Biruni adds your photo to the commission book.",
+ "vr": {
+  "today": "Today you will build a 60° angle with 2 rays, and your photo will show the protractor and the 60°.",
+  "allowVideo": false,
+  "doneWhen": [
+   "2 rays that start at 1 point",
+   "1 protractor with its center on that point",
+   "1 six, 1 zero and 1 degree sign: 60°"
+  ],
+  "look": "An <b>angle</b> is made by 2 rays that start at the same point, the <b>vertex</b>. We measure angles in <b>degrees</b> (°). Put the protractor’s center on the vertex and one ray on 0.",
+  "groups": [
+   {
+    "title": "📐 The angle",
+    "models": [
+     {
+      "name": "Blue Ray",
+      "word": "Blue Ray",
+      "count": 1,
+      "say": "blue ray",
+      "draw": {
+       "ray": "Blue"
+      }
+     },
+     {
+      "name": "Red Ray",
+      "word": "Red Ray",
+      "count": 1,
+      "say": "red ray",
+      "draw": {
+       "ray": "Red"
+      }
+     },
+     {
+      "name": "Protractor Optima Domi",
+      "word": "Protractor",
+      "count": 1,
+      "say": "protractor",
+      "draw": {
+       "protractor": 1
+      }
+     }
+    ]
+   },
+   {
+    "title": "🔢 The measure",
+    "models": [
+     {
+      "name": "Number Six",
+      "word": "Number Six",
+      "count": 1,
+      "say": "the number 6",
+      "draw": {
+       "num": "6"
+      }
+     },
+     {
+      "name": "Number Zero",
+      "word": "Number Zero",
+      "count": 1,
+      "say": "the number 0",
+      "draw": {
+       "num": "0"
+      }
+     },
+     {
+      "name": "Degrees",
+      "word": "Degrees",
+      "count": 1,
+      "say": "degree sign (°)",
+      "draw": {
+       "sign": "°"
+      }
+     }
+    ]
+   }
+  ],
+  "build": [
+   {
+    "title": "Build the angle",
+    "lines": [
+     "Type <b>Blue Ray</b> and lay it flat for the horizon.",
+     "Type <b>Red Ray</b>.",
+     "Start it at the same point and tilt it up."
+    ]
+   },
+   {
+    "title": "Measure with the protractor",
+    "lines": [
+     "Type <b>Protractor</b> in <b>Filter models</b>.",
+     "Put its center on the vertex.",
+     "Line its 0 up with the Blue Ray.",
+     "Turn the Red Ray until it crosses 60."
+    ]
+   },
+   {
+    "title": "Write the measure",
+    "lines": [
+     "Lay out 6, 0 and the degree sign next to the angle."
+    ]
+   }
+  ],
+  "photoFit": "both rays, the protractor and 60°"
+ },
+ "sketchbook": {
+  "title": "Fill in al-Biruni’s sketchbook",
+  "look": "Each card names a turn. Its partner is how many degrees it is.",
+  "game": {
+   "type": "flip",
+   "title": "Turns and degrees",
+   "flipQ": "Find each turn and its degrees.",
+   "matchQ": "How many degrees is",
+   "pairs": [
+    {
+     "a": "a square corner",
+     "ac": "90",
+     "b": "90°",
+     "bc": "90",
+     "hint": "A square corner is a right angle."
+    },
+    {
+     "a": "a straight line",
+     "ac": "180",
+     "b": "180°",
+     "bc": "180",
+     "hint": "A straight line is 2 right angles."
+    },
+    {
+     "a": "half a square corner",
+     "ac": "45",
+     "b": "45°",
+     "bc": "45",
+     "hint": "Half of 90 is 45."
+    },
+    {
+     "a": "a full turn",
+     "ac": "360",
+     "b": "360°",
+     "bc": "360",
+     "hint": "A full turn is 4 right angles."
+    },
+    {
+     "a": "a third of a square corner",
+     "ac": "30",
+     "b": "30°",
+     "bc": "30",
+     "hint": "Split 90 into 3 equal parts."
+    }
+   ],
+   "do": "Find every pair. Then each pair comes back in the Recheck round."
+  },
+  "sentences": [
+   {
+    "lead": "Tell what your build shows.",
+    "starter": "My build shows ___ because ___."
+   },
+   {
+    "lead": "Tell how you lined up the protractor.",
+    "starter": "I lined it up by ___ because ___."
+   }
+  ]
+ },
+ "mathWords": [
+  "protractor",
+  "star",
+  "horizon",
+  "sight"
+ ],
+ "lessonMechanics": [
+  "deck"
+ ],
+ "bannedNumbers": [
+  "110",
+  "120",
+  "130",
+  "140",
+  "150",
+  "160",
+  "170",
+  "190",
+  "4.15"
+ ],
+ "bannedFrom": [
+  "math-lesson-4-15-02-independent-practice.txt",
+  "math-4-15-CC-concept-check.txt",
+  "math-4-15-SA-summative-assessment.txt"
+ ]
+}

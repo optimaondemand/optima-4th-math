@@ -1,0 +1,304 @@
+{
+ "week": 32,
+ "lesson": "4.17.03",
+ "lessonTitle": "Faces and Edges of Cuboids",
+ "title": "The Toy Box Frame",
+ "emoji": "📦",
+ "canvasName": "4.17.03 VR · The Toy Box Frame",
+ "scope": "lesson",
+ "guide": {
+  "key": "durer",
+  "name": "Albrecht Dürer",
+  "short": "Dürer",
+  "role": "Master Printmaker",
+  "alt": "Albrecht Dürer, drawn as a pixel portrait"
+ },
+ "standards": [
+  "MA.5.GR.1.2"
+ ],
+ "details": [
+  "📅 Unit 17 · Properties of Cuboids",
+  "📖 Week 32 · goes with Lesson 4.17.03",
+  "🔢 MA.5.GR.1.2",
+  "⏱ VR about 12 to 15 minutes · Sketchbook Day about 15 to 18 minutes"
+ ],
+ "map": "Old Town",
+ "mapWord": "Old Town",
+ "hook": {
+  "head": "Commission 32 · The Toy Box Frame",
+  "sub": "Nuremberg, 1525",
+  "rows": [
+   [
+    "From",
+    "Albrecht Dürer"
+   ],
+   [
+    "For",
+    "The toy drive"
+   ]
+  ],
+  "note": "The toy drive needs a box frame and its net. Count every face, corner and edge."
+ },
+ "say": {
+  "brief": "Greetings! I drew nets of solids in my book. Let us build a box and count it."
+ },
+ "stamp": "Seal of Dürer · The Toy Box Frame",
+ "sealLine": "Dürer adds your photo to the commission book.",
+ "vr": {
+  "today": "Today you will build a box frame and its net, and your photo will show your counts.",
+  "allowVideo": false,
+  "doneWhen": [
+   "1 box frame and 1 flat net beside it",
+   "1 six by the net: 6 faces",
+   "1 eight by the box: 8 corners",
+   "1 and 2 side by side by the box: 12 edges"
+  ],
+  "look": "A <b>cuboid</b> is a box shape. It has 6 <b>faces</b> (flat sides), 12 <b>edges</b> (where 2 faces meet) and 8 corners. A <b>net</b> is the flat shape that folds up into the box.",
+  "groups": [
+   {
+    "title": "📦 The box",
+    "models": [
+     {
+      "name": "Empty Rectangular Prism",
+      "word": "Empty Rectangular",
+      "count": 1,
+      "say": "box frame",
+      "draw": {
+       "prism": "empty"
+      }
+     },
+     {
+      "name": "Net of a Rectangular Prism",
+      "word": "Net of a Rectangular",
+      "count": 1,
+      "say": "flat net of a box",
+      "draw": {
+       "net": 1
+      }
+     }
+    ]
+   },
+   {
+    "title": "🔢 The counts",
+    "models": [
+     {
+      "name": "Number Six",
+      "word": "Number Six",
+      "count": 1,
+      "say": "the number 6",
+      "draw": {
+       "num": "6"
+      }
+     },
+     {
+      "name": "Number Eight",
+      "word": "Number Eight",
+      "count": 1,
+      "say": "the number 8",
+      "draw": {
+       "num": "8"
+      }
+     },
+     {
+      "name": "Number One",
+      "word": "Number One",
+      "count": 1,
+      "say": "the number 1",
+      "draw": {
+       "num": "1"
+      }
+     },
+     {
+      "name": "Number Two",
+      "word": "Number Two",
+      "count": 1,
+      "say": "the number 2",
+      "draw": {
+       "num": "2"
+      }
+     }
+    ]
+   }
+  ],
+  "build": [
+   {
+    "title": "Set out the box and the net",
+    "lines": [
+     "Type <b>Empty Rectangular</b> and bring out the box frame.",
+     "Type <b>Net of a Rectangular</b> and lay the net beside it."
+    ]
+   },
+   {
+    "title": "Count the faces",
+    "lines": [
+     "Count the rectangles in the net.",
+     "Put a 6 by the net."
+    ]
+   },
+   {
+    "title": "Count the corners and edges",
+    "lines": [
+     "Put an 8 by the box for its corners.",
+     "Put a 1 and a 2 by the box for its 12 edges."
+    ]
+   }
+  ],
+  "photoFit": "the box, the net and all the numbers"
+ },
+ "sketchbook": {
+  "title": "Fill in Dürer’s sketchbook",
+  "look": "A frame has a straw on every edge: 4 lengths, 4 widths and 4 heights. Find each frame’s straw. Then put them in order.",
+  "game": {
+   "type": "order",
+   "title": "Order the frames",
+   "dir": "asc",
+   "cards": [
+    {
+     "q": "Order the frames (in cm) by straw, least to greatest.",
+     "items": [
+      {
+       "t": "2 by 2 by 2",
+       "calc": "4*(2+2+2)"
+      },
+      {
+       "t": "3 by 1 by 1",
+       "calc": "4*(3+1+1)"
+      },
+      {
+       "t": "4 by 2 by 1",
+       "calc": "4*(4+2+1)"
+      },
+      {
+       "t": "5 by 2 by 2",
+       "calc": "4*(5+2+2)"
+      }
+     ],
+     "hint": "Add length, width and height. Then times 4.",
+     "sumFirst": "Least straw: "
+    },
+    {
+     "q": "Order the frames (in cm) by straw, least to greatest.",
+     "items": [
+      {
+       "t": "6 by 1 by 1",
+       "calc": "4*(6+1+1)"
+      },
+      {
+       "t": "3 by 3 by 3",
+       "calc": "4*(3+3+3)"
+      },
+      {
+       "t": "5 by 4 by 1",
+       "calc": "4*(5+4+1)"
+      },
+      {
+       "t": "2 by 2 by 3",
+       "calc": "4*(2+2+3)"
+      }
+     ],
+     "hint": "Add length, width and height. Then times 4.",
+     "sumFirst": "Least straw: "
+    },
+    {
+     "q": "Order the frames (in cm) by straw, least to greatest.",
+     "items": [
+      {
+       "t": "7 by 3 by 1",
+       "calc": "4*(7+3+1)"
+      },
+      {
+       "t": "6 by 3 by 1",
+       "calc": "4*(6+3+1)"
+      },
+      {
+       "t": "4 by 4 by 4",
+       "calc": "4*(4+4+4)"
+      },
+      {
+       "t": "8 by 3 by 2",
+       "calc": "4*(8+3+2)"
+      }
+     ],
+     "hint": "Compare length + width + height first.",
+     "sumFirst": "Least straw: "
+    },
+    {
+     "q": "Order the frames (in cm) by straw, least to greatest.",
+     "items": [
+      {
+       "t": "5 by 5 by 5",
+       "calc": "4*(5+5+5)"
+      },
+      {
+       "t": "6 by 4 by 3",
+       "calc": "4*(6+4+3)"
+      },
+      {
+       "t": "7 by 5 by 2",
+       "calc": "4*(7+5+2)"
+      },
+      {
+       "t": "9 by 6 by 1",
+       "calc": "4*(9+6+1)"
+      }
+     ],
+     "hint": "Compare length + width + height first.",
+     "sumFirst": "Least straw: "
+    },
+    {
+     "q": "Order the frames (in cm) by straw, least to greatest.",
+     "items": [
+      {
+       "t": "1 by 1 by 1",
+       "calc": "4*(1+1+1)"
+      },
+      {
+       "t": "2 by 1 by 1",
+       "calc": "4*(2+1+1)"
+      },
+      {
+       "t": "3 by 2 by 1",
+       "calc": "4*(3+2+1)"
+      },
+      {
+       "t": "2 by 2 by 1",
+       "calc": "4*(2+2+1)"
+      }
+     ],
+     "hint": "Add length, width and height. Then times 4.",
+     "sumFirst": "Least straw: "
+    }
+   ],
+   "do": "Tap the cards in order. A wrong tap starts the card again."
+  },
+  "sentences": [
+   {
+    "lead": "Tell what your build shows.",
+    "starter": "My build shows ___ because ___."
+   },
+   {
+    "lead": "Tell how you counted the 12 edges.",
+    "starter": "I counted the edges by ___ because ___."
+   }
+  ]
+ },
+ "mathWords": [
+  "box",
+  "straw",
+  "frame",
+  "frames",
+  "corners",
+  "cm"
+ ],
+ "lessonMechanics": [
+  "deck"
+ ],
+ "bannedNumbers": [
+  "4.17"
+ ],
+ "bannedFrom": [
+  "math-lesson-4-17-03-independent-practice.txt",
+  "math-4-17-CC-concept-check.txt",
+  "math-4-17-SA-summative-assessment.txt"
+ ]
+}

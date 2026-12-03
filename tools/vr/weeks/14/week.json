@@ -1,0 +1,303 @@
+{
+ "week": 14,
+ "lesson": "4.08.04",
+ "lessonTitle": "Fraction of a Set",
+ "title": "The Treasure Jar",
+ "emoji": "🫙",
+ "canvasName": "4.08.04 VR · The Treasure Jar",
+ "scope": "lesson",
+ "guide": {
+  "key": "felix",
+  "name": "Felix of the Math Crew",
+  "short": "Felix",
+  "role": "The Shortcut Finder",
+  "alt": "Felix from the Math Crew, drawn as a pixel portrait"
+ },
+ "standards": [
+  "MA.4.FR.2.4"
+ ],
+ "details": [
+  "📅 Unit 8 · Multiplying a Fraction by a Whole Number",
+  "📖 Week 14 · goes with Lesson 4.08.04",
+  "🔢 MA.4.FR.2.4",
+  "⏱ VR about 12 to 15 minutes · Sketchbook Day about 15 to 18 minutes"
+ ],
+ "map": "Skull Cove",
+ "mapWord": "Skull",
+ "hook": {
+  "head": "Commission 14 · The Treasure Jar",
+  "sub": "A rocky cove",
+  "rows": [
+   [
+    "From",
+    "Felix of the Math Crew"
+   ],
+   [
+    "For",
+    "The treasure count"
+   ]
+  ],
+  "note": "A jar holds 6 marbles. 2/3 of them are red. How many marbles are red?"
+ },
+ "say": {
+  "brief": "Hi, it is Felix. Equal groups make a fraction of a set fast. Let us count the red ones."
+ },
+ "stamp": "Seal of Felix · The Treasure Jar",
+ "sealLine": "Felix adds your photo to the commission book.",
+ "vr": {
+  "today": "Today you will find 2/3 of 6 marbles, and your photo will show 3 equal groups with 4 red marbles.",
+  "allowVideo": false,
+  "doneWhen": [
+   "3 groups of 2 marbles",
+   "2 groups are red: 4 red marbles",
+   "1 row next to them: 2/3 = 4"
+  ],
+  "look": "A <b>fraction of a set</b> is part of a group of things. To find 2/3 of 6, make 3 equal groups. Then count the marbles in 2 of the groups.",
+  "groups": [
+   {
+    "title": "🔴 The marbles",
+    "models": [
+     {
+      "name": "Marbles - Red",
+      "word": "Marbles",
+      "count": 4,
+      "say": "red marble",
+      "draw": {
+       "marble": "Red"
+      }
+     },
+     {
+      "name": "Marbles - Blue",
+      "word": "Marbles",
+      "count": 2,
+      "say": "blue marble",
+      "draw": {
+       "marble": "Blue"
+      }
+     }
+    ]
+   },
+   {
+    "title": "🔢 The row",
+    "models": [
+     {
+      "name": "Number Two",
+      "word": "Number Two",
+      "count": 1,
+      "say": "the number 2",
+      "draw": {
+       "num": "2"
+      }
+     },
+     {
+      "name": "Divide Bar",
+      "word": "Divide Bar",
+      "count": 1,
+      "say": "fraction bar",
+      "draw": {
+       "sign": "bar"
+      }
+     },
+     {
+      "name": "Number Three",
+      "word": "Number Three",
+      "count": 1,
+      "say": "the number 3",
+      "draw": {
+       "num": "3"
+      }
+     },
+     {
+      "name": "Equal Sign",
+      "word": "Equal Sign",
+      "count": 1,
+      "say": "equal sign",
+      "draw": {
+       "sign": "="
+      }
+     },
+     {
+      "name": "Number Four",
+      "word": "Number Four",
+      "count": 1,
+      "say": "the number 4",
+      "draw": {
+       "num": "4"
+      }
+     }
+    ]
+   }
+  ],
+  "build": [
+   {
+    "title": "Make 3 equal groups",
+    "lines": [
+     "Type <b>Marbles</b> in <b>Filter models</b>.",
+     "Make 2 groups of 2 red marbles.",
+     "Make 1 group of 2 blue marbles."
+    ]
+   },
+   {
+    "title": "Write the fraction and the answer",
+    "lines": [
+     "Lay out 2 over a fraction bar over 3.",
+     "Put an equal sign and a 4 after it.",
+     "Set the row next to the marbles."
+    ]
+   }
+  ],
+  "photoFit": "all 6 marbles and the row"
+ },
+ "sketchbook": {
+  "title": "Fill in Felix’s sketchbook",
+  "look": "Each board shows a fraction of a set three ways. One card does not match.",
+  "game": {
+   "type": "odd",
+   "title": "Find the odd one out",
+   "cards": [
+    {
+     "q": "Which one is not equal to the others?",
+     "tiles": [
+      {
+       "t": "1/4 of 12",
+       "calc": "12/4"
+      },
+      {
+       "t": "3",
+       "calc": "3"
+      },
+      {
+       "t": "12 ÷ 4",
+       "calc": "12/4"
+      },
+      {
+       "t": "1/3 of 12",
+       "calc": "12/3"
+      }
+     ],
+     "hint": "Make the equal groups. How many in each group?",
+     "sum": "1/4 of 12 = 3, not @"
+    },
+    {
+     "q": "Which one is not equal to the others?",
+     "tiles": [
+      {
+       "t": "2/5 of 10",
+       "calc": "10/5*2"
+      },
+      {
+       "t": "4",
+       "calc": "4"
+      },
+      {
+       "t": "10 ÷ 5 × 2",
+       "calc": "10/5*2"
+      },
+      {
+       "t": "2/5 of 15",
+       "calc": "15/5*2"
+      }
+     ],
+     "hint": "Make 5 equal groups. Then count 2 groups.",
+     "sum": "2/5 of 10 = 4, not @"
+    },
+    {
+     "q": "Which one is not equal to the others?",
+     "tiles": [
+      {
+       "t": "3/4 of 8",
+       "calc": "8/4*3"
+      },
+      {
+       "t": "6",
+       "calc": "6"
+      },
+      {
+       "t": "8 ÷ 4 × 3",
+       "calc": "8/4*3"
+      },
+      {
+       "t": "3/4 of 12",
+       "calc": "12/4*3"
+      }
+     ],
+     "hint": "Make 4 equal groups. Then count 3 groups.",
+     "sum": "3/4 of 8 = 6, not @"
+    },
+    {
+     "q": "Which one is not equal to the others?",
+     "tiles": [
+      {
+       "t": "1/2 of 14",
+       "calc": "14/2"
+      },
+      {
+       "t": "7",
+       "calc": "7"
+      },
+      {
+       "t": "14 ÷ 2",
+       "calc": "14/2"
+      },
+      {
+       "t": "1/2 of 16",
+       "calc": "16/2"
+      }
+     ],
+     "hint": "Half means 2 equal groups.",
+     "sum": "1/2 of 14 = 7, not @"
+    },
+    {
+     "q": "Which one is not equal to the others?",
+     "tiles": [
+      {
+       "t": "2/3 of 9",
+       "calc": "9/3*2"
+      },
+      {
+       "t": "6",
+       "calc": "6"
+      },
+      {
+       "t": "9 ÷ 3 × 2",
+       "calc": "9/3*2"
+      },
+      {
+       "t": "2/3 of 12",
+       "calc": "12/3*2"
+      }
+     ],
+     "hint": "Make 3 equal groups. Then count 2 groups.",
+     "sum": "2/3 of 9 = 6, not @"
+    }
+   ],
+   "do": "Three cards are equal. Tap the odd one out."
+  },
+  "sentences": [
+   {
+    "lead": "Tell what your build shows.",
+    "starter": "My build shows ___ because ___."
+   },
+   {
+    "lead": "Tell why you made 3 groups.",
+    "starter": "I made 3 groups because ___."
+   }
+  ]
+ },
+ "mathWords": [
+  "set",
+  "marbles",
+  "red"
+ ],
+ "lessonMechanics": [
+  "deck"
+ ],
+ "bannedNumbers": [
+  "4.08"
+ ],
+ "bannedFrom": [
+  "math-lesson-4-08-04-independent-practice.txt",
+  "math-4-08-CC-concept-check.txt",
+  "math-4-08-SA-summative-assessment.txt"
+ ]
+}

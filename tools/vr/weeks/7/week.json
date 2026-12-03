@@ -1,0 +1,336 @@
+{
+ "week": 7,
+ "lesson": "4.04.04",
+ "lessonTitle": "Multiplying by a Multiple of 10",
+ "title": "The Tire Shop",
+ "emoji": "🛞",
+ "canvasName": "4.04.04 VR · The Tire Shop",
+ "scope": "lesson",
+ "guide": {
+  "key": "cora",
+  "name": "Cora of the Math Crew",
+  "short": "Cora",
+  "role": "The Checker",
+  "alt": "Cora from the Math Crew, drawn as a pixel portrait"
+ },
+ "standards": [
+  "MA.4.NSO.2.2"
+ ],
+ "details": [
+  "📅 Unit 4 · Multiplication",
+  "📖 Week 7 · goes with Lesson 4.04.04",
+  "🔢 MA.4.NSO.2.2",
+  "⏱ VR about 12 to 15 minutes · Sketchbook Day about 15 to 18 minutes"
+ ],
+ "map": "Factory Interior",
+ "mapWord": "Factory",
+ "hook": {
+  "head": "Commission 7 · The Tire Shop",
+  "sub": "The tire factory",
+  "rows": [
+   [
+    "From",
+    "Cora of the Math Crew"
+   ],
+   [
+    "For",
+    "The shipping desk"
+   ]
+  ],
+  "note": "2 trucks leave the factory. Each truck carries 20 tires. How many tires is that?"
+ },
+ "say": {
+  "brief": "Hi, it is Cora. Let us show 2 × 20 with tens discs, then check it."
+ },
+ "stamp": "Seal of Cora · The Tire Shop",
+ "sealLine": "Cora adds your photo to the commission book.",
+ "vr": {
+  "today": "Today you will show 2 groups of 20 with discs, and your photo will show 2 × 20 = 40.",
+  "allowVideo": false,
+  "doneWhen": [
+   "2 groups, each with 2 discs that say 10",
+   "1 row: 2 × 20 = 40"
+  ],
+  "look": "A <b>multiple of 10</b> is a number like 20, 30 or 40. 2 × 20 means 2 groups of 2 tens. That is 4 tens, or 40.",
+  "groups": [
+   {
+    "title": "🪙 The tens",
+    "models": [
+     {
+      "name": "Place Value Disc 10",
+      "word": "Disc 10",
+      "count": 4,
+      "say": "disc that says 10",
+      "draw": {
+       "disc": "10"
+      }
+     }
+    ]
+   },
+   {
+    "title": "🔢 The row",
+    "models": [
+     {
+      "name": "Number Two",
+      "word": "Number Two",
+      "count": 2,
+      "say": "the number 2",
+      "draw": {
+       "num": "2"
+      }
+     },
+     {
+      "name": "Multiplication Sign",
+      "word": "Multiplication Sign",
+      "count": 1,
+      "say": "times sign",
+      "draw": {
+       "sign": "×"
+      }
+     },
+     {
+      "name": "Number Zero",
+      "word": "Number Zero",
+      "count": 2,
+      "say": "the number 0",
+      "draw": {
+       "num": "0"
+      }
+     },
+     {
+      "name": "Equal Sign",
+      "word": "Equal Sign",
+      "count": 1,
+      "say": "equal sign",
+      "draw": {
+       "sign": "="
+      }
+     },
+     {
+      "name": "Number Four",
+      "word": "Number Four",
+      "count": 1,
+      "say": "the number 4",
+      "draw": {
+       "num": "4"
+      }
+     }
+    ]
+   }
+  ],
+  "build": [
+   {
+    "title": "Build the 2 trucks",
+    "lines": [
+     "Type <b>Disc 10</b> in <b>Filter models</b>.",
+     "Make 2 groups.",
+     "Put 2 discs in each group."
+    ]
+   },
+   {
+    "title": "Write the times fact",
+    "lines": [
+     "Under the groups, lay out 2, a times sign, 2 and 0.",
+     "Add an equal sign, then 4 and 0."
+    ]
+   }
+  ],
+  "photoFit": "both groups and the row"
+ },
+ "sketchbook": {
+  "title": "Fill in Cora’s sketchbook",
+  "look": "Three cards on each board are the same number. One card forgot a zero, or has one too many.",
+  "game": {
+   "type": "odd",
+   "title": "Find the odd one out",
+   "cards": [
+    {
+     "q": "Which one is not equal to the others?",
+     "tiles": [
+      {
+       "t": "3 × 40",
+       "calc": "3*40"
+      },
+      {
+       "t": "12 tens",
+       "calc": "12*10"
+      },
+      {
+       "t": "120",
+       "calc": "120"
+      },
+      {
+       "t": "12",
+       "calc": "12"
+      }
+     ],
+     "hint": "Count the tens, then think: how many is that?",
+     "sum": "3 × 40 = 12 tens, not @"
+    },
+    {
+     "q": "Which one is not equal to the others?",
+     "tiles": [
+      {
+       "t": "5 × 60",
+       "calc": "5*60"
+      },
+      {
+       "t": "30 tens",
+       "calc": "30*10"
+      },
+      {
+       "t": "300",
+       "calc": "300"
+      },
+      {
+       "t": "5 × 6",
+       "calc": "5*6"
+      }
+     ],
+     "hint": "Which card has no tens in it?",
+     "sum": "5 × 60 = 30 tens, not @"
+    },
+    {
+     "q": "Which one is not equal to the others?",
+     "tiles": [
+      {
+       "t": "8 × 20",
+       "calc": "8*20"
+      },
+      {
+       "t": "16 tens",
+       "calc": "16*10"
+      },
+      {
+       "t": "160",
+       "calc": "160"
+      },
+      {
+       "t": "8 × 200",
+       "calc": "8*200"
+      }
+     ],
+     "hint": "Is 200 a ten or a hundred?",
+     "sum": "8 × 20 = 16 tens, not @"
+    },
+    {
+     "q": "Which one is not equal to the others?",
+     "tiles": [
+      {
+       "t": "7 × 30",
+       "calc": "7*30"
+      },
+      {
+       "t": "21 tens",
+       "calc": "21*10"
+      },
+      {
+       "t": "210",
+       "calc": "210"
+      },
+      {
+       "t": "7 × 3",
+       "calc": "7*3"
+      }
+     ],
+     "hint": "Which card has no tens in it?",
+     "sum": "7 × 30 = 21 tens, not @"
+    },
+    {
+     "q": "Which one is not equal to the others?",
+     "tiles": [
+      {
+       "t": "4 × 50",
+       "calc": "4*50"
+      },
+      {
+       "t": "20 tens",
+       "calc": "20*10"
+      },
+      {
+       "t": "200",
+       "calc": "200"
+      },
+      {
+       "t": "4 × 500",
+       "calc": "4*500"
+      }
+     ],
+     "hint": "Is 500 a ten or a hundred?",
+     "sum": "4 × 50 = 20 tens, not @"
+    },
+    {
+     "q": "Which one is not equal to the others?",
+     "tiles": [
+      {
+       "t": "9 × 40",
+       "calc": "9*40"
+      },
+      {
+       "t": "36 tens",
+       "calc": "36*10"
+      },
+      {
+       "t": "360",
+       "calc": "360"
+      },
+      {
+       "t": "9 × 4",
+       "calc": "9*4"
+      }
+     ],
+     "hint": "Which card has no tens in it?",
+     "sum": "9 × 40 = 36 tens, not @"
+    }
+   ],
+   "do": "Three cards are equal. Tap the odd one out."
+  },
+  "sentences": [
+   {
+    "lead": "Tell what your build shows.",
+    "starter": "My build shows ___ because ___."
+   },
+   {
+    "lead": "Tell how many tens are in 40.",
+    "starter": "There are ___ tens in 40 because ___."
+   }
+  ]
+ },
+ "mathWords": [
+  "tens",
+  "groups",
+  "tires"
+ ],
+ "lessonMechanics": [
+  "deck"
+ ],
+ "bannedNumbers": [
+  "1,243",
+  "1,348",
+  "145",
+  "156",
+  "19,256",
+  "2,438",
+  "23,475",
+  "230",
+  "245",
+  "250",
+  "3,825",
+  "356",
+  "399",
+  "4,206",
+  "4,999",
+  "41,629",
+  "420",
+  "5,172",
+  "52,891",
+  "638",
+  "67,308",
+  "824"
+ ],
+ "bannedFrom": [
+  "math-lesson-4-04-04-independent-practice.txt",
+  "math-4-04-CC-concept-check.txt",
+  "math-4-04-SA-summative-assessment.txt"
+ ]
+}

@@ -1,0 +1,229 @@
+{
+ "week": 31,
+ "lesson": "4.16.06",
+ "lessonTitle": "Symmetrical Figures and Patterns",
+ "title": "The Tile Pattern",
+ "emoji": "✴️",
+ "canvasName": "4.16.06 VR · The Tile Pattern",
+ "scope": "lesson",
+ "guide": {
+  "key": "wafa",
+  "name": "Abu'l-Wafa",
+  "short": "Abu'l-Wafa",
+  "role": "Geometer of Baghdad",
+  "alt": "Abu'l-Wafa, drawn as a pixel portrait"
+ },
+ "standards": [
+  "MA.3.GR.1.3"
+ ],
+ "details": [
+  "📅 Unit 16 · Lines and Shapes",
+  "📖 Week 31 · goes with Lesson 4.16.06",
+  "🔢 MA.3.GR.1.3",
+  "⏱ VR about 12 to 15 minutes · Sketchbook Day about 15 to 18 minutes"
+ ],
+ "map": "Optima Centum Gallery",
+ "mapWord": "Centum",
+ "hook": {
+  "head": "Commission 31 · The Tile Pattern",
+  "sub": "Baghdad, about 990",
+  "rows": [
+   [
+    "From",
+    "Abu'l-Wafa"
+   ],
+   [
+    "For",
+    "The tile makers"
+   ]
+  ],
+  "note": "The tile makers want a pattern that matches on both sides of a line. Build it with tiles."
+ },
+ "say": {
+  "brief": "Peace be with you. Tile makers love patterns that match. Let us build one."
+ },
+ "stamp": "Seal of Abu'l-Wafa · The Tile Pattern",
+ "sealLine": "Abu'l-Wafa adds your photo to the commission book.",
+ "vr": {
+  "today": "Today you will build a symmetrical tile pattern, and your photo will show both halves matching across the line.",
+  "allowVideo": false,
+  "doneWhen": [
+   "1 dashed line down the middle, with 1 hexagon on it",
+   "4 pairs: 2 triangles, 2 rhombuses, 2 trapezoids and 2 cubes",
+   "Each of the 4 partners the same distance from the line"
+  ],
+  "look": "A figure has <b>symmetry</b> when you can fold it on a line and both halves match. The fold line is the <b>line of symmetry</b>. Each piece has a partner the same distance away on the other side.",
+  "groups": [
+   {
+    "title": "✂️ The fold line",
+    "models": [
+     {
+      "name": "Dashed Line",
+      "word": "Dashed Line",
+      "count": 1,
+      "say": "dashed line",
+      "draw": {
+       "line": "ink",
+       "dashed": true
+      }
+     }
+    ]
+   },
+   {
+    "title": "🔷 The tiles",
+    "models": [
+     {
+      "name": "Manipulative - Hexagon",
+      "word": "Manipulative",
+      "count": 1,
+      "say": "yellow hexagon tile",
+      "draw": {
+       "pb": "hex"
+      }
+     },
+     {
+      "name": "Manipulative - Triangle",
+      "word": "Manipulative",
+      "count": 2,
+      "say": "green triangle tile",
+      "draw": {
+       "pb": "tri"
+      }
+     },
+     {
+      "name": "Manipulative - Rhombus",
+      "word": "Manipulative",
+      "count": 2,
+      "say": "blue rhombus tile",
+      "draw": {
+       "pb": "rhom"
+      }
+     },
+     {
+      "name": "Manipulative - Trapezoid",
+      "word": "Manipulative",
+      "count": 2,
+      "say": "red trapezoid tile",
+      "draw": {
+       "pb": "trap"
+      }
+     },
+     {
+      "name": "Centimeter Cube",
+      "word": "Centimeter Cube",
+      "count": 2,
+      "say": "small cube",
+      "draw": {
+       "cube": 1
+      }
+     }
+    ]
+   }
+  ],
+  "build": [
+   {
+    "title": "Lay the fold line",
+    "lines": [
+     "Type <b>Dashed Line</b> and lay it down the middle.",
+     "Type <b>Manipulative</b> and put the hexagon on the line."
+    ]
+   },
+   {
+    "title": "Build the left half",
+    "lines": [
+     "Put a triangle, a rhombus and a trapezoid on the left.",
+     "Put a cube on the left too."
+    ]
+   },
+   {
+    "title": "Match the right half",
+    "lines": [
+     "Put each partner on the right.",
+     "Keep each one the same distance from the line.",
+     "Turn each partner so it mirrors its match."
+    ]
+   }
+  ],
+  "photoFit": "the whole pattern and the line"
+ },
+ "sketchbook": {
+  "title": "Fill in Abu'l-Wafa’s sketchbook",
+  "look": "Picture a number line with the fold line at 6. A tile and its partner are the same distance from 6, on opposite sides.",
+  "game": {
+   "type": "flip",
+   "title": "Mirror partners",
+   "flipQ": "The fold line is at 6. Find each tile and its mirror partner.",
+   "matchQ": "Where is the partner of the",
+   "pairs": [
+    {
+     "a": "tile at 1",
+     "ac": "6-1",
+     "b": "partner at 11",
+     "bc": "11-6",
+     "hint": "How far is 1 from 6? Go that far past 6."
+    },
+    {
+     "a": "tile at 2",
+     "ac": "6-2",
+     "b": "partner at 10",
+     "bc": "10-6",
+     "hint": "How far is 2 from 6? Go that far past 6."
+    },
+    {
+     "a": "tile at 3",
+     "ac": "6-3",
+     "b": "partner at 9",
+     "bc": "9-6",
+     "hint": "How far is 3 from 6? Go that far past 6."
+    },
+    {
+     "a": "tile at 4",
+     "ac": "6-4",
+     "b": "partner at 8",
+     "bc": "8-6",
+     "hint": "How far is 4 from 6? Go that far past 6."
+    },
+    {
+     "a": "tile at 5",
+     "ac": "6-5",
+     "b": "partner at 7",
+     "bc": "7-6",
+     "hint": "How far is 5 from 6? Go that far past 6."
+    }
+   ],
+   "do": "Find every pair. Then each pair comes back in the Recheck round."
+  },
+  "sentences": [
+   {
+    "lead": "Tell what your build shows.",
+    "starter": "My build shows ___ because ___."
+   },
+   {
+    "lead": "Tell how you know your pattern is symmetrical.",
+    "starter": "I know it is symmetrical because ___."
+   }
+  ]
+ },
+ "mathWords": [
+  "symmetrical",
+  "tile",
+  "tiles",
+  "pattern",
+  "partner",
+  "halves",
+  "left",
+  "right"
+ ],
+ "lessonMechanics": [
+  "deck",
+  "sort"
+ ],
+ "bannedNumbers": [
+  "4.16"
+ ],
+ "bannedFrom": [
+  "math-lesson-4-16-06-independent-practice.txt",
+  "math-4-16-CC-concept-check.txt",
+  "math-4-16-SA-summative-assessment.txt"
+ ]
+}

@@ -1,0 +1,235 @@
+{
+ "week": 19,
+ "lesson": "4.11.01",
+ "lessonTitle": "Area of Rectangles, Part 1",
+ "title": "The Gold Strip",
+ "emoji": "🖼️",
+ "canvasName": "4.11.01 VR · The Gold Strip",
+ "scope": "lesson",
+ "guide": {
+  "key": "leo",
+  "name": "Leonardo da Vinci",
+  "short": "Leonardo",
+  "role": "Master of the Workshop",
+  "alt": "Leonardo da Vinci, drawn as a pixel portrait"
+ },
+ "standards": [
+  "MA.4.GR.2.1"
+ ],
+ "details": [
+  "📅 Unit 11 · Area and Perimeter",
+  "📖 Week 19 · goes with Lesson 4.11.01",
+  "🔢 MA.4.GR.2.1",
+  "⏱ VR about 12 to 15 minutes · Sketchbook Day about 15 to 18 minutes"
+ ],
+ "map": "Optima Gallery",
+ "mapWord": "Optima Gallery",
+ "hook": {
+  "head": "Commission 19 · The Gold Strip",
+  "sub": "Milan, Italy",
+  "rows": [
+   [
+    "From",
+    "Leonardo da Vinci"
+   ],
+   [
+    "For",
+    "A painting for the Duke"
+   ]
+  ],
+  "note": "The frame needs a gold strip 1 foot long and 2 inches wide. Each gold sheet is 1 square inch. How many sheets cover it?"
+ },
+ "say": {
+  "brief": "Hello, friend. My gold sheets are 1 inch square. Will you cover the frame strip for me?"
+ },
+ "stamp": "Seal of Leonardo · The Gold Strip",
+ "sealLine": "Leonardo adds your photo to the commission book.",
+ "vr": {
+  "today": "Today you will cover a gold strip with squares, and your photo will show its area: 24 square inches.",
+  "allowVideo": false,
+  "doneWhen": [
+   "2 rows, each 1 Rod and 2 Units: 12 squares",
+   "1 ruler along the long side",
+   "1 row: = 24"
+  ],
+  "look": "<b>Area</b> is how many squares cover a shape. Each small square on a Rod or Unit is 1 square inch. 1 foot is 12 inches, so change feet to inches first.",
+  "groups": [
+   {
+    "title": "🟥 The gold sheets",
+    "models": [
+     {
+      "name": "Base 10 - Rod (Red)",
+      "word": "Rod",
+      "count": 2,
+      "say": "Rod: 10 squares in a row",
+      "draw": {
+       "b10": "rod"
+      }
+     },
+     {
+      "name": "Base 10 - Unit (Grey)",
+      "word": "Unit",
+      "count": 4,
+      "say": "Unit: 1 square",
+      "draw": {
+       "b10": "unit"
+      }
+     }
+    ]
+   },
+   {
+    "title": "📏 The ruler and the area",
+    "models": [
+     {
+      "name": "Ruler Optima Domi",
+      "word": "Ruler",
+      "count": 1,
+      "say": "ruler, 1 foot long",
+      "draw": {
+       "ruler": 1
+      }
+     },
+     {
+      "name": "Equal Sign",
+      "word": "Equal Sign",
+      "count": 1,
+      "say": "equal sign",
+      "draw": {
+       "sign": "="
+      }
+     },
+     {
+      "name": "Number Two",
+      "word": "Number Two",
+      "count": 1,
+      "say": "the number 2",
+      "draw": {
+       "num": "2"
+      }
+     },
+     {
+      "name": "Number Four",
+      "word": "Number Four",
+      "count": 1,
+      "say": "the number 4",
+      "draw": {
+       "num": "4"
+      }
+     }
+    ]
+   }
+  ],
+  "build": [
+   {
+    "title": "Lay the first row",
+    "lines": [
+     "Type <b>Rod</b> in <b>Filter models</b>.",
+     "Lay down 1 Rod.",
+     "Type <b>Unit</b> and put 2 Units at its end.",
+     "That row is 12 squares, or 1 foot."
+    ]
+   },
+   {
+    "title": "Lay the second row",
+    "lines": [
+     "Lay 1 Rod and 2 Units right under the first row."
+    ]
+   },
+   {
+    "title": "Measure and write the area",
+    "lines": [
+     "Type <b>Ruler</b> and lay it along the long side.",
+     "Put an equal sign, a 2 and a 4 beside the strip."
+    ]
+   }
+  ],
+  "photoFit": "both rows, the ruler and the 24"
+ },
+ "sketchbook": {
+  "title": "Fill in Leonardo’s sketchbook",
+  "look": "Each card gives a rectangle and an area. Is the area right? Look for sides in different units.",
+  "game": {
+   "type": "sort",
+   "title": "Check the gold",
+   "bins": [
+    "Right",
+    "Not right"
+   ],
+   "reasons": {
+    "a": "Both sides use the same unit.",
+    "b": "One side needs the same unit first.",
+    "x": "The area is big."
+   },
+   "cards": [
+    {
+     "t": "1 ft by 3 in: 36 square inches",
+     "calc": "12*3 == 36",
+     "hint": "Change 1 foot to inches. Then multiply."
+    },
+    {
+     "t": "2 ft by 4 in: 8 square inches",
+     "calc": "24*4 == 8",
+     "hint": "Is 2 feet the same as 2 inches?"
+    },
+    {
+     "t": "1 ft 1 in by 2 in: 26 square inches",
+     "calc": "13*2 == 26",
+     "hint": "1 ft 1 in is 13 inches."
+    },
+    {
+     "t": "1 yd by 2 ft: 2 square feet",
+     "calc": "3*2 == 2",
+     "hint": "1 yard is 3 feet."
+    },
+    {
+     "t": "2 ft by 2 ft: 4 square feet",
+     "calc": "2*2 == 4",
+     "hint": "Are both sides in feet?"
+    },
+    {
+     "t": "1 ft 5 in by 3 in: 18 square inches",
+     "calc": "17*3 == 18",
+     "hint": "1 ft 5 in is 17 inches."
+    }
+   ],
+   "do": "Pick the side, then pick why. Missed cards come back in the Recheck round."
+  },
+  "sentences": [
+   {
+    "lead": "Tell what your build shows.",
+    "starter": "My build shows ___ because ___."
+   },
+   {
+    "lead": "Tell why you changed 1 foot to 12 inches.",
+    "starter": "I changed it because ___."
+   }
+  ]
+ },
+ "mathWords": [
+  "strip",
+  "gold",
+  "sheets",
+  "square",
+  "inches",
+  "ft",
+  "yd",
+  "in"
+ ],
+ "lessonMechanics": [
+  "deck"
+ ],
+ "bannedNumbers": [
+  "112",
+  "126",
+  "136",
+  "144",
+  "160",
+  "240",
+  "4.11"
+ ],
+ "bannedFrom": [
+  "math-lesson-4-11-01-independent-practice.txt",
+  "math-4-11-CC-concept-check.txt",
+  "math-4-11-SA-summative-assessment.txt"
+ ]
+}

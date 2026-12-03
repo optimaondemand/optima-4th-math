@@ -1,0 +1,371 @@
+{
+ "week": 3,
+ "lesson": "4.02.03",
+ "lessonTitle": "Other Ways to Add and Subtract, Part 1",
+ "title": "The Fast Finish",
+ "emoji": "🏃",
+ "canvasName": "4.02.03 VR · The Fast Finish",
+ "scope": "lesson",
+ "guide": {
+  "key": "felix",
+  "name": "Felix of the Math Crew",
+  "short": "Felix",
+  "role": "The Shortcut Finder",
+  "alt": "Felix from the Math Crew, drawn as a pixel portrait"
+ },
+ "standards": [
+  "MA.3.NSO.2.1"
+ ],
+ "details": [
+  "📅 Unit 2 · Addition and Subtraction",
+  "📖 Week 3 · goes with Lesson 4.02.03",
+  "🔢 MA.3.NSO.2.1",
+  "⏱ VR about 12 to 15 minutes · Sketchbook Day about 15 to 18 minutes"
+ ],
+ "map": "The Countryside",
+ "mapWord": "Countryside",
+ "hook": {
+  "head": "Commission 3 · The Fast Finish",
+  "sub": "A country race path",
+  "rows": [
+   [
+    "From",
+    "Felix of the Math Crew"
+   ],
+   [
+    "For",
+    "The race table"
+   ]
+  ],
+  "note": "498 runners came in the morning. 237 came after lunch. Make 498 a friendly number and add fast."
+ },
+ "say": {
+  "brief": "Hi, I am Felix. I love a fast way. Let us turn 498 into a friendly number."
+ },
+ "stamp": "Seal of Felix · The Fast Finish",
+ "sealLine": "Felix adds your photo to the commission book.",
+ "vr": {
+  "today": "Today you will build 500 + 235 = 735, and your photo will show the friendly way to add 498 + 237.",
+  "allowVideo": false,
+  "doneWhen": [
+   "3 models for 500, then 1 plus sign",
+   "3 models for 235",
+   "1 equal sign, then 3 models for 735"
+  ],
+  "look": "<b>Make friendly</b> means change a number to an easy one. Move 2 from 237 to 498, so you add 500 + 235. The total stays the same.",
+  "groups": [
+   {
+    "title": "🔢 The digits",
+    "models": [
+     {
+      "name": "Number Five",
+      "word": "Number Five",
+      "count": 3,
+      "say": "the number 5",
+      "draw": {
+       "num": "5"
+      }
+     },
+     {
+      "name": "Number Zero",
+      "word": "Number Zero",
+      "count": 2,
+      "say": "the number 0",
+      "draw": {
+       "num": "0"
+      }
+     },
+     {
+      "name": "Number Two",
+      "word": "Number Two",
+      "count": 1,
+      "say": "the number 2",
+      "draw": {
+       "num": "2"
+      }
+     },
+     {
+      "name": "Number Three",
+      "word": "Number Three",
+      "count": 2,
+      "say": "the number 3",
+      "draw": {
+       "num": "3"
+      }
+     },
+     {
+      "name": "Number Seven",
+      "word": "Number Seven",
+      "count": 1,
+      "say": "the number 7",
+      "draw": {
+       "num": "7"
+      }
+     }
+    ]
+   },
+   {
+    "title": "➕ The signs",
+    "models": [
+     {
+      "name": "Plus Sign",
+      "word": "Plus Sign",
+      "count": 1,
+      "say": "plus sign",
+      "draw": {
+       "sign": "+"
+      }
+     },
+     {
+      "name": "Equal Sign",
+      "word": "Equal Sign",
+      "count": 1,
+      "say": "equal sign",
+      "draw": {
+       "sign": "="
+      }
+     }
+    ]
+   }
+  ],
+  "build": [
+   {
+    "title": "Make 498 friendly",
+    "lines": [
+     "Type <b>Number Five</b> in <b>Filter models</b>.",
+     "Lay out 5, 0, 0 to make 500.",
+     "Put a plus sign after it."
+    ]
+   },
+   {
+    "title": "Add the new 235",
+    "lines": [
+     "Lay out 2, 3, 5 after the plus sign.",
+     "Put an equal sign after it."
+    ]
+   },
+   {
+    "title": "Show the total",
+    "lines": [
+     "Lay out 7, 3, 5 after the equal sign."
+    ]
+   }
+  ],
+  "photoFit": "the whole row of models"
+ },
+ "sketchbook": {
+  "title": "Fill in Felix’s sketchbook",
+  "look": "Moving 2 from one number to the other keeps the sum the same. Three cards on each board are equal. One is not.",
+  "game": {
+   "type": "odd",
+   "title": "Find the odd one out",
+   "cards": [
+    {
+     "q": "Which one is not equal to the others?",
+     "tiles": [
+      {
+       "t": "299 + 456",
+       "calc": "299+456"
+      },
+      {
+       "t": "300 + 455",
+       "calc": "300+455"
+      },
+      {
+       "t": "755",
+       "calc": "755"
+      },
+      {
+       "t": "300 + 456",
+       "calc": "300+456"
+      }
+     ],
+     "hint": "If one number goes up 1, the other must go down 1.",
+     "sum": "299 + 456 = 300 + 455, not @"
+    },
+    {
+     "q": "Which one is not equal to the others?",
+     "tiles": [
+      {
+       "t": "1,998 + 340",
+       "calc": "1998+340"
+      },
+      {
+       "t": "2,000 + 338",
+       "calc": "2000+338"
+      },
+      {
+       "t": "2,338",
+       "calc": "2338"
+      },
+      {
+       "t": "2,000 + 340",
+       "calc": "2000+340"
+      }
+     ],
+     "hint": "How much was added to 1,998? Take that much from 340.",
+     "sum": "1,998 + 340 = 2,000 + 338, not @"
+    },
+    {
+     "q": "Which one is not equal to the others?",
+     "tiles": [
+      {
+       "t": "597 + 125",
+       "calc": "597+125"
+      },
+      {
+       "t": "600 + 122",
+       "calc": "600+122"
+      },
+      {
+       "t": "722",
+       "calc": "722"
+      },
+      {
+       "t": "600 + 125",
+       "calc": "600+125"
+      }
+     ],
+     "hint": "597 went up 3. Did 125 go down 3?",
+     "sum": "597 + 125 = 600 + 122, not @"
+    },
+    {
+     "q": "Which one is not equal to the others?",
+     "tiles": [
+      {
+       "t": "3,995 + 210",
+       "calc": "3995+210"
+      },
+      {
+       "t": "4,000 + 205",
+       "calc": "4000+205"
+      },
+      {
+       "t": "4,205",
+       "calc": "4205"
+      },
+      {
+       "t": "4,000 + 215",
+       "calc": "4000+215"
+      }
+     ],
+     "hint": "3,995 went up 5. Did 210 go down 5?",
+     "sum": "3,995 + 210 = 4,000 + 205, not @"
+    },
+    {
+     "q": "Which one is not equal to the others?",
+     "tiles": [
+      {
+       "t": "799 + 64",
+       "calc": "799+64"
+      },
+      {
+       "t": "800 + 63",
+       "calc": "800+63"
+      },
+      {
+       "t": "863",
+       "calc": "863"
+      },
+      {
+       "t": "800 + 65",
+       "calc": "800+65"
+      }
+     ],
+     "hint": "Add each one. Which sum is different?",
+     "sum": "799 + 64 = 800 + 63, not @"
+    },
+    {
+     "q": "Which one is not equal to the others?",
+     "tiles": [
+      {
+       "t": "2,996 + 1,450",
+       "calc": "2996+1450"
+      },
+      {
+       "t": "3,000 + 1,446",
+       "calc": "3000+1446"
+      },
+      {
+       "t": "4,446",
+       "calc": "4446"
+      },
+      {
+       "t": "3,000 + 1,450",
+       "calc": "3000+1450"
+      }
+     ],
+     "hint": "2,996 went up 4. Did 1,450 go down 4?",
+     "sum": "2,996 + 1,450 = 3,000 + 1,446, not @"
+    }
+   ],
+   "do": "Three cards are equal. Tap the odd one out."
+  },
+  "sentences": [
+   {
+    "lead": "Tell what your build shows.",
+    "starter": "My build shows ___ because ___."
+   },
+   {
+    "lead": "Tell why 500 + 235 has the same total as 498 + 237.",
+    "starter": "The total is the same because ___."
+   }
+  ]
+ },
+ "mathWords": [
+  "friendly",
+  "sum"
+ ],
+ "lessonMechanics": [
+  "deck"
+ ],
+ "bannedNumbers": [
+  "1,267",
+  "1,475",
+  "1,678",
+  "12,845",
+  "145,376",
+  "17,569",
+  "2,345",
+  "2,419",
+  "2,468",
+  "2,475",
+  "2,847",
+  "2,890",
+  "2,998",
+  "23,456",
+  "27,489",
+  "3,153",
+  "3,180",
+  "3,247",
+  "3,654",
+  "3,847",
+  "3,996",
+  "3,997",
+  "36,275",
+  "4,003",
+  "4,209",
+  "4,250",
+  "4,287",
+  "4,755",
+  "4.02",
+  "45,082",
+  "47,398",
+  "478",
+  "5,003",
+  "5,167",
+  "5,628",
+  "6,234",
+  "6,950",
+  "7,853",
+  "8,420",
+  "8,968",
+  "80,205",
+  "803",
+  "89,648"
+ ],
+ "bannedFrom": [
+  "math-4-02-CC-concept-check.txt",
+  "math-4-02-SA-summative-assessment.txt"
+ ]
+}

@@ -1,0 +1,308 @@
+{
+ "week": 15,
+ "lesson": "4.08.07",
+ "lessonTitle": "Word Problems, Part 1",
+ "title": "Pouring the Flasks",
+ "emoji": "🧪",
+ "canvasName": "4.08.07 VR · Pouring the Flasks",
+ "scope": "lesson",
+ "guide": {
+  "key": "cora",
+  "name": "Cora of the Math Crew",
+  "short": "Cora",
+  "role": "The Checker",
+  "alt": "Cora from the Math Crew, drawn as a pixel portrait"
+ },
+ "standards": [
+  "MA.4.AR.1.3",
+  "MA.4.FR.2.4"
+ ],
+ "details": [
+  "📅 Unit 8 · Multiplying a Fraction by a Whole Number",
+  "📖 Week 15 · goes with Lesson 4.08.07",
+  "🔢 MA.4.AR.1.3, MA.4.FR.2.4",
+  "⏱ VR about 12 to 15 minutes · Sketchbook Day about 15 to 18 minutes"
+ ],
+ "map": "Optima Chemistry Lab",
+ "mapWord": "Chemistry",
+ "hook": {
+  "head": "Commission 15 · Pouring the Flasks",
+  "sub": "The chemistry lab",
+  "rows": [
+   [
+    "From",
+    "Cora of the Math Crew"
+   ],
+   [
+    "For",
+    "The lab notebook"
+   ]
+  ],
+  "note": "Cora fills 5 flasks. Each flask holds 1/3 of a liter. How many liters is that in all?"
+ },
+ "say": {
+  "brief": "Hi, it is Cora. Times a fraction is adding the same part again and again. Let us check it with circles."
+ },
+ "stamp": "Seal of Cora · Pouring the Flasks",
+ "sealLine": "Cora adds your photo to the commission book.",
+ "vr": {
+  "today": "Today you will build 5 × 1/3 with thirds, and your photo will show 5 thirds: 1 whole and 2 thirds.",
+  "allowVideo": false,
+  "doneWhen": [
+   "1 row: 5 × 1/3 =",
+   "3 third pieces put together as 1 whole circle",
+   "2 more third pieces next to it"
+  ],
+  "look": "5 × 1/3 is 1/3 added 5 times. Three thirds make 1 whole. So 5 thirds is 1 whole and 2 thirds, or 1 2/3.",
+  "groups": [
+   {
+    "title": "🔢 The row",
+    "models": [
+     {
+      "name": "Number Five",
+      "word": "Number Five",
+      "count": 1,
+      "say": "the number 5",
+      "draw": {
+       "num": "5"
+      }
+     },
+     {
+      "name": "Multiplication Sign",
+      "word": "Multiplication Sign",
+      "count": 1,
+      "say": "times sign",
+      "draw": {
+       "sign": "×"
+      }
+     },
+     {
+      "name": "Number One",
+      "word": "Number One",
+      "count": 1,
+      "say": "the number 1",
+      "draw": {
+       "num": "1"
+      }
+     },
+     {
+      "name": "Divide Bar",
+      "word": "Divide Bar",
+      "count": 1,
+      "say": "fraction bar",
+      "draw": {
+       "sign": "bar"
+      }
+     },
+     {
+      "name": "Number Three",
+      "word": "Number Three",
+      "count": 1,
+      "say": "the number 3",
+      "draw": {
+       "num": "3"
+      }
+     },
+     {
+      "name": "Equal Sign",
+      "word": "Equal Sign",
+      "count": 1,
+      "say": "equal sign",
+      "draw": {
+       "sign": "="
+      }
+     }
+    ]
+   },
+   {
+    "title": "🧪 The liters",
+    "models": [
+     {
+      "name": "Fraction Circle - 1/3",
+      "word": "1/3",
+      "count": 5,
+      "say": "1/3 piece of a circle",
+      "draw": {
+       "fc": 3
+      }
+     }
+    ]
+   }
+  ],
+  "build": [
+   {
+    "title": "Write 5 × 1/3",
+    "lines": [
+     "Type <b>Number Five</b> in <b>Filter models</b>.",
+     "Lay out 5 and a times sign.",
+     "Lay out 1 over a fraction bar over 3.",
+     "Put an equal sign after it."
+    ]
+   },
+   {
+    "title": "Show the liters",
+    "lines": [
+     "Type <b>1/3</b> in <b>Filter models</b>.",
+     "Put 3 thirds together to make 1 whole circle.",
+     "Lay 2 more thirds next to it."
+    ]
+   }
+  ],
+  "photoFit": "the row and all 5 thirds"
+ },
+ "sketchbook": {
+  "title": "Fill in Cora’s sketchbook",
+  "look": "Each card multiplies a whole number by a fraction. Find each amount. Then put them in order.",
+  "game": {
+   "type": "order",
+   "title": "Order the amounts",
+   "dir": "asc",
+   "cards": [
+    {
+     "q": "Put the amounts in order, least to greatest.",
+     "items": [
+      {
+       "t": "3 × 1/4",
+       "calc": "3/4"
+      },
+      {
+       "t": "2 × 1/2",
+       "calc": "2/2"
+      },
+      {
+       "t": "4 × 1/3",
+       "calc": "4/3"
+      },
+      {
+       "t": "5 × 1/8",
+       "calc": "5/8"
+      }
+     ],
+     "hint": "Which amounts are less than 1 whole?",
+     "sumLead": "Least to greatest: "
+    },
+    {
+     "q": "Put the amounts in order, least to greatest.",
+     "items": [
+      {
+       "t": "6 × 1/5",
+       "calc": "6/5"
+      },
+      {
+       "t": "3 × 1/2",
+       "calc": "3/2"
+      },
+      {
+       "t": "5 × 1/4",
+       "calc": "5/4"
+      },
+      {
+       "t": "7 × 1/6",
+       "calc": "7/6"
+      }
+     ],
+     "hint": "Each one is 1 whole and a bit. Compare the bits.",
+     "sumLead": "Least to greatest: "
+    },
+    {
+     "q": "Put the amounts in order, least to greatest.",
+     "items": [
+      {
+       "t": "2 × 3/4",
+       "calc": "6/4"
+      },
+      {
+       "t": "3 × 2/5",
+       "calc": "6/5"
+      },
+      {
+       "t": "4 × 1/3",
+       "calc": "4/3"
+      },
+      {
+       "t": "2 × 5/8",
+       "calc": "10/8"
+      }
+     ],
+     "hint": "Write each one as a mixed number.",
+     "sumLead": "Least to greatest: "
+    },
+    {
+     "q": "Put the amounts in order, least to greatest.",
+     "items": [
+      {
+       "t": "3 × 3/4",
+       "calc": "9/4"
+      },
+      {
+       "t": "5 × 1/2",
+       "calc": "5/2"
+      },
+      {
+       "t": "7 × 1/3",
+       "calc": "7/3"
+      },
+      {
+       "t": "8 × 1/4",
+       "calc": "8/4"
+      }
+     ],
+     "hint": "Each one is about 2. Write each as a mixed number.",
+     "sumLead": "Least to greatest: "
+    },
+    {
+     "q": "Put the amounts in order, least to greatest.",
+     "items": [
+      {
+       "t": "4 × 2/3",
+       "calc": "8/3"
+      },
+      {
+       "t": "6 × 1/2",
+       "calc": "6/2"
+      },
+      {
+       "t": "9 × 1/4",
+       "calc": "9/4"
+      },
+      {
+       "t": "5 × 2/5",
+       "calc": "10/5"
+      }
+     ],
+     "hint": "Write each one as a whole or a mixed number.",
+     "sumLead": "Least to greatest: "
+    }
+   ],
+   "do": "Tap the cards in order. A wrong tap starts the card again."
+  },
+  "sentences": [
+   {
+    "lead": "Tell what your build shows.",
+    "starter": "My build shows ___ because ___."
+   },
+   {
+    "lead": "Tell how 5 thirds make 1 2/3.",
+    "starter": "5 thirds make 1 2/3 because ___."
+   }
+  ]
+ },
+ "mathWords": [
+  "liter",
+  "liters",
+  "flask",
+  "flasks"
+ ],
+ "lessonMechanics": [
+  "deck",
+  "sort"
+ ],
+ "bannedNumbers": [
+  "4.08"
+ ],
+ "bannedFrom": [
+  "math-lesson-4-08-07-independent-practice.txt",
+  "math-4-08-CC-concept-check.txt",
+  "math-4-08-SA-summative-assessment.txt"
+ ]
+}
