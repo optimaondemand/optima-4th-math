@@ -137,20 +137,27 @@ function joost(breath,blink,talk){return mk(26,44,function(c){var cx=13,b=breath
 },true);}
 
 /* al-Biruni (Abu Rayhan al-Biruni, 973-1048, born in Kath, Khwarazm): scholar of the stars and the Earth, who wrote a
-   whole book on the astrolabe. Here about 1020, in the Punjab with Sultan Mahmud's court: white turban, dark beard with
-   grey, a long deep-green robe with a sash. (No portrait from his lifetime survives; the look is plain and of his time.) */
+   whole book on the astrolabe. Here about 1020, in the Punjab with Sultan Mahmud's court: white wrapped turban, face
+   uncovered, a full dark beard touched with grey, a long deep-green robe with a sash. (No portrait from his lifetime survives; the look is plain and of his time.) */
 function bir(breath,blink,talk){return mk(30,56,function(c){var cx=15,b=breath?1:0;
   R('#3a2a1e',cx-4,46,3,7,c);R('#3a2a1e',cx+1,46,3,7,c);R('#1f1510',cx-5,52,4,2,c);R('#1f1510',cx+1,52,4,2,c);
   for(var y=21;y<48;y++){var hw=6+Math.floor((y-21)/6),yy=y+(y<31?b:0);R('#2f5a46',cx-hw,yy,hw*2+1,1,c);R('#244638',cx+hw-2,yy,2,1,c);R('#3f7259',cx-hw,yy,1,1,c);}
   R('#244638',cx,29,1,17,c);R('#c9a24a',cx-6,32,13,2,c);R('#e2c46a',cx-6,32,13,1,c);
   R('#2f5a46',cx-10,23+b,3,15,c);R('#244638',cx-10,23+b,1,14,c);R('#c99a72',cx-10,36+b,3,3,c);
   R('#2f5a46',cx+7,23+b,3,13,c);R('#c99a72',cx+7,34+b,3,3,c);
-  R('#c99a72',cx-4,8+b,9,9,c);R('#ab7e58',cx+4,9+b,1,7,c);
-  for(var by=13;by<22;by++){var bw=5-Math.floor((by-13)/3);R(by%3?'#3a2e26':'#6e655c',cx-bw,by+b,bw*2+1,1,c);}
-  R('#3a2e26',cx-4,13+b,3,1,c);R('#3a2e26',cx+2,13+b,3,1,c);
+  R('#c99a72',cx-4,8+b,9,9,c);R('#ab7e58',cx+4,9+b,1,6,c);
+  // face open: brows, eyes, nose, cheeks; the beard grows from the jaw and chin (no cloth over the face)
+  R('#3a2e26',cx-3,10+b,2,1,c);R('#3a2e26',cx+2,10+b,2,1,c);
   if(blink){R('#ab7e58',cx-2,11+b,1,1,c);R('#ab7e58',cx+2,11+b,1,1,c);}else{R('#1b120c',cx-2,11+b,1,1,c);R('#1b120c',cx+2,11+b,1,1,c);}
-  R(talk?'#5a2a20':'#3a2e26',cx-1,15+b,3,talk?2:1,c);
-  R('#efe9db',cx-6,1+b,13,8,c);R('#d8d0bf',cx-6,5+b,13,1,c);R('#d8d0bf',cx-4,2+b,9,1,c);R('#fbf8ef',cx-5,1+b,6,1,c);R('#d8d0bf',cx+5,3+b,2,5,c);
+  R('#ab7e58',cx,12+b,1,2,c);R('#b5866a',cx+1,13+b,1,1,c);
+  R('#3a2e26',cx-4,12+b,1,3,c);R('#3a2e26',cx+4,12+b,1,3,c);
+  R('#3a2e26',cx-3,14+b,3,1,c);R('#3a2e26',cx+1,14+b,3,1,c);
+  R('#3a2e26',cx-4,15+b,2,1,c);R('#3a2e26',cx+3,15+b,2,1,c);
+  for(var by=16;by<22;by++){var bw=by<18?4:by<20?3:by<21?2:1;R('#3a2e26',cx-bw,by+b,bw*2+1,1,c);}
+  R('#5f564d',cx-3,16+b,1,3,c);R('#5f564d',cx+2,17+b,1,3,c);R('#5f564d',cx,19+b,1,2,c);
+  R(talk?'#5a2a20':'#8a5038',cx-1,15+b,3,talk?2:1,c);
+  R('#efe9db',cx-6,2+b,13,7,c);R('#efe9db',cx-4,0+b,9,2,c);R('#fbf8ef',cx-3,0+b,5,1,c);
+  R('#d8d0bf',cx-6,4+b,4,1,c);R('#d8d0bf',cx-2,5+b,5,1,c);R('#d8d0bf',cx+3,6+b,4,1,c);R('#d8d0bf',cx-5,7+b,4,1,c);R('#d8d0bf',cx+6,3+b,1,5,c);
 },true);}
 /* Nasir, a young helper who carries the instruments (made up for these windows, like Joost in Units 12-14):
    a small round cap, an ochre tunic. */
@@ -166,8 +173,8 @@ function nasir(breath,blink,talk){return mk(26,44,function(c){var cx=13,b=breath
 },true);}
 
 /* Abu'l-Wafa al-Buzjani (940-998, born in Buzjan, Khorasan; worked in Baghdad): mathematician and astronomer who wrote
-   a book of the geometric constructions craftsmen need, and met with the artisans of Baghdad. Here about 990: a tall dark
-   cap wrapped with a white band, a short dark beard, a deep-blue robe over a light undertunic. (No portrait from his
+   a book of the geometric constructions craftsmen need, and met with the artisans of Baghdad. Here about 990: a white turban
+   wound around a dark cap, face uncovered, a short dark beard, a deep-blue robe over a light undertunic. (No portrait from his
    lifetime survives; the look is plain and of his time.) */
 function wafa(breath,blink,talk){return mk(30,56,function(c){var cx=15,b=breath?1:0;
   R('#3a2a1e',cx-4,46,3,7,c);R('#3a2a1e',cx+1,46,3,7,c);R('#1f1510',cx-5,52,4,2,c);R('#1f1510',cx+1,52,4,2,c);
@@ -175,12 +182,18 @@ function wafa(breath,blink,talk){return mk(30,56,function(c){var cx=15,b=breath?
   R('#e9e2cf',cx-2,21,5,24,c);R('#cfc6ad',cx,22,1,22,c);
   R('#2a3f6e',cx-10,23+b,3,15,c);R('#1f2f55',cx-10,23+b,1,14,c);R('#c99a72',cx-10,36+b,3,3,c);
   R('#2a3f6e',cx+7,23+b,3,13,c);R('#c99a72',cx+7,34+b,3,3,c);
-  R('#c99a72',cx-4,8+b,9,9,c);R('#ab7e58',cx+4,9+b,1,7,c);
-  for(var by=13;by<19;by++){var bw=4-Math.floor((by-13)/2);R('#2b211a',cx-bw,by+b,bw*2+1,1,c);}
-  R('#2b211a',cx-4,13+b,3,1,c);R('#2b211a',cx+2,13+b,3,1,c);
+  R('#c99a72',cx-4,8+b,9,9,c);R('#ab7e58',cx+4,9+b,1,6,c);
+  // face open: brows, eyes, nose, cheeks; a short beard along the jaw and chin (no cloth over the face)
+  R('#2b211a',cx-3,10+b,2,1,c);R('#2b211a',cx+2,10+b,2,1,c);
   if(blink){R('#ab7e58',cx-2,11+b,1,1,c);R('#ab7e58',cx+2,11+b,1,1,c);}else{R('#1b120c',cx-2,11+b,1,1,c);R('#1b120c',cx+2,11+b,1,1,c);}
-  R(talk?'#5a2a20':'#3a2a1e',cx-1,15+b,3,talk?2:1,c);
-  R('#22201e',cx-5,0+b,11,7,c);R('#3a3632',cx-4,0+b,9,1,c);R('#efe9db',cx-6,5+b,13,3,c);R('#d8d0bf',cx-6,7+b,13,1,c);
+  R('#ab7e58',cx,12+b,1,2,c);R('#b5866a',cx+1,13+b,1,1,c);
+  R('#2b211a',cx-4,13+b,1,2,c);R('#2b211a',cx+4,13+b,1,2,c);
+  R('#2b211a',cx-2,14+b,2,1,c);R('#2b211a',cx+1,14+b,2,1,c);
+  R('#2b211a',cx-4,15+b,2,1,c);R('#2b211a',cx+3,15+b,2,1,c);
+  for(var by=16;by<19;by++){var bw=by<17?4:by<18?3:2;R('#2b211a',cx-bw,by+b,bw*2+1,1,c);}
+  R(talk?'#5a2a20':'#8a5038',cx-1,15+b,3,talk?2:1,c);
+  R('#22201e',cx-4,0+b,9,3,c);R('#3a3632',cx-3,0+b,7,1,c);
+  R('#efe9db',cx-6,3+b,13,6,c);R('#fbf8ef',cx-5,3+b,6,1,c);R('#d8d0bf',cx-6,5+b,5,1,c);R('#d8d0bf',cx-1,6+b,6,1,c);R('#d8d0bf',cx-5,8+b,11,1,c);
 },true);}
 /* Layla, a young tile-maker's apprentice (made up for these windows, like Joost and Nasir): a green headscarf, a rust
    tunic and a work apron with tile chips in its pocket. */
