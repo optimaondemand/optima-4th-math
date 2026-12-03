@@ -97,7 +97,7 @@ s = s[:i] + (video('learn') + slot('crew') + CREW
  + slot('sort')
  + act('mk-milk', '#3A6B9A', '🍼', 'Bottle the Milk: 40 fl oz = ? c · 28 qt = ? gal', 'Job 3 · Go up the ladder: group',
    job('Fresh milk is ready to bottle. Hank has <strong>40 fl oz</strong> of milk in little creamers and <strong>28 qt</strong> in quart bottles. His shop sells cups and gallon jugs. <strong>How many cups? How many gallon jugs?</strong>',
-       ['Pour the creamers into cup measures. After one full cup, you can fill a whole cup at once. Type how many cups.',
+       ['Pour the creamers into cup measures, one creamer at a time. Type how many cups.',
         'Pour the 28 quart bottles into gallon jugs. Type how many gallons.',
         'Last, Hank pours <strong>18 c</strong> into pint bottles. Group the cups by 2s and type how many pints.'])
    + tip('atlas', 'Going up the ladder to a bigger unit, group. Bigger containers, so fewer of them!') + model('milk'), cls='bl-slate', extra=' style="margin-top:16px;"')

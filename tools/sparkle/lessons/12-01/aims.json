@@ -1,0 +1,34 @@
+{
+ "mk-mental": {
+  "you": "study the example, then count on from the parts you have to ten for each quick problem. Type each answer and press Check.",
+  "why": "Ten tenths make one whole, so knowing what makes ten helps you read tenths all lesson."
+ },
+ "mk-think": {
+  "you": "make a guess, then find how high the water is, written as a fraction and as a decimal any way you like (count the marks on the staff or work on paper), and write what you notice and wonder.",
+  "why": "Trying it first shows that one rod cut into ten parts can be read two ways."
+ },
+ "mk-ways": {
+  "you": "read the four ways the Math Crew solved the water gauge, then write which way you would use and why.",
+  "why": "Seeing more than one way helps you pick one that is quick and sure for you, and lets you check an answer a second way."
+ },
+ "mk-guided": {
+  "you": "count the whole rods first, then the extra tenths, and write the whole rods, the tenths and the decimal. Each step opens when you finish the one before it.",
+  "why": "The whole rods go before the dot and the tenths go after it."
+ },
+ "mk-worked": {
+  "you": "read the problem that is already solved (nothing to type) and follow the way that makes more sense to you. You will use the same steps on the gauge readings.",
+  "why": "A problem solved step by step shows you what to do before you try one on your own."
+ },
+ "mk-reads": {
+  "you": "read the gauge for each round: write the parts over ten and the decimal, and when the water is past the top, count the whole rods first.",
+  "why": "A tenth is one of ten equal parts, and a decimal is another way to write it."
+ },
+ "mk-fix": {
+  "you": "decide whether the staff is one rod or six, write the real level as parts over ten and as a decimal, and write what Joost did wrong.",
+  "why": "Finding a mistake in someone else's reading helps you remember what the whole is."
+ },
+ "mk-prove": {
+  "you": "read the shaded staff as a fraction over ten, write the same reading as a decimal, and write your proof.",
+  "why": "Proving it in your own words, with the board or the line as your evidence, answers the lesson's big question."
+ }
+}

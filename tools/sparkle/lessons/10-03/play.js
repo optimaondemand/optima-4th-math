@@ -62,7 +62,9 @@ for(const [x,y,d] of [[5,14,'down'],[7,14,'down'],[4,17,'right'],[8,17,'left']])
 ok(await p.evaluate(()=>Object.keys(PQ._state().q.crew.heard||{}).length===4),'crew: heard all four ways');
 ok((await lastLog('crew')).length>0&&await p.evaluate(()=>{const L=(PQ._state().logs||{}).crew||[];return L.some(l=>/43 ounces/.test(l))&&L.some(l=>/41/.test(l));}),'crew: Atlas\'s and Felix\'s ways are in the quest log');
 await talkTo(3,14,'left');await p.waitForTimeout(2800);ok(await p.evaluate(()=>!!PQ._state().done.crew),'crew quest clear');
-const R='#mk-raisins';await tapN(`${R} .mk-fill`,3);ok((await msg(`${R} .mk-bags .ok-msg`)).includes('only 45'),'raisins: a 3rd bag (48 oz) is refused');
+const HAND=require('../../test/hand.js')(p);
+const R='#mk-raisins';ok(!(await p.$(`${R} .mk-fill`)),'raisins: no Fill button (Dec 2026: bags are dipped in the bin by hand)');await HAND.bagIn(R,3);ok((await msg(`${R} .mk-bags .ok-msg`)).includes('only 45'),'raisins: a 3rd bag (48 oz) is refused');
+await HAND.bagIn(R,1);await HAND.bagOut(R);ok((await msg(`${R} .mk-bags .ok-sym`)).includes('1 full bag'),'raisins: a full bag dragged back into the bin pours out');await HAND.bagIn(R,1);
 ok((await msg(`${R} .mk-bags .ok-sym`)).includes('2 full bags = 32 oz'),'raisins: 2 full bags = 32 oz');
 await p.fill(`${R} .nb-c input`,'12');await p.click(`${R} .nb-check`);ok((await msg(`${R} .nb-wrap + .ok-msg`)).length>0,'raisins bond: a wrong part gets a hint');
 await p.fill(`${R} .nb-c input`,'13');await p.click(`${R} .nb-check`);
@@ -86,7 +88,7 @@ await p.click(`${X} .ok-tray .ok-disc[data-k="big"]`);await tapN(`${X} .ok-tray 
 ok((await msg(`${X} .ok-do`)).includes('Step 2'),'order mat: nuts built (1 lb 12 oz, tap + drag), step 2');
 await tapN(`${X} .ok-tray .ok-disc[data-k="big"]`,2);await tapN(`${X} .ok-tray .ok-disc[data-k="small"]`,9);
 ok((await msg(`${X} .ok-sym`)).includes('16 or more'),'order mat: 3 lb 21 oz warns to trade');
-await p.click(`${X} .ok-col[data-k="small"] .ok-colbtns .ok-btn`);ok((await msg(`${X} .ok-do`)).includes('Done')&&(await msg(`${X} .ok-sym`)).includes('4 lb 5 oz'),'order mat: trade 16 oz → 4 lb 5 oz');
+await HAND.discTo(X,'.ok-col[data-k="small"]','.ok-col[data-k="big"]',16);ok((await msg(`${X} .ok-do`)).includes('Done')&&(await msg(`${X} .ok-sym`)).includes('4 lb 5 oz'),'order mat: 16 ounces dragged into the bundle ring make 1 lb → 4 lb 5 oz');
 await p.click(`${X} .bm-fact[data-i="1"]`);await p.click(`${X} .bm-seg[data-seg="p0"]`);await drag(`${X} .bm-fact[data-i="3"]`,`${X} .bm-seg[data-seg="p1"]`);
 const sb=async(a,c)=>{const I=await p.$$(`${X} .bm-form input`);await I[0].fill(a);await I[1].fill(c);await p.click(`${X} .bm-form button`);await p.waitForTimeout(60);return msg(`${X} .bm-ask + .ok-msg`);};
 ok((await sb('4','11')).includes('tens and ones'),'order bar model: 4 lb 11 oz (trade-10) gets the hint');
@@ -105,12 +107,12 @@ await p.evaluate(()=>PQ._play('build'));await p.waitForTimeout(500);await drain(
 // job 5: Split the Rice on the Trade Mat
 const C='#mk-rice';await tapN(`${C} .ok-tray .ok-disc[data-k="big"]`,4);await drag(`${C} .ok-tray .ok-disc[data-k="big"]`,`${C} .ok-col[data-k="big"]`);await tapN(`${C} .ok-tray .ok-disc[data-k="small"]`,3);
 ok((await msg(`${C} .ok-sym`)).includes('5 lb 3 oz')&&(await msg(`${C} .ok-do`)).includes('Step 2'),'rice: built 5 lb 3 oz (tap + drag), step 2 asks for the pounds');
-await p.click(`${C} .ok-col[data-k="big"] .ok-colbtns .ok-btn:last-child`);await drag(`${C} .ok-col[data-k="big"] .ok-well .ok-disc`,`${C} .ok-zone`);
-ok((await msg(`${C} .ok-ztot`)).includes('2 lb 0 oz')&&(await msg(`${C} .ok-do`)).includes('Step 3'),'rice: 2 pounds in the take-away box (button + drag)');
-await p.click(`${C} .ok-col[data-k="big"] .ok-colbtns .ok-btn:last-child`);ok((await msg(`${C} .ok-ztot`)).includes('2 lb 0 oz')&&(await msg(`${C} .ok-msg`)).includes('exactly'),'rice: a 3rd pound into the box is refused (exactly 2 lb 7 oz)');
-for(let i=0;i<3;i++)await p.click(`${C} .ok-col[data-k="small"] .ok-colbtns .ok-btn:last-child`);ok(await p.$eval(`${C} .ok-col[data-k="small"] .ok-count`,e=>e.textContent==='0'),'rice: the 3 ounces are taken, none left');
-await p.click(`${C} .ok-col[data-k="big"] .ok-colbtns .ok-btn:first-child`);ok(await p.$eval(`${C} .ok-col[data-k="small"] .ok-count`,e=>e.textContent==='16'),'rice: break 1 lb → 16 oz');
-for(let i=0;i<4;i++)await p.click(`${C} .ok-col[data-k="small"] .ok-colbtns .ok-btn:last-child`);
+await HAND.discTo(C,'.ok-col[data-k="big"]','.ok-zone',1);await drag(`${C} .ok-col[data-k="big"] .ok-well .ok-disc`,`${C} .ok-zone`);
+ok((await msg(`${C} .ok-ztot`)).includes('2 lb 0 oz')&&(await msg(`${C} .ok-do`)).includes('Step 3'),'rice: 2 pounds in the take-away box (two drags)');
+await HAND.discTo(C,'.ok-col[data-k="big"]','.ok-zone',1);ok((await msg(`${C} .ok-ztot`)).includes('2 lb 0 oz')&&(await msg(`${C} .ok-msg`)).includes('exactly'),'rice: a 3rd pound into the box is refused (exactly 2 lb 7 oz)');
+for(let i=0;i<3;i++)await HAND.discTo(C,'.ok-col[data-k="small"]','.ok-zone',1);ok(await p.$eval(`${C} .ok-col[data-k="small"] .ok-count`,e=>e.textContent==='0'),'rice: the 3 ounces are taken, none left');
+await HAND.discTo(C,'.ok-col[data-k="big"]','.ok-col[data-k="small"]',1);ok(await p.$eval(`${C} .ok-col[data-k="small"] .ok-count`,e=>e.textContent==='16'),'rice: break 1 lb → 16 oz');
+for(let i=0;i<4;i++)await HAND.discTo(C,'.ok-col[data-k="small"]','.ok-zone',1);
 ok((await msg(`${C} .ok-do`)).includes('Done')&&(await msg(`${C} .ok-sym`)).includes('2 lb 12 oz is left'),'rice: 5 lb 3 oz − 2 lb 7 oz leaves 2 lb 12 oz on the mat');
 ok((await two(C,'2','6')).includes('tens and ones'),'rice boxes: 2 lb 6 oz (tens-and-ones) gets the hint');ok((await two(C,'3','12')).includes('used up 1 pound'),'rice boxes: 3 lb 12 oz gets the forgot-the-trade hint');
 await two(C,'2','12');ok(await job('j5'),'job 5: 5 lb 3 oz − 2 lb 7 oz = 2 lb 12 oz');
@@ -161,7 +163,7 @@ ok((await msg('#journal-big + .pq-write .pq-count')).length>0,'word counter');
 await p.evaluate(()=>gatherAnswers());{const g=await p.$eval('#gatheredOutput',e=>e.value);ok(g.includes('Words I learned today')&&g.indexOf('Today\'s big idea')>0&&g.indexOf('Today\'s big idea')<200,'journal: big idea at the top, words at the end');}
 // ── board mode for the Learn video's live board
 const p2=await p.context().newPage();await p2.goto('file://'+path.join(H.REPO,'math-lesson-4-10-03-customary-weight.html')+'?board=raisins');await p2.waitForTimeout(900);
-await p2.click('#pq-boardhost .mk-fill');ok((await p2.$eval('#pq-boardhost .mk-bags .ok-sym',e=>e.textContent)).includes('1 full bag = 16 oz'),'board mode ?board=raisins: the bags alone, taps work');await p2.screenshot({path:path.join(OUT,'board-raisins.png')});await p2.close();
+await require('../../test/hand.js')(p2).bagIn('#pq-boardhost');ok((await p2.$eval('#pq-boardhost .mk-bags .ok-sym',e=>e.textContent)).includes('1 full bag = 16 oz'),'board mode ?board=raisins: the bags alone, a bag dipped in the bin by hand');await p2.screenshot({path:path.join(OUT,'board-raisins.png')});await p2.close();
 // ── clean mode: every job is on the page
 ok(await p.evaluate(()=>['j1','j2','j3','j4','j5','j6'].every(j=>PQM.jobDone(j))),'all six jobs done on the page (clean mode can finish without the game)');
 const f=await failed();console.log(JSON.stringify(await p.evaluate(()=>PQM.wallet().coins)),'coins');

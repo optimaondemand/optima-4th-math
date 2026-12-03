@@ -1,0 +1,34 @@
+{
+ "mk-mental": {
+  "you": "study the example, then find how many fives are in each number for each quick problem. Type each answer and press Check.",
+  "why": "Cutting a hundred into groups of 5 makes twentieths, so this helps you find bigger equal groups today."
+ },
+ "mk-think": {
+  "you": "make a guess, then find a fraction the carpenter can use for 0.45 of a rod any way you like (shade the board and cut it into equal groups, or work on paper), and write what you notice and wonder.",
+  "why": "Trying it first shows that hundredths can often be grouped into bigger equal parts."
+ },
+ "mk-ways": {
+  "you": "read the four ways the Math Crew solved the carpenter's beam, then write which way you would use and why.",
+  "why": "Seeing more than one way helps you pick one that is quick and sure for you, and lets you check an answer a second way."
+ },
+ "mk-guided": {
+  "you": "shade 0.65 on the board, cut it into the biggest equal groups you can, and write the fraction in simplest form. Each step opens when you finish the one before it.",
+  "why": "The biggest groups that keep the shaded part whole give the simplest form."
+ },
+ "mk-worked": {
+  "you": "read the problem that is already solved (nothing to type) and follow the way that makes more sense to you. You will use the same steps on the guild's order.",
+  "why": "A problem solved step by step shows you what to do before you try one on your own."
+ },
+ "mk-reads": {
+  "you": "shade each length, cut the board with the knife into the biggest equal groups that keep whole groups shaded, and write the fraction; count the whole rod first for Length 2.",
+  "why": "A decimal can be renamed as a simpler fraction by grouping the hundredths."
+ },
+ "mk-fix": {
+  "you": "shade 0.30, cut the board into bigger equal groups, write the fraction in simplest form, and write what Joost left undone.",
+  "why": "Finding what someone else left undone helps you remember to finish with simplest form."
+ },
+ "mk-prove": {
+  "you": "shade 0.90, cut it into the biggest equal groups that keep whole groups shaded, write the fraction, and write your proof.",
+  "why": "Proving it in your own words, with the board or the line as your evidence, answers the lesson's big question."
+ }
+}

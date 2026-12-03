@@ -52,4 +52,37 @@ module.exports=function(p){
   H.hbPieceOn=async(root,piece)=>{const a=await mid(root+` .hb-piece[data-drag="${piece}"]`);const b=await box(root+' .hb-board');await carry(a,[[b.l+b.w/2,b.t+b.h/2]]);};
   H.hbPieceOff=async(root,i)=>{const a=await mid(root+` .hb-sq[data-i="${i}"]`);const t=await box(root+' .hb-steps');await carry(a,[[t.l+20,t.t+10]]);};
   H.hbBreakWhole=async root=>{const a=await mid(root+' .hb-whole');const b=await box(root+' .hb-board');await carry(a,[[b.l+b.w/2,b.t+b.h/2]]);};
+  /* Unit 10 scissors (Ribbon Cutter, Splitter): drag the scissors down across the strip at tick k of T. band = the strip
+     in svg units ({x,y,w,h}); the ribbon's strip is {x:20,y:28,w:600,h:46}. */
+  H.snipAt=async(root,k,T,band={x:20,y:28,w:600,h:46},nth=0)=>{const c=await p.evaluate(([r,k,T,b,n])=>{const tool=document.querySelectorAll(r)[n]||document.querySelector(r);
+      const sc=tool.querySelector('.ok-scissors'),svg=tool.querySelector('svg.ok-strip');sc.scrollIntoView({block:'center',behavior:'instant'});
+      const m=svg.getScreenCTM(),P=(x,y)=>{const p=svg.createSVGPoint();p.x=x;p.y=y;const q=p.matrixTransform(m);return [q.x,q.y];};
+      const a=sc.getBoundingClientRect(),x=b.x+b.w*k/T;return [[a.left+a.width/2,a.top+a.height/2],P(x,b.y-6),P(x,b.y+b.h/2),P(x,b.y+b.h+6)];},[root,k,T,band,nth]);
+    await carry(c[0],[c[1],c[2],c[3]]);};
+  H.snipEven=async(root,parts,T,band,nth=0)=>{for(let q=1;q<parts;q++)await H.snipAt(root,q*T/parts,T,band,nth);};
+  H.snipMend=async(root,k)=>{await p.$eval(root+` .ok-cutline[data-c="${k}"]`,e=>e.dispatchEvent(new MouseEvent('click',{bubbles:true})));await p.waitForTimeout(60);};
+  /* Unit 10 (Dec 2026): discs into a bundle ring / onto the next column / into the take-away box, one disc per drag */
+  H.discTo=async(root,from,to,n=1)=>{for(let k=0;k<n;k++){const a=await p.evaluate(([r,f])=>{const d=[...document.querySelectorAll(r+' '+f+' .ok-well .ok-disc')].filter(x=>x.style.visibility!=='hidden').pop();if(!d)return null;   /* not one still flying in from a trade */
+        d.scrollIntoView({block:'center',behavior:'instant'});const b=d.getBoundingClientRect();return [b.left+b.width/2,b.top+b.height/2];},[root,from]);
+      if(!a)return;const t=await box(root+' '+to);await carry(a,[[t.l+t.w/2,t.t+t.h*0.62]]);}};   /* low in the column, clear of the sticky bar */
+  H.ringOut=async(root,col)=>{const a=await mid(root+' '+col+' .ok-ring .ok-disc');const t=await box(root+' .ok-tray');await carry(a,[[t.l+t.w/2,t.t+t.h/2]]);};
+  H.addCard=async root=>{const a=await mid(root+' .ok-addcard');const t=await box(root+' .ok-mat');await carry(a,[[t.l+t.w/2,Math.max(t.t+12,t.b-30)]]);};   /* the mat's lower edge: the card sits below it */
+  H.bagIn=async(root,n=1)=>{for(let k=0;k<n;k++){const a=await mid(root+' .mk-bag-new');const t=await box(root+' .mk-bin');await carry(a,[[t.l+t.w/2,t.t+t.h/2]]);}};
+  H.bagOut=async root=>{const a=await mid(root+' .mk-bagrow .mk-bag[data-drag="full"]');const t=await box(root+' .mk-bin');await carry(a,[[t.l+t.w/2,t.t+t.h/2]]);};
+  /* Splitter: whole bars from the stack onto the shelf and back; the bracket along the tape */
+  H.wbarOn=async(root,n=1)=>{for(let k=0;k<n;k++){const a=await mid(root+' .ok-wbar-src');const t=await box(root+' .ok-stripbox');await carry(a,[[t.l+t.w/2,t.t+t.h/2]]);}};
+  H.wbarOff=async root=>{const a=await mid(root+' .ok-wbar');const t=await box(root+' .ok-wbar-src');await carry(a,[[t.l+t.w/2,t.t+t.h/2]]);};
+  H.bracketHold=async(root,units)=>{const a=await mid(root+' .ok-bracket');const c=await p.$eval(root+` .ok-tape[data-m="${units-1}"]`,e=>{const b=e.getBoundingClientRect();return [b.left+b.width/2,b.top+b.height/2];});
+    const t0=await p.$eval(root+' .ok-tape[data-m="0"]',e=>{const b=e.getBoundingClientRect();return [b.left+b.width/2,b.top+b.height/2];});await carry(a,[t0,c]);};
+  H.bracketWhole=async(root,n=1)=>{for(let k=0;k<n;k++){const r=await p.$eval(root+' svg.ok-strip',e=>+e.getAttribute('data-rate'));await H.bracketHold(root,r);}};
+  /* the strip's own ticks and band (svg data-ticks / data-band): mend every cut, then cut into n equal parts */
+  H.snipParts=async(root,n)=>{for(let g=0;g<40;g++){const l=await p.$(root+' .ok-cutline');if(!l)break;await l.evaluate(e=>e.dispatchEvent(new MouseEvent('click',{bubbles:true})));await p.waitForTimeout(30);}
+    const d=await p.$eval(root+' svg.ok-strip',e=>({T:+e.getAttribute('data-ticks'),b:JSON.parse(e.getAttribute('data-band'))}));for(let q=1;q<n;q++)await H.snipAt(root,q*d.T/n,d.T,d.b);await p.waitForTimeout(80);};
+  H.snipGroups=async(root,g)=>{const T=await p.$eval(root+' svg.ok-strip',e=>+e.getAttribute('data-ticks'));await H.snipParts(root,T/g);};
+  /* Clock Hands: wind the long hand n ticks clockwise by dragging it from where it points now (rate ticks a turn) */
+  H.windHand=async(root,n,rate=60)=>{const f=await p.$(root+' .ok-face');await f.evaluate(e=>e.scrollIntoView({block:'center',behavior:'instant'}));await p.waitForTimeout(100);
+    const bb=await f.boundingBox(),cx=bb.x+bb.width/2,cy=bb.y+bb.height/2,R=bb.width*0.37;
+    const cur=await p.evaluate(r=>{const l=document.querySelector(r+' .ok-hand');const x=+l.getAttribute('x2')-150,y=150-+l.getAttribute('y2');let a=Math.atan2(x,y);if(a<0)a+=2*Math.PI;return a;},root);
+    const at=k=>[cx+R*Math.sin(cur+k/rate*2*Math.PI),cy-R*Math.cos(cur+k/rate*2*Math.PI)];let q=at(0);await p.mouse.move(q[0],q[1]);await p.mouse.down();
+    for(let k=1;k<=n;k++){q=at(k);await p.mouse.move(q[0],q[1],{steps:2});}await p.mouse.up();await p.waitForTimeout(80);};
   return H;};

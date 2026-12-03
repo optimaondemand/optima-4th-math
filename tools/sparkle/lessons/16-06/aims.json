@@ -1,0 +1,30 @@
+{
+ "mk-think": {
+  "you": "make a guess, then find whether Theo's window is symmetrical any way you like (fold the paper on the dashed line, or work on paper), and write what you notice and wonder.",
+  "why": "A copy that slides over is not the same as a mirror image, and trying it first shows why."
+ },
+ "mk-ways": {
+  "you": "read the four ways the Math Crew solved Theo's window, then write which way you would use and why.",
+  "why": "Seeing more than one way helps you pick one that is quick and sure for you, and lets you check an answer a second way."
+ },
+ "mk-guided": {
+  "you": "shade the open side of each figure, counting from the line, then fold on the dashed line to check and press Check. Each step opens when you finish the one before it.",
+  "why": "Each square's partner is the same distance from the line on the other side."
+ },
+ "mk-worked": {
+  "you": "read the problem that is already finished (nothing to type) and follow the way that makes more sense to you. You will use the same steps on the town's patterns.",
+  "why": "A problem solved step by step shows you what to do before you try one on your own."
+ },
+ "mk-table": {
+  "you": "find which way the dashed line goes, shade each square's partner counting from the line, fold to check, and press Check.",
+  "why": "The line can go up and down, across, or on a slant, and you always count from the line."
+ },
+ "mk-fix": {
+  "you": "fold on the line, erase the wrong squares and shade the right ones counting from the line, press Check, and write what Leo got wrong.",
+  "why": "Finding a mistake in someone else's note helps you count from the line, not the edges."
+ },
+ "mk-prove": {
+  "you": "shade each square's partner below the line, counting rows from the line, fold to check, press Check, and write your proof.",
+  "why": "Proving it in your own words, with what the tools showed you, answers the lesson's big question."
+ }
+}

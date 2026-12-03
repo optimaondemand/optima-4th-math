@@ -1,0 +1,30 @@
+{
+ "mk-think": {
+  "you": "make a guess, then find which pair of rails will never meet any way you like (measure the gap in two places, or work on paper), and write what you notice and wonder.",
+  "why": "Lines that look side by side can still meet far away, and trying it first shows how to tell."
+ },
+ "mk-ways": {
+  "you": "read the four ways the Math Crew solved the two railway ideas, then write which way you would use and why.",
+  "why": "Seeing more than one way helps you pick one that is quick and sure for you, and lets you check an answer a second way."
+ },
+ "mk-guided": {
+  "you": "drag the ruler onto the dark line at two places far apart, read the gap each time, and decide parallel or not. Each step opens when you finish the one before it.",
+  "why": "Parallel lines stay the same distance apart everywhere, so measuring twice shows it."
+ },
+ "mk-worked": {
+  "you": "read the problem that is already checked (nothing to type) and follow the way that makes more sense to you. You will use the same steps on marking the parallel sides.",
+  "why": "A problem solved step by step shows you what to do before you try one on your own."
+ },
+ "mk-table": {
+  "you": "drag an arrow onto each side that has a parallel partner, check your arrows, and type how many pairs of parallel sides.",
+  "why": "Parallel sides are one of the clues that help you name shapes later in the unit."
+ },
+ "mk-fix": {
+  "you": "measure the gap between the two paths near each end, decide, and write what Leo got wrong.",
+  "why": "Finding a mistake in someone else's note helps you remember lines keep going past the page."
+ },
+ "mk-prove": {
+  "you": "measure the gap at two places far apart, decide parallel or not, and write your proof.",
+  "why": "Proving it in your own words, with what the tools showed you, answers the lesson's big question."
+ }
+}

@@ -37,7 +37,7 @@ await p.fill('#mm-g4-4-10-04-mm-0','5');await p.click('#mk-mental .mm-p[data-i="
 for(const [i,a] of [[0,'3'],[1,'7'],[2,'4'],[3,'6']]){await p.fill(`#mm-g4-4-10-04-mm-${i}`,a);await p.click(`#mk-mental .mm-p[data-i="${i}"] button`);}
 ok(await p.$$eval('#mk-mental .mm-p.ok',x=>x.length)===4,'mental math: make a cup, 4 right');
 const T='#mk-think';await p.click(big(T));await drag(big(T),`${T} .ok-pr-small`);ok((await msg(`${T} .ok-sym`)).includes('9 quarts'),'think: Can A poured out (tap + drag) = 9 quart bottles');
-await p.click(`${T} .ok-rounds button[data-i="1"]`);await tapN(small(T),4);await p.click(`${T} .ok-whole`);await p.click(small(T));
+await p.click(`${T} .ok-rounds button[data-i="1"]`);await tapN(small(T),8);await p.click(small(T));
 ok((await msg(`${T} .ok-sym`)).includes('2 full gallons')&&(await msg(`${T} .ok-msg`)).includes('not enough'),'think: Can B = 2 full gallons, 2 quarts left (not enough for another)');
 await p.fill('#thinkWho','A');await p.fill('#thinkBy','11');await p.click(`${T} .mk-think-ans button`);ok((await msg(`${T} .mk-think-ans .ok-msg`)).includes('21 quarts'),'think: "A by 11" (2 gal 1 qt read as 21 qt) gets the 4-not-10 hint');
 await p.fill('#thinkWho','B');await p.fill('#thinkBy','1');await p.click(`${T} .mk-think-ans button`);ok((await p.$eval(`${T} .mk-think-ans .ok-msg`,e=>e.className)).includes('good'),'think: Can B by 1 qt accepted before Learn, any method');
@@ -80,10 +80,10 @@ await grab(27,15);await talkTo(10,10,'up');await grab(12,19);await talkTo(12,10,
 ok(await p.evaluate(()=>Object.keys(PQ._state().q.sort.sorted||{}).length===4),'sort: all 4 labels sorted');
 await talkTo(14,10,'up');await p.waitForTimeout(2800);ok(await p.evaluate(()=>!!PQ._state().done.sort),'sort quest clear');
 // job 3: bottle the milk (group up)
-const MK='#mk-milk';await tapN(small(MK),7);await drag(small(MK),`${MK} .ok-pr-big`);ok(!!(await p.$(`${MK} .ok-whole`)),'milk: after one cup by hand (7 taps + 1 drag), the whole-cup button shows');
-await tapN(`${MK} .ok-whole`,4);ok((await msg(`${MK} .ok-sym`)).includes('5 full cups'),'milk: 40 fl oz = 5 full cups');
+const MK='#mk-milk';await tapN(small(MK),7);await drag(small(MK),`${MK} .ok-pr-big`);ok(!(await p.$(`${MK} .ok-whole`)),'milk: no whole-cup button (Dec 2026: every creamer is poured by hand)');
+await tapN(small(MK),32);ok((await msg(`${MK} .ok-sym`)).includes('5 full cups'),'milk: 40 fl oz = 5 full cups');
 ok((await ask(MK,['320'])).includes('FEWER'),'milk: 320 (multiplying going up) gets the going-up hint');await ask(MK,['5']);await next(MK);
-await tapN(small(MK),4);await tapN(`${MK} .ok-whole`,6);ok((await ask(MK,['112'])).includes('FEWER'),'milk: 112 gal gets the going-up hint');await ask(MK,['7']);
+await tapN(small(MK),28);ok((await ask(MK,['112'])).includes('FEWER'),'milk: 112 gal gets the going-up hint');await ask(MK,['7']);
 ok((await bx(MK,['36'])).includes('FEWER'),'pints: 36 (× 2 going up) gets the going-up hint');await bx(MK,['9']);
 ok(await job('j3'),'job 3: 40 fl oz = 5 c, 28 qt = 7 gal, 18 c = 9 pt');
 {const t=await crewSays('felix');ok(/12 cups/.test(t),'crew after job 3: Felix shares his multiply-down way');}
@@ -93,7 +93,7 @@ await mm(0,'2','6');ok((await msg(`${X} .mm-p[data-i="0"] .mm-fb`)).length>0,'ne
 ok(await p.$$eval(`${X} .mm-p.ok`,x=>x.length)===2,'make the next gallon: 2 gal 3 qt + 3 qt = 3 gal 2 qt, 3 gal 2 qt + 2 qt = 4 gal 0 qt');
 await tapN(big(X),3);await drag(big(X),`${X} .ok-pr-small`);ok((await msg(`${X} .ok-sym`)).includes('18 quarts'),'cans: 4 gal 2 qt poured out = 18 quarts');
 ok((await ask(X,['42'])).includes('isn\'t 42'),'cans: 42 qt (place-value join) gets its hint');ok((await ask(X,['16'])).includes('Now add the 2'),'cans: 16 gets the forgot-the-extra hint');await ask(X,['18']);await next(X);
-await tapN(small(X),4);await tapN(`${X} .ok-whole`,5);await p.click(small(X));ok((await msg(`${X} .ok-msg`)).includes('not enough'),'cans: 3 quarts left can\'t fill another jug');
+await tapN(small(X),24);await p.click(small(X));ok((await msg(`${X} .ok-msg`)).includes('not enough'),'cans: 3 quarts left can\'t fill another jug');
 ok((await ask(X,['5','7'])).includes('more than a gallon'),'cans: 5 gal 7 qt gets the leftover-too-big hint');ok((await ask(X,['2','7'])).includes('tens and ones'),'cans: 2 gal 7 qt gets the group-by-10 hint');
 await ask(X,['6','3']);ok(await job('j4'),'job 4: 4 gal 2 qt = 18 qt; 27 qt = 6 gal 3 qt');
 // escort quest: the milk wagon, 3 orders

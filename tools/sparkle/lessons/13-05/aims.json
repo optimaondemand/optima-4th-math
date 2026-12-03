@@ -1,0 +1,34 @@
+{
+ "mk-mental": {
+  "you": "study the example, then count up to the next ten, then on to 100, and add the jumps for each quick problem. Type each answer and press Check.",
+  "why": "Counting up to a whole is one way to find change from a dollar."
+ },
+ "mk-think": {
+  "you": "make a guess, then find how much change Mia should get any way you like (break the dollar into coins or work on paper), and write what you notice and wonder.",
+  "why": "You cannot pay cents from one coin until you break it, and trying it first shows why."
+ },
+ "mk-ways": {
+  "you": "read the four ways the Math Crew solved the balloon and the dollar, then write which way you would use and why.",
+  "why": "Seeing more than one way helps you pick one that is quick and sure for you, and lets you check an answer a second way."
+ },
+ "mk-guided": {
+  "you": "break the dollar into dimes and one dime into pennies, pay the store, and write it in the column. Each step opens when you finish the one before it.",
+  "why": "Taking hundredths from a whole dollar means breaking twice."
+ },
+ "mk-worked": {
+  "you": "read the problem that is already solved (nothing to type) and follow the way that makes more sense to you. You will use the same steps on Atlas's pattern.",
+  "why": "A problem solved step by step shows you what to do before you try one on your own."
+ },
+ "mk-pattern": {
+  "you": "find the number that goes with each decimal to make 1 (and the last one to make 0.1), and type it.",
+  "why": "Pairs that make one whole are a quick way to find change."
+ },
+ "mk-fix": {
+  "you": "break the dollar and a dime, pay the store 0.43, write the column with the new digits, and write what Ana forgot.",
+  "why": "Finding what someone else forgot helps you break the dollar the right way."
+ },
+ "mk-prove": {
+  "you": "break the dollar into dimes and one dime into pennies, pay 0.24, write the change, and write your proof.",
+  "why": "Proving it in your own words, with the tray or the mat as your evidence, answers the lesson's big question."
+ }
+}

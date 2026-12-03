@@ -1,0 +1,34 @@
+{
+ "mk-mental": {
+  "you": "study the example, then split each number into two parts you can each divide, divide each part, and add for each quick problem. Type each answer and press Check.",
+  "why": "Sharing hundredths also goes one part at a time."
+ },
+ "mk-think": {
+  "you": "make a guess, then find how much goes in each bag any way you like (share it on the mat, biggest pieces first, or work on paper), and write what you notice and wonder.",
+  "why": "There are wholes, tenths and hundredths to share, and trying it first shows the order."
+ },
+ "mk-ways": {
+  "you": "read the four ways the Math Crew solved the flour in four bags, then write which way you would use and why.",
+  "why": "Seeing more than one way helps you pick one that is quick and sure for you, and lets you check an answer a second way."
+ },
+ "mk-guided": {
+  "you": "share the sugar on the mat (break a leftover whole, then a leftover tenth), then write the same steps as long division. Each step opens when you finish the one before it.",
+  "why": "With hundredths there can be two breaks, and each one shows up as a line of the long division."
+ },
+ "mk-worked": {
+  "you": "read the problem that is already solved (nothing to type) and follow the way that makes more sense to you. You will use the same steps on the supply table.",
+  "why": "A problem solved step by step shows you what to do before you try one on your own."
+ },
+ "mk-table": {
+  "you": "do each share in long division, greatest place first, bringing each digit down; write a 0 on top when a place can't go round.",
+  "why": "A 0 on top holds a place when it can't be shared, so the other digits stay in the right places."
+ },
+ "mk-fix": {
+  "you": "share 7.56 on the mat into 4 bags all the way to the hundredths, write how much is in each, check by multiplying, and write what Ana should have done.",
+  "why": "Finding a mistake in someone else's card, and checking by multiplying, helps you share every place the right way."
+ },
+ "mk-prove": {
+  "you": "share 6.15 on the mat into 5 bags all the way to the hundredths, write how much is in each, check by multiplying, and write your proof.",
+  "why": "Proving it in your own words, with the mat as your evidence, answers the lesson's big question."
+ }
+}

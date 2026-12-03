@@ -1,0 +1,34 @@
+{
+ "mk-mental": {
+  "you": "study the example, then split the bigger number into tens and ones, multiply each part, and add for each quick problem. Type each answer and press Check.",
+  "why": "Multiplying decimals uses the same facts you already know, so quick facts help all lesson."
+ },
+ "mk-think": {
+  "you": "make a guess, then find how much sugar Mia needs in all any way you like (build the batches on plates or work on paper), and write what you notice and wonder.",
+  "why": "Trying it first shows that groups of tenths can be counted like groups of anything."
+ },
+ "mk-ways": {
+  "you": "read the four ways the Math Crew solved the three batches of sugar, then write which way you would use and why.",
+  "why": "Seeing more than one way helps you pick one that is quick and sure for you, and lets you check an answer a second way."
+ },
+ "mk-guided": {
+  "you": "build muffin cup 1, copy it onto all 8 cups, put every cup on the mat, trade, and write how many kilograms of nuts there are. Each step opens when you finish the one before it.",
+  "why": "Equal groups of hundredths work just like equal groups of tenths, one place smaller."
+ },
+ "mk-worked": {
+  "you": "read the problem that is already solved (nothing to type) and follow the way that makes more sense to you. You will use the same steps on the same fact in new places.",
+  "why": "A problem solved step by step shows you what to do before you try one on your own."
+ },
+ "mk-table": {
+  "you": "say each one as groups, multiply like the times-table fact, keep the place, and type the product.",
+  "why": "The digits come from a fact you know, and the place tells you where they go."
+ },
+ "mk-fix": {
+  "you": "build 6 plates with 0.2 kg on each, put them on the mat, write the real amount, and write what Ana did wrong.",
+  "why": "Finding a mistake in someone else's card helps you keep the product in the right place."
+ },
+ "mk-prove": {
+  "you": "build 3 plates with 0.9 on each, put them on the mat, trade, write the product, and write your proof.",
+  "why": "Proving it in your own words, with the mat as your evidence, answers the lesson's big question."
+ }
+}

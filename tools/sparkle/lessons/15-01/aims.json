@@ -1,0 +1,30 @@
+{
+ "mk-think": {
+  "you": "make a guess, then find which rail's angle opens wider any way you like (compare the two angles on the screen or on paper), and write what you notice and wonder.",
+  "why": "Trying it first shows what really decides how big an angle is."
+ },
+ "mk-ways": {
+  "you": "read the four ways the Math Crew solved Wren's two rails, then write which way you would use and why.",
+  "why": "Seeing more than one way helps you pick one that is quick and sure for you, and lets you check an answer a second way."
+ },
+ "mk-guided": {
+  "you": "turn the orange ray, lay the paper corner on the vertex, and make each of the four angles Hazel asks for. Each step opens when you finish the one before it.",
+  "why": "A square corner is the yardstick: an angle is smaller than it, the same, bigger, or a straight line."
+ },
+ "mk-worked": {
+  "you": "read the problem that is already sorted (nothing to type) and follow the way that makes more sense to you. You will use the same steps on naming every angle.",
+  "why": "A problem solved step by step shows you what to do before you try one on your own."
+ },
+ "mk-table": {
+  "you": "look at the opening near each vertex and choose acute, right, obtuse or straight for every angle on the plan.",
+  "why": "Naming angles by kind lets you talk about them before you measure them."
+ },
+ "mk-fix": {
+  "you": "lay the paper corner on the vertex, see whether the orange ray is inside, on or outside it, choose the real name, and write what Kai did wrong.",
+  "why": "Finding a mistake in someone else's label helps you look at the right part of an angle."
+ },
+ "mk-prove": {
+  "you": "stack angle T on angle N by dragging its vertex, compare the openings, choose, and write your proof.",
+  "why": "Proving it in your own words, step by step, answers the lesson's big question."
+ }
+}

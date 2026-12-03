@@ -1,0 +1,46 @@
+{
+ "mk-mental": {
+  "you": "study the example, then split each number into parts that are easy to divide, divide each part, and add for each quick problem. Type each answer and press Check.",
+  "why": "Finding a missing side means dividing, so splitting to divide helps all lesson."
+ },
+ "mk-think": {
+  "you": "make a guess, then find how long the storeroom floor is any way you like (lay tiles, count by 7s, or use a fact you know), and write what you notice and wonder.",
+  "why": "This time you know the area and one side, and trying it first shows how to work backward."
+ },
+ "mk-ways": {
+  "you": "read the four ways the Math Crew solved the storeroom floor, then write which way you would use and why.",
+  "why": "Seeing more than one way helps you pick one that is quick and sure for you, and lets you check an answer a second way."
+ },
+ "mk-guided": {
+  "you": "lay rows of 6 gold sheets until all 90 are used, count the rows, then write side × ? = area. Each step opens when you finish the one before it.",
+  "why": "Each row is one unit of the missing side, so counting rows is the same as dividing."
+ },
+ "mk-worked": {
+  "you": "read the problem that is already solved (nothing to type) and follow the way that makes more sense to you. You will use the same steps on the Duke's panel.",
+  "why": "A problem solved step by step shows you what to do before you try one on your own."
+ },
+ "mk-duke": {
+  "you": "lay rows of 4 gold sheets (or drag rows from the tile stack) until all 48 are used, then type the length in inches and in feet.",
+  "why": "When you know the area and one side, the number of rows is the missing side."
+ },
+ "mk-square": {
+  "you": "build a square with exactly 64 tiles, then type how long each side is.",
+  "why": "For a square, the missing side is the number that times itself makes the area."
+ },
+ "mk-convert": {
+  "you": "change each side to inches first and type it, then lay rows or think side × ? = area, and type the missing side for both rounds.",
+  "why": "The area is in square inches, so the side you divide by must be in inches too."
+ },
+ "mk-fix": {
+  "you": "lay rows of 8 until all 72 sheets are used (or think 8 × ? = 72), type the other side, and write what Bernardo did wrong.",
+  "why": "Finding a mistake in someone else's work helps you choose the right operation yourself."
+ },
+ "mk-cartoon": {
+  "you": "find the area of the first paper, then find how long the second paper must be to have the same area.",
+  "why": "Some problems take two steps: find an area, then use it to find a missing side."
+ },
+ "mk-prove": {
+  "you": "fill in the missing side and the check, then write your proof: what Bernardo did wrong, the right way, and how your check shows it.",
+  "why": "Proving an answer and checking it by multiplying shows you understand the lesson's big question."
+ }
+}

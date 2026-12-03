@@ -8,10 +8,10 @@ const drag=async(src,dst)=>{const a=await p.$(src);await a.scrollIntoViewIfNeede
 await p.click('#d-um .ok-tray .ok-disc[data-p="100"]');for(let i=0;i<5;i++)await p.click('#d-um .ok-tray .ok-disc[data-p="10"]');for(let i=0;i<4;i++)await p.click('#d-um .ok-tray .ok-disc[data-p="1"]');
 await drag('#d-um .ok-tray .ok-disc[data-p="1"]','#d-um .ok-col[data-p="1"]');
 ok((await p.$eval('#d-um .ok-sym',e=>e.textContent)).includes('1 m 55 cm'),'unit mat: built 1 m 55 cm (tap + drag)');
-await p.click('#d-um .ok-add');ok((await p.$eval('#d-um .ok-sym',e=>e.textContent)).includes('2 m 110 cm'),'unit mat: add copies the shelf, shows 2 m 110 cm + regroup warning');
+ok(!(await p.$('#d-um .ok-add, #d-um .ok-colbtns .ok-btn')),'unit mat: no add, trade or break buttons (Dec 2026: by hand)');await HAND.addCard('#d-um');ok((await p.$eval('#d-um .ok-sym',e=>e.textContent)).includes('2 m 110 cm'),'unit mat: add copies the shelf, shows 2 m 110 cm + regroup warning');
 ok((await p.$eval('#d-um .ok-sym',e=>e.textContent)).includes('Trade'),'unit mat: warns when small unit is 1 m or more');
-await p.click('#d-um .ok-col[data-p="1"] .ok-colbtns .ok-btn');await p.click('#d-um .ok-col[data-p="10"] .ok-colbtns .ok-btn');
-ok((await p.$eval('#d-um .ok-sym',e=>e.textContent)).includes('3 m 10 cm'),'unit mat: trades give 3 m 10 cm');
+await HAND.discTo('#d-um','.ok-col[data-p="1"]','.ok-col[data-p="10"]',10);await HAND.discTo('#d-um','.ok-col[data-p="10"]','.ok-col[data-p="100"]',10);
+ok((await p.$eval('#d-um .ok-sym',e=>e.textContent)).includes('3 m 10 cm'),'unit mat: ten discs at a time into the bundle rings give 3 m 10 cm');
 ok((await p.$eval('#d-um .ok-do',e=>e.textContent)).includes('Done'),'unit mat: steps done');
 // trade mat (rate 12): build by tap + drag, take away, break 1 into 12, trade back
 for(let i=0;i<15;i++)await p.click('#d-sc .ok-tray .ok-wt[data-k="small"]');await drag('#d-sc .ok-tray .ok-wt[data-k="small"]','#d-sc .ok-plat');
@@ -27,14 +27,16 @@ await p.click('#d-sc .ok-plat .ok-wt[data-k="small"]');ok(true,'scale: tap a wei
 for(let i=0;i<3;i++)await p.click('#d-tm .ok-tray .ok-disc[data-k="big"]');await p.click('#d-tm .ok-tray .ok-disc[data-k="small"]');await drag('#d-tm .ok-tray .ok-disc[data-k="small"]','#d-tm .ok-col[data-k="small"]');
 ok((await p.$eval('#d-tm .ok-sym',e=>e.textContent)).includes('3 ft 2 in')&&(await p.$eval('#d-tm .ok-sym',e=>e.textContent)).includes('38 in'),'trade mat: built 3 ft 2 in = 38 in (tap + drag)');
 await drag('#d-tm .ok-col[data-k="big"] .ok-well .ok-disc','#d-tm .ok-zone');ok(await p.$eval('#d-tm .ok-ztot',e=>e.textContent.includes('1 ft 0 in')),'trade mat: dragged 1 ft into the take-away box');
-await p.click('#d-tm .ok-col[data-k="small"] .ok-colbtns .ok-btn:last-child');await p.click('#d-tm .ok-col[data-k="small"] .ok-colbtns .ok-btn:last-child');
+await HAND.discTo('#d-tm','.ok-col[data-k="small"]','.ok-zone',2);
 ok(await p.$eval('#d-tm .ok-col[data-k="small"] .ok-count',e=>e.textContent==='0'),'trade mat: 2 inches taken, none left');
 await drag('#d-tm .ok-col[data-k="big"] .ok-well .ok-disc','#d-tm .ok-col[data-k="small"]');ok(await p.$eval('#d-tm .ok-col[data-k="small"] .ok-count',e=>e.textContent==='12'),'trade mat: drag 1 ft onto the inches column breaks it into 12 in');
-for(let i=0;i<6;i++)await p.click('#d-tm .ok-col[data-k="small"] .ok-colbtns .ok-btn:last-child');
+await HAND.discTo('#d-tm','.ok-col[data-k="small"]','.ok-zone',6);
 ok((await p.$eval('#d-tm .ok-do',e=>e.textContent)).includes('Done')&&(await p.$eval('#d-tm .ok-sym',e=>e.textContent)).includes('1 ft 6 in'),'trade mat: 3 ft 2 in − 1 ft 8 in = 1 ft 6 in, steps done');
-await p.click('#d-tm .ok-col[data-k="small"] .ok-colbtns .ok-btn:last-child');ok((await p.$eval('#d-tm .ok-msg',e=>e.textContent)).includes('exactly'),'trade mat: taking more than the amount is refused');
+await HAND.discTo('#d-tm','.ok-col[data-k="small"]','.ok-zone',1);ok((await p.$eval('#d-tm .ok-msg',e=>e.textContent)).includes('exactly'),'trade mat: taking more than the amount is refused');
 await p.click('#d-tm .ok-reset');for(let i=0;i<12;i++)await p.click('#d-tm .ok-tray .ok-disc[data-k="small"]');ok((await p.$eval('#d-tm .ok-sym',e=>e.textContent)).includes('Trade'),'trade mat: 12 inches warns to trade');
-await p.click('#d-tm .ok-col[data-k="small"] .ok-colbtns .ok-btn');ok(await p.$eval('#d-tm .ok-col[data-k="big"] .ok-count',e=>e.textContent==='1'),'trade mat: 12 in → 1 ft');
+await HAND.discTo('#d-tm','.ok-col[data-k="small"]','.ok-col[data-k="big"]',11);ok(/11 in the bundle ring/.test(await p.textContent('#d-tm .ok-msg')),'trade mat: 11 inches wait in the bundle ring');
+await HAND.ringOut('#d-tm','.ok-col[data-k="big"]');ok(/bundle ring · 10/.test(await p.textContent('#d-tm .ok-ring')),'trade mat: one inch dragged back out of the ring');
+await HAND.discTo('#d-tm','.ok-col[data-k="small"]','.ok-col[data-k="big"]',2);ok(await p.$eval('#d-tm .ok-col[data-k="big"] .ok-count',e=>e.textContent==='1'),'trade mat: the 12th inch closes the bundle: 12 in → 1 ft');
 // stamps by drag
 await drag('#d-stamps .mk-stamp[data-v="×12"]','#d-stamps .mk-sign[data-id="a"]');await drag('#d-stamps .mk-stamp[data-v="×3"]','#d-stamps .mk-sign[data-id="b"]');
 ok(await p.$$eval('#d-stamps .mk-sign.ok',x=>x.length)===2,'stamps: both signs stamped by drag');
@@ -53,23 +55,23 @@ await p.fill('#d-bm2 .bm-form input','18');await p.click('#d-bm2 .bm-form button
 for(const v of ['45','2','250']){await p.fill('#d-nb .nb-c input','99');await p.click('#d-nb .nb-check');await p.fill('#d-nb .nb-c input',v);await p.click('#d-nb .nb-check');const n=await p.$('#d-nb .ok-next');if(n)await n.click();}
 ok((await p.$eval('#d-nb .nb-eq',e=>e.textContent)).includes('250 = 200 + 50'),'number bond: three rounds');
 // mixed-number splitter: split mode (too many wholes, wrong cut, take by tap + drag, two asks), group mode (mark off, leftover refused, raw, group, simplest)
-const SP='#d-spl';await p.click(`${SP} .ok-sp-add`);await p.click(`${SP} .ok-sp-add`);await p.click(`${SP} .ok-sp-add`);ok((await p.$eval(`${SP} .ok-msg`,e=>e.textContent)).includes('only 2 whole'),'splitter: a third whole foot is refused');
-await p.click(`${SP} .ok-cut-btn[data-n="4"]`);ok((await p.$eval(`${SP} .ok-msg`,e=>e.textContent)).includes('bottom number'),'splitter: a wrong cut gets the hint');
-await p.click(`${SP} .ok-cut-btn[data-n="6"]`);ok((await p.$eval(`${SP} .ok-sym`,e=>e.textContent)).includes('each part is 2 inches'),'splitter: 2 whole feet + 6 parts of 2 in');
+const SP='#d-spl';ok(!(await p.$(`${SP} .ok-sp-add, ${SP} .ok-cut-btn`)),'splitter: no + 1 whole or Cut buttons');await HAND.wbarOn(SP,3);ok((await p.$eval(`${SP} .ok-msg`,e=>e.textContent)).includes('only 2 whole'),'splitter: a third whole foot is refused');
+await HAND.snipParts(SP,4);ok((await p.$eval(`${SP} .ok-msg`,e=>e.textContent)).includes('bottom number'),'splitter: a wrong cut gets the hint');
+await HAND.snipParts(SP,6);ok((await p.$eval(`${SP} .ok-sym`,e=>e.textContent)).includes('each part is 2 inches'),'splitter: 2 whole feet + 6 parts of 2 in');
 for(const k of [0,1,2])await p.click(`${SP} .ok-part[data-k="${k}"]`);
 {const A=await p.$(`${SP} .ok-part[data-k="3"]`);const Z=await p.$(`${SP} .ok-part[data-k="4"]`);const ra=await A.boundingBox(),rz=await Z.boundingBox();await p.mouse.move(ra.x+4,ra.y+ra.height/2);await p.mouse.down();await p.mouse.move(rz.x+rz.width-4,rz.y+rz.height/2,{steps:8});await p.mouse.up();}
 ok((await p.$eval(`${SP} .ok-sym`,e=>e.textContent)).includes('5 of 6 parts')&&!!(await p.$(`${SP} .ok-sp-ask form`)),'splitter: tap + drag take 5 of 6; the first ask appears');
 {const I=await p.$$(`${SP} .ok-sp-ask form input`);await I[0].fill('2');await I[1].fill('34');await p.click(`${SP} .ok-sp-ask form button`);}ok((await p.$eval(`${SP} .ok-msg`,e=>e.textContent)).includes('Only the fraction'),'splitter: 2 ft 34 in gets its hint');
 {const I=await p.$$(`${SP} .ok-sp-ask form input`);await I[0].fill('2');await I[1].fill('10');await p.click(`${SP} .ok-sp-ask form button`);}ok(await p.$$eval(`${SP} .ok-sp-ask form`,x=>x.length)===1&&!!(await p.$(`${SP} .ok-sp-old`)),'splitter: 2 ft 10 in, the all-inches ask appears under it');
 await p.fill(`${SP} .ok-sp-ask form input`,'34');await p.click(`${SP} .ok-sp-ask form button`);ok(!!(await p.$(`${SP} .ok-next`)),'splitter: 34 in, next round');await p.click(`${SP} .ok-next`);
-await p.click(`${SP} .ok-sp-mark`);await p.click(`${SP} .ok-sp-mark`);ok(!(await p.$(`${SP} .ok-sp-mark`))&&(await p.$eval(`${SP} .ok-sym`,e=>e.textContent)).includes('2 of 12'),'splitter group: 2 feet marked off, 2 of 12 inches left over');
+await HAND.bracketHold(SP,7);ok(/held 7/.test(await p.textContent(`${SP} .ok-msg`)),'splitter group: a bracket of 7 inches is not a whole foot');await HAND.bracketWhole(SP,2);ok(!(await p.$(`${SP} .ok-bracket`))&&(await p.$eval(`${SP} .ok-sym`,e=>e.textContent)).includes('2 of 12'),'splitter group: 2 feet marked off, 2 of 12 inches left over');
 {const I=await p.$$(`${SP} .ok-mixform input`);await I[0].fill('2');await I[1].fill('2');await I[2].fill('26');await p.click(`${SP} .ok-mixform button`);}ok((await p.$eval(`${SP} .ok-msg`,e=>e.textContent)).includes('bottom number is the whole'),'splitter group: 2 2/26 gets the whole-foot hint');
-{const I=await p.$$(`${SP} .ok-mixform input`);await I[0].fill('2');await I[1].fill('2');await I[2].fill('12');await p.click(`${SP} .ok-mixform button`);}ok(!!(await p.$(`${SP} .ok-grp-btn`)),'splitter group: 2 2/12 accepted, parts buttons appear');
-await p.click(`${SP} .ok-grp-btn[data-n="4"]`);ok((await p.$eval(`${SP} .ok-msg`,e=>e.textContent)).includes('middle of a part'),'splitter group: parts of 4 refused');
-await p.click(`${SP} .ok-grp-btn[data-n="2"]`);{const I=await p.$$(`${SP} .ok-mixform input`);await I[0].fill('2');await I[1].fill('1');await I[2].fill('6');await p.click(`${SP} .ok-mixform button`);}ok((await p.$eval(`${SP} .ok-do`,e=>e.textContent)).includes('Done'),'splitter group: 2 1/6 ft, done');
+{const I=await p.$$(`${SP} .ok-mixform input`);await I[0].fill('2');await I[1].fill('2');await I[2].fill('12');await p.click(`${SP} .ok-mixform button`);}ok(!!(await p.$(`${SP} .ok-cutbtns .ok-scissors`)),'splitter group: 2 2/12 accepted, the scissors appear');
+await HAND.snipGroups(SP,4);ok((await p.$eval(`${SP} .ok-msg`,e=>e.textContent)).includes('middle of a part'),'splitter group: parts of 4 refused');
+await HAND.snipGroups(SP,2);{const I=await p.$$(`${SP} .ok-mixform input`);await I[0].fill('2');await I[1].fill('1');await I[2].fill('6');await p.click(`${SP} .ok-mixform button`);}ok((await p.$eval(`${SP} .ok-do`,e=>e.textContent)).includes('Done'),'splitter group: 2 1/6 ft, done');
 // ribbon cutter: wrong cut hint, cut, tap + drag parts, ask; name mode: shade by drag, raw fraction, group, simplest form
-const RB='#d-rib';await p.click(`${RB} .ok-cut-btn[data-n="4"]`);ok((await p.$eval(`${RB} .ok-msg`,e=>e.textContent)).includes('bottom number'),'ribbon: a wrong cut gets the hint');
-await p.click(`${RB} .ok-cut-btn[data-n="3"]`);ok(await p.$$eval(`${RB} .ok-part`,x=>x.length)===3&&(await p.$eval(`${RB} .ok-sym`,e=>e.textContent)).includes('each part is 4'),'ribbon: cut into 3 parts of 4 in');
+const RB='#d-rib';await HAND.snipParts(RB,4);ok((await p.$eval(`${RB} .ok-msg`,e=>e.textContent)).includes('bottom number'),'ribbon: a wrong cut gets the hint');
+await HAND.snipParts(RB,3);await HAND.snipMend(RB,8);ok(/same size yet/.test(await p.textContent(`${RB} .ok-msg`)),'ribbon: a mended cut leaves unequal parts');await HAND.snipAt(RB,8,12);ok(await p.$$eval(`${RB} .ok-part`,x=>x.length)===3&&(await p.$eval(`${RB} .ok-sym`,e=>e.textContent)).includes('each part is 4'),'ribbon: cut into 3 parts of 4 in');
 await p.click(`${RB} .ok-part[data-k="0"]`);{const a=await p.$(`${RB} .ok-part[data-k="1"]`);const r=await a.boundingBox();await p.mouse.move(r.x+5,r.y+r.height/2);await p.mouse.down();await p.mouse.move(r.x+r.width-5,r.y+r.height/2,{steps:4});await p.mouse.up();}
 ok((await p.$eval(`${RB} .ok-sym`,e=>e.textContent)).includes('2 of 3 parts')&&!!(await p.$(`${RB} .ok-ribbon-ask form`)),'ribbon: tap + drag take 2 of 3 parts; the ask appears');
 await p.click(`${RB} .ok-part[data-k="2"]`);ok((await p.$eval(`${RB} .ok-msg`,e=>e.textContent)).includes('already'),'ribbon: a third part is refused (top number)');
@@ -79,22 +81,21 @@ await p.fill(`${RB} .ok-ribbon-ask input`,'8');await p.click(`${RB} .ok-ribbon-a
 ok((await p.$eval(`${RB} .ok-sym`,e=>e.textContent)).includes('6 of 12 inches'),'ribbon name: drag shades 6 of 12 inches');
 await p.click(`${RB} .ok-mark[data-k="7"]`);ok((await p.$eval(`${RB} .ok-msg`,e=>e.textContent)).includes('all 6'),'ribbon name: a 7th inch is refused');
 {const I=await p.$$(`${RB} .ok-fracform input`);await I[0].fill('6');await I[1].fill('1');await p.click(`${RB} .ok-fracform button`);}ok((await p.$eval(`${RB} .ok-msg`,e=>e.textContent)).includes('bottom number is the whole'),'ribbon name: 6/1 gets the same-unit hint');
-{const I=await p.$$(`${RB} .ok-fracform input`);await I[0].fill('6');await I[1].fill('12');await p.click(`${RB} .ok-fracform button`);}ok(!!(await p.$(`${RB} .ok-grp-btn`)),'ribbon name: 6/12 accepted, group buttons appear');
-await p.click(`${RB} .ok-grp-btn[data-n="4"]`);ok((await p.$eval(`${RB} .ok-msg`,e=>e.textContent)).includes('middle of a part'),'ribbon name: parts of 4 refused (6 is not a multiple)');
-await p.click(`${RB} .ok-grp-btn[data-n="3"]`);{const I=await p.$$(`${RB} .ok-fracform input`);await I[0].fill('2');await I[1].fill('4');await p.click(`${RB} .ok-fracform button`);}ok((await p.$eval(`${RB} .ok-msg`,e=>e.textContent)).includes('not the simplest'),'ribbon name: 2/4 is equal but not simplest');
-await p.click(`${RB} .ok-grp-btn[data-n="6"]`);{const I=await p.$$(`${RB} .ok-fracform input`);await I[0].fill('1');await I[1].fill('2');await p.click(`${RB} .ok-fracform button`);}ok((await p.$eval(`${RB} .ok-do`,e=>e.textContent)).includes('Done'),'ribbon name: 1/2 in parts of 6, done');
+{const I=await p.$$(`${RB} .ok-fracform input`);await I[0].fill('6');await I[1].fill('12');await p.click(`${RB} .ok-fracform button`);}ok(!!(await p.$(`${RB} .ok-cutbtns .ok-scissors`)),'ribbon name: 6/12 accepted, the scissors appear');
+await HAND.snipGroups(RB,4);ok((await p.$eval(`${RB} .ok-msg`,e=>e.textContent)).includes('middle of a part'),'ribbon name: parts of 4 refused (6 is not a multiple)');
+await HAND.snipGroups(RB,3);{const I=await p.$$(`${RB} .ok-fracform input`);await I[0].fill('2');await I[1].fill('4');await p.click(`${RB} .ok-fracform button`);}ok((await p.$eval(`${RB} .ok-msg`,e=>e.textContent)).includes('not the simplest'),'ribbon name: 2/4 is equal but not simplest');
+await HAND.snipGroups(RB,6);{const I=await p.$$(`${RB} .ok-fracform input`);await I[0].fill('1');await I[1].fill('2');await p.click(`${RB} .ok-fracform button`);}ok((await p.$eval(`${RB} .ok-do`,e=>e.textContent)).includes('Done'),'ribbon name: 1/2 in parts of 6, done');
 // clock hands: tap, drag the hand, whole turn, ask, day wheel
-const C0='#d-clock';for(let i=0;i<11;i++)await p.click(`${C0} .ok-step-btn[data-n="5"]`);
+const C0='#d-clock';ok(!(await p.$(`${C0} .ok-step-btn, ${C0} .ok-undo`)),'clock: no + 1 / + 5 / Back buttons (Dec 2026: the hand is dragged)');await HAND.windHand(C0,55);
 {const f=await p.$(`${C0} .ok-face`);await f.scrollIntoViewIfNeeded();const b=await f.boundingBox();const cx=b.x+b.width/2,cy=b.y+b.height/2,R=b.width*0.37;
  const at=m=>[cx+R*Math.sin(m/60*2*Math.PI),cy-R*Math.cos(m/60*2*Math.PI)];let q=at(55);await p.mouse.move(q[0],q[1]);await p.mouse.down();for(let m=56;m<=60;m++){q=at(m);await p.mouse.move(q[0],q[1],{steps:3});}await p.mouse.up();}
-ok((await p.$eval(`${C0} .ok-sym`,e=>e.textContent)).includes('60 minutes wound')&&await p.$$eval(`${C0} .ok-turn`,x=>x.length)===1,'clock: 11 taps of 5 + a drag of 5 = 60 min, one full turn');
+ok((await p.$eval(`${C0} .ok-sym`,e=>e.textContent)).includes('60 minutes wound')&&await p.$$eval(`${C0} .ok-turn`,x=>x.length)===1,'clock: dragged 55 + 5 = 60 min, one full turn');
 ok(!!(await p.$(`${C0} .ok-wholeturn`))===false,'clock: no whole-turn button when it would pass the target');
-for(let i=0;i<15;i++)await p.click(`${C0} .ok-step-btn[data-n="1"]`);await p.click(`${C0} .ok-step-btn[data-n="1"]`);
-ok((await p.$eval(`${C0} .ok-msg`,e=>e.textContent)).includes('past'),'clock: winding past the target is refused');
+await HAND.windHand(C0,15);await HAND.windHand(C0,3);ok((await p.$eval(`${C0} .ok-sym`,e=>e.textContent)).includes('75 minutes wound'),'clock: the hand will not wind past the target');
 await p.fill(`${C0} .ok-clock-ask input`,'0');{const I=await p.$$(`${C0} .ok-clock-ask input`);await I[1].fill('75');}await p.click(`${C0} .ok-clock-ask button`);ok((await p.$eval(`${C0} .ok-msg`,e=>e.textContent)).includes('Count the full turns'),'clock: 0 h 75 min gets the mistake hint');
 {const I=await p.$$(`${C0} .ok-clock-ask input`);await I[0].fill('1');await I[1].fill('15');}await p.click(`${C0} .ok-clock-ask button`);await p.click(`${C0} .ok-next`);
-for(let i=0;i<4;i++)await p.click(`${C0} .ok-step-btn[data-n="6"]`);ok(!!(await p.$(`${C0} .ok-wholeturn`)),'day wheel: after one turn by hand, the whole-turn button shows');await p.click(`${C0} .ok-wholeturn`);await tapC();
-async function tapC(){for(let i=0;i<2;i++)await p.click(`${C0} .ok-step-btn[data-n="1"]`);}
+await HAND.windHand(C0,24,24);ok(!!(await p.$(`${C0} .ok-wholeturn`)),'day wheel: after one turn by hand, the whole-turn button shows');await p.click(`${C0} .ok-wholeturn`);await tapC();
+async function tapC(){await HAND.windHand(C0,2,24);}
 ok((await p.$eval(`${C0} .ok-sym`,e=>e.textContent)).includes('2 full turns and 2 hours')&&(await p.$eval(`${C0} .ok-do`,e=>e.textContent)).includes('Done'),'day wheel: 2 turns and 2 hours, done');
 // pour station: fill by tap + drag, group up with a leftover, pour out
 await p.click('#d-pour .ok-pr-small .ok-vsl.src');await drag('#d-pour .ok-pr-small .ok-vsl.src','#d-pour .ok-pr-big');
@@ -102,8 +103,8 @@ ok(!!(await p.$('#d-pour .ok-pour-ask form'))&&(await p.$eval('#d-pour .ok-sym',
 await p.click('#d-pour .ok-pr-small .ok-vsl.src');ok((await p.$eval('#d-pour .ok-sym',e=>e.textContent)).includes('2 pints'),'pour: a full quart takes no more');
 await p.fill('#d-pour .ok-pour-ask input','4');await p.click('#d-pour .ok-pour-ask button');ok((await p.$eval('#d-pour .ok-msg',e=>e.textContent)).includes('Count'),'pour: wrong answer gets the mistake hint');
 await p.fill('#d-pour .ok-pour-ask input','2');await p.click('#d-pour .ok-pour-ask button');await p.click('#d-pour .ok-next');
-for(let i=0;i<4;i++)await p.click('#d-pour .ok-pr-small .ok-vsl.src');ok(!!(await p.$('#d-pour .ok-whole')),'pour: after one gallon by hand, the whole-gallon button shows');
-await p.click('#d-pour .ok-whole');await p.click('#d-pour .ok-pr-small .ok-vsl.src');ok((await p.$eval('#d-pour .ok-msg',e=>e.textContent)).includes('not enough'),'pour: 3 quarts left cannot start a gallon');
+for(let i=0;i<4;i++)await p.click('#d-pour .ok-pr-small .ok-vsl.src');ok(!(await p.$('#d-pour .ok-whole')),'pour: no whole-gallon button (Dec 2026: every quart by hand)');
+for(let i=0;i<5;i++)await p.click('#d-pour .ok-pr-small .ok-vsl.src');ok((await p.$eval('#d-pour .ok-msg',e=>e.textContent)).includes('not enough'),'pour: 3 quarts left cannot start a gallon');
 ok((await p.$eval('#d-pour .ok-sym',e=>e.textContent)).includes('2 full gallons'),'pour: 11 qt makes 2 full gallons, 3 quarts left');
 {const I=await p.$$('#d-pour .ok-pour-ask input');await I[0].fill('2');await I[1].fill('3');await p.click('#d-pour .ok-pour-ask button');}await p.click('#d-pour .ok-next');
 await p.click('#d-pour .ok-pr-big .ok-vsl.src');await drag('#d-pour .ok-pr-big .ok-vsl.src','#d-pour .ok-pr-small');

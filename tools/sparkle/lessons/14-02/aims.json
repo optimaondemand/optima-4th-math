@@ -1,0 +1,34 @@
+{
+ "mk-mental": {
+  "you": "study the example, then multiply the tens, multiply the ones, and add for each quick problem. Type each answer and press Check.",
+  "why": "Multiplying ones and tenths works the same way: multiply each place, then put them together."
+ },
+ "mk-think": {
+  "you": "make a guess, then find how much the apples weigh in all any way you like (build the bags on plates or work on paper), and write what you notice and wonder.",
+  "why": "Each bag has wholes and tenths, and trying it first shows what happens when the tenths fill up."
+ },
+ "mk-ways": {
+  "you": "read the four ways the Math Crew solved the three bags of apples, then write which way you would use and why.",
+  "why": "Seeing more than one way helps you pick one that is quick and sure for you, and lets you check an answer a second way."
+ },
+ "mk-guided": {
+  "you": "build pitcher 1, copy it onto all 4, put them on the mat and trade, then write the multiplication in columns. Each step opens when you finish the one before it.",
+  "why": "Each trade on the mat is the little number you write above the next place."
+ },
+ "mk-worked": {
+  "you": "read the problem that is already solved (nothing to type) and follow the way that makes more sense to you. You will use the same steps on the weighing table.",
+  "why": "A problem solved step by step shows you what to do before you try one on your own."
+ },
+ "mk-table": {
+  "you": "multiply each order in columns, tenths first, trading, then ones; for the milk, drop the zero at the end.",
+  "why": "Multiplying in columns is the mat written down, one place at a time."
+ },
+ "mk-fix": {
+  "you": "estimate between two whole numbers, build 4 plates on the mat and trade, write the real weight, and write what Ana did wrong.",
+  "why": "An estimate shows when an answer is too big or too small, so you can catch a mistake."
+ },
+ "mk-prove": {
+  "you": "estimate, build 2 plates on the mat and trade, and write your proof: your estimate, what the mat shows, and why 12 tenths can't stay in one place.",
+  "why": "Proving it in your own words, with the mat as your evidence, answers the lesson's big question."
+ }
+}

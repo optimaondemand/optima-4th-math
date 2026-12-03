@@ -89,7 +89,7 @@ assert 'Balance Scale' in s[k:kend]
 s = s[:i] + (video('learn') + slot('crew') + CREW
  + act('mk-raisins', '#C56C3F', '🍇', 'Repack the Raisins: 45 oz = ? lb ? oz', 'Job 2 · Count by 16s and use a number bond',
    job('The Smudge dumped Mrs. Mabel\'s raisins into one big bin: <strong>45 oz</strong> of them. She sells raisins in 1-pound bags, and her labels use pounds and ounces. <strong>How many pounds and ounces is 45 oz?</strong>',
-       ['Fill 1-pound bags: tap <strong>+ Fill a 1 lb bag</strong>. Each bag holds 16 oz. Stop before you go past 45.',
+       ['Fill 1-pound bags: drag an empty bag into the raisin bin. Each bag holds 16 oz. Stop before you go past 45.',
         'Fill in the number bond: 45 oz splits into the ounces in full bags and the leftover ounces.',
         'Type the weight in pounds and ounces.'])
    + tip('cora', 'Each bag is 16 ounces. Count by 16s: 16, 32 … and stop before you go past 45.') + model('raisins'))

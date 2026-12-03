@@ -1,0 +1,42 @@
+{
+ "mk-wind": {
+  "you": "drag the clock's hands one full turn and type how many small units that was, then turn the day wheel and do the same.",
+  "why": "Seconds, minutes, hours and days are each a full turn of something smaller, and those numbers (60, 60, 24) are what you use today."
+ },
+ "mk-mental": {
+  "you": "study the example, then find the minutes that go with yours to make 60 (a whole hour) for each quick problem. Type each answer and press Check.",
+  "why": "An hour is 60 minutes, not 100, so making 60 is how you fill the next hour."
+ },
+ "mk-think": {
+  "you": "wind Time A and Time B on the clock (or work on paper), then say which time is longer and by how many minutes.",
+  "why": "One time is in hours and minutes and the other only in minutes. Trying it shows why the units must match."
+ },
+ "mk-crew": {
+  "you": "read how each Math Crew member solved the two times the clock was stopped (or walk to them in the game to hear it), pick the way you would use, and write why.",
+  "why": "Seeing more than one way helps you pick one that is quick and sure for you, and lets you check an answer a second way."
+ },
+ "mk-hands": {
+  "you": "wind the second hand 7 full turns and 25 more seconds and type the total, then do the same for the minute hand.",
+  "why": "Every full turn is 60 small units, so changing to the smaller unit means multiplying by 60 and adding the extra."
+ },
+ "mk-group": {
+  "you": "solve the \"make the next hour\" warm-ups, wind 145 minutes on the clock, count the full turns and the minutes left, and type the hours and minutes.",
+  "why": "Counting full turns of 60 is how you change minutes into hours and minutes."
+ },
+ "mk-days": {
+  "you": "turn the day wheel 3 full turns and type the hours, then change 2 hours to minutes and to seconds, one box at a time.",
+  "why": "Days use 24, not 60, and long chains go one unit at a time."
+ },
+ "mk-worked": {
+  "you": "read the problem that is already solved (nothing to type) and follow the way that makes more sense to you. You will use the same steps on the Express Train.",
+  "why": "A problem solved step by step shows you what to do before you try one on your own."
+ },
+ "mk-express": {
+  "you": "change the slow train's time to minutes, put the facts on the bar, find half, and change your answer back to hours and minutes.",
+  "why": "It is easier to halve a time when it is all in one unit, then change it back for the timetable."
+ },
+ "mk-prove": {
+  "you": "wind 75 more minutes onto the clock that already shows 1 hour, watch for full turns, and type what the timetable should say.",
+  "why": "A time is never written with 60 minutes or more, because every 60 minutes make another hour."
+ }
+}

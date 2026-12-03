@@ -15,20 +15,23 @@ const drag=async(src,dst)=>{const a=await p.$(src);await a.evaluate(e=>{e.scroll
   await p.mouse.move(r.x+r.width/2,r.y+r.height/2);await p.mouse.down();await p.mouse.move(r.x+r.width/2+10,r.y+r.height/2+10,{steps:3});await p.mouse.move(q.x+q.width/2,q.y+q.height/2,{steps:8});await p.mouse.up();await p.waitForTimeout(100);};
 const crewSays=id=>p.evaluate(id=>{let said=null;PQ_DATA.talk(id,{S:PQ._state(),say:l=>{said=l[0].t;},save:()=>{},goal:()=>{}});return said;},id);
 // ribbon cutter helpers
-const cut=async(r,n)=>{await p.click(`${r} .ok-cut-btn[data-n="${n}"]`);await p.waitForTimeout(60);};
+const HAND=require('../../test/hand.js')(p);
+// cut with the scissors into n equal parts (Dec 2026: no Cut buttons); the strip's ticks come from the tool
+const cut=async(r,n)=>{await HAND.snipParts(r,n);};
 const take=async(r,ks)=>{for(const k of ks)await p.click(`${r} .ok-part[data-k="${k}"]`);await p.waitForTimeout(60);};
 // drag across parts or marks from index a to index z (pointer painting)
 const sweep=async(r,cls,a,z)=>{const A=await p.$(`${r} .${cls}[data-k="${a}"]`);await A.evaluate(e=>e.scrollIntoView({block:'center',behavior:'instant'}));await p.waitForTimeout(120);const ra=await A.boundingBox();const Z=await p.$(`${r} .${cls}[data-k="${z}"]`);const rz=await Z.boundingBox();
   await p.mouse.move(ra.x+4,ra.y+ra.height/2);await p.mouse.down();await p.mouse.move(rz.x+rz.width-4,rz.y+rz.height/2,{steps:Math.max(6,(z-a+1)*3)});await p.mouse.up();await p.waitForTimeout(80);};
 const ask=async(r,vals)=>{const I=await p.$$(`${r} .ok-ribbon-ask input`);for(let k=0;k<vals.length;k++)await I[k].fill(vals[k]);await p.click(`${r} .ok-ribbon-ask button`);await p.waitForTimeout(80);return msg(`${r} .ok-ribbon-ask ~ .ok-msg`);};
 const frac=async(r,n,d)=>ask(r,[n,d]);
-const grp=async(r,g)=>{await p.click(`${r} .ok-grp-btn[data-n="${g}"]`);await p.waitForTimeout(60);};
+// bigger equal parts of g marks: cut with the scissors (no Parts buttons)
+const grp=async(r,g)=>{await HAND.snipGroups(r,g);};
 const sym=r=>msg(`${r} .ok-sym`);
 const bx=async(root,vals,idx)=>{const F=await p.$$(`${root} form.mk-two:not(.mk-chain)`).then(a=>Promise.all(a.map(async e=>[e,await e.evaluate(x=>!x.closest('.ok-ribbon-ask'))]))).then(a=>a.filter(x=>x[1]).map(x=>x[0]));const f=idx==null?F.pop():F[idx];const I=await f.$$('input');for(let k=0;k<vals.length;k++)await I[k].fill(vals[k]);await (await f.$('button')).click();await p.waitForTimeout(80);return f.evaluate(x=>x.nextElementSibling.textContent);};
 {const t=await crewSays('felix');ok(/I'm Felix/.test(t)&&!/inch|twelfth|×|12/.test(t),'crew before Learn: Felix says hello about the night market (no math yet)');}
 ok((await p.$eval('.pq-slot[data-quest="sort"]',e=>e.className)).includes('lock'),'sort quest locked before Cut the Foot');
 // ── Warm-Up: job 1 cut the foot (wrong cut, tap, ask), mental math, Think
-const C='#mk-cut';await cut(C,4);ok((await msg(`${C} .ok-msg`)).includes('3 equal parts'),'cut: cutting into 4 for thirds gets the hint');
+const C='#mk-cut';ok(!(await p.$(`${C} .ok-cut-btn`)),'cut: no Cut buttons (Dec 2026: scissors)');await cut(C,4);ok((await msg(`${C} .ok-msg`)).includes('3 equal parts'),'cut: cutting into 4 for thirds gets the hint');
 await cut(C,3);ok((await sym(C)).includes('each part is 4 inches'),'cut round 1: 3 equal parts of 4 in');await take(C,[0]);
 ok((await ask(C,['3'])).includes('how many parts'),'cut round 1: 3 (the number of parts) gets its hint');await ask(C,['4']);await p.click(`${C} .ok-next`);
 await cut(C,2);await sweep(C,'ok-part',0,0);ok((await sym(C)).includes('1 of 2 parts'),'cut round 2: a drag takes 1 of 2 parts');await take(C,[1]);ok((await msg(`${C} .ok-msg`)).includes('already'),'cut round 2: a second part is refused');
@@ -89,7 +92,7 @@ if(await p.$('.pq-choices.on')){await p.evaluate(()=>document.querySelector('.pq
 // job 4: label the scraps (name mode: shade, raw fraction, group, simplest)
 const SC='#mk-scraps';await sweep(SC,'ok-mark',0,3);ok((await sym(SC)).includes('4 of 12 inches'),'scraps: a drag shades 4 of 12 inches');await p.click(`${SC} .ok-mark[data-k="7"]`);ok((await msg(`${SC} .ok-msg`)).includes('all 4'),'scraps: a 5th inch is refused');
 ok((await frac(SC,'4','1')).includes('Smudge'),'scraps: 4 over 1 gets the same-unit hint');ok((await frac(SC,'1','3')).includes('simplest form'),'scraps: 1 over 3 first is sent back to part over whole');
-await frac(SC,'4','12');ok(!!(await p.$(`${SC} .ok-grp-btn`)),'scraps: 4 over 12 accepted, Parts buttons appear');
+await frac(SC,'4','12');ok(await p.$eval(`${SC} .ok-cutbtns`,e=>e.style.display!=='none'&&!!e.querySelector('.ok-scissors')),'scraps: 4 over 12 accepted, the scissors appear');
 await grp(SC,6);ok((await msg(`${SC} .ok-msg`)).includes('middle of a part'),'scraps: parts of 6 refused for 4 inches');await grp(SC,2);ok((await frac(SC,'2','6')).includes('not the simplest'),'scraps: 2 over 6 is equal but not simplest');
 await grp(SC,4);await frac(SC,'1','3');await p.click(`${SC} .ok-next`);
 await sweep(SC,'ok-mark',0,5);await frac(SC,'6','16');await grp(SC,2);await frac(SC,'3','8');await p.click(`${SC} .ok-next`);
@@ -123,7 +126,7 @@ const defs=await p.$$eval('.pq-def b',x=>x.map(e=>e.textContent));ok(defs.length
 ok(!(await p.$$eval('.activity-sub .pq-def, .activity-title .pq-def, .task-label .pq-def',x=>x.length)),'no defined word sits in a heading');
 await p.evaluate(()=>switchTab('warmup'));await p.waitForTimeout(250);{const d=await p.$('.pq-def');await d.scrollIntoViewIfNeeded();ok(!(await p.evaluate(()=>!!document.querySelector('.pq-def-m.pq-tip-on'))),'word meaning hidden in the sentence');
 await d.hover();await p.waitForTimeout(100);ok(await p.evaluate(()=>!!document.querySelector('.pq-def-m.pq-tip-on')),'hover shows the meaning as a tooltip');{const r=await p.evaluate(()=>{const t=document.querySelector('.pq-def-m.pq-tip-on').getBoundingClientRect();return [t.left,t.right,document.documentElement.clientWidth];});ok(r[0]>=0&&r[1]<=r[2],'tooltip stays inside the window');}
-await (await p.$('#mk-cut .ok-cutbtns')).hover();await d.focus();ok(await p.evaluate(()=>!!document.querySelector('.pq-def-m.pq-tip-on')),'keyboard focus shows the tooltip');await d.screenshot({path:path.join(OUT,'def-tip.png')});}
+await (await p.$('#mk-cut .ok-strip')).hover();await d.focus();ok(await p.evaluate(()=>!!document.querySelector('.pq-def-m.pq-tip-on')),'keyboard focus shows the tooltip');await d.screenshot({path:path.join(OUT,'def-tip.png')});}
 await p.evaluate(()=>switchTab('assignment'));await p.waitForTimeout(250);
 for(let i=0;i<3;i++)await p.click('.pq-hint[data-hint="1"] .pq-hint-btn');ok(await p.$$eval('.pq-hint[data-hint="1"] li',x=>x.length)===3,'hint ladder: 3 rungs');
 ok(await p.$$eval('#tab-assignment .q-block .pq-hint',x=>x.length)===3,'every Show What You Know problem has a hint ladder');
@@ -146,7 +149,7 @@ ok((await msg('#journal-big + .pq-write .pq-count')).length>0,'word counter');
 await p.evaluate(()=>gatherAnswers());{const g=await p.$eval('#gatheredOutput',e=>e.value);ok(g.includes('Words I learned today')&&g.indexOf('Today\'s big idea')>0&&g.indexOf('Today\'s big idea')<200,'journal: big idea at the top, words at the end');}
 // ── board mode for the Learn video's live board
 const p2=await p.context().newPage();await p2.goto('file://'+path.join(H.REPO,'math-lesson-4-10-06-fractions-and-measurement.html')+'?board=ribbons');await p2.waitForTimeout(900);
-await p2.click('#pq-boardhost .ok-cut-btn[data-n="6"]');ok((await p2.$eval('#pq-boardhost .ok-sym',e=>e.textContent)).includes('each part is 2 inches'),'board mode ?board=ribbons: the Ribbon Cutter alone, taps work');await p2.screenshot({path:path.join(OUT,'board-ribbons.png')});await p2.close();
+await require('../../test/hand.js')(p2).snipParts('#pq-boardhost',6);ok((await p2.$eval('#pq-boardhost .ok-sym',e=>e.textContent)).includes('each part is 2 inches'),'board mode ?board=ribbons: the Ribbon Cutter alone, the scissors work');await p2.screenshot({path:path.join(OUT,'board-ribbons.png')});await p2.close();
 // ── clean mode: every job is on the page
 ok(await p.evaluate(()=>['j1','j2','j3','j4','j5','j6'].every(j=>PQM.jobDone(j))),'all six jobs done on the page (clean mode can finish without the game)');
 const f=await failed();console.log(JSON.stringify(await p.evaluate(()=>PQM.wallet().coins)),'coins');

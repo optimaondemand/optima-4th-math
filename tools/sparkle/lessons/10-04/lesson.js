@@ -529,7 +529,7 @@ function modelCream(m){
 function modelMilk(m){
   var a=mount(m),d=mount(m);
   OAOKit.pour(a,{key:'g4-4-10-04-ok-milk',rounds:[
-    {name:'Creamers → cups',mode:'up',big:C,small:FL,rate:8,start:{small:40},text:'Hank has <b>40</b> little creamers. Each holds <b>1 fluid ounce</b>. Pour them into cup measures (drag or tap a creamer). After one full cup, you can fill a whole cup at once.',
+    {name:'Creamers → cups',mode:'up',big:C,small:FL,rate:8,start:{small:40},text:'Hank has <b>40</b> little creamers. Each holds <b>1 fluid ounce</b>. Pour them into cup measures: drag each creamer into a cup.',
      ask:{q:'40 fl oz =',units:['c'],answer:[5],mistakes:[{v:[320],text:'Going up the ladder, the containers get bigger, so you get FEWER of them. Count the full cups.'},{v:[20],text:'Cups to fluid ounces is the step with 8, not 2. Count the full cups.'}],hint:'Count the full cups.',doneText:'40 fl oz = <b>5 c</b>. Every 8 fluid ounces filled a cup: 40 ÷ 8 = 5.'},doneText:'40 fl oz = 5 c.'},
     {name:'Quarts → gallons',mode:'up',big:GAL,small:QT,rate:4,start:{small:28},text:'Now <b>28 quart</b> bottles of milk. Pour them into gallon jugs.',
      ask:{q:'28 qt =',units:['gal'],answer:[7],mistakes:[{v:[112],text:'Going up the ladder, the jugs get bigger, so you get FEWER of them. Count the full gallon jugs.'},{v:[14],text:'Quarts to gallons is the step with 4, not 2. Count the full jugs.'}],hint:'Count the full gallon jugs.',doneText:'28 qt = <b>7 gal</b>. Every 4 quarts filled a jug: 28 ÷ 4 = 7.'},doneText:'28 qt = 7 gal.'}],

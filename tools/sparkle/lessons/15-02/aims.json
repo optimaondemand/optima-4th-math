@@ -1,0 +1,30 @@
+{
+ "mk-think": {
+  "you": "make a guess, then find who read the protractor right any way you like (look at the angle first, then read, or work on paper), and write what you notice and wonder.",
+  "why": "A protractor has two rows of numbers, and trying it first shows why that can trick you."
+ },
+ "mk-ways": {
+  "you": "read the four ways the Math Crew solved the two readings, then write which way you would use and why.",
+  "why": "Seeing more than one way helps you pick one that is quick and sure for you, and lets you check an answer a second way."
+ },
+ "mk-guided": {
+  "you": "drag the protractor so its center sits on the vertex, turn it until the flat edge lies along a ray, estimate, then read and type each measure. Each step opens when you finish the one before it.",
+  "why": "An estimate tells you which row of numbers to read."
+ },
+ "mk-worked": {
+  "you": "read the problem that is already solved (nothing to type) and follow the way that makes more sense to you. You will use the same steps on the named angles.",
+  "why": "A problem solved step by step shows you what to do before you try one on your own."
+ },
+ "mk-table": {
+  "you": "estimate each angle, put the protractor's center on the vertex, turn it until the flat edge lies along a ray, start at the 0 on that ray, and type the measure.",
+  "why": "Measuring in degrees tells you exactly how big an angle is."
+ },
+ "mk-fix": {
+  "you": "estimate, measure the stair rail's angle yourself, and write what Leo did wrong and how an estimate catches it.",
+  "why": "Finding a mistake in someone else's plan, and seeing how an estimate catches it, helps you check your own angles."
+ },
+ "mk-prove": {
+  "you": "estimate, put the protractor on (turning it if needed), read and type the measure, and write your proof.",
+  "why": "Proving it in your own words, step by step, answers the lesson's big question."
+ }
+}

@@ -322,6 +322,10 @@ def main(code):
                 f = os.path.join(REPO, 'assets/audio/lessons', code, have[l['key']].split('?')[0])
                 if not os.path.exists(f): out('FAIL', 'voice clip missing on disk: %s' % f)
     # 8 wiring
+    # every task opens with its "You will / Why" box (aims.json, Dec 2026); only "What's Next" is not a task
+    for tid, body in re.findall(r'<div class="activity[^"]*" id="(mk-[\w-]+)"[^>]*>.*?<div class="activity-body">(.{0,40})', s, re.S):
+        if tid != 'mk-next' and not body.startswith('<div class="cw-aim"'):
+            out('FAIL', 'task %s has no "You will / Why" box (add it to aims.json)' % tid)
     mounted = set(re.findall(r'data-mk-model="(\w+)"', s))
     defined = set(re.findall(r'(\w+):bind\(', lesson_js)) | set(re.findall(r'models:\{([^}]*)\}', lesson_js) and re.findall(r'(\w+):', re.findall(r'models:\{([^}]*)\}', lesson_js)[0]))
     for m in sorted(mounted - defined):

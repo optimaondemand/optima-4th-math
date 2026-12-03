@@ -1,0 +1,38 @@
+{
+ "mk-mental": {
+  "you": "study the example, then find the centimeters that go with yours to make 100 (a whole meter): count up to the next ten, then to 100 for each quick problem. Type each answer and press Check.",
+  "why": "A meter is 100 cm, so knowing what makes 100 helps you regroup centimeters into meters all lesson."
+ },
+ "mk-measures": {
+  "you": "look at each picture, count how many of the small unit fit inside the big one, and drag the matching stamp (×10, ×100 or ×1,000) onto each stall sign. Then write which units go together.",
+  "why": "Every metric unit is 10, 100 or 1,000 of a smaller one. That number is what you multiply by to change units."
+ },
+ "mk-think": {
+  "you": "put each fact about Amy's counter on the bar, find the ?, and say how long the counter is, any way you like.",
+  "why": "Trying it your own way first shows you what is tricky about adding meters and centimeters."
+ },
+ "mk-crew": {
+  "you": "read how each Math Crew member solved Amy's counter (or walk to them in the game to hear it), pick the way you would use, and write why.",
+  "why": "Seeing more than one way helps you pick one that is quick and sure for you, and lets you check an answer a second way."
+ },
+ "mk-counter": {
+  "you": "build one plank (1 m 65 cm) with discs, drag the Plank 2 and Plank 3 cards onto the mat, then bundle every 10 small discs into the next column and read the total.",
+  "why": "Putting three planks on the mat shows why 195 cm must be regrouped into meters and centimeters."
+ },
+ "mk-juice": {
+  "you": "build Order 1 (2 L 750 mL) on the mat, drag the Order 2 card on, bundle 10 of the 100-mL discs into 1 liter, and read the total.",
+  "why": "Adding liters and milliliters works like adding place value, with 1,000 mL in every liter."
+ },
+ "mk-worked": {
+  "you": "read the problem that is already solved (nothing to type) and follow the way that makes more sense to you. You will use the same steps on Millie's Flour.",
+  "why": "A problem solved step by step shows you what to do before you try one on your own."
+ },
+ "mk-flour": {
+  "you": "put the flour facts on the bar, find how much flour is left in kilograms and grams, then answer Felix's brother.",
+  "why": "Taking away with two units sometimes needs a trade first, and the bar shows which part you are finding."
+ },
+ "mk-prove": {
+  "you": "build Amy's 2 L jug and the Smudge's 200 mL sign as two bars on the same ruler, compare them, and fix the sign.",
+  "why": "Two bars on one scale show for sure whether two amounts are the same, so you can prove the sign right or wrong."
+ }
+}

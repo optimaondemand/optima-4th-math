@@ -61,8 +61,8 @@ i = s.index('<div class="activity bl-violet"><div class="activity-head"><div cla
 j = s.index('<div class="tab-next-wrap">', i)
 WARM = (act('mk-pieces', '#F5C518;color:#0E1C42', '🧺', 'Warm-Up: Two Pieces', 'Job 1 · Whole units, then a fraction of a unit',
    job('Dawn at the farmers\' market. Goldie, who keeps the market, writes her tags as a mixed number: a whole number and a fraction together, like <strong>' + MX(4, 1, 6) + ' ft</strong>. That tag has two pieces: <strong>4 whole feet</strong> and <strong>' + F(1, 6) + ' of one more foot</strong>. Today, change each piece on its own. <strong>How many small units is each piece?</strong>',
-       ['Tap <em>+ 1 whole</em> until the blue bars match the whole number.',
-        'Cut one more bar into the equal parts the bottom number says. Take the parts the top number says.',
+       ['Drag whole bars from the stack until the blue bars match the whole number.',
+        'Cut one more bar with the scissors into the equal parts the bottom number says. Take the parts the top number says.',
         'Type the whole units in small units, then the fraction part. Do all three rounds: feet, pounds and hours.'])
    + tip('hazel', 'Each blue bar is one whole unit. The last bar is the fraction part: only some of it is taken.') + model('pieces'), cls='bl-yellow')
  + slot('find')
@@ -166,9 +166,9 @@ LEARN = (video('learn') + slot('crew') + CREW
  + WE
  + act('mk-crates', '#6B3FA0', '🏷️', 'Label the Crates: 26 in, 18 oz, 70 min', 'Job 4 · Backward: small units to a mixed number',
    job('Goldie\'s crates are labeled in small units, but her price list uses mixed numbers. A crate of bean poles is <strong>26 inches</strong> long, a bag of apples weighs <strong>18 ounces</strong>, and the pies bake for <strong>70 minutes</strong>. <strong>What mixed number should each label say, in simplest form?</strong>',
-       ['Tap <em>Mark off</em> to move one whole unit at a time onto a blue bar. Stop when not enough is left for another.',
+       ['Drag the bracket along the tape until it holds one whole unit, then let go: it becomes a blue bar. Stop when not enough is left for another.',
         'Write the whole number, then the leftover over the small units in one whole unit (12, 16 or 60).',
-        'Simplify with the <em>Parts of</em> buttons, then write the simplest form.'])
+        'Simplify: cut the leftover bar into bigger equal parts with the scissors, then write the simplest form.'])
    + tip('hazel', 'The leftover is part of ONE more unit. That\'s why it goes over 12, 16 or 60, not over the whole amount.') + model('crates'), cls='bl-violet', extra=' style="margin-top:16px;"')
  + act('mk-twoway', '#C56C3F', '🔁', 'Two Ways to Write It', 'Job 5 · Two units, or a mixed number',
    job('The ink-maker writes amounts in two units, like 5 ft 2 in, and Goldie writes mixed numbers. To trade orders, they need both. A rope is <strong>5 ft 2 in</strong>, a jar of honey is <strong>3 lb 14 oz</strong>, and the puppet show runs <strong>' + MX(1, 7, 12) + ' h</strong>. <strong>How does each one look written the other way?</strong>',

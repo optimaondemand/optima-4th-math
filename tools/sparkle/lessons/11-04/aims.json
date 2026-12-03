@@ -1,0 +1,42 @@
+{
+ "mk-mental": {
+  "you": "study the example, then double each number part by part: double the tens, double the ones, and put them together for each quick problem. Type each answer and press Check.",
+  "why": "A rectangle has two lengths and two widths, so doubling is a quick way to find perimeter."
+ },
+ "mk-think": {
+  "you": "make a guess, then find how long the garden's short side is any way you like (lay the fence or work on paper), and write what you notice and wonder.",
+  "why": "This time the fence is known and a side is missing, and trying it first shows how to work backward."
+ },
+ "mk-ways": {
+  "you": "read the four ways the Math Crew solved the Duke's garden fence, then write which way you would use and why.",
+  "why": "Seeing more than one way helps you pick one that is quick and sure for you, and lets you check an answer a second way."
+ },
+ "mk-guided": {
+  "you": "lay the 24 rails around the herb bed, watch the coil empty, and find the short side. Each step opens when you finish the one before it.",
+  "why": "The perimeter is all the fence around the edge, so every rail has to be used on one of the four sides."
+ },
+ "mk-worked": {
+  "you": "read the problem that is already solved (nothing to type) and follow the way that makes more sense to you. You will use the same steps on the three beds.",
+  "why": "A problem solved step by step shows you what to do before you try one on your own."
+ },
+ "mk-walk": {
+  "you": "lay the rails all the way around each bed and add every side; in round 3, try adding the length and the width and doubling.",
+  "why": "Perimeter is the distance around a shape, and there is more than one quick way to add the sides."
+ },
+ "mk-back": {
+  "you": "lay the edging around each bed and find the missing side for all three rounds.",
+  "why": "When you know the perimeter and one side, you can work backward to find the other side."
+ },
+ "mk-mix": {
+  "you": "find Bed A's area and then its perimeter; find Bed B's width first, then its perimeter.",
+  "why": "Area is the ground inside and perimeter is the fence around it, and some problems need both."
+ },
+ "mk-fix": {
+  "you": "find Bernardo's mistake and the real side of the square bed, find how much ground it holds, then do the same for the 16-foot bed and compare.",
+  "why": "Finding a mistake in someone else's work helps you divide a square's perimeter the right way."
+ },
+ "mk-prove": {
+  "you": "find the short side and the ground held for each garden, then write your proof: both gardens, both answers, and what it shows.",
+  "why": "Comparing two gardens with the same fence answers the lesson's big question about area and perimeter."
+ }
+}

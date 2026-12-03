@@ -1,0 +1,30 @@
+{
+ "mk-think": {
+  "you": "make a guess, then find whether Wren has to cut every edge any way you like (cut and flatten the box, or work on paper), and write what you notice and wonder.",
+  "why": "Every edge you leave joined is a hinge, and trying it first shows how few cuts a box needs."
+ },
+ "mk-ways": {
+  "you": "read the four ways the Math Crew solved Wren's shipping box, then write which way you would use and why.",
+  "why": "Seeing more than one way helps you pick one that is quick and sure for you, and lets you check an answer a second way."
+ },
+ "mk-guided": {
+  "you": "drag each face up on its hinge until the dice box closes, then use the stickers to find two faces that end up opposite. Each step opens when you finish the one before it.",
+  "why": "Folding a net shows which faces end up next to each other and which end up opposite."
+ },
+ "mk-worked": {
+  "you": "read the problem that is already folded (nothing to type) and follow the way that makes more sense to you. You will use the same steps on the toy drive nets.",
+  "why": "A problem solved step by step shows you what to do before you try one on your own."
+ },
+ "mk-table": {
+  "you": "fold each net face by face, turn the board to look for red (two faces in one spot) or an open side, choose what happened, and type your answer.",
+  "why": "Six squares do not always fold into a cube, and folding shows which ones do."
+ },
+ "mk-fix": {
+  "you": "fold Leo's six squares, look for red and for a side left open, choose what happened, and write what Leo got wrong.",
+  "why": "Finding a mistake in someone else's note helps you check a net by folding, not by counting."
+ },
+ "mk-prove": {
+  "you": "cut the gift cube along edges until it opens in one piece, lay it flat, fold it back up, and write your proof.",
+  "why": "Proving it in your own words, with the box you built as your evidence, answers the lesson's big question."
+ }
+}

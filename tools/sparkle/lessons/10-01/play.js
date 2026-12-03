@@ -8,7 +8,7 @@ const drain=async()=>{for(let i=0;i<40;i++){if(!await p.evaluate(()=>!!document.
 const pad=async v=>{for(const k of String(v))await p.evaluate(k=>PQ._padKey(k),k);await p.evaluate(()=>PQ._padKey('OK'));await p.waitForTimeout(300);};
 const job=id=>p.evaluate(id=>PQM.jobDone(id),id);
 const msg=sel=>p.$eval(sel,e=>e.textContent);
-const drag=async(src,dst)=>{const a=await p.$(src);await a.evaluate(e=>{(e.closest('.oao-kit,.activity')||e).scrollIntoView({block:'center',behavior:'instant'});});await p.waitForTimeout(150);const r=await a.boundingBox();const t=await p.$(dst);const q=await t.boundingBox();
+const drag=async(src,dst)=>{const a=await p.$(src);await a.evaluate(e=>{e.scrollIntoView({block:'center',behavior:'instant'});});await p.waitForTimeout(150);const r=await a.boundingBox();const t=await p.$(dst);const q=await t.boundingBox();
   await p.mouse.move(r.x+r.width/2,r.y+r.height/2);await p.mouse.down();await p.mouse.move(r.x+r.width/2+10,r.y+r.height/2+10,{steps:3});await p.mouse.move(q.x+q.width/2,q.y+q.height/2,{steps:8});await p.mouse.up();await p.waitForTimeout(100);};
 const crewSays=id=>p.evaluate(id=>{let said=null;PQ_DATA.talk(id,{S:PQ._state(),say:l=>{said=l[0].t;},save:()=>{},goal:()=>{}});return said;},id);
 {const t=await crewSays('felix');ok(/I'm Felix/.test(t)&&!/165|cm/.test(t),'crew before Learn: Felix says hello and talks about the market (no math yet)');}
@@ -42,14 +42,16 @@ ok(await p.evaluate(()=>{const L=(PQ._state().logs||{}).crew||[];return L.some(l
 await tk(9,4,'up');await p.waitForTimeout(2800);ok(await p.evaluate(()=>!!PQ._state().done.crew),'crew quest clear');await p.evaluate(()=>PQ._stop&&PQ._stop());}
 
 ok((await p.$eval('.pq-slot[data-quest="counter"]',e=>e.className)).includes('lock'),'counter quest locked before job 2');
-const C='#mk-counter';await p.click(`${C} .ok-add`);ok((await msg(`${C} .ok-msg`)).includes('Build one plank'),'counter: add is held until plank 1 is built');
+const HAND=require('../../test/hand.js')(p);
+const C='#mk-counter';ok(!(await p.$(`${C} .ok-add, ${C} .ok-colbtns .ok-btn`)),'counter: no add, trade or break buttons (Dec 2026: by hand)');await HAND.addCard(C);ok((await msg(`${C} .ok-msg`)).includes('Build one plank'),'counter: the Plank 2 card is held until plank 1 is built');
 await p.click(`${C} .ok-tray .ok-disc[data-p="100"]`);for(let i=0;i<6;i++)await p.click(`${C} .ok-tray .ok-disc[data-p="10"]`);for(let i=0;i<4;i++)await p.click(`${C} .ok-tray .ok-disc[data-p="1"]`);
 await drag(`${C} .ok-tray .ok-disc[data-p="1"]`,`${C} .ok-col[data-p="1"]`);
-await p.click(`${C} .ok-add`);await p.click(`${C} .ok-add`);
+await HAND.addCard(C);await HAND.addCard(C);
 await p.waitForFunction(s=>(document.querySelector(s)||{}).textContent.includes('Trade'),`${C} .ok-sym`,{timeout:3000}).catch(()=>{});
 const sym=await msg(`${C} .ok-sym`);ok(sym.includes('3 × 1 m 65 cm')&&sym.includes('3 m 195 cm')&&sym.includes('Trade'),'counter: 3 planks show 3 × 1 m 65 cm = 3 m 195 cm + regroup warning');
 await p.screenshot({path:path.join(OUT,'counter-before.png'),clip:await (await p.$(C)).boundingBox()});
-await p.click(`${C} .ok-col[data-p="1"] .ok-colbtns .ok-btn`);await p.click(`${C} .ok-col[data-p="10"] .ok-colbtns .ok-btn`);
+await HAND.discTo(C,'.ok-col[data-p="1"]','.ok-col[data-p="10"]',9);ok(/9 in the bundle ring/.test(await msg(`${C} .ok-msg`)),'counter: nine 1-cm discs wait in the bundle ring');
+await HAND.discTo(C,'.ok-col[data-p="1"]','.ok-col[data-p="10"]',1);await HAND.discTo(C,'.ok-col[data-p="10"]','.ok-col[data-p="100"]',10);
 ok((await msg(`${C} .ok-sym`)).includes('4 m 95 cm')&&await job('j2'),'job 2: counter = 4 m 95 cm');
 {const t=await crewSays('felix');ok(/165 cm/.test(t),'crew after the counter job: Felix shares his one-unit method');}
 await p.waitForTimeout(1200);ok(!(await p.$eval('.pq-slot[data-quest="counter"]',e=>e.className)).includes('lock'),'counter quest unlocks');
@@ -59,8 +61,8 @@ ok(await p.evaluate(()=>!!PQ._state().world.counter),'counter quest: 195 → Atl
 await p.evaluate(()=>PQ._tp(27,13,'up'));await p.waitForTimeout(300);await shot('counter','g-counter.png');
 // job 3 juice
 const J='#mk-juice';await p.click(`${J} .ok-tray .ok-disc[data-p="1000"]`);await p.click(`${J} .ok-tray .ok-disc[data-p="1000"]`);for(let i=0;i<7;i++)await p.click(`${J} .ok-tray .ok-disc[data-p="100"]`);for(let i=0;i<5;i++)await p.click(`${J} .ok-tray .ok-disc[data-p="10"]`);
-await p.click(`${J} .ok-add`);ok((await msg(`${J} .ok-sym`)).includes('3 L 1,150 mL'),'juice: two orders show 3 L 1,150 mL');
-await p.click(`${J} .ok-col[data-p="100"] .ok-colbtns .ok-btn`);ok((await msg(`${J} .ok-sym`)).includes('4 L 150 mL')&&await job('j3'),'job 3: juice = 4 L 150 mL');
+await HAND.addCard(J);ok((await msg(`${J} .ok-sym`)).includes('3 L 1,150 mL'),'juice: two orders show 3 L 1,150 mL');
+await HAND.discTo(J,'.ok-col[data-p="100"]','.ok-col[data-p="1000"]',10);ok((await msg(`${J} .ok-sym`)).includes('4 L 150 mL')&&await job('j3'),'job 3: juice = 4 L 150 mL');
 // job 4 flour
 const F='#mk-flour';await p.click(`${F} .bm-fact[data-i="1"]`);await p.click(`${F} .bm-seg[data-seg="whole"]`);await drag(`${F} .bm-fact[data-i="3"]`,`${F} .bm-seg[data-seg="p0"]`);
 await p.fill(`${F} .bm-form input`,'3300');await p.click(`${F} .bm-form button`);ok((await msg(`${F} .ok-msg`)).includes('6,005'),'flour: 3,300 gets the 6,005 g hint');

@@ -1,0 +1,30 @@
+{
+ "mk-think": {
+  "you": "make a guess, then find who is right about the angle any way you like (trace the short way and the long way round, or work on paper), and write what you notice and wonder.",
+  "why": "Two rays make two angles, and trying it first shows how both can be measured."
+ },
+ "mk-ways": {
+  "you": "read the four ways the Math Crew solved the two angles on one pair of rays, then write which way you would use and why.",
+  "why": "Seeing more than one way helps you pick one that is quick and sure for you, and lets you check an answer a second way."
+ },
+ "mk-guided": {
+  "you": "drag the red pencil the long way round the vertex, past the straight line, and type the reflex angle. Each step opens when you finish the one before it.",
+  "why": "The inside angle and the reflex angle together make a full turn."
+ },
+ "mk-worked": {
+  "you": "read the problem that is already solved (nothing to type) and follow the way that makes more sense to you. You will use the same steps on the spin plan.",
+  "why": "A problem solved step by step shows you what to do before you try one on your own."
+ },
+ "mk-table": {
+  "you": "trace the long way round with the pencil, use the tool each angle gives you, type the reflex angle, and check that it is between 180° and 360°.",
+  "why": "There is more than one way to find a reflex angle, and a check shows when an answer makes sense."
+ },
+ "mk-fix": {
+  "you": "trace the long way round, find the real reflex angle from the inside angle, and write what Leo did wrong and how you know.",
+  "why": "Finding a mistake in someone else's plan helps you remember which whole a reflex angle belongs to."
+ },
+ "mk-prove": {
+  "you": "trace the long way round, drag the straight edge onto the vertex, type the reflex angle, and write your proof.",
+  "why": "Proving it in your own words, step by step, answers the lesson's big question."
+ }
+}

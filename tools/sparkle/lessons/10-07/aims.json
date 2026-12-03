@@ -1,0 +1,42 @@
+{
+ "mk-pieces": {
+  "you": "drag whole bars from the stack until they match the whole number, cut one more bar with the scissors and take the parts, then type each piece in small units.",
+  "why": "A mixed number has two pieces, whole units and a fraction, and each piece is changed on its own."
+ },
+ "mk-mental": {
+  "you": "study the example, then find one of the equal groups: think \"10 times what makes the number?\", and the same for sixths, twelfths and eighths for each quick problem. Type each answer and press Check.",
+  "why": "Finding one equal part is the first step in changing the fraction piece of a mixed number."
+ },
+ "mk-think": {
+  "you": "find how tall the scarecrow is, any way you like: add whole feet and cut one more foot, or work on paper.",
+  "why": "Trying it your own way first shows the two pieces hiding in a mixed number."
+ },
+ "mk-crew": {
+  "you": "read how each Math Crew member solved Goldie's scarecrow (or walk to them in the game to hear it), pick the way you would use, and write why.",
+  "why": "Seeing more than one way helps you pick one that is quick and sure for you, and lets you check an answer a second way."
+ },
+ "mk-split": {
+  "you": "split each scarecrow's mixed number on the strip (whole feet, then one more foot cut into equal parts), and write it in feet and inches, then all in inches.",
+  "why": "A mixed number can be written two ways, and changing each piece on its own gets both."
+ },
+ "mk-weigh": {
+  "you": "split each mixed number on the strip, change the whole units and the fraction part to ounces or minutes, and add the two pieces.",
+  "why": "The same two-piece way works for pounds (16 ounces) and hours (60 minutes)."
+ },
+ "mk-worked": {
+  "you": "read the problem that is already solved (nothing to type) and follow the way that makes more sense to you. You will use the same steps on Goldie's Pumpkin Order.",
+  "why": "A problem solved step by step shows you what to do before you try one on your own."
+ },
+ "mk-crates": {
+  "you": "drag the bracket along the tape to mark off each whole unit, write the whole number and the leftover over one whole, then cut bigger equal parts with the scissors for the simplest form.",
+  "why": "Going backward turns small units into a mixed number, and labels are written in simplest form."
+ },
+ "mk-twoway": {
+  "you": "keep the whole units and change only the other piece: two units into a mixed number, or a mixed number into two units.",
+  "why": "Two shops write the same amount different ways, and both have to match to trade orders."
+ },
+ "mk-order": {
+  "you": "change the first pumpkin's weight to pounds and ounces, put both on the bar, add, regroup the ounces, and write the total both ways.",
+  "why": "This last job puts the whole unit together: change, add, regroup and simplify."
+ }
+}

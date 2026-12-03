@@ -83,12 +83,13 @@ await p.evaluate(()=>PQ._play('build'));await p.waitForTimeout(500);await drain(
 // job 4: Cut the Rope on the Trade Mat (build, take away feet, break a foot, take away inches), two boxes, the quick ones in inches
 const C='#mk-cut';await tapN(`${C} .ok-tray .ok-disc[data-k="big"]`,4);await drag(`${C} .ok-tray .ok-disc[data-k="big"]`,`${C} .ok-col[data-k="big"]`);await tapN(`${C} .ok-tray .ok-disc[data-k="small"]`,1);
 ok((await msg(`${C} .ok-sym`)).includes('5 ft 1 in')&&(await msg(`${C} .ok-do`)).includes('Step 2'),'cut: built 5 ft 1 in (tap + drag), step 2 asks for the feet');
-await p.click(`${C} .ok-col[data-k="big"] .ok-colbtns .ok-btn:last-child`);await drag(`${C} .ok-col[data-k="big"] .ok-well .ok-disc`,`${C} .ok-zone`);
-ok((await msg(`${C} .ok-ztot`)).includes('2 ft 0 in')&&(await msg(`${C} .ok-do`)).includes('Step 3'),'cut: 2 feet in the take-away box (button + drag)');
-await p.click(`${C} .ok-col[data-k="big"] .ok-colbtns .ok-btn:last-child`);ok((await msg(`${C} .ok-ztot`)).includes('2 ft 0 in')&&(await msg(`${C} .ok-msg`)).includes('exactly'),'cut: a 3rd foot into the box is refused (exactly 2 ft 6 in)');
-await p.click(`${C} .ok-col[data-k="small"] .ok-colbtns .ok-btn:last-child`);ok(await p.$eval(`${C} .ok-col[data-k="small"] .ok-count`,e=>e.textContent==='0'),'cut: the 1 inch is taken, none left');
-await p.click(`${C} .ok-col[data-k="big"] .ok-colbtns .ok-btn:first-child`);ok(await p.$eval(`${C} .ok-col[data-k="small"] .ok-count`,e=>e.textContent==='12'),'cut: break 1 ft → 12 in');
-for(let i=0;i<5;i++)await p.click(`${C} .ok-col[data-k="small"] .ok-colbtns .ok-btn:last-child`);
+const HAND=require('../../test/hand.js')(p);
+await HAND.discTo(C,'.ok-col[data-k="big"]','.ok-zone',1);await drag(`${C} .ok-col[data-k="big"] .ok-well .ok-disc`,`${C} .ok-zone`);
+ok((await msg(`${C} .ok-ztot`)).includes('2 ft 0 in')&&(await msg(`${C} .ok-do`)).includes('Step 3'),'cut: 2 feet in the take-away box (two drags)');
+await HAND.discTo(C,'.ok-col[data-k="big"]','.ok-zone',1);ok((await msg(`${C} .ok-ztot`)).includes('2 ft 0 in')&&(await msg(`${C} .ok-msg`)).includes('exactly'),'cut: a 3rd foot into the box is refused (exactly 2 ft 6 in)');
+await HAND.discTo(C,'.ok-col[data-k="small"]','.ok-zone',1);ok(await p.$eval(`${C} .ok-col[data-k="small"] .ok-count`,e=>e.textContent==='0'),'cut: the 1 inch is taken, none left');
+await HAND.discTo(C,'.ok-col[data-k="big"]','.ok-col[data-k="small"]',1);ok(await p.$eval(`${C} .ok-col[data-k="small"] .ok-count`,e=>e.textContent==='12'),'cut: break 1 ft → 12 in');
+for(let i=0;i<5;i++)await HAND.discTo(C,'.ok-col[data-k="small"]','.ok-zone',1);
 ok((await msg(`${C} .ok-do`)).includes('Done')&&(await msg(`${C} .ok-sym`)).includes('2 ft 7 in is left'),'cut: 5 ft 1 in − 2 ft 6 in leaves 2 ft 7 in on the mat');
 ok((await two(C,'2','5')).includes('tens and ones'),'cut boxes: 2 ft 5 in (tens-and-ones) gets the hint');ok((await two(C,'3','7')).includes('used up 1 foot'),'cut boxes: 3 ft 7 in gets the forgot-the-trade hint');
 await two(C,'2','7');ok(await job('j4'),'job 4: 5 ft 1 in − 2 ft 6 in = 2 ft 7 in');

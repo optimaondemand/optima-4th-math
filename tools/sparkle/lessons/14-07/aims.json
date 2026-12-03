@@ -1,0 +1,34 @@
+{
+ "mk-mental": {
+  "you": "study the example, then halve the tens and halve the ones, then add for each quick problem. Type each answer and press Check.",
+  "why": "Sharing by 2 comes up a lot today."
+ },
+ "mk-think": {
+  "you": "make a guess, then find how much goes in each jug any way you like (share it on the mat or work on paper), and write what you notice and wonder.",
+  "why": "A tenth is left over at the end, and trying it first shows what can be done with it."
+ },
+ "mk-ways": {
+  "you": "read the four ways the Math Crew solved the lemonade in two jugs, then write which way you would use and why.",
+  "why": "Seeing more than one way helps you pick one that is quick and sure for you, and lets you check an answer a second way."
+ },
+ "mk-guided": {
+  "you": "share the peanuts on the mat until it is empty, then write the long division, typing a 0 in the dashed box after the 8 and bringing it down. Each step opens when you finish the one before it.",
+  "why": "A leftover tenth can break into hundredths, and the long division shows it with a 0."
+ },
+ "mk-worked": {
+  "you": "read the problem that is already solved (nothing to type) and follow the way that makes more sense to you. You will use the same steps on the last-day table.",
+  "why": "A problem solved step by step shows you what to do before you try one on your own."
+ },
+ "mk-table": {
+  "you": "do each share in long division until nothing is left, writing 7 as 7.0 for Share 2.",
+  "why": "Writing a 0 at the end does not change a number, and it lets you keep sharing."
+ },
+ "mk-fix": {
+  "you": "share 5.1 on the mat into 2 bags until it is empty, write how much is in each, check by multiplying, and write what Ana could have written to keep going.",
+  "why": "Finding a mistake in someone else's card, and checking by multiplying, helps you share every place the right way."
+ },
+ "mk-prove": {
+  "you": "share 8.5 on the mat into 2 bags until it is empty, write how much is in each, check by multiplying, and write your proof.",
+  "why": "Proving it in your own words, with the mat as your evidence, answers the lesson's big question."
+ }
+}

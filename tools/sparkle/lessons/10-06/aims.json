@@ -1,0 +1,42 @@
+{
+ "mk-cut": {
+  "you": "cut the foot strip with the scissors into as many equal parts as the bottom number says, take the parts the top number says, and type the inches.",
+  "why": "A fraction of a foot is part of 12 inches, and cutting equal parts shows how long each part is."
+ },
+ "mk-mental": {
+  "you": "study the example, then find one of the equal groups: think \"6 times what makes the number?\" for each quick problem. Type each answer and press Check.",
+  "why": "One part of a fraction, like one sixth, is what you find first when you change a fraction of a unit."
+ },
+ "mk-think": {
+  "you": "find how many inches long each ribbon is, any way you like: cut the foot strip with the scissors or work on paper.",
+  "why": "Trying it your own way first shows what a fraction of ONE foot really means."
+ },
+ "mk-crew": {
+  "you": "read how each Math Crew member solved Ivy's lantern ribbons (or walk to them in the game to hear it), pick the way you would use, and write why.",
+  "why": "Seeing more than one way helps you pick one that is quick and sure for you, and lets you check an answer a second way."
+ },
+ "mk-ribbons": {
+  "you": "cut the foot into 6 equal parts, read one part, take 5 and type the inches (then check it on paper); for the second ribbon, pick a way and type the inches.",
+  "why": "There are two ways to find a fraction of a unit, and checking one with the other makes your answer sure."
+ },
+ "mk-orders": {
+  "you": "for each order, cut the whole (16 ounces, 60 minutes, 1,000 milliliters or 100 centimeters) into equal parts with the scissors, take the parts the fraction says, and type the amount.",
+  "why": "The same way works for any unit: cut the whole into equal parts, then take some."
+ },
+ "mk-worked": {
+  "you": "read the problem that is already solved (nothing to type) and follow the way that makes more sense to you. You will use the same steps on Label the Scraps.",
+  "why": "A problem solved step by step shows you what to do before you try one on your own."
+ },
+ "mk-scraps": {
+  "you": "shade each scrap on the strip, write it as part over whole, then cut bigger equal parts with the scissors and write the simplest form.",
+  "why": "Going backward turns small units into a fraction of the big unit, and simplest form is how labels are written."
+ },
+ "mk-halve": {
+  "you": "write the 10-inch ribbon as a fraction of a foot, put the facts on the bar, find half in inches, and write the half as a fraction too.",
+  "why": "A word problem can change between inches and fractions of a foot more than once."
+ },
+ "mk-prove": {
+  "you": "shade the 5 inches on the foot strip, write the part over the whole in inches, and check whether bigger equal parts fit.",
+  "why": "Both numbers of a fraction must be in the same unit, so you can show what the tag should really say."
+ }
+}

@@ -622,6 +622,8 @@ body.pqi-on{overflow:hidden}
 /* count-by-16 bags (4.10.03 Repack the Raisins) */
 .mk-bags{background:#fff;border:2px solid #E3E6EF;border-radius:12px;padding:10px;margin:8px 0}
 .mk-bagrow{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;min-height:62px;align-items:center}
+.mk-bagtable{display:flex;gap:18px;justify-content:center;align-items:center;margin:4px 0 10px}.mk-bin{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;min-width:130px;height:70px;border:3px dashed #6B3FA0;border-radius:14px;background:#F4EEFB;font:900 15px Nunito,sans-serif;color:#3B2417}.mk-bin small{font-weight:700;font-size:12px}.mk-bin.dz-hot{background:#E6DAF6}
+.mk-bag-new{background:#FFF8EC;color:#3B2417;border-style:dashed;cursor:grab;touch-action:none}.mk-bag[data-drag]{cursor:grab;touch-action:none}.mk-bag[data-drag]:focus{outline:3px solid #2F6FDE}
 .mk-bag{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;width:64px;height:58px;background:#2DB87A;color:#fff;border:3px solid #3B2417;border-radius:10px 10px 16px 16px;box-shadow:inset 0 6px 0 rgba(255,255,255,.25)}
 .mk-bag b{font-size:16px}.mk-bag small{font-size:12px;font-weight:800;color:#E9FFF4}
 .mk-bag-empty{color:#8A90A6;font-weight:800}
@@ -705,3 +707,10 @@ body.pqi-on{overflow:hidden}
 .mm-probs:has(.mm-bondp){grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
 
 .ok-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* "You will / Why" at the top of every task (Dec 2026) */
+.cw-aim{border:2px solid #2F6FDE;background:#EEF4FF;border-radius:12px;padding:10px 14px;margin:0 0 14px;text-align:left}
+.cw-aim p{margin:0;font:600 15px/1.5 Nunito,system-ui,sans-serif;color:#0E1C42}
+.cw-aim-h{display:inline-block;font-weight:900;color:#1E3A6E;margin-right:4px;white-space:nowrap}
+.cw-aim .cw-aim-why{margin-top:4px;color:#3A4A6B}
+.cw-aim-why b{color:#1E3A6E}

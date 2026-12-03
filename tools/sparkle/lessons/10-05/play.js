@@ -18,7 +18,6 @@ const crewSays=id=>p.evaluate(id=>{let said=null;PQ_DATA.talk(id,{S:PQ._state(),
 const ask=async(root,vals)=>{const I=await p.$$(`${root} .ok-clock-ask input`);for(let k=0;k<vals.length;k++)await I[k].fill(vals[k]);await p.click(`${root} .ok-clock-ask button`);await p.waitForTimeout(80);return msg(`${root} .ok-clock-ask ~ .ok-msg`);};
 const bx=async(root,vals,idx)=>{const F=await p.$$(`${root} form.mk-two:not(.mk-chain)`).then(a=>Promise.all(a.map(async e=>[e,await e.evaluate(x=>!x.closest('.ok-clock-ask'))]))).then(a=>a.filter(x=>x[1]).map(x=>x[0]));const f=idx==null?F.pop():F[idx];const I=await f.$$('input');for(let k=0;k<vals.length;k++)await I[k].fill(vals[k]);await (await f.$('button')).click();await p.waitForTimeout(80);return f.evaluate(x=>x.nextElementSibling.textContent);};
 const ch=async(root,vals)=>{const I=await p.$$(`${root} .mk-chain input`);for(let k=0;k<vals.length;k++)await I[k].fill(vals[k]);await p.click(`${root} .mk-chain button`);await p.waitForTimeout(80);return msg(`${root} .mk-chain + .ok-msg`);};
-const step=(r,n)=>`${r} .ok-step-btn[data-n="${n}"]`;
 const turns=async r=>p.$$eval(`${r} .ok-turn`,x=>x.length);
 // drag the clock hand clockwise by `n` ticks of a 60-tick face (from wherever it points)
 const dragHand=async(r,n,rate=60)=>{const f=await p.$(`${r} .ok-face`);await f.evaluate(e=>e.scrollIntoView({block:'center',behavior:'instant'}));await p.waitForTimeout(100);const bb=await f.boundingBox();const cx=bb.x+bb.width/2,cy=bb.y+bb.height/2,R=bb.width*0.37;
@@ -28,18 +27,18 @@ const dragHand=async(r,n,rate=60)=>{const f=await p.$(`${r} .ok-face`);await f.e
 ok((await p.$eval('.pq-slot[data-quest="fix"]',e=>e.className)).includes('lock'),'fix quest locked before Wind the Clock');
 // ── Warm-Up: job 1 wind the clock (tap + drag), mental math, Think
 const Wd='#mk-wind';ok(!(await msg(`${Wd} .ok-sym`)).includes('60')&&!(await p.$eval(`${Wd} .ok-face`,e=>e.textContent)).includes('1 turn ='),'wind: the face and the readout hide the 60 (the round asks for it)');
-await tapN(step(Wd,5),11);await dragHand(Wd,5);ok((await msg(`${Wd} .ok-sym`)).includes('60 seconds')&&await turns(Wd)===1,'wind round 1: 11 taps of 5 s + a 5-tick drag = one full turn');
-await p.click(step(Wd,1));ok((await msg(`${Wd} .ok-msg`)).includes('past one full turn'),'wind round 1: past one turn is refused');
+await dragHand(Wd,60);ok((await msg(`${Wd} .ok-sym`)).includes('60 seconds')&&await turns(Wd)===1,'wind round 1: the hand dragged one full turn');
+await dragHand(Wd,3);ok((await msg(`${Wd} .ok-sym`)).includes('60 seconds')&&await turns(Wd)===1,'wind round 1: the hand will not wind past one full turn');
 ok((await ask(Wd,['100'])).includes('100'),'wind round 1: 100 gets the look-at-the-count hint');await ask(Wd,['60']);await p.click(`${Wd} .ok-next`);
-await tapN(step(Wd,5),12);ok((await ask(Wd,['12'])).includes('12 is the number'),'wind round 2: 12 (counting the big numbers) gets its hint');await ask(Wd,['60']);
+await dragHand(Wd,60);ok((await ask(Wd,['12'])).includes('12 is the number'),'wind round 2: 12 (counting the big numbers) gets its hint');await ask(Wd,['60']);
 ok(await job('j1'),'job 1: 1 min = 60 s, 1 h = 60 min');
 await p.fill('#mm-g4-4-10-05-mm-0','25');await p.click('#mk-mental .mm-p[data-i="0"] button');ok((await msg('#mk-mental .mm-p[data-i="0"] .mm-fb')).includes('Count up'),'mental math: a wrong answer gets the count-up hint');
 for(const [i,a] of [[0,'15'],[1,'40'],[2,'25'],[3,'10']]){await p.fill(`#mm-g4-4-10-05-mm-${i}`,a);await p.click(`#mk-mental .mm-p[data-i="${i}"] button`);}
 ok(await p.$$eval('#mk-mental .mm-p.ok',x=>x.length)===4,'mental math: make an hour, 4 right');
-const T='#mk-think';ok(!(await msg(`${T} .ok-sym`)).includes('130'),'think: Time A shows turns, not the minute total');
-await tapN(step(T,5),12);ok(!!(await p.$(`${T} .ok-wholeturn`)),'think: after one turn by hand, the whole-turn button shows');await p.click(`${T} .ok-wholeturn`);await tapN(step(T,5),2);
+const T='#mk-think';ok(!(await p.$(`${T} .ok-step-btn`)),'think: no + 1 / + 5 buttons (Dec 2026: the hand is wound by dragging)');ok(!(await msg(`${T} .ok-sym`)).includes('130'),'think: Time A shows turns, not the minute total');
+await dragHand(T,60);ok(!!(await p.$(`${T} .ok-wholeturn`)),'think: after one turn by hand, the whole-turn button shows');await p.click(`${T} .ok-wholeturn`);await dragHand(T,10);
 ok((await msg(`${T} .ok-sym`)).includes('2 full turns and 10 minutes'),'think: Time A wound = 2 full turns and 10 minutes');
-await p.click(`${T} .ok-rounds button[data-i="1"]`);await tapN(step(T,5),25);ok((await msg(`${T} .ok-sym`)).includes('125 minutes wound')&&await turns(T)===2,'think: Time B = 125 minutes, 2 full turns');
+await p.click(`${T} .ok-rounds button[data-i="1"]`);await dragHand(T,125);ok((await msg(`${T} .ok-sym`)).includes('125 minutes wound')&&await turns(T)===2,'think: Time B = 125 minutes, 2 full turns');
 await p.fill('#thinkWho','A');await p.fill('#thinkBy','85');await p.click(`${T} .mk-think-ans button`);ok((await msg(`${T} .mk-think-ans .ok-msg`)).includes('210 minutes'),'think: "A by 85" (2 h 10 min read as 210) gets the 60-not-100 hint');
 await p.fill('#thinkBy','5');await p.click(`${T} .mk-think-ans button`);ok((await p.$eval(`${T} .mk-think-ans .ok-msg`,e=>e.className)).includes('good'),'think: Time A by 5 min accepted before Learn, any method');
 // ── fix quest (opener: fix)
@@ -58,10 +57,10 @@ for(const [x,y,d] of [[5,15,'up'],[5,15,'down'],[8,15,'up'],[8,15,'down']])await
 ok(await p.evaluate(()=>Object.keys(PQ._state().q.crew.heard||{}).length===4),'crew: heard all four ways');
 ok(await p.evaluate(()=>{const L=(PQ._state().logs||{}).crew||[];return L.some(l=>/125 minutes/.test(l))&&L.some(l=>/130 minutes/.test(l));}),'crew: Atlas\'s and Felix\'s ways are in the quest log');
 await talkTo(3,16,'left');await p.waitForTimeout(2800);ok(await p.evaluate(()=>!!PQ._state().done.crew),'crew quest clear');
-const HN='#mk-hands';await tapN(step(HN,5),11);await dragHand(HN,5);for(let i=0;i<6;i++)await p.click(`${HN} .ok-wholeturn`);await tapN(step(HN,5),5);
-ok((await msg(`${HN} .ok-sym`)).includes('7 full turns and 25 seconds'),'hands: second hand wound 7 turns + 25 s (tap + drag + whole turns)');
+const HN='#mk-hands';await dragHand(HN,60);for(let i=0;i<6;i++)await p.click(`${HN} .ok-wholeturn`);await dragHand(HN,25);
+ok((await msg(`${HN} .ok-sym`)).includes('7 full turns and 25 seconds'),'hands: second hand wound 7 turns + 25 s (dragged, then whole turns)');
 ok((await ask(HN,['725'])).includes('isn\'t 725'),'hands: 725 s (place-value join) gets its hint');ok((await ask(HN,['420'])).includes('25 extra'),'hands: 420 s gets the forgot-the-extra hint');await ask(HN,['445']);await p.click(`${HN} .ok-next`);
-await tapN(step(HN,5),12);for(let i=0;i<4;i++)await p.click(`${HN} .ok-wholeturn`);await tapN(step(HN,5),3);
+await dragHand(HN,60);for(let i=0;i<4;i++)await p.click(`${HN} .ok-wholeturn`);await dragHand(HN,15);
 ok((await ask(HN,['515'])).includes('not 100'),'hands: 515 min gets the 60-not-100 hint');await ask(HN,['315']);
 ok((await bx(HN,['800'],0)).includes('100'),'hands: 8 min = 800 s gets the 100-trade hint');await bx(HN,['480'],0);
 ok(!(await job('j2')),'job 2 waits for 10 h');await bx(HN,['600'],1);ok(await job('j2'),'job 2: 7 min 25 s = 445 s, 5 h 15 min = 315 min, 8 min = 480 s, 10 h = 600 min');
@@ -78,12 +77,12 @@ await talkTo(13,10,'up');await p.waitForTimeout(2800);ok(await p.evaluate(()=>!!
 const G='#mk-group';const mm=async(i,a,c)=>{const I=await p.$$(`${G} .mm-p[data-i="${i}"] input`);await I[0].fill(a);await I[1].fill(c);await p.click(`${G} .mm-p[data-i="${i}"] button`);};
 await mm(0,'1','65');ok((await msg(`${G} .mm-p[data-i="0"] .mm-fb`)).length>0,'next hour: 1 h 65 min gets a nudge');await mm(0,'2','5');await mm(1,'4','0');
 ok(await p.$$eval(`${G} .mm-p.ok`,x=>x.length)===2,'make the next hour: 1 h 50 min + 15 min = 2 h 5 min, 3 h 45 min + 15 min = 4 h 0 min');
-await tapN(step(G,5),12);await p.click(`${G} .ok-wholeturn`);await tapN(step(G,5),5);ok((await msg(`${G} .ok-sym`)).includes('145 minutes wound')&&await turns(G)===2,'group: 145 minutes wound, 2 full turns');
+await dragHand(G,60);await p.click(`${G} .ok-wholeturn`);await dragHand(G,25);ok((await msg(`${G} .ok-sym`)).includes('145 minutes wound')&&await turns(G)===2,'group: 145 minutes wound, 2 full turns');
 ok((await ask(G,['1','45'])).includes('100'),'group: 1 h 45 min (100-trade) gets its hint');ok((await ask(G,['2','0'])).includes('left over'),'group: 2 h 0 min gets the leftover hint');
 await ask(G,['2','25']);ok(await job('j3'),'job 3: 145 min = 2 h 25 min');
 {const t=await crewSays('felix');ok(/315 minutes/.test(t),'crew after job 3: Felix shares his multiply-down way');}
 // job 4: day wheel + chain + 150 min
-const DY='#mk-days';await tapN(step(DY,6),4);ok(!!(await p.$(`${DY} .ok-wholeturn`)),'day wheel: whole-turn button after one turn');await tapN(`${DY} .ok-wholeturn`,2);
+const DY='#mk-days';await dragHand(DY,24,24);ok(!!(await p.$(`${DY} .ok-wholeturn`)),'day wheel: whole-turn button after one turn');await tapN(`${DY} .ok-wholeturn`,2);
 ok((await msg(`${DY} .ok-sym`)).includes('3 full turns'),'day wheel: 3 full turns');ok((await ask(DY,['180'])).includes('60'),'day wheel: 180 h (using 60) gets its hint');await ask(DY,['72']);
 ok((await ch(DY,['120','120'])).includes('still minutes'),'chain: 120 for seconds gets the next-step hint');await ch(DY,['120','7200']);
 ok((await bx(DY,['15000'])).includes('not 100'),'150 min: 15,000 s gets the 60-not-100 hint');await bx(DY,['9000']);ok(await job('j4'),'job 4: 3 days = 72 h; 2 h = 120 min = 7,200 s; 150 min = 9,000 s');
@@ -104,7 +103,7 @@ ok((await bx(X,['0','85'])).includes('more than an hour'),'express: 0 h 85 min g
 // ── Show What You Know: prove it, the chime quest, bonus
 await p.evaluate(()=>switchTab('assignment'));await p.waitForTimeout(800);
 const P='#mk-prove';ok(await turns(P)===1,'prove: the clock starts at 1 hour');ok(!(await p.$(`${P} .ok-clock-ask form`)),'prove: no answer box before the 75 minutes are wound');
-await tapN(step(P,5),12);await p.click(`${P} .ok-wholeturn`).catch(()=>{});await tapN(step(P,5),3);
+await dragHand(P,60);await p.click(`${P} .ok-wholeturn`).catch(()=>{});await dragHand(P,15);
 ok((await msg(`${P} .ok-sym`)).includes('2 full turns and 15 minutes'),'prove: 1 h + 75 min = 2 full turns and 15 minutes');
 ok((await ask(P,['1','75'])).includes('Smudge wrote'),'prove: 1 h 75 min (the Smudge\'s note) gets the hint');ok((await ask(P,['1','15'])).includes('another full turn'),'prove: 1 h 15 min gets the count-the-turns hint');
 await ask(P,['2','15']);ok(await job('j6'),'job 6: the timetable should say 2 h 15 min');
@@ -122,7 +121,7 @@ ok(!(await p.$$eval('.activity-sub .pq-def, .activity-title .pq-def, .task-label
 ok(await p.$$eval('.pq-def',x=>x.every(e=>e.closest('#mk-wind .task-box'))),'every defined word first appears in Job 1\'s Your job sentence');
 await p.evaluate(()=>switchTab('warmup'));await p.waitForTimeout(250);{const d=await p.$('.pq-def');await d.scrollIntoViewIfNeeded();ok(!(await p.evaluate(()=>!!document.querySelector('.pq-def-m.pq-tip-on'))),'word meaning hidden in the sentence');
 await d.hover();await p.waitForTimeout(100);ok(await p.evaluate(()=>!!document.querySelector('.pq-def-m.pq-tip-on')),'hover shows the meaning as a tooltip');{const r=await p.evaluate(()=>{const t=document.querySelector('.pq-def-m.pq-tip-on').getBoundingClientRect();return [t.left,t.right,document.documentElement.clientWidth];});ok(r[0]>=0&&r[1]<=r[2],'tooltip stays inside the window');}
-await (await p.$('#mk-wind .ok-clockbtns')).hover();await d.focus();ok(await p.evaluate(()=>!!document.querySelector('.pq-def-m.pq-tip-on')),'keyboard focus shows the tooltip');await d.screenshot({path:path.join(OUT,'def-tip.png')});}
+await (await p.$('#mk-wind .ok-face')).hover();await d.focus();ok(await p.evaluate(()=>!!document.querySelector('.pq-def-m.pq-tip-on')),'keyboard focus shows the tooltip');await d.screenshot({path:path.join(OUT,'def-tip.png')});}
 await p.evaluate(()=>switchTab('assignment'));await p.waitForTimeout(250);
 for(let i=0;i<3;i++)await p.click('.pq-hint[data-hint="1"] .pq-hint-btn');ok(await p.$$eval('.pq-hint[data-hint="1"] li',x=>x.length)===3,'hint ladder: 3 rungs');
 ok(await p.$$eval('#tab-assignment .q-block .pq-hint',x=>x.length)===3,'every Show What You Know problem has a hint ladder');
@@ -144,7 +143,7 @@ ok((await msg('#journal-big + .pq-write .pq-count')).length>0,'word counter');
 await p.evaluate(()=>gatherAnswers());{const g=await p.$eval('#gatheredOutput',e=>e.value);ok(g.includes('Words I learned today')&&g.indexOf('Today\'s big idea')>0&&g.indexOf('Today\'s big idea')<200,'journal: big idea at the top, words at the end');}
 // ── board mode for the Learn video's live board
 const p2=await p.context().newPage();await p2.goto('file://'+path.join(H.REPO,'math-lesson-4-10-05-units-of-time.html')+'?board=hands');await p2.waitForTimeout(900);
-await p2.click('#pq-boardhost .ok-step-btn[data-n="5"]');ok((await p2.$eval('#pq-boardhost .ok-sym',e=>e.textContent)).includes('5 seconds'),'board mode ?board=hands: the clock alone, taps work');await p2.screenshot({path:path.join(OUT,'board-hands.png')});await p2.close();
+await (async()=>{const f=await p2.$('#pq-boardhost .ok-face');const bb=await f.boundingBox();const cx=bb.x+bb.width/2,cy=bb.y+bb.height/2,R=bb.width*0.37;await p2.mouse.move(cx,cy-R);await p2.mouse.down();for(let k=1;k<=5;k++)await p2.mouse.move(cx+R*Math.sin(k/60*2*Math.PI),cy-R*Math.cos(k/60*2*Math.PI),{steps:2});await p2.mouse.up();await p2.waitForTimeout(80);})();ok((await p2.$eval('#pq-boardhost .ok-sym',e=>e.textContent)).includes('5 seconds'),'board mode ?board=hands: the clock alone, the hand winds by dragging');await p2.screenshot({path:path.join(OUT,'board-hands.png')});await p2.close();
 // ── clean mode: every job is on the page
 ok(await p.evaluate(()=>['j1','j2','j3','j4','j5','j6'].every(j=>PQM.jobDone(j))),'all six jobs done on the page (clean mode can finish without the game)');
 ok(await p.evaluate(()=>!!PQ_DATA.voice),'voice clips are wired (PQ_DATA.voice)');

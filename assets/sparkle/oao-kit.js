@@ -43,7 +43,12 @@ function fly(fromRect,toRect,el,delay){if(reduce||!fromRect||!toRect)return;var 
 /* ═══════════ DISC MAT ═══════════
    cfg = { places:[1000,100,10,1], unit:'mL', headSub:{1000:'1,000 mL'}, start:{1000:0,…}, tray:true,
            zone:{kind:'convert'|'away', title, place, accept:[…], label:(p)=>'1 L', total:(z)=>html},
-           steps:[{text, done:(st,api)=>bool}], sym:(st,api)=>html, key:'localStorage key', onDone, onChange } */
+           steps:[{text, done:(st,api)=>bool}], sym:(st,api)=>html, key:'localStorage key', onDone, onChange }
+   By hand (Dec 2026, Porter: no Trade / Break / Move buttons): a disc dragged to the next column up goes into that
+   column's bundle ring, one at a time; at 10 they snap into 1 bigger disc (drag one out of the ring to take it back). A
+   disc dragged to the next column down breaks into 10. Discs are dragged into the zone. An `adds` amount is a card
+   (e.g. "Plank 2") the student drags onto the mat. Keyboard: Enter on a column's last disc puts it in the ring above
+   (or breaks it when there is no column above); Delete moves it to the zone. */
 var NAMES={1000:'Thousands',100:'Hundreds',10:'Tens',1:'Ones'};
 function discMat(root,cfg){
   var P=cfg.places, key=cfg.key, saved=ls(key,null);
@@ -51,13 +56,14 @@ function discMat(root,cfg){
   function one(p){return cfg.names?cfg.names[p][0]:NAMES[p].toLowerCase().replace(/s$/,'');} function many(p){return cfg.names?cfg.names[p][1]:NAMES[p].toLowerCase();}
   function dl(p){return cfg.discLabel?cfg.discLabel(p):fmt(p);}
   var st=saved||{c:{},z:{},doneFired:false};P.forEach(function(p){if(st.c[p]==null)st.c[p]=(cfg.start&&cfg.start[p])||0;if(st.z[p]==null)st.z[p]=0;});
+  st.ring=st.ring||{};P.forEach(function(p){st.ring[p]=Math.min(st.ring[p]||0,st.c[p]);});   /* discs of place p waiting in the ring of the column above; still counted in st.c[p] */
   var api={value:function(){return P.reduce(function(s,p){return s+p*st.c[p];},0);},zoneValue:function(){return P.reduce(function(s,p){return s+p*st.z[p];},0);},st:st,fmt:fmt};
   root.classList.add('ok-tool');
   root.innerHTML='<p class="ok-do" aria-live="polite"></p>'+(cfg.groups?'<div class="ok-groups" style="grid-template-columns:'+cfg.groups.map(function(g){return g.span+'fr';}).join(' ')+'">'+cfg.groups.map(function(g){return '<span>'+g.label+'</span>';}).join('')+'</div>':'')+'<div class="ok-matwrap"><div class="ok-mat" style="grid-template-columns:repeat('+P.length+',1fr)">'+
     P.map(function(p){return '<div class="ok-col" data-p="'+p+'"><div class="ok-head"><b><span class="ok-full">'+(cfg.names?cfg.names[p][1]:NAMES[p])+'</span><span class="ok-short">'+((cfg.short&&cfg.short[p])||{1000:'Th',100:'H',10:'T',1:'O'}[p])+'</span></b><span>'+((cfg.headSub&&cfg.headSub[p])||fmt(p)+(cfg.unit?' '+cfg.unit:''))+'</span></div><div class="ok-count">0</div><div class="ok-well" style="--per:'+(cfg.perRow||2)+'"></div><div class="ok-colbtns"></div></div>';}).join('')+
     '</div>'+(cfg.zone?'<div class="ok-zone '+(cfg.zone.kind==='away'?'away':'')+'"><h5>'+cfg.zone.title+'</h5><div class="ok-zwell"></div><div class="ok-ztot"></div></div>':'')+'</div>'+
     (cfg.tray?'<div class="ok-tray"><span class="lbl">Drag a disc onto the mat (or tap it):</span>'+P.map(function(p){return '<span class="ok-src"><span class="ok-disc'+(p>=1000?' small':'')+'" data-p="'+p+'" data-src="1" tabindex="0" role="button" aria-label="Add '+(cfg.names?'a '+one(p):'a '+fmt(p)+' disc')+'">'+dl(p)+'</span></span>';}).join('')+'</div>':'')+
-    '<div class="ok-sym" aria-live="polite"></div><div class="ok-msg" aria-live="polite"></div><div class="ok-row">'+(cfg.adds?'<button class="ok-btn ok-add" type="button"></button>':'')+'<button class="ok-btn ok-reset" type="button">↺ Start over</button></div>';
+    '<div class="ok-sym" aria-live="polite"></div><div class="ok-msg" aria-live="polite"></div><div class="ok-row">'+(cfg.adds?'<span class="ok-addcard" tabindex="0" role="button"></span>':'')+'<button class="ok-btn ok-reset" type="button">↺ Start over</button></div>';
   var msg=$('.ok-msg',root);
   function say(t,k){msg.className='ok-msg'+(k?' '+k:'');msg.textContent=t||'';}
   function save(){lsSet(key,st);}
@@ -65,7 +71,11 @@ function discMat(root,cfg){
   function bigger(p){return P.indexOf(p*10)>=0?p*10:null;} function smaller(p){return P.indexOf(p/10)>=0?p/10:null;}
   /* actions */
   function add(p){if(st.c[p]>=19){say('That column is full. Trade 10 of them for 1 bigger disc.','hint');snd.no();return;}st.c[p]++;snd.click();after({pop:[p]});}
-  function remove(p){if(cfg.noRemove){say('Keep every disc on the mat for this one.','hint');snd.no();render();return;}st.c[p]--;snd.click();after({});}
+  function remove(p){if(cfg.noRemove){say('Keep every disc on the mat for this one.','hint');snd.no();render();return;}st.c[p]--;st.ring[p]=Math.min(st.ring[p],st.c[p]);snd.click();after({});}
+  function toRing(p){var b=bigger(p);if(!b)return;if(st.c[p]-st.ring[p]<=0){render();return;}st.ring[p]++;
+    if(st.ring[p]>=10){st.ring[p]=0;return group(p);}
+    snd.click();after({});say(st.ring[p]+' in the bundle ring. A bundle closes at 10 '+many(p)+'.','');}
+  function fromRing(p){if(!st.ring[p])return;st.ring[p]--;snd.click();after({});say('');}
   function group(p){var b=bigger(p);if(!b){say('There\'s no bigger column on this mat.','hint');snd.no();render();return;}
     if(st.c[p]<10){say('You need 10 '+many(p)+' to make 1 '+one(b)+'. You have '+st.c[p]+'.','hint');snd.no();render();return;}
     var from=$$('.ok-well .ok-disc',colOf(p)).slice(-10).map(function(d){return d.getBoundingClientRect();}),tmpl=$('.ok-well .ok-disc',colOf(p));
@@ -74,7 +84,7 @@ function discMat(root,cfg){
     if(st.c[s]+10>19){say('Trade some '+many(s)+' first. That column is too full.','hint');snd.no();return;}
     var src=$$('.ok-well .ok-disc',colOf(p)).slice(-1)[0];var r=src&&src.getBoundingClientRect();
     st.c[p]--;st.c[s]+=10;snd.split();after({popMany:[s,10],flyFrom:r?[r]:null,flyTo:s,tmpl:src});say('1 '+one(p)+' → 10 '+many(s)+'. Same amount, more pieces.','good');}
-  function toZone(p){var z=cfg.zone;if(!z)return;if(z.accept&&z.accept.indexOf(p)<0){say(z.wrong?z.wrong(p,api):'That disc doesn\'t go there.','hint');snd.no();render();return;}
+  function toZone(p){var z=cfg.zone;if(!z)return;if(st.c[p]-st.ring[p]<=0&&st.ring[p])st.ring[p]--;if(z.accept&&z.accept.indexOf(p)<0){say(z.wrong?z.wrong(p,api):'That disc doesn\'t go there.','hint');snd.no();render();return;}
     if(z.max&&api.zoneValue()+p>z.max){say(z.over?z.over(api):'That\'s too much.','hint');snd.no();render();return;}
     st.c[p]--;st.z[p]++;snd.click();after({});}
   function fromZone(p){st.z[p]--;st.c[p]++;snd.click();after({});}
@@ -83,8 +93,9 @@ function discMat(root,cfg){
     var col=target.closest('.ok-col'),zone=target.closest('.ok-zone'),tray=target.closest('.ok-tray');
     if(pl.from==='src'){if(col||target.closest('.ok-mat'))add(pl.p);return;}
     if(pl.from==='zone'){if(col||target.closest('.ok-mat')){fromZone(pl.p);}return;}
+    if(pl.from==='ring'){if(col&&+col.dataset.p===pl.p*10){render();return;}return fromRing(pl.p);}
     if(zone){toZone(pl.p);return;}
-    if(col){var q=+col.dataset.p;if(q===pl.p){render();return;}if(q===pl.p*10)return group(pl.p);if(q===pl.p/10)return brk(pl.p);
+    if(col){var q=+col.dataset.p;if(q===pl.p){render();return;}if(q===pl.p*10)return toRing(pl.p);if(q===pl.p/10)return brk(pl.p);
       say(q>pl.p?'Trade one column at a time: 10 of these make 1 in the next column.':'Break one column at a time: 1 of these makes 10 in the next column.','hint');snd.no();render();return;}
     if(tray||!target.closest('.ok-tool'))return remove(pl.p);
     render();
@@ -93,24 +104,29 @@ function discMat(root,cfg){
   var last={};
   function after(anim){save();render(anim);if(cfg.onChange)cfg.onChange(api);}
   function render(anim){anim=anim||{};
-    P.forEach(function(p){var col=colOf(p),w=$('.ok-well',col),n=st.c[p];
+    P.forEach(function(p){var col=colOf(p),w=$('.ok-well',col),n=st.c[p]-st.ring[p];
       w.innerHTML='';for(var i=0;i<n;i++){var d=document.createElement('span');d.className='ok-disc'+(p>=1000?' small':'');d.dataset.p=p;d.textContent=dl(p);d.tabIndex=-1;
         if(anim.pop&&anim.pop.indexOf(p)>=0&&i===n-1&&!anim.flyFrom)d.classList.add('ok-in');
         if(anim.popMany&&anim.popMany[0]===p&&i>=n-anim.popMany[1]){d.classList.add('ok-in');d.style.animationDelay=((i-(n-anim.popMany[1]))*35+(anim.flyFrom?380:0))+'ms';}
         if(anim.flyTo===p&&anim.pop&&i===n-1){d.style.visibility='hidden';(function(dd){setTimeout(function(){dd.style.visibility='';dd.classList.add('ok-in');},reduce?0:470);})(d);}
+        if(i===n-1){d.tabIndex=0;d.setAttribute('role','button');d.setAttribute('aria-label',dl(p)+'. '+(bigger(p)?'Drag it to the '+many(bigger(p))+' column to put it in the bundle ring':'')+(smaller(p)?(bigger(p)?'; ':'')+'drag it to the '+many(smaller(p))+' column to break it into 10':'')+'. Enter does the same.');
+          d.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();bigger(p)?toRing(p):brk(p);}else if((e.key==='Delete'||e.key==='Backspace')&&cfg.zone){e.preventDefault();toZone(p);}};}
         (function(dd){draggable(dd,function(){return {p:p,from:'col'};},dropDisc,null);})(d);w.appendChild(d);}
-      $('.ok-count',col).textContent=n;col.classList.toggle('full',n>=10&&!!bigger(p));
+      $('.ok-count',col).textContent=st.c[p];col.classList.toggle('full',st.c[p]>=10&&!!bigger(p));
       var bb=$('.ok-colbtns',col);bb.innerHTML='';
-      if(n>=10&&bigger(p)){var g=document.createElement('button');g.className='ok-btn';g.type='button';g.textContent='← Trade 10 for 1';g.onclick=function(){group(p);};bb.appendChild(g);}
-      if(n>0&&smaller(p)&&!cfg.noBreak){var k=document.createElement('button');k.className='ok-btn';k.type='button';k.textContent='Break 1 into 10 →';k.onclick=function(){brk(p);};bb.appendChild(k);}
-      if(n>0&&cfg.zone&&(!cfg.zone.accept||cfg.zone.accept.indexOf(p)>=0)){var zb=document.createElement('button');zb.className='ok-btn';zb.type='button';zb.textContent=cfg.zone.btn||'Move 1 →';zb.onclick=function(){toZone(p);};bb.appendChild(zb);}
+      /* this column's bundle ring holds the discs of the column below, until there are 10 */
+      var sm=smaller(p);if(sm){var rg=st.ring[sm];var ring=document.createElement('div');ring.className='ok-ring'+(rg?' on':'');
+        ring.innerHTML='<span class="ok-ring-l">bundle ring · '+rg+' '+(rg===1?one(sm):many(sm))+'</span><span class="ok-ring-w"></span>';
+        for(var j=0;j<rg;j++){var rd=document.createElement('span');rd.className='ok-disc'+(sm>=1000?' small':'');rd.dataset.p=sm;rd.textContent=dl(sm);
+          (function(dd,pp){draggable(dd,function(){return {p:pp,from:'ring'};},dropDisc,null);})(rd,sm);$('.ok-ring-w',ring).appendChild(rd);}
+        bb.appendChild(ring);}
     });
     if(anim.flyFrom&&anim.tmpl){var tw=$('.ok-well',colOf(anim.flyTo)),tl=$$('.ok-disc',tw);var tr=(tl[tl.length-1]||tw).getBoundingClientRect();anim.flyFrom.forEach(function(r,i){fly(r,tr,anim.tmpl,i*25);});}
     if(cfg.zone){var zw=$('.ok-zwell',root);zw.innerHTML='';P.forEach(function(p){for(var i=0;i<st.z[p];i++){var d=document.createElement('span');d.className='ok-disc'+(cfg.zone.kind==='convert'?' conv':'')+(p>=1000?' small':'');d.dataset.p=p;
         d.textContent=cfg.zone.label?cfg.zone.label(p):fmt(p);(function(dd){draggable(dd,function(){return {p:p,from:'zone'};},dropDisc,null);})(d);zw.appendChild(d);}});
       $('.ok-ztot',root).innerHTML=cfg.zone.total?cfg.zone.total(api):fmt(api.zoneValue());}
     $('.ok-sym',root).innerHTML=cfg.sym?cfg.sym(api):defaultSym();
-    if(cfg.adds){var ab=$('.ok-add',root),na=cfg.adds[st.adds||0];ab.hidden=!na;if(na)ab.textContent=na.label;}
+    if(cfg.adds){var ab=$('.ok-addcard',root),na=cfg.adds[st.adds||0];ab.hidden=!na;if(na){ab.textContent=na.card||na.label.replace(/^\+\s*/,'');ab.setAttribute('aria-label',(na.card||na.label.replace(/^\+\s*/,''))+'. Drag it onto the mat, or press Enter.');}}
     // steps
     var steps=cfg.steps||[],i=0;while(i<steps.length&&steps[i].done(st,api))i++;
     var doEl=$('.ok-do',root);
@@ -121,11 +137,14 @@ function discMat(root,cfg){
   function defaultSym(){var v=api.value();var parts=P.filter(function(p){return st.c[p];}).map(function(p){var cls={1000:'k',100:'h',10:'t',1:'o'}[p];return '<span class="'+cls+'">'+fmt(st.c[p]*p)+'</span>';});
     return '<span class="big">'+fmt(v)+(cfg.unit?' '+cfg.unit:'')+'</span>'+(parts.length>1?'<span class="exp">= '+parts.join(' + ')+'</span>':'');}
   $$('.ok-tray .ok-disc',root).forEach(function(d){var p=+d.dataset.p;draggable(d,function(){return {p:p,from:'src'};},dropDisc,function(){add(p);});});
-  $('.ok-reset',root).onclick=function(){P.forEach(function(p){st.c[p]=(cfg.start&&cfg.start[p])||0;st.z[p]=0;});st.adds=0;st.doneFired=false;say('');after({});};
-  if(cfg.adds){$('.ok-add',root).onclick=function(){var a=cfg.adds[st.adds||0];if(!a)return;
+  $('.ok-reset',root).onclick=function(){P.forEach(function(p){st.c[p]=(cfg.start&&cfg.start[p])||0;st.z[p]=0;st.ring[p]=0;});st.adds=0;st.doneFired=false;say('');after({});};
+  if(cfg.adds){var addCard=$('.ok-addcard',root);
+    draggable(addCard,function(){return {card:1};},function(t){if(t&&(t.closest('.ok-mat')||t.closest('.ok-col')))addNext();else render();},null);
+    addCard.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();addNext();}};}
+  function addNext(){var a=cfg.adds[st.adds||0];if(!a)return;
       if(a.when&&!a.when(st,api)){say(a.notYet||'Finish the step above first.','hint');snd.no();return;}
       if(P.some(function(p){return st.c[p]+((a.of&&a.of[p])||0)>19;})){say('A column is too full. Trade 10 small pieces for 1 bigger one first.','hint');snd.no();return;}
-      var pops=[];P.forEach(function(p){var n=(a.of&&a.of[p])||0;if(n){st.c[p]+=n;pops.push(p);}});st.adds=(st.adds||0)+1;snd.merge();say(a.said||'','good');after({pop:pops});};}
+      var pops=[];P.forEach(function(p){var n=(a.of&&a.of[p])||0;if(n){st.c[p]+=n;pops.push(p);}});st.adds=(st.adds||0)+1;snd.merge();say(a.said||'','good');after({pop:pops});}
   render();
   if(st.doneFired&&cfg.onDone&&cfg.restoreDone)cfg.onDone(api,root);
   return api;
@@ -143,7 +162,7 @@ function barStrip(root,cfg){
   var st=ls(key,null)||{cur:0,fill:rows.map(function(){return [];}),won:rows.map(function(){return false;}),doneFired:false};
   root.classList.add('ok-tool');
   root.innerHTML=(cfg.rounds?'<div class="ok-rounds" role="tablist">'+rows.map(function(r,i){return '<button type="button" data-i="'+i+'">'+r.name+'</button>';}).join('')+'</div>':'')+
-    '<p class="ok-do" aria-live="polite"></p><div class="ok-bars"></div><div class="ok-sym" aria-live="polite"></div><div class="ok-msg" aria-live="polite"></div><div class="ok-row"><button class="ok-btn ok-undo" type="button">↶ Take one off</button><button class="ok-btn ok-reset" type="button">↺ Start over</button></div>';
+    '<p class="ok-do" aria-live="polite"></p><div class="ok-bars"></div><div class="ok-sym" aria-live="polite"></div><div class="ok-msg" aria-live="polite"></div><div class="ok-row"><button class="ok-btn ok-reset" type="button">↺ Start over</button></div>';
   var msg=$('.ok-msg',root);function say(t,k){msg.className='ok-msg'+(k?' '+k:'');msg.textContent=t||'';}
   function save(){lsSet(key,st);}
   function sum(i){return st.fill[i].reduce(function(a,b){return a+b;},0);}
@@ -181,7 +200,6 @@ function barStrip(root,cfg){
       if((!st.won[st.cur]||st.cur>=rows.length-1)&&$('.ok-next',root))$('.ok-next',root).remove();}
   }
   if(cfg.rounds)$$('.ok-rounds button',root).forEach(function(b){b.onclick=function(){st.cur=+b.dataset.i;save();say('');render();};});
-  $('.ok-undo',root).onclick=undo;
   $('.ok-reset',root).onclick=function(){visible().forEach(function(i){st.fill[i]=[];st.won[i]=false;});st.doneFired=false;save();say('');render();};
   render();
   return {state:st,sum:sum};
@@ -415,6 +433,10 @@ function unitMat(root,cfg){
    Two columns (the big unit and the small unit) and a trade rate that is not a power of ten. Students build an amount,
    trade `rate` small discs for 1 big one (or break 1 big into `rate` small), and take an amount away into the take-away box,
    so adding and subtracting with a trade is hands-on. Big discs are green (data-p 10), small discs orange (data-p 1).
+   By hand (Dec 2026, Porter: no Trade / Break / Take away buttons): small discs dragged to the big column gather in the
+   bundle ring, one at a time; at `rate` they snap into 1 big disc (drag one out of the ring to take it back). A big disc
+   dragged onto the small column breaks into `rate` small ones. Discs dragged into the take-away box are taken away.
+   Keyboard: Enter on a small disc puts it in the ring, on a big disc breaks it; Delete moves it to the take-away box.
    cfg = { key, rate:12, big:{unit:'ft', name:['foot','feet']}, small:{unit:'in', name:['inch','inches']},
            start:{big:0, small:0}, tray:true, perRow:{big:2, small:4}, noBreak, noAdd,
            zone:{title:'Take away', btn:'Take away 1 →', want:{big:2, small:6}, over:(api)=>text},   // optional take-away box
@@ -422,6 +444,7 @@ function unitMat(root,cfg){
 function tradeMat(root,cfg){
   var R=cfg.rate,B=cfg.big,Sm=cfg.small,key=cfg.key,Z=cfg.zone;
   var st=ls(key,null)||{b:(cfg.start&&cfg.start.big)||0,s:(cfg.start&&cfg.start.small)||0,zb:0,zs:0,doneFired:false};
+  st.ring=Math.min(st.ring||0,st.s);   /* small discs waiting in the bundle ring; they still count in st.s until the bundle closes */
   var CAP=2*R-1;
   function nm(u,n){return n===1?u.name[0]:u.name[1];}
   function amt(b,s){return b+' '+B.unit+' '+s+' '+Sm.unit;}
@@ -440,14 +463,18 @@ function tradeMat(root,cfg){
     if(k==='small'&&st.s>=CAP){say('That column is full. Trade '+R+' '+Sm.name[1]+' for 1 '+B.name[0]+'.','hint');snd.no();return;}
     if(k==='big'&&st.b>=19){say('That column is full.','hint');snd.no();return;}
     st[k==='big'?'b':'s']++;snd.click();after({pop:k});}
-  function remove(k){if(cfg.noRemove){say('Keep every disc on the mat for this one.','hint');snd.no();render();return;}st[k==='big'?'b':'s']--;snd.click();after({});}
+  function remove(k){if(cfg.noRemove){say('Keep every disc on the mat for this one.','hint');snd.no();render();return;}st[k==='big'?'b':'s']--;st.ring=Math.min(st.ring,st.s);snd.click();after({});}
+  function toRing(){if(st.s-st.ring<=0){render();return;}st.ring++;
+    if(st.ring>=R){st.ring=0;return trade();}
+    snd.click();after({});say(st.ring+' in the bundle ring. A bundle closes at '+R+' '+Sm.name[1]+'.','');}
+  function fromRing(){if(!st.ring)return;st.ring--;snd.click();after({});say('');}
   function trade(){if(st.s<R){say('You need '+R+' '+Sm.name[1]+' to make 1 '+B.name[0]+'. You have '+st.s+'.','hint');snd.no();render();return;}
     var from=$$('.ok-well .ok-disc',col('small')).slice(-R).map(function(d){return d.getBoundingClientRect();}),tmpl=$('.ok-well .ok-disc',col('small'));
     st.s-=R;st.b++;snd.merge();after({pop:'big',flyFrom:from,flyTo:'big',tmpl:tmpl});say(R+' '+Sm.name[1]+' → 1 '+B.name[0]+'. Same amount, fewer pieces.','good');}
   function brk(){if(!st.b)return;if(st.s+R>CAP){say('Trade some '+Sm.name[1]+' first. That column is too full.','hint');snd.no();return;}
     var src=$$('.ok-well .ok-disc',col('big')).slice(-1)[0];var r=src&&src.getBoundingClientRect();
     st.b--;st.s+=R;snd.split();after({popMany:['small',R],flyFrom:r?[r]:null,flyTo:'small',tmpl:src});say('1 '+B.name[0]+' → '+R+' '+Sm.name[1]+'. Same amount, more pieces.','good');}
-  function toZone(k){if(!Z)return;var want=Z.want;
+  function toZone(k){if(!Z)return;var want=Z.want;if(k==='small'&&st.s-st.ring<=0&&st.ring)st.ring--;
     if(want){var nb=st.zb+(k==='big'?1:0),ns=st.zs+(k==='small'?1:0);
       if(nb>want.big||ns>want.small){say(Z.over?Z.over(api,k):'That is more than you need to take away. Take away exactly '+amt(want.big,want.small)+'.','hint');snd.no();render();return;}}
     if(k==='big'){if(!st.b)return;st.b--;st.zb++;}else{if(!st.s){say('There are no '+Sm.name[1]+' to take. Break 1 '+B.name[0]+' into '+R+' '+Sm.name[1]+' first.','hint');snd.no();render();return;}st.s--;st.zs++;}
@@ -458,24 +485,30 @@ function tradeMat(root,cfg){
     var c=target.closest('.ok-col'),zone=target.closest('.ok-zone'),tray=target.closest('.ok-tray');
     if(pl.from==='src'){if(c||target.closest('.ok-mat'))add(pl.k);return;}
     if(pl.from==='zone'){if(c||target.closest('.ok-mat'))fromZone(pl.k);return;}
+    if(pl.from==='ring'){if(c&&c.dataset.k==='big'){render();return;}if(c||target.closest('.ok-mat')||target.closest('.ok-tray')||!target.closest('.ok-tool'))return fromRing();render();return;}
     if(zone){toZone(pl.k);return;}
-    if(c){var q=c.dataset.k;if(q===pl.k){render();return;}if(pl.k==='small'&&q==='big')return trade();if(pl.k==='big'&&q==='small')return brk();}
+    if(c){var q=c.dataset.k;if(q===pl.k){render();return;}if(pl.k==='small'&&q==='big')return toRing();if(pl.k==='big'&&q==='small')return brk();}
     if(tray||!target.closest('.ok-tool'))return remove(pl.k);
     render();
   }
   function after(anim){save();render(anim);if(cfg.onChange)cfg.onChange(api);}
   function render(anim){anim=anim||{};
-    [['big','b','10'],['small','s','1']].forEach(function(c){var k=c[0],n=st[c[1]],cEl=col(k),w=$('.ok-well',cEl),u=k==='big'?B:Sm;
+    [['big','b','10'],['small','s','1']].forEach(function(c){var k=c[0],n=st[c[1]]-(k==='small'?st.ring:0),cEl=col(k),w=$('.ok-well',cEl),u=k==='big'?B:Sm;
       w.innerHTML='';for(var i=0;i<n;i++){var d=document.createElement('span');d.className='ok-disc';d.dataset.p=c[2];d.dataset.k=k;d.textContent='1 '+u.unit;d.tabIndex=-1;
         if(anim.pop===k&&i===n-1&&!anim.flyFrom)d.classList.add('ok-in');
         if(anim.popMany&&anim.popMany[0]===k&&i>=n-anim.popMany[1]){d.classList.add('ok-in');d.style.animationDelay=((i-(n-anim.popMany[1]))*35+(anim.flyFrom?380:0))+'ms';}
         if(anim.flyTo===k&&anim.pop===k&&i===n-1){d.style.visibility='hidden';(function(dd){setTimeout(function(){dd.style.visibility='';dd.classList.add('ok-in');},K._reduce?0:470);})(d);}
+        if(i===n-1){d.tabIndex=0;d.setAttribute('role','button');d.setAttribute('aria-label','1 '+u.name[0]+'. '+(k==='small'?'Drag it to the '+B.name[1]+' side to put it in the bundle ring':'Drag it to the '+Sm.name[1]+' side to break it into '+R+' '+Sm.name[1])+(Z?', or into the take-away box':'')+'. Enter does the same; Delete takes it away.');
+          d.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();k==='small'?toRing():brk();}else if((e.key==='Delete'||e.key==='Backspace')&&Z){e.preventDefault();toZone(k);}};}
         (function(dd){draggable(dd,function(){return {k:k,from:'col'};},dropDisc,null);})(d);w.appendChild(d);}
-      $('.ok-count',cEl).textContent=n;cEl.classList.toggle('full',k==='small'&&n>=R);
+      $('.ok-count',cEl).textContent=st[c[1]];cEl.classList.toggle('full',k==='small'&&st.s>=R);
       var bb=$('.ok-colbtns',cEl);bb.innerHTML='';
-      if(k==='small'&&n>=R){var g=document.createElement('button');g.className='ok-btn';g.type='button';g.textContent='← Trade '+R+' for 1';g.onclick=trade;bb.appendChild(g);}
-      if(k==='big'&&n>0&&!cfg.noBreak){var bk=document.createElement('button');bk.className='ok-btn';bk.type='button';bk.textContent='Break 1 into '+R+' →';bk.onclick=brk;bb.appendChild(bk);}
-      if(Z&&n>0){var zb=document.createElement('button');zb.className='ok-btn';zb.type='button';zb.textContent=Z.btn||'Take away 1 →';zb.onclick=function(){toZone(k);};bb.appendChild(zb);}
+      /* the bundle ring lives in the big column: small discs gather here until there are R of them */
+      if(k==='big'){var ring=document.createElement('div');ring.className='ok-ring'+(st.ring?' on':'');ring.setAttribute('aria-live','polite');
+        ring.innerHTML='<span class="ok-ring-l">bundle ring · '+st.ring+' '+esc(nm(Sm,st.ring))+'</span><span class="ok-ring-w"></span>';
+        for(var j=0;j<st.ring;j++){var rd=document.createElement('span');rd.className='ok-disc';rd.dataset.p='1';rd.dataset.k='small';rd.textContent='1 '+Sm.unit;
+          draggable(rd,function(){return {k:'small',from:'ring'};},dropDisc,null);$('.ok-ring-w',ring).appendChild(rd);}
+        bb.appendChild(ring);}
     });
     if(anim.flyFrom&&anim.tmpl){var tw=$('.ok-well',col(anim.flyTo)),tl=$$('.ok-disc',tw);var tr=(tl[tl.length-1]||tw).getBoundingClientRect();anim.flyFrom.forEach(function(r,i){K._fly(r,tr,anim.tmpl,i*25);});}
     if(Z){var zw=$('.ok-zwell',root);zw.innerHTML='';[['big',st.zb,'10',B],['small',st.zs,'1',Sm]].forEach(function(c){for(var i=0;i<c[1];i++){var d=document.createElement('span');d.className='ok-disc';d.dataset.p=c[2];d.dataset.k=c[0];d.textContent='1 '+c[3].unit;(function(dd,k){draggable(dd,function(){return {k:k,from:'zone'};},dropDisc,null);})(d,c[0]);zw.appendChild(d);}});
@@ -492,7 +525,7 @@ function tradeMat(root,cfg){
     else if(st.b||st.s)s+='<span class="exp">= '+fmt(api.value())+' '+Sm.unit+' in all</span>';
     return s;}
   $$('.ok-tray .ok-disc',root).forEach(function(d){var k=d.dataset.k;draggable(d,function(){return {k:k,from:'src'};},dropDisc,function(){add(k);});});
-  $('.ok-reset',root).onclick=function(){st.b=(cfg.start&&cfg.start.big)||0;st.s=(cfg.start&&cfg.start.small)||0;st.zb=0;st.zs=0;st.doneFired=false;say('');after({});};
+  $('.ok-reset',root).onclick=function(){st.b=(cfg.start&&cfg.start.big)||0;st.s=(cfg.start&&cfg.start.small)||0;st.zb=0;st.zs=0;st.ring=0;st.doneFired=false;say('');after({});};
   render();
   if(st.doneFired&&cfg.onDone&&cfg.restoreDone)cfg.onDone(api,root);
   return api;
@@ -520,7 +553,7 @@ function scale(root,cfg){
     '<p class="ok-do" aria-live="polite"></p><div class="ok-scalebox"><div class="ok-plat" aria-label="The scale platform"></div><svg class="ok-dial" viewBox="0 0 420 236" role="img"></svg></div>'+
     '<div class="ok-dialkey"><span><i class="k-big"></i>a number = 1 more '+esc(B.name[0])+'</span>'+(R%2===0?'<span><i class="k-mid"></i>middle mark = '+(R/2)+' '+esc(Sm.name[1])+' past it</span>':'')+'<span><i class="k-sm"></i>each small mark = 1 '+esc(Sm.name[0])+'</span></div><div class="ok-helprow"></div>'+
     '<div class="ok-tray"></div><div class="ok-sym" aria-live="polite"></div><div class="ok-scale-ask"></div><div class="ok-msg" aria-live="polite"></div>'+
-    '<div class="ok-row"><button class="ok-btn ok-undo" type="button">↶ Take one off</button><button class="ok-btn ok-reset" type="button">↺ Start over</button></div>';
+    '<div class="ok-row"><button class="ok-btn ok-reset" type="button">↺ Start over</button></div>';
   var msg=$('.ok-msg',root),dial=$('.ok-dial',root),plat=$('.ok-plat',root),tray=$('.ok-tray',root),askEl=$('.ok-scale-ask',root);
   function say(t,k){msg.className='ok-msg'+(k?' '+k:'');msg.innerHTML=t||'';}
   function save(){lsSet(key,st);}
@@ -597,10 +630,8 @@ function scale(root,cfg){
     var nx=$('.ok-next',root);
     if(st.won[i]&&i<rounds.length-1){if(!nx){nx=document.createElement('button');nx.className='ok-btn ok-next';nx.type='button';nx.textContent='Next →';nx.onclick=function(){st.cur++;save();say('');askEl.dataset.r='';render();};$('.ok-row',root).appendChild(nx);}}
     else if(nx)nx.remove();
-    $('.ok-undo',root).style.display=r.at!=null?'none':'';
   }
   if(rounds.length>1)$$('.ok-rounds button',root).forEach(function(b){b.onclick=function(){st.cur=+b.dataset.i;save();say('');askEl.dataset.r='';render();};});
-  $('.ok-undo',root).onclick=function(){var w=st.w[st.cur];if(st.won[st.cur]&&rounds[st.cur].target!=null)return;if(w.s)remove('small');else if(w.b)remove('big');};
   $('.ok-reset',root).onclick=function(){var i=st.cur;st.w[i]={b:0,s:0};st.won[i]=false;st.a[i]=[];st.help[i]=0;st.fired=st.won.every(Boolean)&&st.fired;save();say('');askEl.dataset.r='';render();};
   render();
   return {state:st,total:total};
@@ -665,7 +696,6 @@ function pour(root,cfg){
     else{for(k=0;k<p.left;k++)s+=vessel(r.small,H.s,1,1,'small got',SL,'aria-label="A full '+esc(r.small.name[0])+'"');
       if(!p.left)s='<span class="ok-plat-empty">Pour a '+esc(r.big.name[0])+' out here</span>';}
     rowS.innerHTML=s;rowS.style.minHeight=(H.s+30)+'px';
-    if(r.mode==='up'&&!st.won[i]&&!finished(i)&&p.poured>=r.rate&&!p.cur&&p.left>=r.rate){var w=document.createElement('button');w.type='button';w.className='ok-btn ok-whole';w.textContent='+ Fill a whole '+r.big.name[0]+' ('+r.rate+' '+r.small.unit+')';w.onclick=pourWhole;rowS.appendChild(w);}
     $$('.ok-vsl.src',root).forEach(function(d){var big=d.dataset.src==='big';draggable(d,function(){return {k:d.dataset.src};},function(t){if(!t)return render();if(!big&&t.closest('.ok-pr-big'))pourSmall();else if(big&&t.closest('.ok-pr-small'))pourBig();else render();},function(){big?pourBig():pourSmall();});});
     $('.ok-sym',root).innerHTML=r.sym?r.sym(info(i)):defSym(i);
     if(r.ask&&finished(i)){var A=r.ask,sa=st.a[i]||[];
@@ -699,7 +729,7 @@ function clock(root,cfg){
   root.innerHTML=(rounds.length>1?'<div class="ok-rounds" role="tablist">'+rounds.map(function(r,i){return '<button type="button" data-i="'+i+'">'+esc(r.name)+'</button>';}).join('')+'</div>':'')+
     '<p class="ok-do" aria-live="polite"></p><div class="ok-clockbox"><svg class="ok-face" viewBox="0 0 300 300" role="img"></svg><div class="ok-turns" aria-live="polite"></div></div>'+
     '<div class="ok-row ok-clockbtns"></div><div class="ok-sym" aria-live="polite"></div><div class="ok-clock-ask"></div><div class="ok-msg" aria-live="polite"></div>'+
-    '<div class="ok-row"><button class="ok-btn ok-undo" type="button">↶ Back 1</button><button class="ok-btn ok-reset" type="button">↺ Start over</button></div>';
+    '<div class="ok-row"><button class="ok-btn ok-reset" type="button">↺ Start over</button></div>';
   var face=$('.ok-face',root),turnsEl=$('.ok-turns',root),btns=$('.ok-clockbtns',root),msg=$('.ok-msg',root),askEl=$('.ok-clock-ask',root);
   function say(t,k){msg.className='ok-msg'+(k?' '+k:'');msg.innerHTML=t||'';}
   function save(){lsSet(key,st);}
@@ -735,7 +765,7 @@ function clock(root,cfg){
     drawFace();
     var ch='';for(var k=0;k<turns;k++)ch+='<span class="ok-turn" title="a full turn">1 '+esc(r.big.unit)+'</span>';
     turnsEl.innerHTML='<span class="lbl">Full turns:</span>'+(ch||'<span class="ok-plat-empty">none yet</span>');
-    var b='';(r.steps||[1,5]).forEach(function(sz){b+='<button type="button" class="ok-btn ok-step-btn" data-n="'+sz+'">+ '+sz+' '+esc(r.small.unit)+'</button>';});
+    var b='';   /* Dec 2026 (Porter): no + 1 / + 5 buttons; the hand is wound by dragging. The whole-turn shortcut stays once one turn is wound by hand. */
     if(st.hand[i]>=1&&!st.won[i]&&w+n<=r.target)b+='<button type="button" class="ok-btn ok-wholeturn" data-n="'+n+'">+ 1 full turn ('+n+' '+esc(r.small.unit)+')</button>';
     btns.innerHTML=b;$$('button',btns).forEach(function(x){x.onclick=function(){wind(+x.dataset.n);};});
     $('.ok-sym',root).innerHTML=r.show==='count'?'<span class="big">'+w+' '+nm(r.small,w)+' wound</span><span class="exp">'+(r.hideTarget?(w===r.target?'One full turn!':'Keep going until the hand makes one full turn.'):'of '+r.target+' '+esc(r.small.name[1]))+'</span>':
@@ -766,17 +796,69 @@ function clock(root,cfg){
   function end(e){if(drag&&drag.id===e.pointerId)drag=null;}
   face.addEventListener('pointerup',end);face.addEventListener('pointercancel',end);
   if(rounds.length>1)$$('.ok-rounds button',root).forEach(function(b){b.onclick=function(){st.cur=+b.dataset.i;save();say('');askEl.dataset.r='';render();};});
-  $('.ok-undo',root).onclick=function(){var i=st.cur;if(st.won[i]||st.w[i]<=(R().start||0))return;st.w[i]--;snd.click();save();render();};
   $('.ok-reset',root).onclick=function(){var i=st.cur;st.w[i]=rounds[i].start||0;st.hand[i]=0;st.won[i]=false;st.a[i]=[];save();say('');askEl.dataset.r='';render();};
   render();
   return {state:st};
 }
+/* ═══════════ SCISSORS (Dec 2026, Porter: cut by hand, no "Cut into …" buttons) ═══════════
+   Shared by the Ribbon Cutter and the Mixed-Number Splitter. The scissors sit in `tray`; the student carries them to the
+   strip and drags them straight down across it at a tick mark. The cut snaps to the nearest of the strip's T ticks.
+   opt = { band:()=>({x,y,w,h}) in svg units or null (nothing to cut), T:()=>ticks, cut:(k)=>void (k = 1 … T−1),
+           say:(text)=>void, label, help } · K._cutLines draws the cuts (tap one to mend it: the tool listens for .ok-cutline)
+   · K._evenParts(cuts,T) is the number of equal parts the cuts make, or 0 when the parts are not all the same size. */
+K._evenParts=function(cuts,T){var c=cuts.slice().sort(function(a,b){return a-b;});if(!c.length)return 0;var n=c.length+1;if(T%n)return 0;
+  for(var i=0;i<c.length;i++)if(c[i]!==(i+1)*T/n)return 0;return n;};
+K._ticks=function(band,T,major){var o='';for(var k=1;k<T;k++){var x=band.x+band.w*k/T,big=major&&k%major===0;
+    o+='<line x1="'+x.toFixed(1)+'" y1="'+band.y+'" x2="'+x.toFixed(1)+'" y2="'+(band.y+(big?12:7))+'" stroke="#8A7A66" stroke-width="'+(big?1.6:1)+'" pointer-events="none"/>';}return o;};
+K._cutLines=function(band,T,cuts){return cuts.map(function(k){var x=(band.x+band.w*k/T).toFixed(1);
+    return '<line x1="'+x+'" y1="'+(band.y-6)+'" x2="'+x+'" y2="'+(band.y+band.h+6)+'" stroke="#C0392B" stroke-width="3.5" stroke-dasharray="6 3" pointer-events="none"/>'
+      /* the cut's knob sits above the strip, so tapping the parts never mends a cut by accident */
+      +'<g class="ok-cutline" data-c="'+k+'" style="cursor:pointer" tabindex="0" role="button" aria-label="A cut. Tap its knob to mend it."><circle cx="'+x+'" cy="'+(band.y-12)+'" r="6" fill="#C0392B" stroke="#fff" stroke-width="1.5"/>'
+      +'<rect x="'+(x-9)+'" y="'+(band.y-22)+'" width="18" height="18" fill="transparent"/></g>';}).join('');};
+K._scissors=function(tray,svg,opt){
+  tray.innerHTML='<span class="ok-scissors" tabindex="0" role="button" aria-label="'+(opt.label||'The scissors. Drag them straight down across the strip to cut it at a tick mark. Arrow keys pick a mark, Enter cuts.')+'">✂️</span>'
+    +'<span class="ok-scissors-h">'+(opt.help||'Drag the scissors down across the strip to cut it. Tap a cut\'s red knob to mend it.')+'</span>';
+  var sc=tray.querySelector('.ok-scissors'),dr=null,kk=0;
+  function toSvg(e){var m=svg.getScreenCTM(),p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(m.inverse());}
+  function prev(k){var o=svg.querySelector('.ok-cutprev');if(o)o.remove();var b=opt.band();if(k==null||!b)return;var x=b.x+b.w*k/opt.T();
+    var l=document.createElementNS('http://www.w3.org/2000/svg','line');l.setAttribute('class','ok-cutprev');l.setAttribute('x1',x);l.setAttribute('x2',x);l.setAttribute('y1',b.y-8);l.setAttribute('y2',b.y+b.h+8);
+    l.setAttribute('stroke','#C0392B');l.setAttribute('stroke-width','2');l.setAttribute('opacity','.6');l.setAttribute('pointer-events','none');svg.appendChild(l);}
+  function pick(pts){var T=opt.T(),k=pts.length-1,lo=Infinity,hi=-Infinity;for(;k>=0;k--){lo=Math.min(lo,pts[k].u);hi=Math.max(hi,pts[k].u);if(hi-lo>0.6)break;}
+    var run=pts.slice(k+1);if(run.length<2)return null;var vs=run.map(function(p){return p.v;});if(Math.max.apply(0,vs)-Math.min.apply(0,vs)<0.6)return null;
+    var c=Math.round(run.reduce(function(a,p){return a+p.u;},0)/run.length);return c>=1&&c<T?c:null;}
+  sc.addEventListener('pointerdown',function(e){if(e.button>0)return;e.preventDefault();if(!opt.band()){opt.say(opt.notYet||'There is nothing to cut yet.');return;}
+    try{sc.setPointerCapture(e.pointerId);}catch(x){}var g=document.createElement('span');g.className='ok-scissors-ghost';g.textContent='✂️';document.body.appendChild(g);
+    dr={id:e.pointerId,g:g,pts:[]};g.style.left=e.clientX+'px';g.style.top=e.clientY+'px';});
+  sc.addEventListener('pointermove',function(e){if(!dr||e.pointerId!==dr.id)return;dr.g.style.left=e.clientX+'px';dr.g.style.top=e.clientY+'px';
+    var b=opt.band(),q=toSvg(e);if(!b)return;var u=(q.x-b.x)/b.w*opt.T(),v=(q.y-b.y)/b.h;
+    if(u>-0.5&&u<opt.T()+0.5&&v>-0.4&&v<1.4){dr.pts.push({u:u,v:v});prev(pick(dr.pts));}});
+  function up(e){if(!dr||e.pointerId!==dr.id)return;var d=dr;dr=null;d.g.remove();prev(null);if(!d.pts.length)return;
+    var k=pick(d.pts);if(k==null){K._snd.no();opt.say('Drag the scissors straight down across the strip, from the top edge to the bottom edge, at a tick mark.');return;}opt.cut(k);}
+  sc.addEventListener('pointerup',up);sc.addEventListener('pointercancel',up);
+  sc.addEventListener('keydown',function(e){var T=opt.T();if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();kk=Math.min(T-1,Math.max(1,(kk||0)+(e.key==='ArrowRight'?1:-1)));prev(kk);}
+    else if(e.key==='Enter'||e.key===' '){e.preventDefault();if(kk&&opt.band()){opt.cut(kk);}prev(null);}else if(e.key==='Escape')prev(null);});
+  sc.addEventListener('blur',function(){prev(null);});
+};
+(function(){if(document.getElementById('ok-sc-style'))return;var e=document.createElement('style');e.id='ok-sc-style';
+  e.textContent='.ok-scissors{font-size:26px;line-height:1;cursor:grab;touch-action:none;user-select:none;border:2px solid #E8D8BF;border-radius:10px;padding:4px 10px;background:#fff}.ok-scissors:focus{outline:3px solid #2F6FDE}'
+   +'.ok-scissors-h{font:800 13px Nunito,sans-serif;color:#3B2417}.ok-scissors-ghost{position:fixed;z-index:9999;pointer-events:none;font-size:30px;transform:translate(-50%,-85%) rotate(90deg)}'
+   +'.ok-cutline:hover circle,.ok-cutline:focus circle{r:8;fill:#E74C3C}.ok-cutline:focus{outline:none}'
+   +'.ok-wstack{display:inline-flex;align-items:center;gap:8px}.ok-wbar-src{display:inline-block;min-width:120px;padding:6px 12px;border-radius:6px;background:#1F8FB4;color:#fff;font:900 14px Nunito,sans-serif;border:3px solid #3B2417;cursor:grab;touch-action:none;text-align:center}.ok-wbar-src:focus{outline:3px solid #2F6FDE}'
+   +'.ok-wstack.dz-hot,.ok-stripbox.dz-hot{outline:3px dashed #1F8FB4;outline-offset:2px}'
+   +'.ok-ring{display:flex;flex-direction:column;align-items:center;gap:3px;width:100%;margin:2px 4px;padding:4px;border:2px dashed #C9BFB0;border-radius:999px;min-height:34px}.ok-ring.on{border-color:#E08A2E;background:#FFF5E8}'
+   +'.ok-ring-l{font:800 11px Nunito,sans-serif;color:#6B5A44}.ok-ring-w{display:flex;flex-wrap:wrap;gap:2px;justify-content:center}.ok-ring-w .ok-disc{transform:scale(.8);margin:-3px}'
+   +'.ok-addcard{display:inline-block;padding:7px 14px;border:2px dashed #3B2417;border-radius:10px;background:#FFF8EC;font:900 14px Nunito,sans-serif;color:#3B2417;cursor:grab;touch-action:none}.ok-addcard:focus{outline:3px solid #2F6FDE}.ok-addcard[hidden]{display:none}';
+  (document.head||document.documentElement).appendChild(e);})();
+
 /* ═══════════ RIBBON CUTTER (fractions of a unit) ═══════════
    One whole unit as a strip (1 ft, 1 lb, 1 h, 1 m, 1 L). Two modes:
-   take: tap a cut button to cut the strip into equal parts (each part shows its small units), then tap or drag across
-         parts to take some. Live line: "5 of 6 parts · each part is 2 in". Optional ask form for the total.
+   take: cut the strip into equal parts with the scissors (K._scissors: drag them down across the strip at a tick; the
+         ticks are the lcm of round.cuts, e.g. 12 for [2,3,4,6,12]; tap a cut to mend it). When the cuts make equal parts,
+         each part shows its small units; tap or drag across parts to take some. Live line: "5 of 6 parts · each part is
+         2 in". Optional ask form for the total. (Dec 2026, Porter: no "Cut into …" buttons.)
    name: the strip shows `rate` small-unit marks; shade `shade` of them (tap or drag), write the fraction (part over whole,
-         stacked boxes), then group the marks into bigger equal parts and write the simplest form.
+         stacked boxes), then cut the strip with the scissors at the marks into bigger equal parts (every part all
+         shaded or all plain) and write the simplest form. (No "Parts of …" buttons.)
    round = {name, mode:'take'|'name', text, doneText, rate, big:{unit,name:[one,many]}, small:{unit,name:[one,many]},
             take: num, den, cuts:[…], free (any cut allowed, no wrong-cut hint), ask:{q, units, answer, mistakes:[{v,text}], hint, doneText}
             name: shade, groups:[…], raw:{n,d}, answer:{n,d}, rawMistakes:[{n,d,text}], simpMistakes, hint }
@@ -784,6 +866,7 @@ function clock(root,cfg){
 function ribbon(root,cfg){
   var rounds=cfg.rounds,key=cfg.key;
   var st=ls(key,null);if(!st||!st.cut||st.cut.length!==rounds.length)st={cur:0,cut:rounds.map(function(){return 0;}),on:rounds.map(function(){return [];}),raw:rounds.map(function(){return false;}),grp:rounds.map(function(){return 0;}),won:rounds.map(function(){return false;}),a:rounds.map(function(){return [];}),fired:false};
+  if(!st.cuts||st.cuts.length!==rounds.length)st.cuts=rounds.map(function(){return [];});
   root.classList.add('ok-tool');root.classList.add('ok-ribbon');
   root.innerHTML=(rounds.length>1?'<div class="ok-rounds" role="tablist">'+rounds.map(function(r,i){return '<button type="button" data-i="'+i+'">'+esc(r.name)+'</button>';}).join('')+'</div>':'')+
     '<p class="ok-do" aria-live="polite"></p><div class="ok-row ok-cutbtns"></div><div class="ok-stripbox"><svg class="ok-strip" viewBox="0 0 640 110" role="img"></svg></div>'+
@@ -802,25 +885,36 @@ function ribbon(root,cfg){
   function setOn(i,k,v){var r=rounds[i];if(st.won[i])return;var arr=st.on[i];if(!!arr[k]===!!v)return;
     if(v&&r.mode==='take'&&!r.free&&taken(i)>=r.num){say('You have '+r.num+' parts already. The top number says how many parts to take.','hint');snd.no();return;}
     if(v&&r.mode==='name'&&taken(i)>=r.shade){say('That is all '+r.shade+' '+nm(r.small,r.shade)+'. The strip is shaded for the whole scrap.','hint');snd.no();return;}
-    arr[k]=!!v;snd.click();save();render();
+    arr[k]=!!v;snd.click();if(r.mode==='name'&&st.cuts[i].length)settle(i,true);save();render();
     if(r.mode==='take'&&!r.ask&&taken(i)===r.num&&st.cut[i]===r.den)win(i);}
-  function cutTo(n){var i=st.cur,r=R();if(st.won[i])return;
-    if(!r.free&&n!==r.den){snd.no();say((r.cutHint||'Look at the bottom number of the fraction. It tells how many equal parts to cut.')+' You cut '+n+'.','hint');}else say('');
-    st.cut[i]=n;st.on[i]=[];save();snd.split();render();}
-  function groupTo(g){var i=st.cur,r=R();if(st.won[i]||!st.raw[i])return;
-    // the shaded marks must fill whole parts
-    if(r.shade%g!==0){snd.no();say('Parts of '+g+' '+nm(r.small,g)+' don\'t fit: the shaded part would end in the middle of a part. Try another size.','hint');return;}
-    st.grp[i]=g;save();snd.split();say('');render();}
+  /* cutting by hand: the scissors' cuts decide the parts */
+  function gcd(a,b){return b?gcd(b,a%b):a;}
+  function TK(r){if(r.mode==='name')return r.rate;return (r.cuts||[2,3,4,6,12]).reduce(function(a,c){return a*c/gcd(a,c);},1);}
+  function settle(i,quiet){var r=rounds[i],T=TK(r),n=K._evenParts(st.cuts[i],T);
+    if(r.mode==='take'){st.cut[i]=n;st.on[i]=[];
+      if(quiet)return;if(!n)return say(st.cuts[i].length?'Keep cutting: the parts are not all the same size yet. Tap a cut\'s red knob to mend it.':'','hint');
+      if(!r.free&&n!==r.den){snd.no();return say((r.cutHint||'Look at the bottom number of the fraction. It tells how many equal parts to cut.')+' Your cuts make '+n+' equal parts.','hint');}
+      return say('');}
+    if(!st.cuts[i].length){st.grp[i]=0;if(!quiet)say('');return;}
+    if(!n){st.grp[i]=0;if(!quiet)say('Keep cutting: the parts are not all the same size yet. Tap a cut\'s red knob to mend it.','hint');return;}
+    var g=r.rate/n,ok=true;for(var q=0;q<n;q++){var on=0;for(var m=q*g;m<(q+1)*g;m++)if(st.on[i][m])on++;if(on&&on<g)ok=false;}
+    if(!ok){st.grp[i]=0;if(!quiet){snd.no();say('Those parts don\'t fit: the shaded part ends in the middle of a part. Mend the cuts and try another size.','hint');}return;}
+    st.grp[i]=g;if(!quiet)say('');}
+  function band(){var i=st.cur,r=R();if(st.won[i])return null;if(r.mode==='name'&&!st.raw[i])return null;return {x:20,y:28,w:600,h:46};}
+  function cutAt(k){var i=st.cur;if(st.cuts[i].indexOf(k)>=0){say('That mark is already cut. Tap a cut\'s red knob to mend it.','hint');return;}
+    st.cuts[i].push(k);snd.split();settle(i);save();render();}
+  function mend(k){var i=st.cur;if(st.won[i])return;st.cuts[i]=st.cuts[i].filter(function(c){return c!==k;});snd.click();settle(i);save();render();}
   function drawStrip(){var r=R(),i=st.cur,n=r.rate,W=600,X=20,Y=28,H=46,s='';
     s+='<text x="'+X+'" y="18" font-family="Nunito,sans-serif" font-weight="900" font-size="15" fill="#1E3A6E">1 '+esc(r.big.name[0])+' = '+n+' '+esc(r.small.name[1])+'</text>';
     if(r.mode==='take'){var c=st.cut[i];
       s+='<rect x="'+X+'" y="'+Y+'" width="'+W+'" height="'+H+'" rx="6" fill="#FFF3DE" stroke="#3B2417" stroke-width="3"/>';
-      if(!c){s+='<text x="320" y="'+(Y+29)+'" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="16" fill="#6B7290">one whole '+esc(r.big.name[0])+' · tap a cut button</text>';}
+      if(!c){s+='<text x="320" y="'+(Y+29)+'" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="16" fill="#6B7290">one whole '+esc(r.big.name[0])+' · cut it with the scissors</text>';}
       else{var pw=W/c,pv=n/c;for(var k=0;k<c;k++){var on=!!st.on[i][k],x=X+k*pw;
           s+='<rect class="ok-part" data-k="'+k+'" x="'+x.toFixed(1)+'" y="'+Y+'" width="'+pw.toFixed(1)+'" height="'+H+'" fill="'+(on?'#6B3FA0':'#FFF3DE')+'" stroke="#3B2417" stroke-width="3" tabindex="0" role="button" aria-label="part '+(k+1)+' of '+c+(on?', taken':'')+'"/>';
           var lab=(Number.isInteger(pv)?pv:Math.round(pv*10)/10)+' '+esc(r.small.unit);
           s+='<text x="'+(x+pw/2).toFixed(1)+'" y="'+(Y+29)+'" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="'+(c>10?12:15)+'" fill="'+(on?'#fff':'#3B2417')+'" pointer-events="none">'+(pw>30?lab:'')+'</text>';}
-        s+='<text x="320" y="'+(Y+H+24)+'" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="14" fill="#4A5068">'+c+' equal parts · tap a part to take it</text>';}
+        s+='<text x="320" y="'+(Y+H+24)+'" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="14" fill="#4A5068">equal parts · tap a part to take it</text>';}
+      var TT=TK(r);s+=K._ticks({x:X,y:Y,w:W,h:H},TT,TT>=20?(TT%5?4:5):0)+K._cutLines({x:X,y:Y,w:W,h:H},TT,st.won[i]?[]:st.cuts[i]);
     }else{var g=st.grp[i]||1,parts=n/g,pw2=W/parts,shaded=taken(i);
       // small marks
       for(var m=0;m<n;m++){var on2=!!st.on[i][m],mx=X+m*(W/n),mw=W/n;
@@ -828,19 +922,18 @@ function ribbon(root,cfg){
       if(g>1){for(var q=0;q<parts;q++){var qx=X+q*pw2;s+='<rect x="'+qx.toFixed(1)+'" y="'+Y+'" width="'+pw2.toFixed(1)+'" height="'+H+'" fill="none" stroke="#3B2417" stroke-width="3" pointer-events="none"/>';
           if(pw2>34)s+='<text x="'+(qx+pw2/2).toFixed(1)+'" y="'+(Y+H+17)+'" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="12" fill="#4A5068">'+g+' '+esc(r.small.unit)+'</text>';}}
       s+='<rect x="'+X+'" y="'+Y+'" width="'+W+'" height="'+H+'" rx="6" fill="none" stroke="#3B2417" stroke-width="3" pointer-events="none"/>';
-      s+='<text x="320" y="'+(Y+H+(g>1?38:24))+'" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="14" fill="#4A5068">'+(g>1?parts+' equal parts of '+g+' '+esc(r.small.unit):n+' '+esc(r.small.name[1])+' · tap or drag to shade '+r.shade)+'</text>';}
+      if(st.raw[i]&&!st.won[i])s+=K._cutLines({x:X,y:Y,w:W,h:H},n,st.cuts[i]);
+      s+='<text x="320" y="'+(Y+H+(g>1?38:24))+'" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="14" fill="#4A5068">'+(g>1?'equal parts of '+g+' '+esc(r.small.unit):st.raw[i]?'cut the strip into bigger equal parts with the scissors':n+' '+esc(r.small.name[1])+' · tap or drag to shade '+r.shade)+'</text>';}
     svg.innerHTML=s;svg.setAttribute('viewBox','0 0 640 '+(r.mode==='name'&&(st.grp[i]||1)>1?126:110));
+    svg.setAttribute('data-rate',r.rate);svg.setAttribute('data-ticks',TK(r));svg.setAttribute('data-band',JSON.stringify({x:X,y:Y,w:W,h:H}));   /* for the plays (test/hand.js) */
     svg.setAttribute('aria-label',r.mode==='take'?'A strip for 1 '+r.big.name[0]+(st.cut[i]?' cut into '+st.cut[i]+' equal parts of '+per(r)+' '+r.small.name[1]+' each, '+taken(i)+' taken.':', not cut yet.'):'A strip for 1 '+r.big.name[0]+' with '+n+' '+r.small.name[1]+' marked, '+taken(i)+' shaded.');}
   function fracForm(id,q){return '<form class="bm-form mk-two ok-fracform" data-f="'+id+'"><span class="mk-two-q">'+q+'</span><span class="ok-frac ok-frac-in"><input type="text" inputmode="numeric" autocomplete="off" aria-label="top number"><i></i><input type="text" inputmode="numeric" autocomplete="off" aria-label="bottom number"></span><span class="bm-u">'+esc(R().big.unit)+'</span><button type="submit" class="ok-btn">Check</button></form>';}
   function render(){var i=st.cur,r=R(),n=r.rate;
     if(rounds.length>1)$$('.ok-rounds button',root).forEach(function(b,k){b.classList.toggle('on',k===i);b.classList.toggle('won',!!st.won[k]);b.setAttribute('aria-selected',k===i);});
     $('.ok-do',root).innerHTML=st.won[i]?'<span class="ok-step" style="background:#1E8C5A">Done</span>'+(r.doneText||''):r.text;
-    var b='';
-    if(r.mode==='take'){(r.cuts||[2,3,4,6,12]).forEach(function(c){b+='<button type="button" class="ok-btn ok-cut-btn'+(st.cut[i]===c?' on':'')+'" data-n="'+c+'">Cut into '+c+'</button>';});}
-    else if(st.raw[i]&&!st.won[i]){(r.groups||[2,3,4,6]).forEach(function(g){b+='<button type="button" class="ok-btn ok-grp-btn'+(st.grp[i]===g?' on':'')+'" data-n="'+g+'">Parts of '+g+' '+esc(r.small.unit)+'</button>';});}
-    btns.innerHTML=b;btns.style.display=b?'':'none';
-    $$('.ok-cut-btn',btns).forEach(function(x){x.onclick=function(){cutTo(+x.dataset.n);};});
-    $$('.ok-grp-btn',btns).forEach(function(x){x.onclick=function(){groupTo(+x.dataset.n);};});
+    var showSc=!st.won[i]&&(r.mode==='take'||st.raw[i]);btns.style.display=showSc?'':'none';
+    if(showSc&&btns.dataset.m!==r.mode){btns.dataset.m=r.mode;K._scissors(btns,svg,{band:band,T:function(){return TK(R());},cut:cutAt,say:function(t){say(t,'hint');},
+      help:r.mode==='take'?'Drag the scissors down across the strip at a tick mark to cut it. Tap a cut\'s red knob to mend it.':'Drag the scissors down across the strip at a mark to cut bigger equal parts. Tap a cut\'s red knob to mend it.'});}
     drawStrip();
     var sym=$('.ok-sym',root),t=taken(i);
     if(r.mode==='take'){var c=st.cut[i];
@@ -890,24 +983,29 @@ function ribbon(root,cfg){
   var paint=null;
   function hitAt(e){var el=document.elementFromPoint(e.clientX,e.clientY);return el&&svg.contains(el)&&(el.classList.contains('ok-part')||el.classList.contains('ok-mark'))?el:null;}
   svg.style.touchAction='none';
+  svg.addEventListener('click',function(e){var l=e.target.closest&&e.target.closest('.ok-cutline');if(l)mend(+l.getAttribute('data-c'));});
+  svg.addEventListener('keydown',function(e){var l=e.target.closest&&e.target.closest('.ok-cutline');if(l&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.stopPropagation();mend(+l.getAttribute('data-c'));}},true);
   svg.addEventListener('pointerdown',function(e){var el=hitAt(e);if(!el)return;var k=+el.dataset.k,i=st.cur;paint={id:e.pointerId,v:!st.on[i][k],last:k};try{svg.setPointerCapture(e.pointerId);}catch(x){}e.preventDefault();setOn(i,k,paint.v);});
   svg.addEventListener('pointermove',function(e){if(!paint||paint.id!==e.pointerId)return;var el=hitAt(e);if(!el)return;var k=+el.dataset.k;if(k===paint.last)return;paint.last=k;setOn(st.cur,k,paint.v);});
   function end(e){if(paint&&paint.id===e.pointerId)paint=null;}
   svg.addEventListener('pointerup',end);svg.addEventListener('pointercancel',end);
   svg.addEventListener('keydown',function(e){if(e.key!=='Enter'&&e.key!==' ')return;var el=e.target;if(!el.dataset||el.dataset.k==null)return;e.preventDefault();setOn(st.cur,+el.dataset.k,!st.on[st.cur][+el.dataset.k]);});
   if(rounds.length>1)$$('.ok-rounds button',root).forEach(function(b){b.onclick=function(){st.cur=+b.dataset.i;save();say('');askEl.dataset.r='';render();};});
-  $('.ok-reset',root).onclick=function(){var i=st.cur;st.cut[i]=0;st.on[i]=[];st.raw[i]=false;st.grp[i]=0;st.won[i]=false;st.a[i]=[];save();say('');askEl.dataset.r='';render();};
+  $('.ok-reset',root).onclick=function(){var i=st.cur;st.cut[i]=0;st.cuts[i]=[];st.on[i]=[];st.raw[i]=false;st.grp[i]=0;st.won[i]=false;st.a[i]=[];save();say('');askEl.dataset.r='';render();};
   render();
   return {state:st};
 }
 /* ═══════════ MIXED-NUMBER SPLITTER (mixed numbers of a unit) ═══════════
    Whole-unit bars stacked to scale (each bar = 1 big unit = `rate` small units) and one more bar for the fraction part.
-   split: a tag like 2 5/6 ft splits into whole units + a fraction of a unit. Tap "+ 1 whole" until the whole units match,
-          cut the last bar into equal parts (the bottom number) and take some (the top number, tap or drag). Then the
-          round's `asks` appear one after another (e.g. "2 5/6 ft = __ ft __ in", then "= __ in").
-   group: `total` small units sit on a tape (same scale). "Mark off 1 whole …" moves `rate` of them into a whole-unit bar
-          (skip-counting, no division). The leftover goes over `rate` on one more bar: whole + stacked fraction boxes. If
-          that fraction is not in simplest form, Parts-of buttons regroup the leftover bar, then the simplest form is asked.
+   By hand (Dec 2026, Porter: no remote buttons):
+   split: a tag like 2 5/6 ft splits into whole units + a fraction of a unit. Drag whole-unit bars from the stack onto the
+          shelf until the whole units match (drag one back to the stack to take it off), cut the last bar into equal
+          parts with the scissors (K._scissors; ticks = lcm of round.cuts) and take some (tap or drag). Then the round's
+          `asks` appear one after another (e.g. "2 5/6 ft = __ ft __ in", then "= __ in").
+   group: `total` small units sit on a tape (same scale). Drag the bracket from the start of the tape along it: when it
+          holds exactly `rate` units and is let go, they become a whole-unit bar (skip-counting, no division). The
+          leftover goes over `rate` on one more bar: whole + stacked fraction boxes. If that fraction is not in simplest
+          form, the scissors cut the leftover bar into bigger equal parts at its marks, then the simplest form is asked.
           `startWholes` puts whole bars there already (two-unit form like 5 ft 2 in → 5 1/6 ft).
    round = {name, mode:'split'|'group', text, doneText, rate, big:{unit,name:[one,many]}, small:{unit,name:[one,many]},
             split: w, n, d, cuts:[…], free (any wholes and any cut, no asks), asks:[{q, units, answer, mistakes:[{v,text}], hint, doneText}]
@@ -918,6 +1016,7 @@ function splitter(root,cfg){
   function fresh(){return {cur:0,w:rounds.map(function(r){return r.mode==='group'?(r.startWholes||0):0;}),pile:rounds.map(function(r){return r.total||0;}),cut:rounds.map(function(){return 0;}),on:rounds.map(function(){return [];}),
     ask:rounds.map(function(){return 0;}),raw:rounds.map(function(){return false;}),grp:rounds.map(function(){return 0;}),won:rounds.map(function(){return false;}),a:rounds.map(function(){return {};}),fired:false};}
   var st=ls(key,null);if(!st||!st.pile||st.pile.length!==rounds.length)st=fresh();
+  if(!st.cuts||st.cuts.length!==rounds.length)st.cuts=rounds.map(function(){return [];});
   root.classList.add('ok-tool','ok-ribbon','ok-splitter');
   root.innerHTML=(rounds.length>1?'<div class="ok-rounds" role="tablist">'+rounds.map(function(r,i){return '<button type="button" data-i="'+i+'">'+esc(r.name)+'</button>';}).join('')+'</div>':'')+
     '<p class="ok-do" aria-live="polite"></p><div class="ok-sp-tag"></div><div class="ok-row ok-sp-wbtns"></div><div class="ok-row ok-cutbtns"></div>'+
@@ -940,46 +1039,67 @@ function splitter(root,cfg){
   function addWhole(dx){var i=st.cur,r=R();if(st.won[i])return;var v=st.w[i]+dx;
     if(v<0)return;if(v>(r.free?6:r.w)){snd.no();say('The tag has only '+r.w+' whole '+nm(r.big,r.w)+'. The rest is the fraction part, on the last bar.','hint');return;}
     st.w[i]=v;save();snd.click();say('');render();}
-  function cutTo(n){var i=st.cur,r=R();if(st.won[i])return;
-    if(!r.free&&n!==r.d){snd.no();say((r.cutHint||'Look at the bottom number of the fraction. It tells how many equal parts to cut the last '+r.big.name[0]+' into.')+' You cut '+n+'.','hint');}else say('');
-    st.cut[i]=n;st.on[i]=[];save();snd.split();render();}
+  /* the scissors' cuts decide the parts of the last bar */
+  function TK(r){if(r.mode==='group')return r.rate;return (r.cuts||[2,3,4,6,12]).reduce(function(a,c){return a*c/gcd(a,c);},1);}
+  function settle(i,quiet){var r=rounds[i],T=TK(r),n=K._evenParts(st.cuts[i],T);
+    if(r.mode==='split'){st.cut[i]=n;st.on[i]=[];if(quiet)return;
+      if(!n)return say(st.cuts[i].length?'Keep cutting: the parts are not all the same size yet. Tap a cut\'s red knob to mend it.':'','hint');
+      if(!r.free&&n!==r.d){snd.no();return say((r.cutHint||'Look at the bottom number of the fraction. It tells how many equal parts to cut the last '+r.big.name[0]+' into.')+' Your cuts make '+n+' equal parts.','hint');}
+      return say('');}
+    if(!st.cuts[i].length){st.grp[i]=0;return;}
+    if(!n){st.grp[i]=0;if(!quiet)say('Keep cutting: the parts are not all the same size yet. Tap a cut\'s red knob to mend it.','hint');return;}
+    var g=r.rate/n,lo=st.pile[i];
+    if(lo%g){st.grp[i]=0;if(!quiet){snd.no();say('Those parts don\'t fit: the leftover ends in the middle of a part. Mend the cuts and try another size.','hint');}return;}
+    st.grp[i]=g;if(!quiet)say('');}
+  var BX=60,BW=560,BH0=32,BG=8,BY0=26;
+  function band(){var i=st.cur,r=R();if(st.won[i])return null;var y=BY0+st.w[i]*(BH0+BG);
+    if(r.mode==='split')return {x:BX,y:y,w:BW,h:BH0};
+    if(st.raw[i]&&st.pile[i]<r.rate)return {x:BX,y:y,w:BW,h:BH0};return null;}
+  function cutAt(k){var i=st.cur;if(st.cuts[i].indexOf(k)>=0){say('That mark is already cut. Tap a cut\'s red knob to mend it.','hint');return;}st.cuts[i].push(k);snd.split();settle(i);save();render();}
+  function mend(k){var i=st.cur;if(st.won[i])return;st.cuts[i]=st.cuts[i].filter(function(c){return c!==k;});snd.click();settle(i);save();render();}
   function setOn(i,k,v){var r=rounds[i];if(st.won[i]||r.mode!=='split')return;var arr=st.on[i];if(!!arr[k]===!!v)return;
     if(v&&!r.free&&taken(i)>=r.n){say('You have '+r.n+' parts already. The top number says how many parts to take.','hint');snd.no();return;}
     arr[k]=!!v;snd.click();save();render();}
   function markOff(){var i=st.cur,r=R();if(st.won[i])return;
     if(st.pile[i]<r.rate){snd.no();say('Only '+st.pile[i]+' '+nm(r.small,st.pile[i])+' are left: not enough for another whole '+r.big.name[0]+'. They are the leftover.','hint');return;}
     st.pile[i]-=r.rate;st.w[i]++;save();snd.merge();say(st.pile[i]<r.rate?(st.pile[i]?st.pile[i]+' '+nm(r.small,st.pile[i])+' left over: not enough for another whole '+r.big.name[0]+'.':'No '+r.small.name[1]+' left over.'):'');render();}
-  function groupTo(g){var i=st.cur,r=R();if(st.won[i]||!st.raw[i])return;var lo=leftover(i);
-    if(lo%g!==0||r.rate%g!==0){snd.no();say('Parts of '+g+' '+nm(r.small,g)+' don\'t fit: the leftover would end in the middle of a part. Try another size.','hint');return;}
-    st.grp[i]=g;save();snd.split();say('');render();}
+
   function bar(s,x,y,w,h,fill,label,lc){s.push('<rect x="'+x.toFixed(1)+'" y="'+y+'" width="'+w.toFixed(1)+'" height="'+h+'" rx="5" fill="'+fill+'" stroke="#3B2417" stroke-width="3"/>');
     if(label)s.push('<text x="'+(x+w/2).toFixed(1)+'" y="'+(y+h/2+5)+'" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="15" fill="'+(lc||'#fff')+'" pointer-events="none">'+label+'</text>');}
   function drawStrip(){var r=R(),i=st.cur,n=r.rate,W=560,X=60,BH=32,G=8,s=[],y=26;
     s.push('<text x="20" y="18" font-family="Nunito,sans-serif" font-weight="900" font-size="15" fill="#1E3A6E">Each bar is 1 '+esc(r.big.name[0])+' = '+n+' '+esc(r.small.name[1])+'</text>');
     // whole-unit bars
     for(var k=0;k<st.w[i];k++){s.push('<text x="20" y="'+(y+BH/2+5)+'" font-family="Nunito,sans-serif" font-weight="900" font-size="14" fill="#3B2417">1 '+esc(r.big.unit)+'</text>');
-      bar(s,X,y,W,BH,'#1F8FB4',n+' '+esc(r.small.unit));y+=BH+G;}
+      bar(s,X,y,W,BH,'#1F8FB4',n+' '+esc(r.small.unit));
+      if(r.mode==='split'&&!st.won[i])s.push('<rect class="ok-wbar" data-drag="wback" x="'+X+'" y="'+y+'" width="'+W+'" height="'+BH+'" fill="transparent" style="cursor:grab;touch-action:none" tabindex="0" role="button" aria-label="A whole '+esc(r.big.name[0])+' bar. Drag it back to the stack to take it off, or press Enter."/>');
+      y+=BH+G;}
     if(r.mode==='split'){var c=st.cut[i];
       s.push('<text x="20" y="'+(y+BH/2+5)+'" font-family="Nunito,sans-serif" font-weight="900" font-size="14" fill="#C2601F">part</text>');
-      if(!c){bar(s,X,y,W,BH,'#FFF3DE','one more '+esc(r.big.name[0])+' · tap a cut button','#6B7290');}
+      if(!c){bar(s,X,y,W,BH,'#FFF3DE','one more '+esc(r.big.name[0])+' · cut it with the scissors','#6B7290');}
       else{var pw=W/c,pv=n/c;for(var q=0;q<c;q++){var on=!!st.on[i][q],px=X+q*pw;
           s.push('<rect class="ok-part" data-k="'+q+'" x="'+px.toFixed(1)+'" y="'+y+'" width="'+pw.toFixed(1)+'" height="'+BH+'" fill="'+(on?'#6B3FA0':'#FFF3DE')+'" stroke="#3B2417" stroke-width="3" tabindex="0" role="button" aria-label="part '+(q+1)+' of '+c+(on?', taken':'')+'"/>');
           if(pw>30)s.push('<text x="'+(px+pw/2).toFixed(1)+'" y="'+(y+BH/2+5)+'" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="'+(c>10?12:14)+'" fill="'+(on?'#fff':'#3B2417')+'" pointer-events="none">'+(Number.isInteger(pv)?pv:Math.round(pv*10)/10)+' '+esc(r.small.unit)+'</text>');}}
+      var TT=TK(r);s.push(K._ticks({x:X,y:y,w:W,h:BH},TT,TT>=20?(TT%5?4:5):0));if(!st.won[i])s.push(K._cutLines({x:X,y:y,w:W,h:BH},TT,st.cuts[i]));
       y+=BH+G;}
     else{var lo=st.pile[i],mw=W/n;
       if(lo>=n){ // the tape of small units still to mark off, wrapped at one big unit per row (same scale)
-        s.push('<text x="20" y="'+(y+BH/2+5)+'" font-family="Nunito,sans-serif" font-weight="900" font-size="14" fill="#2DB87A">tape</text>');
-        for(var m=0;m<lo;m++){var row=Math.floor(m/n),col=m%n;s.push('<rect x="'+(X+col*mw).toFixed(1)+'" y="'+(y+row*(BH+G))+'" width="'+mw.toFixed(1)+'" height="'+BH+'" fill="#2DB87A" stroke="'+(n>30?'#1E8C5A':'#3B2417')+'" stroke-width="'+(n>30?0.6:1.5)+'"/>');}
+        if(st.won[i])s.push('<text x="20" y="'+(y+BH/2+5)+'" font-family="Nunito,sans-serif" font-weight="900" font-size="14" fill="#2DB87A">tape</text>');   /* the bracket stands in that spot while there is work to do */
+        for(var m=0;m<lo;m++){var row=Math.floor(m/n),col=m%n,inB=m<brk;s.push('<rect class="ok-tape" data-m="'+m+'" x="'+(X+col*mw).toFixed(1)+'" y="'+(y+row*(BH+G))+'" width="'+mw.toFixed(1)+'" height="'+BH+'" fill="'+(inB?'#F2B705':'#2DB87A')+'" stroke="'+(n>30?'#1E8C5A':'#3B2417')+'" stroke-width="'+(n>30?0.6:1.5)+'"/>');}
+        /* the bracket: grab it at the start of the tape and drag it along */
+        if(!st.won[i])s.push('<g class="ok-bracket" style="cursor:grab;touch-action:none" tabindex="0" role="button" aria-label="The bracket. Drag it along the tape until it holds one whole '+esc(r.big.name[0])+', then let go. Enter marks off the next whole."><rect x="'+(X-26)+'" y="'+(y-4)+'" width="22" height="'+(BH+8)+'" rx="5" fill="#FFF1BF" stroke="#B88600" stroke-width="2"/><text x="'+(X-15)+'" y="'+(y+BH/2+6)+'" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="16" fill="#8A6400" pointer-events="none">[</text></g>');
+        if(brk)s.push('<text x="'+(X+W/2)+'" y="'+(y-6)+'" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="13" fill="#8A6400">the bracket holds '+brk+' '+esc(nm(r.small,brk))+'</text>');
         s.push('<text x="'+(X+W/2)+'" y="'+(y+Math.ceil(lo/n)*(BH+G)+10)+'" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="13" fill="#4A5068">'+lo+' '+esc(r.small.name[1])+' to mark off</text>');
         y+=Math.ceil(lo/n)*(BH+G)+16;}
       else{ // the leftover over one whole unit
         var g=st.grp[i]||1;s.push('<text x="20" y="'+(y+BH/2+5)+'" font-family="Nunito,sans-serif" font-weight="900" font-size="14" fill="#C2601F">part</text>');
         for(var m2=0;m2<n;m2++){var sh=m2<lo;s.push('<rect x="'+(X+m2*mw).toFixed(1)+'" y="'+y+'" width="'+mw.toFixed(1)+'" height="'+BH+'" fill="'+(sh?'#2DB87A':'#FFF3DE')+'" stroke="'+(g>1?'#C9BFB0':'#3B2417')+'" stroke-width="'+(g>1||n>30?0.8:1.5)+'"/>');}
         if(g>1)for(var q2=0;q2<n/g;q2++)s.push('<rect x="'+(X+q2*g*mw).toFixed(1)+'" y="'+y+'" width="'+(g*mw).toFixed(1)+'" height="'+BH+'" fill="none" stroke="#3B2417" stroke-width="3" pointer-events="none"/>');
+        if(st.raw[i]&&!st.won[i])s.push(K._cutLines({x:X,y:y,w:W,h:BH},n,st.cuts[i]));
         s.push('<rect x="'+X+'" y="'+y+'" width="'+W+'" height="'+BH+'" rx="5" fill="none" stroke="#3B2417" stroke-width="3"/>');
-        s.push('<text x="'+(X+W/2)+'" y="'+(y+BH+17)+'" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="13" fill="#4A5068">'+(g>1?(lo/g)+' of '+(n/g)+' parts of '+g+' '+esc(r.small.unit):lo+' of the '+n+' '+esc(r.small.name[1])+' in one more '+esc(r.big.name[0]))+'</text>');
+        s.push('<text x="'+(X+W/2)+'" y="'+(y+BH+17)+'" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="13" fill="#4A5068">'+(g>1?'equal parts of '+g+' '+esc(r.small.unit):lo+' of the '+n+' '+esc(r.small.name[1])+' in one more '+esc(r.big.name[0]))+'</text>');
         y+=BH+26;}}
     svg.innerHTML=s.join('');svg.setAttribute('viewBox','0 0 640 '+Math.max(80,y));
+    svg.setAttribute('data-rate',r.rate);svg.setAttribute('data-ticks',TK(r));var bb0=band();if(bb0)svg.setAttribute('data-band',JSON.stringify(bb0));   /* for the plays (test/hand.js) */
     svg.setAttribute('aria-label',st.w[i]+' whole '+nm(r.big,st.w[i])+(r.mode==='split'?(st.cut[i]?' and one more '+r.big.name[0]+' cut into '+st.cut[i]+' equal parts, '+taken(i)+' taken':' and one more '+r.big.name[0]+', not cut yet'):', '+st.pile[i]+' '+r.small.name[1]+(st.pile[i]>=r.rate?' still to mark off':' left over')));}
   function mixForm(id,q,unit){return '<form class="bm-form mk-two ok-fracform ok-mixform" data-f="'+id+'"><span class="mk-two-q">'+q+'</span><input type="text" inputmode="numeric" autocomplete="off" class="ok-mix-w" aria-label="whole '+esc(R().big.name[1])+'"><span class="ok-frac ok-frac-in"><input type="text" inputmode="numeric" autocomplete="off" aria-label="top number"><i></i><input type="text" inputmode="numeric" autocomplete="off" aria-label="bottom number"></span><span class="bm-u">'+esc(unit)+'</span><button type="submit" class="ok-btn">Check</button></form>';}
   function render(){var i=st.cur,r=R(),n=r.rate;
@@ -988,17 +1108,11 @@ function splitter(root,cfg){
     // the tag, split on a bond
     if(r.mode==='split')tagEl.innerHTML='<span class="ok-sp-whole">'+mixed(r.w,r.n,r.d,r.big.unit)+'</span><span class="ok-sp-legs" aria-hidden="true">⟋ ⟍</span><span class="ok-sp-parts"><span>'+r.w+' '+esc(r.big.unit)+'</span><span>'+frac(r.n,r.d)+' '+esc(r.big.unit)+'</span></span>';
     else tagEl.innerHTML='<span class="ok-sp-whole">'+(r.startWholes?r.startWholes+' '+esc(r.big.unit)+' '+r.total+' '+esc(r.small.unit):r.total+' '+esc(r.small.unit))+'</span><span class="ok-sp-legs" aria-hidden="true">⟋ ⟍</span><span class="ok-sp-parts"><span>whole '+esc(r.big.name[1])+'</span><span>leftover</span></span>';
-    var w='';if(!st.won[i]){
-      if(r.mode==='split')w='<button type="button" class="ok-btn ok-sp-add">+ 1 whole '+esc(r.big.name[0])+'</button><button type="button" class="ok-btn ok-sp-sub">− 1</button>';
-      else if(st.pile[i]>=n)w='<button type="button" class="ok-btn ok-sp-mark">Mark off 1 whole '+esc(r.big.name[0])+' ('+n+' '+esc(r.small.unit)+')</button>';}
-    wb.innerHTML=w;wb.style.display=w?'':'none';
-    var b='';
-    if(r.mode==='split'&&!st.won[i])(r.cuts||[2,3,4,6,12]).forEach(function(c){b+='<button type="button" class="ok-btn ok-cut-btn'+(st.cut[i]===c?' on':'')+'" data-n="'+c+'">Cut into '+c+'</button>';});
-    else if(r.mode==='group'&&st.raw[i]&&!st.won[i])(r.groups||[2,3,4,6]).forEach(function(g){b+='<button type="button" class="ok-btn ok-grp-btn'+(st.grp[i]===g?' on':'')+'" data-n="'+g+'">Parts of '+g+' '+esc(r.small.unit)+'</button>';});
-    btns.innerHTML=b;btns.style.display=b?'':'none';
-    var ad=$('.ok-sp-add',wb),sb=$('.ok-sp-sub',wb),mk=$('.ok-sp-mark',wb);if(ad)ad.onclick=function(){addWhole(1);};if(sb)sb.onclick=function(){addWhole(-1);};if(mk)mk.onclick=markOff;
-    $$('.ok-cut-btn',btns).forEach(function(x){x.onclick=function(){cutTo(+x.dataset.n);};});
-    $$('.ok-grp-btn',btns).forEach(function(x){x.onclick=function(){groupTo(+x.dataset.n);};});
+    var w=(!st.won[i]&&r.mode==='split')?'<span class="ok-wstack" data-drop="stack"><span class="ok-wbar-src" data-drag="wbar" tabindex="0" role="button" aria-label="A whole '+esc(r.big.name[0])+' bar. Drag it onto the shelf, or press Enter.">1 '+esc(r.big.unit)+' · '+n+' '+esc(r.small.unit)+'</span><span class="ok-scissors-h">Drag a whole-'+esc(r.big.name[0])+' bar onto the shelf. Drag one back here to take it off.</span></span>':'';
+    if(wb.dataset.w!==w){wb.dataset.w=w;wb.innerHTML=w;}wb.style.display=w?'':'none';
+    var showSc=!st.won[i]&&(r.mode==='split'||(st.raw[i]&&st.pile[i]<n&&!(gcd(st.pile[i],n)===1||st.pile[i]===0)));btns.style.display=showSc?'':'none';
+    if(showSc&&btns.dataset.m!==r.mode+i){btns.dataset.m=r.mode+i;K._scissors(btns,svg,{band:band,T:function(){return TK(R());},cut:cutAt,say:function(t){say(t,'hint');},
+      help:r.mode==='split'?'Drag the scissors down across the last bar at a tick mark to cut it. Tap a cut\'s red knob to mend it.':'Drag the scissors down across the leftover bar at a mark to cut bigger equal parts. Tap a cut\'s red knob to mend it.'});}
     drawStrip();
     var sym=$('.ok-sym',root),t=taken(i);
     if(r.mode==='split'){var c=st.cut[i];
@@ -1053,13 +1167,34 @@ function splitter(root,cfg){
   var paint=null;
   function hitAt(e){var el=document.elementFromPoint(e.clientX,e.clientY);return el&&svg.contains(el)&&el.classList.contains('ok-part')?el:null;}
   svg.style.touchAction='none';
+  svg.addEventListener('click',function(e){var l=e.target.closest&&e.target.closest('.ok-cutline');if(l)mend(+l.getAttribute('data-c'));});
+  /* the bracket along the tape: it holds every unit from the start of the tape up to the hand */
+  var brk=0,bd=null;
+  svg.addEventListener('pointerdown',function(e){var g=e.target.closest&&e.target.closest('.ok-bracket');if(!g)return;e.preventDefault();e.stopPropagation();
+    try{svg.setPointerCapture(e.pointerId);}catch(x){}bd={id:e.pointerId};},true);
+  svg.addEventListener('pointermove',function(e){if(!bd||e.pointerId!==bd.id)return;var el=document.elementFromPoint(e.clientX,e.clientY),t=el&&el.closest&&el.closest('.ok-tape');
+    var nb=t?(+t.getAttribute('data-m')+1):brk;if(nb!==brk){brk=nb;drawStrip();}});
+  function bEnd(e){if(!bd||e.pointerId!==bd.id)return;bd=null;var i=st.cur,r=R(),h=brk;brk=0;
+    if(!h){drawStrip();return;}
+    if(h===r.rate){markOff();return;}
+    snd.no();drawStrip();say('The bracket held '+h+' '+nm(r.small,h)+'. One whole '+r.big.name[0]+' is exactly '+r.rate+' '+r.small.name[1]+'. Drag it again.','hint');}
+  svg.addEventListener('pointerup',bEnd);svg.addEventListener('pointercancel',bEnd);
+  svg.addEventListener('keydown',function(e){var t=e.target;if(!(e.key==='Enter'||e.key===' '))return;
+    if(t.closest&&t.closest('.ok-bracket')){e.preventDefault();markOff();}
+    else if(t.closest&&t.closest('.ok-cutline')){e.preventDefault();e.stopPropagation();mend(+t.closest('.ok-cutline').getAttribute('data-c'));}
+    else if(t.closest&&t.closest('.ok-wbar')){e.preventDefault();e.stopPropagation();addWhole(-1);}},true);
+  if(K._u13){K._u13.style();root.querySelector('.ok-stripbox').setAttribute('data-drop','shelf');
+    K._u13.dnd(root,{ghost:function(el){var g=document.createElement('span');g.className='ok-wbar-src';g.textContent='1 '+R().big.unit;return g;},
+      drop:function(el,t){var w=el.getAttribute('data-drag'),to=t&&t.getAttribute('data-drop');
+        if(w==='wbar'){if(to==='shelf')addWhole(1);}else if(w==='wback'){if(to!=='shelf')addWhole(-1);}},
+      key:function(el){if(el.getAttribute('data-drag')==='wbar')addWhole(1);}});}
   svg.addEventListener('pointerdown',function(e){var el=hitAt(e);if(!el)return;var k=+el.dataset.k,i=st.cur;paint={id:e.pointerId,v:!st.on[i][k],last:k};try{svg.setPointerCapture(e.pointerId);}catch(x){}e.preventDefault();setOn(i,k,paint.v);});
   svg.addEventListener('pointermove',function(e){if(!paint||paint.id!==e.pointerId)return;var el=hitAt(e);if(!el)return;var k=+el.dataset.k;if(k===paint.last)return;paint.last=k;setOn(st.cur,k,paint.v);});
   function end(e){if(paint&&paint.id===e.pointerId)paint=null;}
   svg.addEventListener('pointerup',end);svg.addEventListener('pointercancel',end);
   svg.addEventListener('keydown',function(e){if(e.key!=='Enter'&&e.key!==' ')return;var el=e.target;if(!el.dataset||el.dataset.k==null)return;e.preventDefault();setOn(st.cur,+el.dataset.k,!st.on[st.cur][+el.dataset.k]);});
   if(rounds.length>1)$$('.ok-rounds button',root).forEach(function(b){b.onclick=function(){st.cur=+b.dataset.i;save();say('');askEl.dataset.r='';render();};});
-  $('.ok-reset',root).onclick=function(){var i=st.cur,r=R();st.w[i]=r.mode==='group'?(r.startWholes||0):0;st.pile[i]=r.total||0;st.cut[i]=0;st.on[i]=[];st.ask[i]=0;st.raw[i]=false;st.grp[i]=0;st.won[i]=false;st.a[i]={};save();say('');askEl.dataset.r='';render();};
+  $('.ok-reset',root).onclick=function(){var i=st.cur,r=R();st.w[i]=r.mode==='group'?(r.startWholes||0):0;st.pile[i]=r.total||0;st.cut[i]=0;st.cuts[i]=[];st.on[i]=[];st.ask[i]=0;st.raw[i]=false;st.grp[i]=0;st.won[i]=false;st.a[i]={};save();say('');askEl.dataset.r='';render();};
   render();
   return {state:st};
 }

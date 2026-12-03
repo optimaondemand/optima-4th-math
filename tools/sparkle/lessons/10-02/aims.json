@@ -1,0 +1,42 @@
+{
+ "mk-foot": {
+  "you": "fill Gus's ruler with 1-inch pieces and count them, then fill his 2-foot tape with 1-foot pieces and read its length in inches.",
+  "why": "Knowing how many inches make a foot is the fact you use for every change between feet and inches today."
+ },
+ "mk-mental": {
+  "you": "study the example, then find the inches that go with yours to make 12 (a whole foot) for each quick problem. Type each answer and press Check.",
+  "why": "A foot is 12 inches, not 10, so making 12 is how you fill the next foot."
+ },
+ "mk-think": {
+  "you": "build both posts with foot and inch pieces (or work on paper), then say which post is taller and by how many inches.",
+  "why": "One height is in feet and inches and the other only in inches. Trying it shows why the units must match before you compare."
+ },
+ "mk-crew": {
+  "you": "read how each Math Crew member solved Gus's two posts (or walk to them in the game to hear it), pick the way you would use, and write why.",
+  "why": "Seeing more than one way helps you pick one that is quick and sure for you, and lets you check an answer a second way."
+ },
+ "mk-rope": {
+  "you": "build Rosa's 46-inch rope with 1-foot pieces first, then inches, fill in the number bond, and type the length in feet and inches.",
+  "why": "Counting by 12s and splitting the leftover is how you change inches into feet and inches."
+ },
+ "mk-splice": {
+  "you": "solve the \"make the next foot\" warm-up, put the two rope lengths on the bar, then add them and type the new rope's length.",
+  "why": "Adding feet and inches works like adding tens and ones, except 12 inches make the next foot."
+ },
+ "mk-worked": {
+  "you": "read the problem that is already solved (nothing to type) and follow the way that makes more sense to you. You will use the same steps on Cut the Rope.",
+  "why": "A problem solved step by step shows you what to do before you try one on your own."
+ },
+ "mk-cut": {
+  "you": "build the spare rope on the Trade Mat, drag 2 feet into the take-away box, break a foot into 12 inches when you need more inches, then take 6 inches and read what is left.",
+  "why": "When there are not enough inches to take away, breaking a foot into 12 inches makes it possible."
+ },
+ "mk-order": {
+  "you": "build the order with yard, foot and inch pieces, change the yards to feet, then all the feet to inches, and add the extra inches, one box at a time.",
+  "why": "Going down from a big unit to a small one takes one step at a time: yards to feet, then feet to inches."
+ },
+ "mk-prove": {
+  "you": "build 2 ft 15 in and 3 ft 5 in as two bars on the same ruler, compare them, and say what the banner should say.",
+  "why": "Bars on one scale prove whether two lengths are equal, even when one is written in an unusual way."
+ }
+}

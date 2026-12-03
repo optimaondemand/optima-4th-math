@@ -1,0 +1,42 @@
+{
+ "mk-mental": {
+  "you": "study the example, then look for two side lengths that make ten, add those first, then add the rest for each quick problem. Type each answer and press Check.",
+  "why": "A bent shape has many sides, so making tens helps you add them all quickly."
+ },
+ "mk-think": {
+  "you": "make a guess, then find how much fence goes around the hounds' pen any way you like (walk the edge or work on paper), and write what you notice and wonder.",
+  "why": "A shape with a corner cut out has sides with no number, and trying it first shows how to find them."
+ },
+ "mk-ways": {
+  "you": "read the four ways the Math Crew solved the hounds' pen, then write which way you would use and why.",
+  "why": "Seeing more than one way helps you pick one that is quick and sure for you, and lets you check an answer a second way."
+ },
+ "mk-guided": {
+  "you": "find the two sides with no number, then walk every side of the pen, even the little ones by the tree, and add. Each step opens when you finish the one before it.",
+  "why": "Every side has to be counted, so finding the missing sides comes first."
+ },
+ "mk-worked": {
+  "you": "read the problem that is already solved (nothing to type) and follow the way that makes more sense to you. You will use the same steps on the pens and roofs.",
+  "why": "A problem solved step by step shows you what to do before you try one on your own."
+ },
+ "mk-walk": {
+  "you": "find the two missing sides and tap every side to walk it; then drag the two cut sides out to the corner and find the fence around the whole rectangle.",
+  "why": "Sliding the cut sides out shows a shortcut for some bent shapes."
+ },
+ "mk-shapes": {
+  "you": "find each missing shoulder of the T roof and add all 8 sides; then count and add the staircase's sides and compare it with the square around it.",
+  "why": "The same way works for any shape made of rectangles: find the missing sides, then add every one."
+ },
+ "mk-mix": {
+  "you": "find the ground inside the pen (take the corner away), then the fence around the edge, then the ribbon for the whole edge.",
+  "why": "Area and perimeter are different questions about the same shape, and some problems need both."
+ },
+ "mk-fix": {
+  "you": "find the two missing sides, add all six sides for the real fence, then write what Bernardo did wrong.",
+  "why": "Finding a mistake in someone else's work helps you tell area and perimeter apart."
+ },
+ "mk-prove": {
+  "you": "find the bent pen's fence, the rectangle pen's fence and the bent pen's ground, compare the fences, and write your proof.",
+  "why": "Comparing the two pens answers the lesson's big question about bent shapes."
+ }
+}

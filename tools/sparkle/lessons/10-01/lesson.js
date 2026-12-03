@@ -451,11 +451,11 @@ function copy(a,b){var o={};for(var k in a)o[k]=a[k];for(var j in b)o[j]=b[j];re
 function modelCounter(m){
   var one={100:1,10:6,1:5};
   OAOKit.unitMat(m,copy(CM,{key:'g4-4-10-01-ok-counter',
-    adds:[{label:'+ Add plank 2 (1 m 65 cm)',of:one,when:function(st,a){return a.value()===165;},notYet:'Build one plank first: 1 m 65 cm.',said:'Two planks on the mat.'},
-          {label:'+ Add plank 3 (1 m 65 cm)',of:one,when:function(st,a){return a.value()===330;},notYet:'Keep both planks on the mat (that\'s 3 m 30 cm), then add the third.',said:'Three planks! Now look at the small columns.'}],
+    adds:[{label:'+ Add plank 2 (1 m 65 cm)',card:'🪵 Plank 2 · 1 m 65 cm',of:one,when:function(st,a){return a.value()===165;},notYet:'Build one plank first: 1 m 65 cm.',said:'Two planks on the mat.'},
+          {label:'+ Add plank 3 (1 m 65 cm)',card:'🪵 Plank 3 · 1 m 65 cm',of:one,when:function(st,a){return a.value()===330;},notYet:'Keep both planks on the mat (that\'s 3 m 30 cm), then add the third.',said:'Three planks! Now look at the small columns.'}],
     lead:function(a){var n=(a.st.adds||0)+1;return n>1?'<span class="exp">'+n+' × 1 m 65 cm =</span> ':'';},
     steps:[{text:'Build one plank: <b>1 m 65 cm</b>. Drag or tap pieces from the tray.',done:function(st,a){return (st.adds||0)>0||a.value()===165;}},
-           {text:'Tap <b>+ Add plank 2</b>, then <b>+ Add plank 3</b>.',done:function(st){return (st.adds||0)>=2;}},
+           {text:'Drag the <b>Plank 2</b> card onto the mat, then the <b>Plank 3</b> card.',done:function(st){return (st.adds||0)>=2;}},
            {text:'Count the 1 cm pieces. 10 of them make one 10 cm piece. Trade them.',done:function(st){return (st.adds||0)>=2&&st.c[1]<10;}},
            {text:'Now count the 10 cm pieces. 10 of them make 1 m. Trade them, so the centimeters are less than 100.',done:function(st,a){return (st.adds||0)>=2&&st.c[10]<10&&st.c[1]<10&&a.value()===495;}}],
     doneText:'3 × 1 m 65 cm = 3 m 195 cm = 4 m 95 cm. Felix\'s way gives the same: 3 × 165 cm = 495 cm.',
@@ -465,10 +465,10 @@ function modelJuice(m){
   OAOKit.unitMat(m,{key:'g4-4-10-01-ok-juice',places:[1000,100,10],big:1000,bigUnit:'L',smallUnit:'mL',tray:true,perRow:3,
     names:{1000:['liter','liters'],100:['100-mL piece','100-mL pieces'],10:['10-mL piece','10-mL pieces']},short:{1000:'L',100:'100 mL',10:'10 mL'},
     headSub:{1000:'= 1,000 mL',100:'100 mL each',10:'10 mL each'},discLabel:function(p){return {1000:'1 L',100:'100',10:'10'}[p];},
-    adds:[{label:'+ Pour in order 2 (1 L 400 mL)',of:{1000:1,100:4},when:function(st,a){return a.value()===2750;},notYet:'Build order 1 first: 2 L 750 mL.',said:'Both orders are on the mat.'}],
+    adds:[{label:'+ Pour in order 2 (1 L 400 mL)',card:'🧃 Order 2 · 1 L 400 mL',of:{1000:1,100:4},when:function(st,a){return a.value()===2750;},notYet:'Build order 1 first: 2 L 750 mL.',said:'Both orders are on the mat.'}],
     lead:function(a){return (a.st.adds||0)>0?'<span class="exp">2 L 750 mL + 1 L 400 mL =</span> ':'';},
     steps:[{text:'Build order 1: <b>2 L 750 mL</b>.',done:function(st,a){return (st.adds||0)>0||a.value()===2750;}},
-           {text:'Tap <b>+ Pour in order 2</b> to add 1 L 400 mL.',done:function(st){return (st.adds||0)>=1;}},
+           {text:'Drag the <b>Order 2</b> card onto the mat to pour in 1 L 400 mL.',done:function(st){return (st.adds||0)>=1;}},
            {text:'Count the 100 mL pieces. 10 of them make 1 L. Trade them, so the milliliters are less than 1,000.',done:function(st,a){return (st.adds||0)>=1&&st.c[100]<10&&st.c[10]<10&&a.value()===4150;}}],
     doneText:'2 L 750 mL + 1 L 400 mL = 3 L 1,150 mL = 4 L 150 mL.',
     onDone:function(a,root){setJob('j3',root);}});

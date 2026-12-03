@@ -80,7 +80,7 @@ s=s[:i]+(video('learn')+slot('crew')+CREW
  +act('mk-counter','#C56C3F','🪵','Build the Counter: 3 × 1 m 65 cm','Job 2 · Use the Two-Unit Mat',
    job('Mo lays 3 planks end to end to build Amy\'s counter. Each plank is <strong>1 m 65 cm</strong> long. <strong>How long is the counter?</strong>',
        ['Build <strong>one</strong> plank on the mat: 1 m 65 cm. Drag or tap pieces from the tray.',
-        'Tap <strong>+ Add plank 2</strong>, then <strong>+ Add plank 3</strong>.',
+        'Drag the <strong>Plank 2</strong> card onto the mat, then the <strong>Plank 3</strong> card.',
         'Trade: 10 small pieces make 1 bigger piece. Keep trading until every small column has fewer than 10.',
         'Read the total under the mat. That is how long the counter is.'])
    +tip('cora','Meters on the left, centimeters on the right. When a small column gets 10 pieces, trade them for 1 bigger piece.')+model('counter'))
@@ -88,7 +88,7 @@ s=s[:i]+(video('learn')+slot('crew')+CREW
  +act('mk-juice','#6B3FA0','🧃','Juice Orders: 2 L 750 mL + 1 L 400 mL','Job 3 · Add two orders on the mat',
    job('Amy has two juice orders to fill. Order 1 is <strong>2 L 750 mL</strong>. Order 2 is <strong>1 L 400 mL</strong>. <strong>How much juice is that in all?</strong>',
        ['Build order 1 on the mat: 2 L 750 mL. Liters go in the L column, milliliters in the mL columns.',
-        'Tap <strong>+ Pour in order 2</strong> to add 1 L 400 mL.',
+        'Drag the <strong>Order 2</strong> card onto the mat to pour in 1 L 400 mL.',
         'Count the 100-mL pieces. If there are 10 or more, trade 10 of them for 1 liter.',
         'Read the total under the mat, in liters and milliliters.'])
    +tip('felix','1 L = 1,000 mL. So 10 pieces of 100 mL make 1 L. Watch the milliliters when you add.')+model('juice'),cls='bl-violet'))+s[kend:]

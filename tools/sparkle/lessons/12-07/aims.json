@@ -1,0 +1,34 @@
+{
+ "mk-mental": {
+  "you": "study the example, then line the numbers up and walk the digits from the left until two places differ for each quick problem. Type each answer and press Check.",
+  "why": "Decimals are compared the same way, place by place from the left."
+ },
+ "mk-think": {
+  "you": "make a guess, then find which depth is really greater any way you like (put both marks on the line or work on paper), and write what you notice and wonder.",
+  "why": "More digits does not always mean more, and trying it first shows why."
+ },
+ "mk-ways": {
+  "you": "read the four ways the Math Crew solved the two dike depths, then write which way you would use and why.",
+  "why": "Seeing more than one way helps you pick one that is quick and sure for you, and lets you check an answer a second way."
+ },
+ "mk-guided": {
+  "you": "drag both marks onto the line (each step is a hundredth), then pick the sign that makes the statement true. Each step opens when you finish the one before it.",
+  "why": "A number line shows which decimal is greater, so you can check the sign you pick."
+ },
+ "mk-worked": {
+  "you": "read the problem that is already solved (nothing to type) and follow the way that makes more sense to you. You will use the same steps on the dike log.",
+  "why": "A problem solved step by step shows you what to do before you try one on your own."
+ },
+ "mk-reads": {
+  "you": "place both marks and pick the sign for the pair, then drag the three readings to their places and write them from least to greatest.",
+  "why": "Comparing and ordering decimals uses the same place-by-place thinking."
+ },
+ "mk-fix": {
+  "you": "drag both marks onto the line, pick the sign that makes the statement true, and write what Joost did wrong.",
+  "why": "Finding a mistake in someone else's log helps you compare tenths before hundredths."
+ },
+ "mk-prove": {
+  "you": "drag both marks onto the line, pick the sign, and write your proof: where each mark landed and what the places say.",
+  "why": "Proving it in your own words, with the board or the line as your evidence, answers the lesson's big question."
+ }
+}

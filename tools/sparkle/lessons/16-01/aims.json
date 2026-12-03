@@ -1,0 +1,30 @@
+{
+ "mk-think": {
+  "you": "make a guess, then find which crossing has square corners any way you like (lay a square corner on each crossing, or work on paper), and write what you notice and wonder.",
+  "why": "Lines on a slant can fool your eyes, and trying it first shows why a tool helps."
+ },
+ "mk-ways": {
+  "you": "read the four ways the Math Crew solved the two crossings, then write which way you would use and why.",
+  "why": "Seeing more than one way helps you pick one that is quick and sure for you, and lets you check an answer a second way."
+ },
+ "mk-guided": {
+  "you": "drop the set square's red corner on each crossing and decide perpendicular or not; stretch the last pair until it meets first. Each step opens when you finish the one before it.",
+  "why": "Perpendicular lines meet at a square corner, and the set square checks it."
+ },
+ "mk-worked": {
+  "you": "read the problem that is already checked (nothing to type) and follow the way that makes more sense to you. You will use the same steps on marking the square corners.",
+  "why": "A problem solved step by step shows you what to do before you try one on your own."
+ },
+ "mk-table": {
+  "you": "test the corners of each lot with the set square, drag a square mark onto each right angle, check, and type how many right angles.",
+  "why": "Right angles hide in many shapes, and the set square finds them for sure."
+ },
+ "mk-fix": {
+  "you": "stretch both streets until they cross, put the set square on the crossing, and write what Leo got wrong.",
+  "why": "Finding a mistake in someone else's note helps you remember that lines keep going."
+ },
+ "mk-prove": {
+  "you": "put the set square on the crossing, decide perpendicular or not, and write your proof.",
+  "why": "Proving it in your own words, with what the tools showed you, answers the lesson's big question."
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "mk-think": {
+  "you": "make a guess, then find what went wrong with Kai's angle, then draw it yourself any way you like (use the protractor on the screen or work on paper), and write what you notice and wonder.",
+  "why": "Trying it first shows how drawing an angle can go wrong."
+ },
+ "mk-ways": {
+  "you": "read the four ways the Math Crew solved Kai's long run, then write which way you would use and why.",
+  "why": "Seeing more than one way helps you pick one that is quick and sure for you, and lets you check an answer a second way."
+ },
+ "mk-guided": {
+  "you": "lay the protractor on the dark ray, drag the pencil dot to your number counting up from the 0, then draw the ray through it. Each step opens when you finish the one before it.",
+  "why": "Drawing an angle uses the same protractor steps as measuring one, in a different order."
+ },
+ "mk-worked": {
+  "you": "read the problem that is already drawn (nothing to type) and follow the way that makes more sense to you. You will use the same steps on the plan's angles.",
+  "why": "A problem solved step by step shows you what to do before you try one on your own."
+ },
+ "mk-table": {
+  "you": "estimate each angle, lay the protractor on the dark ray (turning it if needed), count from the 0, dot, and draw the ray through the dot.",
+  "why": "Counting from the 0 on the dark ray makes sure you use the right row of numbers."
+ },
+ "mk-fix": {
+  "you": "estimate, draw the bowl rail's angle correctly, and write what Leo did wrong and how an estimate catches it.",
+  "why": "Finding a mistake in someone else's plan, and seeing how an estimate catches it, helps you check your own angles."
+ },
+ "mk-prove": {
+  "you": "estimate, lay the protractor on the tilted ray, dot, draw the ray, and write your proof.",
+  "why": "Proving it in your own words, step by step, answers the lesson's big question."
+ }
+}

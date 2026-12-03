@@ -71,7 +71,7 @@ CREW = ('<div class="activity bl-violet" id="mk-crew"><div class="activity-head"
 replace_block('<div class="activity bl-yellow"><div class="activity-head"><div class="activity-num" style="background:#F5C518;color:#0E1C42;">🔎</div>',
  act('mk-cut', '#F5C518;color:#0E1C42', '✂️', 'Warm-Up: Cut the Foot', 'Job 1 · A fraction of a foot, in inches',
    job('Tonight the night market hangs its lanterns, and lantern-keeper Ivy cuts a ribbon for each one. Her tags say things like <strong>' + F(1, 3) + ' ft</strong>, but her ruler only shows inches. A fraction of a unit is part of one whole unit, so <strong>' + F(1, 3) + ' ft is part of one foot: part of 12 inches</strong>. <strong>How many inches is ' + F(1, 3) + ' ft? How many is ' + F(1, 2) + ' ft?</strong>',
-       ['Round 1: the bottom number of the fraction says how many equal parts. Tap <em>Cut into 3</em>. Each part shows its inches.',
+       ['Round 1: the bottom number of the fraction says how many equal parts. Cut the foot into 3 equal parts with the scissors. Each part shows its inches.',
         'The top number says how many parts to take. Tap 1 part. Type its inches.',
         'Round 2: do the same for ' + F(1, 2) + ' ft: cut into 2 equal parts, take 1, type the inches.'])
    + tip('hazel', 'A fraction of a foot is a piece of a foot ruler. Cut the ruler into equal parts and look at one piece.') + model('cut')
@@ -101,7 +101,7 @@ assert 'Fraction-of-a-Unit Mat' in s[k:kend]
 s = s[:i] + (video('learn') + slot('crew') + CREW
  + act('mk-ribbons', '#C56C3F', '🎀', 'Ribbons for the Lanterns: ' + F(5, 6) + ' ft and ' + F(7, 12) + ' ft', 'Job 2 · A fraction of a foot, two ways',
    job('Ivy has two sizes of lantern ribbon to cut: <strong>' + F(5, 6) + ' ft</strong> for the big lanterns and <strong>' + F(7, 12) + ' ft</strong> for the long ones. Her ruler only shows inches. <strong>How many inches is each ribbon?</strong>',
-       ['Round 1: Felix\'s way. Tap <em>Cut into 6</em>, read the inches on one part, then take 5 parts. Type the inches. Check it Atlas\'s way on paper: 5 × 12, then ÷ 6.',
+       ['Round 1: Felix\'s way. Cut the foot into 6 equal parts with the scissors, read the inches on one part, then take 5 parts. Type the inches. Check it Atlas\'s way on paper: 5 × 12, then ÷ 6.',
         'Round 2: ' + F(7, 12) + ' ft. Pick either way, then type the inches.',
         'Say which way felt faster to you. Both are right.'])
    + tip('felix', 'Cut first, then take. The bottom number tells how many equal parts; the top number tells how many to take.') + model('ribbons'))
@@ -167,7 +167,7 @@ SCRAPS = act('mk-scraps', '#6B3FA0', '🏷️', 'Label the Scraps: 4 in, 6 oz, 1
   job('Ivy saves every leftover. A ribbon scrap is <strong>4 inches</strong>, a tea bag holds <strong>6 ounces</strong>, and lighting the small lanterns took <strong>10 minutes</strong>. She labels each one as a fraction of its big unit, in simplest form. <strong>What should the three labels say?</strong>',
       ['Shade the small units on the strip: tap or drag across the marks.',
        'Write the part over the whole, both in the same small unit. Check it.',
-       'Make bigger equal parts with the <em>Parts of</em> buttons until the shaded part fills whole parts. Write the simplest form.'])
+       'Make bigger equal parts: cut the strip with the scissors at the marks until the shaded part fills whole parts. Write the simplest form.'])
   + tip('cora', 'Same unit on top and bottom! 4 inches of a foot is 4 out of 12 inches, not 4 out of 1 foot.')
   + model('scraps'), cls='bl-violet', extra=' style="margin-top:16px;"')
 HALVE = act('mk-halve', '#C56C3F', '✂️', 'Halve the Ribbon: a 10-inch ribbon, cut in half', 'Job 5 · A word problem: fraction, halve, fraction again',

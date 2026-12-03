@@ -1,0 +1,46 @@
+{
+ "mk-mental": {
+  "you": "study the example, then split each number into tens and ones, multiply each part, and add for each quick problem. Type each answer and press Check.",
+  "why": "Finding area means multiplying length by width, so quick multiplying in your head helps all lesson."
+ },
+ "mk-think": {
+  "you": "make a guess, then find how many gold sheets cover each panel any way you like (lay the sheets on the grid or work on paper), and write what you notice and wonder.",
+  "why": "Trying it first shows what is tricky when one side is in feet and inches and the sheets are in inches."
+ },
+ "mk-ways": {
+  "you": "read the four ways the Math Crew solved the strip and the square panel, then write which way you would use and why.",
+  "why": "Seeing more than one way helps you pick one that is quick and sure for you, and lets you check an answer a second way."
+ },
+ "mk-guided": {
+  "you": "lay one row and one column of gold sheets on the strip, change the length to inches, then multiply length × width. Each step opens when you finish the one before it.",
+  "why": "The steps show the order that always works for area: same units first, then multiply."
+ },
+ "mk-worked": {
+  "you": "read the problem that is already solved (nothing to type) and follow the way that makes more sense to you. You will use the same steps on the frame piece and the floor.",
+  "why": "A problem solved step by step shows you what to do before you try one on your own."
+ },
+ "mk-frame": {
+  "you": "lay one row and one column on each piece, type the length in the small unit, then type how many sheets or tiles cover it.",
+  "why": "You cannot multiply feet by inches, so changing to the same unit first is the key step for area."
+ },
+ "mk-square": {
+  "you": "build the square panel on the grid, type how many sheets cover it, and write why one side is enough for a square.",
+  "why": "A square has four equal sides, so its area is side × side."
+ },
+ "mk-same": {
+  "you": "build three different rectangles that each use exactly 18 tiles, clearing the grid between them.",
+  "why": "Different shapes can have the same area, and finding them all shows how area and factors are linked."
+ },
+ "mk-fix": {
+  "you": "lay a row and a column on the lid, type its length in inches and how many sheets it really needs, then write what Bernardo did wrong.",
+  "why": "Finding a mistake in someone else's work helps you catch the same mistake in your own."
+ },
+ "mk-plaster": {
+  "you": "lay a row and a column on the wall, type its area, then type how many buckets cover it with no bare spots.",
+  "why": "Some word problems take two steps: find the area first, then use it to answer the question."
+ },
+ "mk-prove": {
+  "you": "fill in the two boxes and write your proof: what to do first, and how you found the number of sheets.",
+  "why": "Proving an answer in your own words shows you understand the lesson's big question."
+ }
+}

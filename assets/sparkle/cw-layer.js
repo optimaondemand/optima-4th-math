@@ -222,7 +222,7 @@ function writing(){
   });
 }
 /* 3. new words defined in the sentence, the first time a student meets them: PQ_LESSON.words = [{w, d}] (reading order) */
-var SKIP='script,style,textarea,input,button,select,svg,canvas,summary,.pq-slot,.pq-vslot,.mk-board-mount,[data-mk-model],.flip-card,.pq-def,.mk-tip-name,.header,.standards-panel,.gathered-box,.turn-in-card,.pq-hint,.pq-write';
+var SKIP='script,style,textarea,input,button,select,svg,canvas,summary,.pq-slot,.pq-vslot,.mk-board-mount,[data-mk-model],.flip-card,.pq-def,.mk-tip-name,.header,.standards-panel,.gathered-box,.turn-in-card,.pq-hint,.pq-write,.cw-aim';
 function defTip(sp){var tip=$('.pq-def-m',sp);
   // the tooltip floats on <body> while it is open (position:fixed), so no card edge or scroll box can clip it;
   // it sits above the word, or below when there is no room, and stays inside the window

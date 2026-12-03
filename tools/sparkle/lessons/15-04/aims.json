@@ -1,0 +1,30 @@
+{
+ "mk-think": {
+  "you": "make a guess, then find how big the top part of the angle is, with no protractor any way you like (picture the parts or work on paper), and write what you notice and wonder.",
+  "why": "Trying it first shows how the parts of an angle are related to the whole."
+ },
+ "mk-ways": {
+  "you": "read the four ways the Math Crew solved the quarter-pipe beam, then write which way you would use and why.",
+  "why": "Seeing more than one way helps you pick one that is quick and sure for you, and lets you check an answer a second way."
+ },
+ "mk-guided": {
+  "you": "drag the angle pieces onto the vertex, decide whether the ? is the whole or the part left, and type it. Each step opens when you finish the one before it.",
+  "why": "Angles side by side add up to the whole angle, so a missing part can be found without measuring."
+ },
+ "mk-worked": {
+  "you": "read the problem that is already solved (nothing to type) and follow the way that makes more sense to you. You will use the same steps on the missing angles.",
+  "why": "A problem solved step by step shows you what to do before you try one on your own."
+ },
+ "mk-table": {
+  "you": "find the whole (a number, a square corner or a straight line), drag the known pieces onto the vertex, add or subtract, and type the missing angle.",
+  "why": "A square corner and a straight line are wholes you always know, so they help find missing angles."
+ },
+ "mk-fix": {
+  "you": "put the 57° piece in, decide whether the ? is a part or the whole, find the real missing part, and write what Leo did wrong and how a check catches it.",
+  "why": "Finding a mistake in someone else's note helps you choose between adding and subtracting."
+ },
+ "mk-prove": {
+  "you": "drag the two pieces onto the vertex, find the missing angle, and write your proof: your equation, your check, and why angles side by side add up.",
+  "why": "Proving it in your own words, step by step, answers the lesson's big question."
+ }
+}

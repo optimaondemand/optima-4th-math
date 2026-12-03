@@ -1,0 +1,34 @@
+{
+ "mk-mental": {
+  "you": "study the example, then split each number into two parts you can each divide, divide each part, and add for each quick problem. Type each answer and press Check.",
+  "why": "Long division also shares one part at a time."
+ },
+ "mk-think": {
+  "you": "make a guess, then find how much goes in each bag any way you like (share it on the mat or work on paper), and write what you notice and wonder.",
+  "why": "Some wholes are left over after sharing, and trying it first shows what to do with them."
+ },
+ "mk-ways": {
+  "you": "read the four ways the Math Crew solved the apples in three bags, then write which way you would use and why.",
+  "why": "Seeing more than one way helps you pick one that is quick and sure for you, and lets you check an answer a second way."
+ },
+ "mk-guided": {
+  "you": "share the dough on the mat, then write the same steps as long division: share, write what is used, see what is left, bring down. Each step opens when you finish the one before it.",
+  "why": "Each line of the long division is something you just did on the mat."
+ },
+ "mk-worked": {
+  "you": "read the problem that is already solved (nothing to type) and follow the way that makes more sense to you. You will use the same steps on the leftover table.",
+  "why": "A problem solved step by step shows you what to do before you try one on your own."
+ },
+ "mk-table": {
+  "you": "do each share in long division: share the greatest place first, write what each group gets, what is used and what is left, then bring the next digit down.",
+  "why": "Long division keeps track of the leftovers, so every place gets shared."
+ },
+ "mk-fix": {
+  "you": "share 8.4 on the mat into 3 tins, write how much is in each, check by multiplying, and write what Ana forgot.",
+  "why": "Finding a mistake in someone else's card, and checking by multiplying, helps you share every place the right way."
+ },
+ "mk-prove": {
+  "you": "share 6.4 on the mat into 4 bags, write how much is in each, check by multiplying, and write your proof.",
+  "why": "Proving it in your own words, with the mat as your evidence, answers the lesson's big question."
+ }
+}

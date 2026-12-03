@@ -1,0 +1,30 @@
+{
+ "mk-think": {
+  "you": "make a guess, then find whether Wren's pencil line is a line of symmetry any way you like (picture folding the flag, or work on paper), and write what you notice and wonder.",
+  "why": "Two pieces can be the same size and shape without matching on a fold, and trying it shows the difference."
+ },
+ "mk-ways": {
+  "you": "read the four ways the Math Crew solved the step flag, then write which way you would use and why.",
+  "why": "Seeing more than one way helps you pick one that is quick and sure for you, and lets you check an answer a second way."
+ },
+ "mk-guided": {
+  "you": "drag a fold line across each shape (up and down, across, and on a slant), crease every fold that matches, and count the creases. Each step opens when you finish the one before it.",
+  "why": "A line of symmetry is a fold where both halves match exactly, and some folds lean."
+ },
+ "mk-worked": {
+  "you": "read the problem that is already folded (nothing to type) and follow the way that makes more sense to you. You will use the same steps on folding the town's pieces.",
+  "why": "A problem solved step by step shows you what to do before you try one on your own."
+ },
+ "mk-table": {
+  "you": "fold each shape every way, crease the folds where the halves match and unfold the rest, check, and type how many lines of symmetry.",
+  "why": "Trying every direction is the only way to be sure you found all the lines of symmetry."
+ },
+ "mk-fix": {
+  "you": "fold the tile like Leo did, then on a slant both ways, check your creases, type how many, and write what Leo got wrong.",
+  "why": "Finding what someone else missed helps you remember to try every way."
+ },
+ "mk-prove": {
+  "you": "fold the banner every way, crease every fold that matches, count, and write your proof.",
+  "why": "Proving it in your own words, with what the tools showed you, answers the lesson's big question."
+ }
+}

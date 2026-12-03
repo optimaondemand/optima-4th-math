@@ -1,0 +1,42 @@
+{
+ "mk-ladder": {
+  "you": "pour each small container into the next size up and count how many it takes, all the way up the ladder from fluid ounces to gallons.",
+  "why": "The ladder of fluid ounces, cups, pints, quarts and gallons is what you climb up and down for every job today."
+ },
+ "mk-mental": {
+  "you": "study the example, then find the fluid ounces that go with yours to make 8 (a whole cup) for each quick problem. Type each answer and press Check.",
+  "why": "A cup is 8 fluid ounces, so making 8 is how you fill the next cup."
+ },
+ "mk-think": {
+  "you": "pour Can A's gallon jugs out into quart bottles (or work on paper), then say which can holds more and by how many quarts.",
+  "why": "One can is in gallons and quarts, the other only in quarts. Trying it shows why the units must match."
+ },
+ "mk-crew": {
+  "you": "read how each Math Crew member solved the two milk cans (or walk to them in the game to hear it), pick the way you would use, and write why.",
+  "why": "Seeing more than one way helps you pick one that is quick and sure for you, and lets you check an answer a second way."
+ },
+ "mk-cream": {
+  "you": "pour each quart into pints and each pint into cups, typing each count, then write the whole chain down to fluid ounces and change the milk vat to quarts.",
+  "why": "Going down the ladder to a smaller unit means more containers, so you multiply at every step."
+ },
+ "mk-milk": {
+  "you": "pour the creamers into cups and the quart bottles into gallon jugs, one at a time, and type each count. Then group the cups into pints.",
+  "why": "Going up the ladder to a bigger unit means fewer containers, so you group (divide) at every step."
+ },
+ "mk-cans": {
+  "you": "solve the \"make the next gallon\" warm-ups, pour Can 1 out into quarts, then pour Can 2's quarts into gallon jugs, and type both labels.",
+  "why": "Changing units works both ways: down by multiplying, up by grouping with a leftover."
+ },
+ "mk-worked": {
+  "you": "read the problem that is already solved (nothing to type) and follow the way that makes more sense to you. You will use the same steps on Milk for the Picnic.",
+  "why": "A problem solved step by step shows you what to do before you try one on your own."
+ },
+ "mk-picnic": {
+  "you": "put the jugs on the bar, type the quarts, then go down the ladder to pints and cups to find how many children get a glass.",
+  "why": "A word problem can take several steps down the ladder, one unit at a time."
+ },
+ "mk-prove": {
+  "you": "pour the plaque's extra quart bottles into the open gallon jug until it is full, count the jugs and bottles, and type what the plaque should say.",
+  "why": "A label with gallons should never show 4 quarts or more, because every 4 quarts fill another gallon."
+ }
+}

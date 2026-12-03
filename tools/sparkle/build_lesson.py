@@ -37,6 +37,27 @@ def fix_page_wrap(s):
     return s[:j] + s[j + len('</div>'):]
 
 
+# "You will / Why" (Porter, Dec 2026: "clearly state what they are doing before each task"): every task on the page opens
+# with a box that says the moves in order and why they matter. The words live in tools/sparkle/lessons/<code>/aims.json:
+# {"mk-think": {"you": "…", "why": "…"}, …}. check_lesson.py FAILs a task without one (only "What's Next" is exempt).
+AIM_BOX = ('<div class="cw-aim" role="note" aria-label="What you will do, and why">'
+           '<p class="cw-aim-you"><span class="cw-aim-h">🎯 You will</span> %s</p><p class="cw-aim-why"><b>Why:</b> %s</p></div>')
+
+
+def add_aims(s, d):
+    p = os.path.join(d, 'aims.json')
+    if not os.path.exists(p):
+        return s
+    for tid, a in json.load(open(p, encoding='utf8')).items():
+        m = re.search(r'<div class="activity[^"]*" id="%s"[^>]*>' % re.escape(tid), s)
+        if not m:
+            raise SystemExit('aims.json: no task "%s" on the page' % tid)
+        body = '<div class="activity-body">'
+        j = s.index(body, m.end()) + len(body)
+        s = s[:j] + AIM_BOX % (a['you'], a['why']) + s[j:]
+    return s
+
+
 def main(code):
     uu, ll = code.split('-')
     d = os.path.join(HERE, 'lessons', code)
@@ -59,6 +80,7 @@ def main(code):
     exec(compile(open(os.path.join(d, 'make.py'), encoding='utf8').read(), 'make.py', 'exec'), G)
     s = G['s']
     s = fix_page_wrap(s)
+    s = add_aims(s, d)
 
     # 2. the lesson data file
     video = json.load(open(os.path.join(d, 'video.json'), encoding='utf8'))

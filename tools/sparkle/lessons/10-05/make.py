@@ -57,7 +57,7 @@ CREW = ('<div class="activity bl-violet" id="mk-crew"><div class="activity-head"
 replace_block('<div class="activity bl-yellow"><div class="activity-head"><div class="activity-num" style="background:#F5C518;color:#0E1C42;">🔎</div>',
  act('mk-wind', '#F5C518;color:#0E1C42', '🕐', 'Warm-Up: Wind the Clock', 'Job 1 · Wake up the Clock Tower',
    job('The Smudge stopped the Clock Tower, and clockkeeper Otto needs it running again. The clock counts time in seconds, minutes and hours. Its day wheel counts hours into days: 24 hours make a day, and 7 days make a week. <strong>How many seconds make a minute? How many minutes make an hour?</strong>',
-       ['Round 1: wind the second hand. Drag the red hand clockwise, or tap the buttons, until it makes one full turn. Type how many seconds that was.',
+       ['Round 1: wind the second hand. Drag the red hand clockwise until it makes one full turn. Type how many seconds that was.',
         'Round 2: wind the minute hand the same way, one full turn. Type how many minutes make an hour.',
         'Write the facts on paper as you go. You will use them all lesson.'])
    + tip('cora', 'Careful: an hour is 60 minutes, not 100. Time doesn\'t trade by tens and hundreds.') + model('wind')

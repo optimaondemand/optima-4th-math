@@ -1,0 +1,34 @@
+{
+ "mk-mental": {
+  "you": "study the example, then hop from the smaller number to the next ten, then on to the bigger number, and add the hops for each quick problem. Type each answer and press Check.",
+  "why": "Counting up is one way to find how much farther, and you will use it on the measuring tape."
+ },
+ "mk-think": {
+  "you": "make a guess, then find how much farther Mia jumped any way you like (hop along the measuring tape or work on paper), and write what you notice and wonder.",
+  "why": "Trying it first shows that \"how much farther\" is a subtraction question."
+ },
+ "mk-ways": {
+  "you": "read the four ways the Math Crew solved the long jump, then write which way you would use and why.",
+  "why": "Seeing more than one way helps you pick one that is quick and sure for you, and lets you check an answer a second way."
+ },
+ "mk-guided": {
+  "you": "subtract in columns, hundredths first, then tenths, then ones, dragging a digit onto the one to its right when a top digit is too small. Each step opens when you finish the one before it.",
+  "why": "Subtracting hundredths may need a break in more than one place."
+ },
+ "mk-worked": {
+  "you": "read the problem that is already solved (nothing to type) and follow the way that makes more sense to you. You will use the same steps on the Field Day board.",
+  "why": "A problem solved step by step shows you what to do before you try one on your own."
+ },
+ "mk-field": {
+  "you": "subtract the ball throws in columns, then find how much finish line tape is left, filling in zeros where a place is empty.",
+  "why": "When the numbers have different places, a 0 fills the empty place so you can subtract."
+ },
+ "mk-fix": {
+  "you": "fill in the zero, subtract in columns with the breaks, and write what Nico did wrong.",
+  "why": "Finding a mistake in someone else's card helps you line up the places before you subtract."
+ },
+ "mk-prove": {
+  "you": "fill in the zero, break a tenth when the hundredths are too small, write the difference, and write your proof.",
+  "why": "Proving it in your own words, and checking by adding back, answers the lesson's big question."
+ }
+}

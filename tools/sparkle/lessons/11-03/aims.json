@@ -1,0 +1,42 @@
+{
+ "mk-mental": {
+  "you": "study the example, then split each number into tens and ones, multiply each part, and add for each quick problem. Type each answer and press Check.",
+  "why": "A shape made of rectangles needs a few quick multiplications, one for each part."
+ },
+ "mk-think": {
+  "you": "make a guess, then find how many gold sheets the mirror's border needs any way you like (lay the border on the grid or work on paper), and write what you notice and wonder.",
+  "why": "A border is not one rectangle, and trying it first shows why that matters."
+ },
+ "mk-ways": {
+  "you": "read the four ways the Math Crew solved the Duke's mirror border, then write which way you would use and why.",
+  "why": "Seeing more than one way helps you pick one that is quick and sure for you, and lets you check an answer a second way."
+ },
+ "mk-guided": {
+  "you": "lay the frame on all four sides, find the outside length and width, then take the drawing away from the whole. Each step opens when you finish the one before it.",
+  "why": "A frame is the big outside rectangle with the inside rectangle taken away."
+ },
+ "mk-worked": {
+  "you": "read the problem that is already solved (nothing to type) and follow the way that makes more sense to you. You will use the same steps on the L-shaped floor.",
+  "why": "A problem solved step by step shows you what to do before you try one on your own."
+ },
+ "mk-ell": {
+  "you": "cut the L into two rectangles along a dashed line, find each area and add; cut it a different way and add again; then take the missing corner away from the whole rectangle.",
+  "why": "A shape made of rectangles can be split or taken away more than one way, and each way should give the same area."
+ },
+ "mk-parts": {
+  "you": "cut the T into two rectangles and add their areas, then find the area of each of the three boards and add them.",
+  "why": "Splitting a shape into rectangles lets you use length × width on each part."
+ },
+ "mk-wall": {
+  "you": "find the area of the whole wall, drag the door and the window out, find their areas, and take both away.",
+  "why": "Sometimes the fastest way is to find the whole and subtract the parts that are not counted."
+ },
+ "mk-fix": {
+  "you": "lay the frame on all four sides, find the real outside length and width and the frame's sheets, then write what Bernardo did wrong.",
+  "why": "Finding a mistake in someone else's work helps you check the outside size of a border yourself."
+ },
+ "mk-prove": {
+  "you": "find the L's area by taking the corner away and again by splitting it, then write your proof: both ways, and what it shows.",
+  "why": "Getting the same area two different ways proves your answer and answers the lesson's big question."
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "mk-scale": {
+  "you": "drag 1-ounce weights onto the scale until the needle reaches 1 pound, count them, then read the scale for the other rounds.",
+  "why": "Knowing how many ounces make a pound is the fact behind every change between pounds and ounces today."
+ },
+ "mk-mental": {
+  "you": "study the example, then find the ounces that go with yours to make 16 (a whole pound) for each quick problem. Type each answer and press Check.",
+  "why": "A pound is 16 ounces, so making 16 is how you fill the next pound."
+ },
+ "mk-think": {
+  "you": "put weights on the scale to match the pineapple (or work on paper), then say which fruit is heavier and by how many ounces.",
+  "why": "One weight is in pounds and ounces and the other only in ounces. Trying it shows why the units must match."
+ },
+ "mk-crew": {
+  "you": "read how each Math Crew member solved the pineapple and the melon (or walk to them in the game to hear it), pick the way you would use, and write why.",
+  "why": "Seeing more than one way helps you pick one that is quick and sure for you, and lets you check an answer a second way."
+ },
+ "mk-raisins": {
+  "you": "dip empty bags into the raisin bin to fill 1-pound bags, fill in the number bond, and type the weight in pounds and ounces.",
+  "why": "Filling bags of 16 and counting the leftover is how you change ounces into pounds and ounces."
+ },
+ "mk-flour": {
+  "you": "read the flour's weight on the scale, then change the pounds to ounces and add the extra ounces, one box at a time.",
+  "why": "Changing to the smaller unit means multiplying by 16, then adding what was already in ounces."
+ },
+ "mk-order": {
+  "you": "solve the \"make the next pound\" warm-ups, build both weights on the Trade Mat, bundle 16 ounces into a pound, then put the facts on the bar and type the total.",
+  "why": "Adding pounds and ounces needs a trade whenever the ounces reach 16."
+ },
+ "mk-worked": {
+  "you": "read the problem that is already solved (nothing to type) and follow the way that makes more sense to you. You will use the same steps on Split the Rice.",
+  "why": "A problem solved step by step shows you what to do before you try one on your own."
+ },
+ "mk-rice": {
+  "you": "build the rice sack on the Trade Mat, drag 2 pounds into the take-away box, break a pound into 16 ounces, then take 7 ounces and read what is left.",
+  "why": "When there are not enough ounces to take away, breaking a pound into 16 ounces makes it possible."
+ },
+ "mk-prove": {
+  "you": "put 3 lb 19 oz on the scale, read where the needle stops, and type the reading to check the price board.",
+  "why": "The scale shows the real weight however the weights are stacked, so it proves whether the note is true."
+ }
+}

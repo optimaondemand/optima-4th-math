@@ -1,0 +1,30 @@
+{
+ "mk-think": {
+  "you": "make a guess, then find how to draw Oak Street and Ash Street exactly any way you like (count the dots or work on paper), and write what you notice and wonder.",
+  "why": "Trying it first shows that counting steps on dot paper can make lines exact."
+ },
+ "mk-ways": {
+  "you": "read the four ways the Math Crew solved Elm Street's neighbors, then write which way you would use and why.",
+  "why": "Seeing more than one way helps you pick one that is quick and sure for you, and lets you check an answer a second way."
+ },
+ "mk-guided": {
+  "you": "drag the pencil from dot to dot to draw each new street, count the steps of both streets, and check. Each step opens when you finish the one before it.",
+  "why": "The steps across and up tell you whether two lines are parallel or perpendicular."
+ },
+ "mk-worked": {
+  "you": "read the problem that is already worked out (nothing to type) and follow the way that makes more sense to you. You will use the same steps on the town's new paths.",
+  "why": "A problem solved step by step shows you what to do before you try one on your own."
+ },
+ "mk-table": {
+  "you": "lay the ruler on the dark line, set the set square against it, slide it until its edge passes through the red dot, and draw along the edge.",
+  "why": "With no dots, a ruler and a set square still let you draw exact parallel and perpendicular lines."
+ },
+ "mk-fix": {
+  "you": "count Hill Road's steps, draw the road from B that really is perpendicular, count its steps, check, and write what Leo got wrong.",
+  "why": "Finding a mistake in someone else's note helps you use the steps rule the right way."
+ },
+ "mk-prove": {
+  "you": "draw a side perpendicular to AB from B and a side parallel to AB, and write your proof: the steps you counted and the rule for each side.",
+  "why": "Proving it in your own words, with what the tools showed you, answers the lesson's big question."
+ }
+}

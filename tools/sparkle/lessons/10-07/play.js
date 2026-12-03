@@ -16,15 +16,17 @@ const drag=async(src,dst)=>{const a=await p.$(src);await a.evaluate(e=>{e.scroll
   await p.mouse.move(r.x+r.width/2,r.y+r.height/2);await p.mouse.down();await p.mouse.move(r.x+r.width/2+10,r.y+r.height/2+10,{steps:3});await p.mouse.move(q.x+q.width/2,q.y+q.height/2,{steps:8});await p.mouse.up();await p.waitForTimeout(100);};
 const crewSays=id=>p.evaluate(id=>{let said=null;PQ_DATA.talk(id,{S:PQ._state(),say:l=>{said=l[0].t;},save:()=>{},goal:()=>{}});return said;},id);
 // splitter helpers
-const add=async(r,n)=>{for(let i=0;i<n;i++)await p.click(`${r} .ok-sp-add`);await p.waitForTimeout(40);};
-const cut=async(r,n)=>{await p.click(`${r} .ok-cut-btn[data-n="${n}"]`);await p.waitForTimeout(60);};
+const HAND=require('../../test/hand.js')(p);
+// Dec 2026, by hand: whole bars dragged from the stack, scissors for the last bar, the bracket along the tape
+const add=async(r,n)=>{await HAND.wbarOn(r,n);};
+const cut=async(r,n)=>{await HAND.snipParts(r,n);};
 const take=async(r,ks)=>{for(const k of ks)await p.click(`${r} .ok-part[data-k="${k}"]`);await p.waitForTimeout(60);};
 const sweep=async(r,a,z)=>{const A=await p.$(`${r} .ok-part[data-k="${a}"]`);await A.evaluate(e=>e.scrollIntoView({block:'center',behavior:'instant'}));await p.waitForTimeout(120);const ra=await A.boundingBox();const Z=await p.$(`${r} .ok-part[data-k="${z}"]`);const rz=await Z.boundingBox();
   await p.mouse.move(ra.x+4,ra.y+ra.height/2);await p.mouse.down();await p.mouse.move(rz.x+rz.width-4,rz.y+rz.height/2,{steps:Math.max(6,(z-a+1)*3)});await p.mouse.up();await p.waitForTimeout(80);};
 const ask=async(r,vals)=>{const I=await p.$$(`${r} .ok-sp-ask form input`);for(let k=0;k<vals.length;k++)await I[k].fill(vals[k]);await p.click(`${r} .ok-sp-ask form button`);await p.waitForTimeout(80);return msg(`${r} .ok-sp-ask ~ .ok-msg`);};
-const mark=async(r,n)=>{for(let i=0;i<n;i++)await p.click(`${r} .ok-sp-mark`);await p.waitForTimeout(60);};
+const mark=async(r,n)=>{await HAND.bracketWhole(r,n);};
 const mix=async(r,w,n,d)=>{const I=await p.$$(`${r} .ok-mixform input`);await I[0].fill(w);await I[1].fill(n);await I[2].fill(d);await p.click(`${r} .ok-mixform button`);await p.waitForTimeout(80);return msg(`${r} .ok-sp-ask ~ .ok-msg`);};
-const grp=async(r,g)=>{await p.click(`${r} .ok-grp-btn[data-n="${g}"]`);await p.waitForTimeout(60);};
+const grp=async(r,g)=>{await HAND.snipGroups(r,g);};
 const sym=r=>msg(`${r} .ok-sym`);
 const next=async r=>{await p.click(`${r} .ok-next`);await p.waitForTimeout(60);};
 const bx=async(root,vals,idx)=>{const F=await p.$$(`${root} form.mk-two:not(.mk-chain)`).then(a=>Promise.all(a.map(async e=>[e,await e.evaluate(x=>!x.closest('.ok-sp-ask'))]))).then(a=>a.filter(x=>x[1]).map(x=>x[0]));const f=idx==null?F.pop():F[idx];const I=await f.$$('input');for(let k=0;k<vals.length;k++)await I[k].fill(vals[k]);await (await f.$('button')).click();await p.waitForTimeout(80);return f.evaluate(x=>x.nextElementSibling.textContent);};
@@ -32,7 +34,7 @@ const bx=async(root,vals,idx)=>{const F=await p.$$(`${root} form.mk-two:not(.mk-
 ok((await p.$eval('.pq-slot[data-quest="find"]',e=>e.className)).includes('lock'),'find quest locked before Two Pieces');
 ok((await p.$eval('.pq-slot[data-quest="boss"]',e=>e.className)).includes('lock'),'boss locked from the start');
 // ── Warm-Up: job 1 two pieces (too many wholes, wrong cut, tap + drag, each piece asked on its own)
-const PC='#mk-pieces';await add(PC,5);ok((await msg(`${PC} .ok-msg`)).includes('only 4 whole'),'pieces: a fifth whole foot is refused');
+const PC='#mk-pieces';ok(!(await p.$(`${PC} .ok-sp-add, ${PC} .ok-cut-btn`)),'pieces: no + 1 whole or Cut buttons (Dec 2026: by hand)');await add(PC,5);ok((await msg(`${PC} .ok-msg`)).includes('only 4 whole'),'pieces: a fifth whole foot is refused');
 await cut(PC,4);ok((await msg(`${PC} .ok-msg`)).includes('6 equal parts'),'pieces: cutting into 4 for sixths gets the hint');
 await cut(PC,6);await sweep(PC,0,0);ok((await sym(PC)).includes('4 whole feet + 1 of 6 parts'),'pieces round 1: 4 whole feet + 1 of 6 parts (drag)');
 ok((await ask(PC,['16'])).includes('there are 4 of them'),'pieces: 4 + 12 = 16 gets the multiply hint');await ask(PC,['48']);
@@ -88,9 +90,9 @@ ok(await p.evaluate(()=>!!PQ._state().world.face&&!!PQ._state().done.build),'bui
 ok(!!(await p.$('#mk-board-kc'))&&!!(await p.$('#mk-worked .we-two')),'Learn: Goldie\'s board and the Study It (two ways)');
 // job 4: label the crates (group mode: mark off, leftover refused, raw, parts, simplest)
 const CR='#mk-crates';await mark(CR,1);ok((await sym(CR)).includes('14 inches still on the tape'),'crates: 1 foot marked off, 14 inches on the tape');await mark(CR,1);
-ok(!(await p.$(`${CR} .ok-sp-mark`)),'crates: no more mark-off once fewer than 12 are left');
+ok(!(await p.$(`${CR} .ok-bracket`)),'crates: no bracket once fewer than 12 are left');
 ok((await mix(CR,'2','2','26')).includes('12, not 26'),'crates: 2 2/26 (over the whole amount) gets its hint');ok((await mix(CR,'2','1','6')).includes('long way'),'crates: 2 1/6 first is sent back to the long way');
-await mix(CR,'2','2','12');ok(!!(await p.$(`${CR} .ok-grp-btn`)),'crates: 2 2/12 accepted, Parts buttons appear');await grp(CR,4);ok((await msg(`${CR} .ok-msg`)).includes('middle of a part'),'crates: parts of 4 refused for 2 inches');
+await mix(CR,'2','2','12');ok(await p.$eval(`${CR} .ok-cutbtns`,e=>e.style.display!=='none'&&!!e.querySelector('.ok-scissors')),'crates: 2 2/12 accepted, the scissors appear');await grp(CR,4);ok((await msg(`${CR} .ok-msg`)).includes('middle of a part'),'crates: parts of 4 refused for 2 inches');
 await grp(CR,2);ok((await mix(CR,'2','2','12')).includes('same fraction'),'crates: 2 2/12 again (not simplified) gets its hint');await mix(CR,'2','1','6');await next(CR);
 await mark(CR,1);await mix(CR,'1','2','16');await grp(CR,2);await mix(CR,'1','1','8');await next(CR);
 await mark(CR,1);ok((await mix(CR,'1','10','100')).includes('not 100'),'crates: 10 over 100 gets the 60-minute hint');await mix(CR,'1','10','60');await grp(CR,10);await mix(CR,'1','1','6');
@@ -168,7 +170,7 @@ await p.evaluate(()=>switchTab('assignment'));await p.fill('#ans-1a','38');await
 await p.evaluate(()=>gatherAnswers());{const g=await p.$eval('#gatheredOutput',e=>e.value);ok(g.includes('Words I learned today')&&g.indexOf('Today\'s big idea')>0&&g.indexOf('Today\'s big idea')<200&&g.includes('38 in'),'journal: big idea at the top, SWYK boxes gathered, words at the end');}
 // ── board mode for the Learn video's live board
 const p2=await p.context().newPage();await p2.goto('file://'+path.join(H.REPO,'math-lesson-4-10-07-fractions-and-measurement-part-2.html')+'?board=split');await p2.waitForTimeout(900);
-await p2.click('#pq-boardhost .ok-sp-add');await p2.click('#pq-boardhost .ok-cut-btn[data-n="6"]');ok((await p2.$eval('#pq-boardhost .ok-sym',e=>e.textContent)).includes('each part is 2 inches'),'board mode ?board=split: the Splitter alone, taps work');await p2.screenshot({path:path.join(OUT,'board-split.png')});await p2.close();
+{const H2=require('../../test/hand.js')(p2);await H2.wbarOn('#pq-boardhost',1);await H2.snipParts('#pq-boardhost',6);}ok((await p2.$eval('#pq-boardhost .ok-sym',e=>e.textContent)).includes('each part is 2 inches'),'board mode ?board=split: the Splitter alone, taps work');await p2.screenshot({path:path.join(OUT,'board-split.png')});await p2.close();
 ok(await p.evaluate(()=>['j1','j2','j3','j4','j5','j6'].every(j=>PQM.jobDone(j))),'all six jobs done on the page (clean mode can finish without the game)');
 const f=await failed();console.log(JSON.stringify(await p.evaluate(()=>PQM.wallet().coins)),'coins');
 console.log(!bad&&!errs.length&&!f.length?'PLAY PASSED':'PLAY FAILED '+bad+' '+errs.join('\n')+f.join('|'));await b.close();})();

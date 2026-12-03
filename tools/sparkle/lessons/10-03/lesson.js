@@ -390,7 +390,7 @@ function modelScale(m){
        ask:{q:'1 lb =',units:['oz'],answer:[16],mistakes:[{v:[10],text:'Count the weights on the platform again, one at a time. Are there 10?'}],hint:'Count every weight on the platform.',doneText:'Sixteen 1-ounce weights balance 1 pound. <b>1 lb = 16 oz.</b>'},
        doneText:'Sixteen 1-ounce weights. <b>1 lb = 16 oz.</b>'},
       {name:'Past 1 pound',item:'bag of beans',itemLabel:'a bag of beans: 1 lb 5 oz',max:2,target:21,countMarks:true,reachText:'The needle is 5 small marks past 1 lb.',
-       overMsg:'That is heavier than the beans. Take one off.',
+       overMsg:'That is heavier than the beans. Drag one off the scale.',
        text:'Now weigh a bag of beans: <b>1 lb 5 oz</b>. Put the 1-pound weight on first, and watch the needle jump to 1 lb. Then add 1-ounce weights. Each one moves the needle one small mark past 1 lb.',
        doneText:'1 lb 5 oz: the needle passed the 1 lb number, then 5 small marks. That is how you read a scale: the pounds first, then the small marks after them.'},
       {name:'Read the oats',item:'oats',itemLabel:'a bag of oats',max:3,at:42,
@@ -417,10 +417,10 @@ function modelThink(m){
   var a=mount(m,'mk-think-scale'),b=mount(m,'mk-think-ans');
   OAOKit.scale(a,{key:'g4-4-10-03-ok-think',rate:16,big:LB,small:OZ,
     rounds:[{name:'Pineapple',item:'pineapple',itemLabel:'pineapple: 2 lb 9 oz',max:3,target:41,
-       overMsg:'That makes it heavier than the pineapple. Take one off.',
+       overMsg:'That makes it heavier than the pineapple. Drag one off the scale.',
        text:'Put weights on the scale to match the <b>pineapple: 2 lb 9 oz</b>. Use the 1 lb and 1 oz weights, or work it out your own way.',reachText:'That matches the pineapple.',doneText:'The needle shows the pineapple\'s weight. Now the melon.'},
       {name:'Melon',item:'melon',itemLabel:'melon: 43 oz',max:3,target:43,ghost:[0],cap:47,
-       overMsg:'That makes it heavier than the melon. Take one off.',
+       overMsg:'That makes it heavier than the melon. Drag one off the scale.',
        text:'Now match the <b>melon: 43 oz</b>. The dashed needle is the pineapple.',reachText:'That matches the melon.',doneText:'Compare the two needles. Which fruit is heavier, and by how many ounce marks?'}]});
   var st=ls('g4-4-10-03-think-ans',null)||{a:['',''],ok:false};
   b.innerHTML='<form class="bm-form mk-two"><label class="mk-two-q" for="thinkWho">Which fruit is heavier, the pineapple or the melon?</label><input id="thinkWho" type="text" autocomplete="off" aria-label="Which fruit is heavier" value="'+esc(st.a[0])+'" style="width:8em">'+
@@ -442,12 +442,19 @@ function modelThink(m){
 function modelRaisins(m){
   var a=mount(m,'mk-bags ok-tool'),b=mount(m,'mk-bond-wrap'),c=mount(m);
   var key='g4-4-10-03-bags',st=ls(key,null)||{n:0};
+  /* by hand (Dec 2026, Porter: no buttons): dip an empty bag into the raisin bin to fill it with 1 lb (16 oz);
+     drag a full bag back into the bin to pour it out */
+  function fill(){if((st.n+1)*16>45){OAOKit._snd.no();return draw('Another bag needs '+((st.n+1)*16)+' oz in all, but there are only 45 oz of raisins. The rest stay loose.','hint');}st.n++;lsSet(key,st);OAOKit._snd.click();draw('');}
+  function empty(){if(st.n){st.n--;lsSet(key,st);OAOKit._snd.click();}draw('');}
   function draw(msgT,k){var tot=st.n*16;
-    a.innerHTML='<div class="mk-bagrow" aria-live="polite">'+(st.n?Array.apply(null,{length:st.n}).map(function(_,i){return '<span class="mk-bag"><b>1 lb</b><small>'+((i+1)*16)+' oz</small></span>';}).join(''):'<span class="mk-bag-empty">No bags filled yet.</span>')+'</div>'
-      +'<div class="ok-row"><button type="button" class="ok-btn mk-fill">+ Fill a 1 lb bag (16 oz)</button><button type="button" class="ok-btn mk-empty">↶ Empty one</button></div>'
-      +'<div class="ok-sym"><span class="big">'+st.n+' full bag'+(st.n===1?'':'s')+' = '+tot+' oz</span><span class="exp">of the 45 oz of raisins</span></div><div class="ok-msg'+(k?' '+k:'')+'" aria-live="polite">'+(msgT||'')+'</div>';
-    a.querySelector('.mk-fill').onclick=function(){if((st.n+1)*16>45){OAOKit._snd.no();return draw('Another bag needs '+((st.n+1)*16)+' oz in all, but there are only 45 oz of raisins. The rest stay loose.','hint');}st.n++;lsSet(key,st);OAOKit._snd.click();draw('');};
-    a.querySelector('.mk-empty').onclick=function(){if(st.n){st.n--;lsSet(key,st);OAOKit._snd.click();}draw('');};}
+    a.innerHTML='<div class="mk-bagtable"><span class="mk-bin" data-drop="bin" aria-label="The raisin bin">🍇 Raisin bin<small>'+(45-tot)+' oz loose</small></span>'
+      +'<span class="mk-bag mk-bag-new" data-drag="new" tabindex="0" role="button" aria-label="An empty 1-pound bag. Drag it into the raisin bin to fill it, or press Enter."><b>empty</b><small>1 lb bag</small></span></div>'
+      +'<div class="mk-bagrow" data-drop="row" aria-live="polite">'+(st.n?Array.apply(null,{length:st.n}).map(function(_,i){return '<span class="mk-bag" data-drag="full" tabindex="0" role="button" aria-label="A full 1-pound bag. Drag it back into the bin to pour it out."><b>1 lb</b><small>'+((i+1)*16)+' oz</small></span>';}).join(''):'<span class="mk-bag-empty">No bags filled yet. Drag an empty bag into the bin.</span>')+'</div>'
+      +'<div class="ok-sym"><span class="big">'+st.n+' full bag'+(st.n===1?'':'s')+' = '+tot+' oz</span><span class="exp">of the 45 oz of raisins</span></div><div class="ok-msg'+(k?' '+k:'')+'" aria-live="polite">'+(msgT||'')+'</div>';}
+  if(OAOKit._u13){OAOKit._u13.style();OAOKit._u13.dnd(a,{
+    ghost:function(el){return el.cloneNode(true);},
+    drop:function(el,t){var w=el.getAttribute('data-drag'),to=t&&t.getAttribute('data-drop');if(w==='new'&&to==='bin')fill();else if(w==='full'&&to==='bin')empty();},
+    key:function(el){if(el.getAttribute('data-drag')==='new')fill();else empty();}});}
   draw('');
   OAOKit.numberBond(b,{key:'g4-4-10-03-nb-raisins',text:'Split 45 ounces into the ounces in full bags and the leftover ounces.',
     rounds:[{whole:45,parts:[32,13],hide:1,unit:'oz',note:'32 oz is 2 lb. 13 oz are left over.'}]});
@@ -531,7 +538,7 @@ function modelRice(m){
 function modelProve(m){
   OAOKit.scale(m,{key:'g4-4-10-03-ok-prove',rate:16,big:LB,small:OZ,
     rounds:[{name:'The note',item:'note',itemLabel:'the Smudge\'s note: 3 lb 19 oz',max:5,target:67,cap:31,
-      overMsg:'That is more than 3 lb 19 oz. Take one off.',
+      overMsg:'That is more than 3 lb 19 oz. Drag one off the scale.',
       text:'Put <b>3 lb 19 oz</b> on the scale: 3 one-pound weights and 19 one-ounce weights.',reachText:'That is 3 lb 19 oz. Now read where the needle points.',
       ask:{q:'The needle shows',units:['lb','oz'],answer:[4,3],
         mistakes:[{v:[4,9],text:'That\'s what the Smudge wrote! It treated ounces like tens and ones. Look at the needle: how many ounce marks past 4 lb?'},
