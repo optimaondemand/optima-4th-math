@@ -582,7 +582,7 @@ function scale(root,cfg){
     dial.innerHTML=s;dial.setAttribute('aria-label','A scale dial from 0 to '+max+' '+B.name[1]+'. Each '+B.name[0]+' has '+R+' small marks, one for each '+Sm.name[0]+'.'+(r.showReading?' The needle points to '+amt(total(i))+'.':''));}
   function add(k){var i=st.cur,r=rounds[i],w=st.w[i];if(st.won[i]&&r.target!=null)return;
     var v=total(i)+(k==='big'?R:1);
-    if(r.target!=null&&v>r.target){say(r.overMsg||'That is heavier than the '+esc(r.item)+'. Take one off, or try a smaller weight.','hint');snd.no();render();return;}
+    if(r.target!=null&&v>r.target){say(r.overMsg||'That is heavier than the '+esc(r.item)+'. Drag one off, or try a smaller weight.','hint');snd.no();render();return;}
     if(v>r.max*R){say('The scale only goes up to '+r.max+' '+B.unit+'.','hint');snd.no();return;}
     if(k==='small'&&w.s>=(r.cap||47)){say('That is a lot of ounce weights! '+R+' '+Sm.name[1]+' weigh the same as 1 '+B.name[0]+'.','hint');snd.no();return;}
     w[k==='big'?'b':'s']++;snd.click();say('');
