@@ -671,7 +671,8 @@ window.OAOM_DATA = (function () {
     '5.15': { name: 'Percentage', tools: [
       T('decgrid', { m: 'h', pct: 1 }, 'Shade 35 squares. What percent is that?'),
       T('bar', BAR([R('100%', '?', 'above', 10)]), 'Each unit is 10%. Shade 30%.'),
-      T('money', { mode: 'count' }, 'What percent of a dollar is a quarter?') ] }
+      T('money', { mode: 'count' }, 'What percent of a dollar is a quarter?') ],
+      L: { '5.15.01': [T('decgrid', { m: 'h', pct: 1 }, 'The grid is a floor of 100 tiles. Shade 68 tiles. What percent of the floor is shaded? What percent is not shaded?', 'Each square is 1 out of 100: 1%.'), T('hundred', { mode: 'hundred', start: 1 }, 'Tap 1 to 32 on the hundred chart. How many of the 100 numbers did you tap? Write it as a percent.', 'Out of 100 means percent.'), T('bar', BAR([R('100%', '?', 'above', 10)]), 'The bar is a whole floor, cut into 10 equal parts. Shade 7 parts. What percent of the floor is that?', 'Each part is 10 out of 100: 10%.')] } }
   };
 
   /* build lesson records */
