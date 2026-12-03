@@ -1,7 +1,7 @@
 /* Lesson 4.12.04 · Hundredths, Part 2 · the classical-guide layer (Simon Stevin, Leiden water-works, ~1585)
    Every digit has its own value; one tenth more and one hundredth more; and the step where a hundred hundredths roll
    into one whole unit (3.99 + one hundredth = 4, never 3.100). Centerpiece: OAOKit.hundredthsBoard in step mode —
-   the student presses "+ 1 hundredth" and watches the board fill and roll over.
+   the student drags one hundredth square at a time onto the board and watches it fill and roll over (by hand, Dec 2026).
    The IP wins: 2.35 · 1.07 · 3.60 · 75.84 · 4.97-5.01 · 1.20/1.25/1.30 · 0.7/0.8/0.9 · 7.09 · 3.56 · 7.68 · 500.84. */
 var CW_DATA = {
   key:'g4-4-12-04', room:'leiden',
@@ -91,8 +91,8 @@ var CW_DATA = {
         ask:[{q:'What happens at 395 + 10?',a:'The tens place is full, so it rolls over: 405. Decimals do the same thing.'}]},
       {sel:'.mk-board-mount',say:'These are tonight\'s ledger jobs. Each one names the pieces of a depth.',
         ask:[{q:'Do I do the jobs in order?',a:'Yes, please. Each one gets you ready for the next.'}]},
-      {sel:'#mk-think',say:'Press the button, watch the board, then write the line. Do not guess ahead.',
-        ask:[{q:'What do the buttons do?',a:'They add or take away one hundredth, or one whole tenth, from the water.'},
+      {sel:'#mk-think',say:'Drag one square onto the board, watch it, then write the line. Do not guess ahead.',
+        ask:[{q:'What are the pieces?',a:'One small square is one hundredth. One column is one tenth. Drag one onto the board to add it, or drag it off to take it away.'},
              {q:'What happens when the board fills?',a:'It rolls into one whole rod and starts again at none. A hundred hundredths make one whole.'}]},
       {sel:'#mk-ways',say:'Four friends, four ways to say what happened at the roll-over.',
         ask:[{q:'Which way is right?',a:'All of them. Pick the one that makes the most sense to you, and say why.'}]},
@@ -165,10 +165,10 @@ function modelMental(m){
 /* Warm-Up · Think: start at 3.98 and count up a hundredth at a time, over the whole (3.99, 4, 4.01) */
 function modelThink(m){
   HB(m,{key:'g4-4-12-04-think',mode:'step',start:3.98,unit:'rods',
-    todo:'<b>The flood ledger.</b> The last line reads <b>3.98 rods</b>. Add one hundredth at a time with the buttons, and write each new ledger line.',
-    seq:[{say:'Press "+ 1 hundredth" once, then write the new line.',q:'The new ledger line:',a:3.99,hint:'One more square. Ninety-eight and one more is ninety-nine.'},
-         {say:'Press "+ 1 hundredth" again. Watch the board before you write.',q:'The board filled and rolled over. How many whole rods now?',a:4,hint:'A hundred hundredths make one whole rod. Count the whole boards.'},
-         {say:'Press "+ 1 hundredth" once more.',q:'The new ledger line:',a:4.01,hint:'Four whole rods and one single square: a zero holds the tenths place.'}],
+    todo:'<b>The flood ledger.</b> The last line reads <b>3.98 rods</b>. Drag one hundredth square at a time onto the board, and write each new ledger line.',
+    seq:[{say:'Drag one small square onto the board, then write the new line.',q:'The new ledger line:',a:3.99,hint:'One more square. Ninety-eight and one more is ninety-nine.'},
+         {say:'Drag one more small square onto the board. Watch it before you write.',q:'The board filled and rolled over. How many whole rods now?',a:4,hint:'A hundred hundredths make one whole rod. Count the whole boards.'},
+         {say:'Drag one more small square onto the board.',q:'The new ledger line:',a:4.01,hint:'Four whole rods and one single square: a zero holds the tenths place.'}],
     onDone:function(){setJob('j1',m);}});
   if(done('g4-4-12-04-think'))setJob('j1',m);
   var same=sub(m,'cw-same36');same.hidden=true;
@@ -239,7 +239,7 @@ return {
     {id:'j2',t:'Read two ledger entries',w:'Lesson · Read the Flood Ledger',go:'#mk-reads',tab:'learn',coins:0},
     {id:'j3',t:'Fix Joost\'s ledger line',w:'Lesson · Joost\'s Ledger Line',go:'#mk-fix',tab:'learn',coins:0}],
   hints:[
-    {sel:'#mk-think .hb-steps',i:0,rungs:['Press "+ 1 hundredth" and count the shaded squares again.',
+    {sel:'#mk-think .hb-steps',i:0,rungs:['Drag one small square onto the board and count the shaded squares again.',
       'At ninety-nine squares the ledger reads 3.99. One more fills the board.',
       'A full board is one whole rod, so the line reads 4. Then one more square makes 4.01.']},
     {sel:'#mk-guided .hb-count',i:0,rungs:['The whole rod is already beside the board. Shade only the leftover part.',

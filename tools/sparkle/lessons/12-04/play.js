@@ -41,9 +41,10 @@ let fails=0;function ok(c,m){console.log((c?'ok   ':'FAIL ')+m);if(!c)fails++;}
   ok(!!JSON.parse(await p.evaluate(()=>localStorage.getItem('g4-4-12-04-predict'))||'{}').id,'watch window: the prediction is saved');
 
   const TH=M('think');await center(TH);
-  ok((await p.$$eval(TH+' .hb-steps button',x=>x.length))===4,'Think: four step buttons (+/- a hundredth, +/- a tenth)');
+  const HAND=require('../../test/hand.js')(p);
+  ok((await p.$$eval(TH+' .hb-steps button',x=>x.length))===0&&(await p.$$eval(TH+' .hb-piece',x=>x.length))===2,'Think: no step buttons; a hundredth square and a tenth column lie in the tray (Dec 2026)');
   ok(/3 whole rods/.test(await p.textContent(TH+' .hb-count')),'Think starts at three whole rods and 98 squares');
-  const press=async d=>{await p.click(TH+' .hb-steps button[data-d="'+d+'"]');await p.waitForTimeout(260);};
+  const press=async d=>{await HAND.hbPieceOn(TH,d===10?'p10':'p1');await p.waitForTimeout(200);};
   await press(1);
   await answerNext(TH,'3.99');
   await press(1);
@@ -130,6 +131,7 @@ let fails=0;function ok(c,m){console.log((c?'ok   ':'FAIL ')+m);if(!c)fails++;}
   ok(await p.evaluate(()=>document.documentElement.scrollWidth)<=392,'no sideways scroll at 390 px');
   await p.screenshot({path:path.join(OUT,'page-390.png'),fullPage:true});
 
+  await require('../../test/gather-jobs.js')(p,ok);   /* Gather My Answers: every typed answer under its job */
   ok(!errs.length,'no page errors '+errs.join(' | '));
   console.log(fails?fails+' FAIL':'play-through passed');
   await b.close();process.exit(fails?1:0);

@@ -1,4 +1,4 @@
-// 4.11.02 play-through: every workshop window, every model (tap, drag AND the row buttons), a wrong answer per box, hints,
+// 4.11.02 play-through: every workshop window, every model (tap, drag AND rows dragged from the tile stack by hand), a wrong answer per box, hints,
 // writing, the guide, clean mode. node tools/sparkle/lessons/11-02/play.js   (screenshots → tools/sparkle/out/11-02/)
 const {chromium}=require('playwright');const path=require('path'),fs=require('fs');
 const REPO=path.resolve(__dirname,'../../../..'),OUT=path.join(REPO,'tools/sparkle/out/11-02');fs.mkdirSync(OUT,{recursive:true});
@@ -27,7 +27,7 @@ let fails=0;function ok(c,m){console.log((c?'ok   ':'FAIL ')+m);if(!c)fails++;}
     const r=await p.evaluate(([s,a,b,c,d])=>{const g=document.querySelector(s+' .ag-svg');const q=k=>{const e=g.querySelector('rect[data-c="'+k+'"]').getBoundingClientRect();return [e.left+e.width/2,e.top+e.height/2];};return [q(a+'_'+b),q(c+'_'+d)];},[root,x0,y0,x1,y1]);
     await p.mouse.move(r[0][0],r[0][1]);await p.mouse.down();await p.mouse.move((r[0][0]+r[1][0])/2,(r[0][1]+r[1][1])/2,{steps:6});await p.mouse.move(r[1][0],r[1][1],{steps:6});await p.mouse.up();await p.waitForTimeout(80);}
   async function tap(root,x,y){await center(root);const c=await p.evaluate(([s,k])=>{const e=document.querySelector(s+' .ag-svg rect[data-c="'+k+'"]').getBoundingClientRect();return [e.left+e.width/2,e.top+e.height/2];},[root,x+'_'+y]);await p.mouse.click(c[0],c[1]);await p.waitForTimeout(60);}
-  async function addRows(root,n){for(let k=0;k<n;k++){await p.click(root+' .ag-addrow');await p.waitForTimeout(30);}}
+  const HAND=require('../../test/hand.js')(p),gatherJobs=require('../../test/gather-jobs.js');
   const msg=root=>p.evaluate(s=>document.querySelector(s).querySelector('.ok-msg').textContent,root);
   const sym=root=>p.evaluate(s=>document.querySelector(s+' .ag-sym').textContent,root);
   async function answer(root,i,v){const f=root+' .ag-ask >> nth='+i;await p.fill(f+' >> input',String(v));await p.click(f+' >> button');await p.waitForTimeout(80);return msg(root);}
@@ -42,13 +42,14 @@ let fails=0;function ok(c,m){console.log((c?'ok   ':'FAIL ')+m);if(!c)fails++;}
   await drag(TH,0,0,6,0);ok(/7 of 56/.test(await sym(TH)),'Think: a dragged row lays 7 of 56 tiles, and says how many are left');
   ok(!/rows?\b.*8/.test(await sym(TH)),'Think: the count never shows the number of rows');
   await tap(TH,0,1);ok(/8 of 56/.test(await sym(TH)),'Think: a tap lays one tile');
-  await addRows(TH,8);ok(/56 of 56/.test(await sym(TH)),'Think: + Add a row fills rows until the tiles run out');
-  await p.click(TH+' .ag-addrow');ok(/none left|all 56|Not enough/.test(await msg(TH)),'Think: no tiles left for another row says so');
-  await p.click(TH+' .ag-droprow');ok(/49 of 56/.test(await sym(TH)),'Think: − Take away a row lifts a whole row');await addRows(TH,1);
+  ok(!(await p.$(TH+' .ag-addrow, '+TH+' .ag-droprow')),'Think: no row buttons (Dec 2026: the floor is built by hand)');
+  await HAND.agRowFromStack(TH,8);ok(/56 of 56/.test(await sym(TH)),'Think: rows dragged from the tile stack fill the floor until the tiles run out');
+  await HAND.agRowFromStack(TH,1);ok(/none left|all 56|Not enough/.test(await msg(TH)),'Think: no tiles left for another row says so');
+  await HAND.agLiftRow(TH);ok(/49 of 56/.test(await sym(TH)),'Think: the bottom row is lifted off by its grip, back onto the stack');await HAND.agRowFromStack(TH,1);
   await wrongThenRight(TH,0,392,8,'Think length');ok(await job('j1'),'job 1 done');
   await p.waitForTimeout(900);ok(await p.$eval('.cw-same36',e=>!e.hidden),'Think solved: the turned-floor payoff appears');
   ok(/longer than it is wide/.test(await p.textContent('.cw-same36')),'Leonardo comes back to the prediction');
-  await p.click('.cw-same-go');await p.waitForTimeout(50);ok(/8 ft wide/.test(await p.textContent('.cw-same-n')),'payoff: the floor turns');
+  ok(!(await p.$('.cw-same-go')),'payoff: no ▶ button');await HAND.floorTurn('.cw-same36');ok(/8 ft wide/.test(await p.textContent('.cw-same36 .tm-n')),'payoff: the student turns the floor by its corner handle');
   await p.locator('[data-mk-model="think"]').screenshot({path:path.join(OUT,'think.png')});
   await p.fill('#journal-notice','I notice the floor is 7 feet wide and there are 56 tiles. I wonder how long it is?');
   ok((await p.$$eval('#journal-notice ~ .pq-write .pq-chip.on',x=>x.length))===2,'notice box: a natural answer lights both chips');
@@ -69,7 +70,7 @@ let fails=0;function ok(c,m){console.log((c?'ok   ':'FAIL ')+m);if(!c)fails++;}
   ok(JSON.stringify(await vis())==='[true,false,false]','Lesson: only station 1 shows at first');
   const GS=n=>'[data-mk-model="guided"] .cw-gstep[data-n="'+n+'"]';
   ok(!(await p.$eval(GS(2),e=>e.classList.contains('open'))),'Your Turn: step 2 is locked until step 1 is done');
-  const G1=GS(1)+' .cw-gstep-b > div';await addRows(G1,14);await drag(G1,0,14,5,14);
+  const G1=GS(1)+' .cw-gstep-b > div';await HAND.agRowFromStack(G1,14);await drag(G1,0,14,5,14);
   ok(/90 of 90/.test(await sym(G1)),'Your Turn: rows by button and by drag reach 90');
   await wrongThenRight(G1,0,6,15,'Your Turn rows');
   ok(await p.$eval(GS(2),e=>e.classList.contains('open')),'Your Turn: step 2 opens after step 1');
@@ -82,7 +83,7 @@ let fails=0;function ok(c,m){console.log((c?'ok   ':'FAIL ')+m);if(!c)fails++;}
   await p.locator('#mk-guided').screenshot({path:path.join(OUT,'learn-guided.png')});
   await p.click('.cw-station[data-st="1"] .cw-st-next button',{force:true});await p.waitForTimeout(1200);
   ok(JSON.stringify(await vis())==='[false,true,false]','Next station opens station 2');
-  const DK='[data-mk-model="duke"]';await addRows(DK,11);await drag(DK,0,11,3,11);
+  const DK='[data-mk-model="duke"]';await HAND.agRowFromStack(DK,11);await drag(DK,0,11,3,11);
   await wrongThenRight(DK,0,192,12,'Duke length');await wrongThenRight(DK,1,12,1,'Duke feet');ok(await job('j2'),'job 2 done');
   const SQ='[data-mk-model="square"]';for(let y=0;y<8;y++)await drag(SQ,0,y,7,y);
   ok(/square of 64|all 64/.test(await msg(SQ)),'Square: an 8 by 8 square of 64 is recognized');
@@ -97,13 +98,13 @@ let fails=0;function ok(c,m){console.log((c?'ok   ':'FAIL ')+m);if(!c)fails++;}
   ok(await p.$eval(CA,e=>!e.hidden),'Convert 1: the grid opens');
   await wrongThenRight(CA,0,84,7,'Convert 1 width');
   await ask(CV+' > div:nth-child(2)',0,4);await ask(CV+' > div:nth-child(2)',0,9);const CB=CV+' > div:nth-child(2) > div:nth-child(3)';
-  await addRows(CB,13);await wrongThenRight(CB,0,39,13,'Convert 2 length');ok(await job('j4'),'job 4 done');
+  await HAND.agRowFromStack(CB,13);await wrongThenRight(CB,0,39,13,'Convert 2 length');ok(await job('j4'),'job 4 done');
   const t3=await playWin('note',true);ok(t3&&/mistake/.test(t3),'window "note" ends with the written job');
   const FX='[data-mk-model="fix"]';await wrongThenRight(FX,0,576,9,'Fix side');ok(await job('j5'),'job 5 done');
   const CT='[data-mk-model="cartoon"]';
   await ask(CT+' > div:nth-child(1)',0,21);await ask(CT+' > div:nth-child(1)',0,108);
   const CT2=CT+' > div:nth-child(2) > div:nth-child(2)';ok(await p.$eval(CT+' > div:nth-child(2)',e=>!e.hidden),'Big paper: step 2 opens after the area');
-  await addRows(CT2,18);await wrongThenRight(CT2,0,12,18,'Big paper length');ok(await job('j6'),'job 6 done');
+  await HAND.agRowFromStack(CT2,18);await wrongThenRight(CT2,0,12,18,'Big paper length');ok(await job('j6'),'job 6 done');
   await p.fill('#journal-big','Ask the side I know times what makes the area, then divide and multiply to check. Like 6 × ? = 30 so 30 ÷ 6 = 5 in.');
   ok((await p.$$eval('#journal-big ~ .pq-write .pq-chip.on',x=>x.length))===3,'big idea box: a natural answer lights all 3 chips');
   await p.fill('#journal-fix','He multiplied 72 × 8 but he should divide. 8 × 9 = 72 so the side is 9.');
@@ -117,6 +118,7 @@ let fails=0;function ok(c,m){console.log((c?'ok   ':'FAIL ')+m);if(!c)fails++;}
   ok((await p.$$eval('#journal-prove ~ .pq-write .pq-chip.on',x=>x.length))===2,'prove box: lights both chips');
   await p.fill('#ans-1a','9');await p.evaluate(()=>gatherAnswers());const g=await p.inputValue('#gatheredOutput');
   ok(/Today's big idea/.test(g)&&/Words I learned today/.test(g),'journal opens with the big idea and lists the words');
+  await gatherJobs(p,ok);
   await p.click('.pq-mode');ok(await p.evaluate(()=>getComputedStyle(document.querySelector('.cw-slot')).display==='none'),'windows switch hides the windows');await p.click('.pq-mode');
   await p.reload();await p.waitForTimeout(600);await p.evaluate(()=>switchTab('learn'));
   ok(JSON.stringify(await vis())==='[false,false,true]','Lesson: the open station is remembered after a reload');

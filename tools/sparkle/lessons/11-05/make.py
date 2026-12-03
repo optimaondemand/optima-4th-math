@@ -181,7 +181,7 @@ STUDY = ('<div class="activity bl-slate" id="mk-worked" style="margin-top:16px;"
 WALK = act('mk-walk', SLATE, '🚶', 'Walk and Slide', 'Job 2 · Walk every side, then slide the sides out',
   job('A hound pen bends around the well. First find the fence by walking every side. Then slide the cut sides out and check it against the rectangle around it. <strong>Does the fence change?</strong>',
       ['Round 1: a pen 11 ft by 6 ft, a 3 by 2 corner. Find the two missing sides, then tap every side to walk it.',
-       'Round 2: the same pen. Press "Slide the cut sides out", then find the fence around the whole rectangle.'])
+       'Round 2: the same pen. Drag the two cut sides out to the corner, then find the fence around the whole rectangle.'])
   + tip('hazel', 'Watch what happens to the fence when the sides slide out. The ground gets bigger, but the walk around stays the same.') + model('walk'),
   cls='bl-slate', extra=' style="margin-top:16px;"')
 

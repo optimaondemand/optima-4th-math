@@ -28,7 +28,7 @@ THINK = act('mk-think', '#F2B705;color:#0E1C42', '🤔', 'Think About It: The Ni
   'and the water creeps up <strong>one hundredth of a rod at a time</strong>. The last line reads <strong>3.98 rods</strong>. '
   '<strong>Add one hundredth, then another, then another. What does the ledger say each time?</strong></p></div>'
   + jbox('notice', '👀 What do you notice as the board fills? What do you wonder?', 'Warm-Up - I notice, I wonder', 'I notice… I wonder…')
-  + tip('sim', 'Press the button, then look at the board before you write. Something happens when the last square fills.')
+  + tip('sim', 'Drag a square onto the board, then look at the board before you write. Something happens when the last square fills.')
   + model('think'), cls='bl-yellow')
 
 MENTAL = ('<div class="activity bl-yellow" id="mk-mental" style="margin-top:16px;"><div class="activity-head">'

@@ -41,10 +41,12 @@ let fails=0;function ok(c,m){console.log((c?'ok   ':'FAIL ')+m);if(!c)fails++;}
   ok(!!JSON.parse(await p.evaluate(()=>localStorage.getItem('g4-4-12-05-predict'))||'{}').id,'yard window: the prediction is saved');
 
   const TH=M('think');await center(TH);
-  const cut=async n=>{await p.click(TH+' .hb-cut[data-n="'+n+'"]');await p.waitForTimeout(220);};
-  await cut(20);
+  const HAND=require('../../test/hand.js')(p);
+  ok(!(await p.$(TH+' .hb-cut')),'Think: no "groups" buttons (Dec 2026: the board is cut with the knife)');
+  const cut=async n=>{await HAND.hbCutInto(TH,n);};
+  await HAND.hbKnife(TH,'v',5);
   ok(/Shade the amount first/.test(await p.textContent(TH+' .ok-msg')),'cutting before shading is refused in the student\'s words');
-  await p.click(TH+' .hb-sq[data-i="44"]');await p.waitForTimeout(250);
+  await HAND.hbMend(TH,'v',5);await p.click(TH+' .hb-sq[data-i="44"]');await p.waitForTimeout(250);
   await cut(2);
   ok(/slices through the shaded part/.test(await p.textContent(TH+' .ok-msg')),'a cut through the shaded part is refused, with no answer given');
   await cut(100);
@@ -75,7 +77,7 @@ let fails=0;function ok(c,m){console.log((c?'ok   ':'FAIL ')+m);if(!c)fails++;}
 
   const GD=M('guided');await center(GD);
   await p.click(GD+' .hb-sq[data-i="64"]');await p.waitForTimeout(250);
-  await p.click(GD+' .hb-cut[data-n="20"]');await p.waitForTimeout(250);
+  await HAND.hbCutInto(GD,20);
   await answerNext(GD,'13');await answerNext(GD,'20');
   ok(await p.$$eval(GD+' .hb-ask input',x=>x.every(e=>e.disabled)),'Your Turn: 0.65 cut into twentieths is 13/20');
   await p.locator('#mk-guided').screenshot({path:path.join(OUT,'learn-guided.png')});
@@ -84,11 +86,11 @@ let fails=0;function ok(c,m){console.log((c?'ok   ':'FAIL ')+m);if(!c)fails++;}
   await p.click('.cw-station:not([hidden]) .cw-st-next, .cw-st-next:visible');await p.waitForTimeout(1200);
   const RD=M('reads');await center(RD);
   await p.click(RD+' .hb-sq[data-i="94"]');await p.waitForTimeout(220);
-  await p.click(RD+' .hb-cut[data-n="20"]');await p.waitForTimeout(220);
+  await HAND.hbCutInto(RD,20);
   await answerNext(RD,'19');await answerNext(RD,'20');await p.waitForTimeout(500);
   const RD2=RD+' > div:nth-child(4)';
   await p.click(RD+' .hb-sq[data-i="19"] >> nth=1');await p.waitForTimeout(220);
-  await p.click(RD+' .hb-cut[data-n="5"] >> nth=1');await p.waitForTimeout(220);
+  await HAND.hbCutInto(RD,5,1);
   await answerNext(RD,'1');await answerNext(RD,'5');await answerNext(RD,'1');
   ok(await job('j2'),'job 2 done (0.95 = 19/20, then 1.2 = 1 and 1/5)');
   await p.locator('#mk-reads').screenshot({path:path.join(OUT,'learn-reads.png')});
@@ -98,7 +100,7 @@ let fails=0;function ok(c,m){console.log((c?'ok   ':'FAIL ')+m);if(!c)fails++;}
   ok(t2&&/simplest form|cut the board/i.test(t2),'window "slip" ends with the written job');
   const FX=M('fix');await center(FX);
   await p.click(FX+' .hb-sq[data-i="29"]');await p.waitForTimeout(220);
-  await p.click(FX+' .hb-cut[data-n="10"]');await p.waitForTimeout(220);
+  await HAND.hbCutInto(FX,10);
   await answerNext(FX,'3');await answerNext(FX,'10');
   ok(await job('j3'),'job 3 done (30/100 finished as 3/10)');
   await p.fill('#journal-fix','He stopped at 30/100, which is true but not finished. Three whole columns are shaded, so the board can be cut into ten groups instead of a hundred, and the simplest form is 3/10.');
@@ -112,7 +114,7 @@ let fails=0;function ok(c,m){console.log((c?'ok   ':'FAIL ')+m);if(!c)fails++;}
   ok(await isOk1(BN,2),'bonus: 85/100, 85 ÷ 5 = 17, 100 ÷ 5 = 20');
   const PV=M('prove');await center(PV);
   await p.click(PV+' .hb-sq[data-i="89"]');await p.waitForTimeout(220);
-  await p.click(PV+' .hb-cut[data-n="10"]');await p.waitForTimeout(220);
+  await HAND.hbCutInto(PV,10);
   await answerNext(PV,'9');await answerNext(PV,'10');
   await p.fill('#journal-prove','I shaded ninety squares, which is nine whole columns. Cut by columns there are ten groups and nine are shaded, so the fraction is 9/10. The same squares are shaded either way, so 0.90 and nine tenths are the same amount.');
   ok((await p.$$eval('#journal-prove ~ .pq-write .pq-chip.on',x=>x.length))===3,'prove box: all three chips light');
@@ -140,6 +142,7 @@ let fails=0;function ok(c,m){console.log((c?'ok   ':'FAIL ')+m);if(!c)fails++;}
   ok(await p.evaluate(()=>document.documentElement.scrollWidth)<=392,'no sideways scroll at 390 px');
   await p.screenshot({path:path.join(OUT,'page-390.png'),fullPage:true});
 
+  await require('../../test/gather-jobs.js')(p,ok);   /* Gather My Answers: every typed answer under its job */
   ok(!errs.length,'no page errors '+errs.join(' | '));
   console.log(fails?fails+' FAIL':'play-through passed');
   await b.close();process.exit(fails?1:0);

@@ -153,7 +153,7 @@ PARTS = act('mk-parts', RUST, '➕', 'Add the Parts: a T and Three Boards', 'Job
 WALL = act('mk-wall', SLATE, '🚪', 'The Workshop Wall', 'Job 4 · The whole, minus the cut-outs',
   job('The workshop wall gets fresh paint. The paint does not go on the door or the window. <strong>How many square feet of wall need paint?</strong>',
       ['Find the area of the whole wall.',
-       'Press “Lift out”. Find the door\'s area and the window\'s area.',
+       'Drag the door and the window out of the wall. Find the door\'s area and the window\'s area.',
        'Take both away from the whole wall.'])
   + tip('cora', 'Two cut-outs this time. Take away both of them!') + model('wall'),
   cls='bl-slate', extra=' style="margin-top:16px;"')

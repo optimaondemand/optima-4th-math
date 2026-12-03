@@ -30,7 +30,11 @@ let fails=0;function ok(c,m){console.log((c?'ok   ':'FAIL ')+m);if(!c)fails++;}
   const msg=root=>p.evaluate(s=>{const m=document.querySelectorAll(s+' .ok-msg');return m[m.length-1].textContent;},root);
   const sym=root=>p.textContent(root+' .fb-sym');
   async function center(root){await p.evaluate(s=>document.querySelector(s+' .fb-svg').scrollIntoView({block:'center',behavior:'instant'}),root);await p.waitForTimeout(60);}
-  async function rails(root,side,n){await center(root);for(let i=0;i<n;i++)await p.click(root+' .fb-side[data-s="'+side+'"]');await p.waitForTimeout(60);}
+  const HAND=require('../../test/hand.js')(p),laid={};
+  /* n more rails on a side, unrolled by hand from the coil (or on from the side's own end) */
+  async function rails(root,side,n){const k=root+'|'+side,c=laid[k]||0;await HAND.fbUnroll(root,HAND.fbSide(side,c,c+n),c?side:'coil');
+    laid[k]=c+n;}
+  async function takeDown(root){await p.click(root+' .ok-reset');Object.keys(laid).forEach(k=>{if(k.startsWith(root+'|'))delete laid[k];});}
   async function build(root,w,h){for(const s of ['t','b'])await rails(root,s,w);for(const s of ['r','l'])await rails(root,s,h);}
   // an ask inside a Fence Builder: by its id, or by index for an ask1 list
   async function ansFB(root,id,v){const f=root+' .fb-ask[data-id="'+id+'"]';await p.fill(f+' input',String(v));await p.click(f+' button');await p.waitForTimeout(70);return msg(root);}
@@ -58,9 +62,10 @@ let fails=0;function ok(c,m){console.log((c?'ok   ':'FAIL ')+m);if(!c)fails++;}
   ok(/still 8 feet/.test(await msg(TH)),'Think: after both long sides, the coil holds 8 ft');
   await rails(TH,'r',5);await rails(TH,'l',3);
   ok(/do not match/.test(await msg(TH)),'Think: 5 and 3 use every rail but do not close the garden');
-  await p.click(TH+' .fb-side[data-s="l"]');
+  ok(!(await p.$(TH+' .fb-side, '+TH+' .fb-next')),'Think: no side buttons (Dec 2026: the fence unrolls by hand)');await rails(TH,'l',1);laid[TH+'|l']=3;
   ok(/not enough fencing/.test(await msg(TH)),'Think: a rail more than the coil holds is refused');
-  await p.click(TH+' .ok-reset');await build(TH,11,4);
+  await HAND.fbRollUp(TH,'l');ok(/on the coil: 3/.test(await sym(TH)),'Think: the left side\'s end dropped on the coil rolls those 3 rails back up');
+  await takeDown(TH);await build(TH,11,4);
   ok(/on the coil: 0/.test(await sym(TH)),'Think: 11 + 4 + 11 + 4 uses all 30 ft');
   ok(/4 ft/.test(await p.textContent(TH+' .fb-svg')),'Think: the short side stops saying "?" once the garden closes');
   await wrongRightFB(TH,'two',30,22,'Think two long sides',/ALL the fencing|part of it/);
@@ -145,7 +150,7 @@ let fails=0;function ok(c,m){console.log((c?'ok   ':'FAIL ')+m);if(!c)fails++;}
   await p.evaluate(()=>switchTab('assignment'));await p.waitForTimeout(1000);
   for(const [id,v] of [['1a',50],['1b',25],['1c',50],['2a',40],['2b',8],['3a',18],['3b',324]])await p.fill('#ans-'+id,String(v));
   const BN=M('bonus');
-  for(const [w,h] of [[5,1],[4,2],[3,3]]){await p.click(BN+' .ok-reset');await build(BN,w,h);}
+  for(const [w,h] of [[5,1],[4,2],[3,3]]){await takeDown(BN);await build(BN,w,h);}
   ok(/3 of 3/.test(await p.textContent(BN+' .fb-found')),'bonus: three different gardens from the same 12 rails');
   ok(/9 sq ft/.test(await p.textContent(BN+' .fb-found')),'bonus: the 3 by 3 garden holds the most');
   const PV=M('prove');
@@ -192,6 +197,7 @@ let fails=0;function ok(c,m){console.log((c?'ok   ':'FAIL ')+m);if(!c)fails++;}
   ok(await p.evaluate(()=>document.documentElement.scrollWidth)<=392,'no sideways scroll at 390 px');
   await p.screenshot({path:path.join(OUT,'page-390.png'),fullPage:true});
 
+  await require('../../test/gather-jobs.js')(p,ok);   /* Gather My Answers: every typed answer under its job */
   ok(!errs.length,'no page errors '+errs.join(' | '));
   console.log(fails?fails+' FAIL':'play-through passed');
   await b.close();process.exit(fails?1:0);

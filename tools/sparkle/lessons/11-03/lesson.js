@@ -77,7 +77,7 @@ var CW_DATA = {
       {sel:'.fluency-box',say:'Times facts and take-aways. You will use both today.',ask:[{q:'Why take-aways?',a:'Sometimes you find a big area, then take a smaller area away from it.'}]},
       {sel:'#mk-mental',say:'Split the big number into tens and ones.',ask:[{q:'Why does splitting work?',a:'It is like cutting a rectangle into two smaller ones. Find both parts, then add.'}]},
       {sel:'.mk-board-mount',say:'These are today\'s workshop jobs. Each one uses the same big idea.',ask:[{q:'Do I have to do the jobs in order?',a:'Yes, please. Each job gets you ready for the next one.'}]},
-      {sel:'#mk-think',say:'Look at the mirror and the border. What do you notice?',ask:[{q:'Can I lay the border sheets myself?',a:'Yes! Lay one side at a time with the buttons. Then look at what you built.'},{q:'Where does the border go?',a:'Around the mirror, 2 inches wide on every side. The glass stays clear.'}]},
+      {sel:'#mk-think',say:'Look at the mirror and the border. What do you notice?',ask:[{q:'Can I lay the border sheets myself?',a:'Yes! Drag a border strip from the tray against each side of the mirror. Then look at what you built.'},{q:'Where does the border go?',a:'Around the mirror, 2 inches wide on every side. The glass stays clear.'}]},
       {sel:'#mk-ways',say:'Four friends, four ways. Which one is like yours?',ask:[{q:'Which way is the right way?',a:'All four ways work. Pick the one that makes the most sense to you, and say why.'}]},
       {sel:'#mk-guided',say:'Your turn. One side at a time.',ask:[{q:'How long is the outside?',a:'Add the frame on BOTH ends. Count the frame on the left and on the right.'}]},
       {sel:'#mk-key',say:'These are my measuring rules. I keep them in my notebook.',ask:[{q:'When do I take away?',a:'When the shape is a big rectangle with a piece missing, or a border around something.'}]},
@@ -123,7 +123,7 @@ function modelMental(m){
 /* Warm-Up · Think: the Duke's mirror border. Any method: lay the border and count, or work it out. No rule is taught here. */
 function modelThink(m){
   cut(m,{key:'g4-4-11-03-think',unit:IN,mode:'border',inner:{w:8,h:6},p:2,innerName:'mirror',cell:30,askNow:true,
-    todo:'<b>The Duke\'s mirror.</b> Each square is 1 inch. Press the buttons to lay the border one side at a time, or work it out your own way.',
+    todo:'<b>The Duke\'s mirror.</b> Each square is 1 inch. Drag the border strips against the mirror one side at a time, or work it out your own way.',
     ask:[{q:'The border needs how many gold sheets?',unit:'sheets',answer:72,
       mistakes:[{v:48,text:'48 sheets would cover the mirror itself. The gold goes around the mirror, not on it.'},
                 {v:120,text:'120 sheets would cover the mirror AND the border. The glass stays clear.'},
@@ -229,7 +229,7 @@ return {
     {id:'j4',t:'Paint the wall, not the door or window',w:'Lesson · The Workshop Wall',go:'#mk-wall',tab:'learn',coins:0},
     {id:'j5',t:'Fix Bernardo\'s frame',w:'Lesson · Bernardo\'s Frame',go:'#mk-fix',tab:'learn',coins:0}],
   hints:[
-    {sel:'#mk-think .callout-think',rungs:['Press the buttons to lay the border on each side. Look at what you built.','You can count the sheets. Or find the size of the mirror AND the border together, then take the mirror away.','Here are different numbers: a 3 in by 2 in card with a 1-inch border is 5 in by 4 in all together. 20 − 6 = 14 sheets.']},
+    {sel:'#mk-think .callout-think',rungs:['Drag a strip from the tray against each side of the mirror. Look at what you built.','You can count the sheets. Or find the size of the mirror AND the border together, then take the mirror away.','Here are different numbers: a 3 in by 2 in card with a 1-inch border is 5 in by 4 in all together. 20 − 6 = 14 sheets.']},
     {sel:'#mk-guided .activity-body > p',rungs:['Lay the frame on all four sides first. Watch the outside lines grow.','The outside length is 1 + 9 + 1: the frame is on BOTH ends.','Here are different numbers: a 5 in by 2 in card with a 1-inch frame is 7 in by 4 in. 28 − 10 = 18.']},
     {sel:'#mk-ell .activity-body > .mk-todo',rungs:['Find the inside corner of the L. A cut that starts there makes two rectangles.','A side with no label is part of a longer side. 9 ft − 4 ft or 10 ft − 4 ft can help.','Here are different numbers: a 6 by 5 rectangle with a 2 by 2 corner missing. 30 − 4 = 26.']},
     {sel:'#mk-parts .activity-body > .mk-todo',rungs:['Cut the T where the top meets the stem.','Find each part\'s area: length × width. Then add.','Here are different numbers: parts of 5 × 2 = 10 and 2 × 3 = 6 make 16 in all.']},

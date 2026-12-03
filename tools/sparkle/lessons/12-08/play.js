@@ -144,6 +144,7 @@ let fails=0;function ok(c,m){console.log((c?'ok   ':'FAIL ')+m);if(!c)fails++;}
   ok(await p.evaluate(()=>document.documentElement.scrollWidth)<=392,'no sideways scroll at 390 px');
   await p.screenshot({path:path.join(OUT,'page-390.png'),fullPage:true});
 
+  await require('../../test/gather-jobs.js')(p,ok);   /* Gather My Answers: every typed answer under its job */
   ok(!errs.length,'no page errors '+errs.join(' | '));
   console.log(fails?fails+' FAIL':'play-through passed');
   await b.close();process.exit(fails?1:0);

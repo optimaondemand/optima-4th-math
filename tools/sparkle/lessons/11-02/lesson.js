@@ -126,7 +126,7 @@ function modelMental(m){
 /* Warm-Up · Think: the storeroom floor. Any method: lay rows of 7, count by 7s, or a fact. No rule is taught here. */
 function modelThink(m){
   grid(m,{key:'g4-4-11-02-think',unit:FT,cols:7,rows:11,n:56,mode:'rows',dimW:'7 ft',dimH:'? ft',cell:34,
-    todo:'<b>The storeroom floor.</b> Each square is 1 foot. Tap or drag to lay tiles, or press <b>+ Add a row</b>. You have 56 tiles. Or work it out your own way.',
+    todo:'<b>The storeroom floor.</b> Each square is 1 foot. Tap or drag to lay tiles, or drag a whole row from the tile stack. You have 56 tiles. Or work it out your own way.',
     goalText:'All 56 tiles are on the floor, in full rows. None are left over.',
     ask:[{q:'The floor is how many feet long?',unit:'ft',answer:8,
       mistakes:[{v:392,text:'56 × 7 makes a much bigger number. You already know the tiles: 56. Think: rows of 7 tiles, how many rows use all 56?'},
@@ -139,19 +139,14 @@ function modelThink(m){
   if(ok())setJob('j1',m);
   /* the payoff, only after the Think is solved: Leonardo answers the prediction, and the same 56 tiles turn 7 by 8 → 8 by 7 */
   var same=sub(m,'cw-same36');same.hidden=true;
-  var T=16,svgNS='http://www.w3.org/2000/svg',W=8*T+12,H=8*T+12;
   var PRED={longer:'Before you counted, you thought the floor was longer than it is wide. You were right!',shorter:'Before you counted, you thought the floor was shorter than it is wide.',square:'Before you counted, you thought the floor was a square.',unsure:'Before you counted, you weren\'t sure.'};
-  same.innerHTML='<div class="cw-predict" hidden><canvas width="32" height="32" aria-hidden="true"></canvas><p></p></div><div class="cw-same-h">🔁 The same tiles, turned</div><svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="56 tiles in 8 rows of 7 turn into 7 rows of 8. There are 56 tiles both times."></svg>'+
-    '<div class="cw-same-row"><button type="button" class="ok-btn cw-same-go">▶ Turn the floor</button><span class="cw-same-n">56 tiles</span></div>'+
+  same.innerHTML='<div class="cw-predict" hidden><canvas width="32" height="32" aria-hidden="true"></canvas><p></p></div><div class="cw-same-h">🔁 The same tiles, turned</div>'+
+    '<p class="cw-same-do">Grab the round handle on the corner and turn the floor.</p><div class="cw-same-tm"></div>'+
     '<p class="cw-same-q"><b>Think:</b> What changed? What stayed the same?</p>';
-  var sv=same.querySelector('svg'),tiles=[],shape=0,rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function at(k,sh){var c=sh?8:7;return {x:6+(k%c)*T,y:6+Math.floor(k/c)*T};}
-  for(var k=0;k<56;k++){var r=document.createElementNS(svgNS,'rect');var p0=at(k,0);r.setAttribute('x',p0.x+1);r.setAttribute('y',p0.y+1);r.setAttribute('width',T-2);r.setAttribute('height',T-2);r.setAttribute('rx',2);r.setAttribute('fill','#F2B705');r.setAttribute('stroke','#B88600');sv.appendChild(r);tiles.push(r);}
-  function move(to){var t0=performance.now(),D=rm?0:1200;(function f(now){var q=D?Math.min(1,(now-t0)/D):1;
-    tiles.forEach(function(r,k){var e=q<.5?2*q*q:1-Math.pow(-2*q+2,2)/2,a=at(k,1-to),b=at(k,to);r.setAttribute('x',a.x+(b.x-a.x)*e+1);r.setAttribute('y',a.y+(b.y-a.y)*e+1);});
-    if(q<1)requestAnimationFrame(f);})(t0);}
-  var go=same.querySelector('.cw-same-go');go.onclick=function(){shape=1-shape;move(shape);go.textContent=shape?'◀ Turn it back':'▶ Turn the floor';
-    same.querySelector('.cw-same-n').textContent=shape?'56 tiles · 8 ft wide':'56 tiles · 7 ft wide';};
+  /* Dec 2026 (Porter): the student turns the floor by hand, no ▶ button: OAOKit.tileMove mode turn */
+  OAOKit.tileMove(same.querySelector('.cw-same-tm'),{key:'g4-4-11-02-turn',mode:'turn',from:{w:7,h:8},T:16,
+    label:'56 tiles in 8 rows of 7. Grab the round handle on the corner and turn the floor; arrow keys turn it a quarter at a time. There are 56 tiles both times.',
+    countText:function(s){return s.q%2?'56 tiles · 8 ft wide':'56 tiles · 7 ft wide';}});
   function predict(){var pr=OAOKit._ls('g4-4-11-02-predict',null),box=same.querySelector('.cw-predict');
     if(!pr||!PRED[pr.id])return;box.querySelector('p').innerHTML='<b>Leonardo:</b> '+PRED[pr.id]+' The floor is 8 feet long and 7 feet wide. What do you think now?';box.hidden=false;
     var pc=box.querySelector('canvas');if(pc&&window.CWART)CWART.portrait(pc,'leo',true);}
@@ -282,7 +277,7 @@ return {
     {id:'j6',t:'Size the second drawing paper',w:'Lesson · The Big Drawing Paper',go:'#mk-cartoon',tab:'learn',coins:0}],
   hints:[
     {sel:'#mk-think .callout-think',rungs:['One row across the floor uses 7 tiles. Lay a row, then another. Keep going until the tiles run out.','Count by 7s as you lay rows: 7, 14, 21, … Stop when you reach 56. Each row is 1 foot of the length.','Here are different numbers: 24 tiles on a floor 4 ft wide make rows of 4. 4, 8, 12, 16, 20, 24 is 6 rows, so the floor is 6 ft long.']},
-    {sel:'#mk-guided .activity-body > p',rungs:['Start with Step 1: press + Add a row, or drag across a row of 6. Keep going until the sheets run out.','Each row is 1 inch of the length. 6 × ? = 90 asks how many rows of 6 make 90.','Here are different numbers: 42 sheets in rows of 6 make 7 rows, because 6 × 7 = 42.']},
+    {sel:'#mk-guided .activity-body > p',rungs:['Start with Step 1: drag a row from the tile stack, or drag across a row of 6. Keep going until the sheets run out.','Each row is 1 inch of the length. 6 × ? = 90 asks how many rows of 6 make 90.','Here are different numbers: 42 sheets in rows of 6 make 7 rows, because 6 × 7 = 42.']},
     {sel:'#mk-duke .activity-body > .mk-todo',rungs:['Lay one row of 4 sheets across the top. Then add rows.','Count by 4s as you add rows: 4, 8, 12, … until you reach 48.','Here are different numbers: 20 sheets in rows of 4 make 5 rows, so that panel is 5 inches long.']},
     {sel:'#mk-square .activity-body > .mk-todo',rungs:['Start with a row. How long must one row be?','Try numbers times themselves. 6 × 6 = 36 is too small. 9 × 9 = 81 is too big. Try the numbers in between.','Here are different numbers: a square of 16 sheets has sides of 4, because 4 × 4 = 16.']},
     {sel:'#mk-convert .activity-body > .mk-todo',rungs:['Look at the units. The area is in square inches. Is the side in inches?','1 foot is 12 inches. For a fraction of a foot, split 12 inches into equal parts.','Here are different numbers: area 30 square inches, one side ½ ft. ½ ft is 6 in, and 30 ÷ 6 = 5 in.']},

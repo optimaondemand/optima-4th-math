@@ -28,7 +28,12 @@
 <div class="demo"><h2>Fence Builder · missing (a set length of fencing, one side given)</h2><code>OAOKit.fenceBuilder(el, {mode:'missing', …})</code><div id="d-fbm"></div></div>
 <div class="demo"><h2>Fence Builder · free (a fixed number of rails)</h2><code>OAOKit.fenceBuilder(el, {mode:'free', …})</code><div id="d-fbf"></div></div>
 <div class="demo"><h2>Perimeter Walker · walk (missing sides, then add all six)</h2><code>OAOKit.perimeterWalker(el, {mode:'walk', …})</code><div id="d-pww"></div></div>
-<div class="demo"><h2>Perimeter Walker · slide (out to the bounding rectangle)</h2><code>OAOKit.perimeterWalker(el, {mode:'slide', …})</code><div id="d-pws"></div></div>
+<div class="demo"><h2>Perimeter Walker · slide (drag the cut sides out by hand)</h2><code>OAOKit.perimeterWalker(el, {mode:'slide', …})</code><div id="d-pws"></div></div>
+<div class="demo"><h2>Area Grid · rows (drag rows from the tile stack)</h2><code>OAOKit.areaGrid(el, {mode:'rows', n, …})</code><div id="d-agr"></div></div>
+<div class="demo"><h2>Tile Mover · reshape (carry the strip into the square)</h2><code>OAOKit.tileMove(el, {mode:'reshape', …})</code><div id="d-tmr"></div></div>
+<div class="demo"><h2>Tile Mover · turn (swing the floor by its corner)</h2><code>OAOKit.tileMove(el, {mode:'turn', …})</code><div id="d-tmt"></div></div>
+<div class="demo"><h2>Hundredths Board · cut (the knife)</h2><code>OAOKit.hundredthsBoard(el, {mode:'cut', …})</code><div id="d-hbc"></div></div>
+<div class="demo"><h2>Hundredths Board · step (pieces on and off)</h2><code>OAOKit.hundredthsBoard(el, {mode:'step', …})</code><div id="d-hbs"></div></div>
 <script src="../../assets/sparkle/oao-kit.js"></script>
 <script>
 var $=function(s){return document.getElementById(s);};
@@ -83,11 +88,16 @@ var FT={s:'ft',one:'foot',many:'feet'},INCH={s:'in',one:'inch',many:'inches'};
 OAOKit.shapeCutter($('d-scs'),{unit:FT,mode:'split',w:6,h:5,holes:[{x:3,y:0,w:3,h:2}],ways:2,
   dims:[{x1:0,y1:0,x2:3,y2:0,side:'top',text:'3 ft'},{x1:0,y1:0,x2:0,y2:5,side:'left',text:'5 ft'},{x1:0,y1:5,x2:6,y2:5,side:'bottom',text:'6 ft'},{x1:6,y1:2,x2:6,y2:5,side:'right',text:'3 ft'}],
   todo:'Click a dashed line to cut the L into 2 rectangles.',doneText:'Two splits, the same total.'});
-OAOKit.shapeCutter($('d-sca'),{unit:FT,mode:'away',w:7,h:5,holes:[{x:1,y:2,w:2,h:3,name:'door'}],todo:'Find the whole, lift the door out, take it away.'});
-OAOKit.shapeCutter($('d-scb'),{unit:INCH,mode:'border',inner:{w:5,h:3},p:1,innerName:'card',todo:'Lay the border on all four sides.'});
+OAOKit.shapeCutter($('d-sca'),{unit:FT,mode:'away',w:7,h:5,holes:[{x:1,y:2,w:2,h:3,name:'door'}],todo:'Find the whole, drag the door out, take it away.'});
+OAOKit.shapeCutter($('d-scb'),{unit:INCH,mode:'border',inner:{w:5,h:3},p:1,innerName:'card',todo:'Drag a border strip against each side.'});
 OAOKit.fenceBuilder($('d-fbw'),{unit:FT,mode:'walk',w:7,h:4,todo:'Lay a rail on every side, then find the distance around.'});
 OAOKit.fenceBuilder($('d-fbm'),{unit:FT,mode:'missing',total:22,known:7,todo:'22 feet of fencing. The long side is 7 feet. Use every rail.'});
 OAOKit.fenceBuilder($('d-fbf'),{unit:FT,mode:'free',rails:10,record:true,need:2,todo:'10 rails. Build two different gardens that use every rail.'});
 OAOKit.perimeterWalker($('d-pww'),{unit:FT,mode:'walk',bw:10,bh:5,notch:{w:3,h:2},name:'pen',wellName:'well',todo:'Find the two missing sides, then walk every side to add the fence.'});
-OAOKit.perimeterWalker($('d-pws'),{unit:FT,mode:'slide',bw:10,bh:5,notch:{w:3,h:2},name:'pen',wellName:'well',todo:'Slide the cut sides out to the bounding rectangle.'});
+OAOKit.perimeterWalker($('d-pws'),{unit:FT,mode:'slide',bw:10,bh:5,notch:{w:3,h:2},name:'pen',wellName:'well',todo:'Drag the two cut sides out to the corner.'});
+OAOKit.areaGrid($('d-agr'),{unit:FT,cols:5,rows:8,n:20,mode:'rows',dimW:'5 ft',dimH:'? ft',todo:'20 tiles, 5 ft wide. Drag rows from the stack.',ask:[{q:'Rows:',unit:'rows',answer:4}]});
+OAOKit.tileMove($('d-tmr'),{mode:'reshape',from:{w:8,h:2},to:{w:4,h:4},T:18,countText:function(s){var m=s.at.filter(function(r){return r>=0;}).length*4;return '16 tiles · '+m+' in the square';}});
+OAOKit.tileMove($('d-tmt'),{mode:'turn',from:{w:3,h:5},T:18,countText:function(s){return '15 tiles · '+(s.q%2?5:3)+' wide';}});
+OAOKit.hundredthsBoard($('d-hbc'),{mode:'cut',level:0.6,unit:'rod',todo:'Shade 0.6, then cut the board into the biggest equal groups.'});
+OAOKit.hundredthsBoard($('d-hbs'),{mode:'step',start:1.99,unit:'rods',todo:'Add one hundredth.',seq:[{say:'One square on.',q:'The new line:',a:2}]});
 </script></body></html>

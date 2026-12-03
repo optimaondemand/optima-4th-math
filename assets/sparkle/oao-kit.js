@@ -1077,7 +1077,9 @@ K.splitter=splitter;K.ribbon=ribbon;K.clock=clock;K.pour=pour;K.scale=scale;K.un
            ask:[{q, unit, answer, accept:[…], mistakes:[{v, text}], hint}], goalText, doneText, onGoal(root), onDone(root) }
    mode:'rows' (4.11.02, a missing side): the width is fixed (cols) and the other side is unknown. Students lay rows of the width
    until all n tiles are used (cfg.n), then count the rows. The outline grows with the rows they build, the unknown side shows
-   cfg.dimH ('? ft'), "+ Add a row" / "− Take away a row" buttons lay or lift a whole row, and the count says tiles laid and left.
+   cfg.dimH ('? ft'). A tile stack above the floor holds a row of tiles the width of the floor: drag it onto the floor and it
+   slides in under the last full row; grab the grip beside the bottom row (⠿) and drag that row off the floor to lift it
+   (Dec 2026: no buttons operate the floor). The count says tiles laid and left.
    It never shows the number of rows. areaText:'Area = 98 sq in' writes a given area inside the outline (Dimensions' picture). */
 (function(K){
 'use strict';
@@ -1086,16 +1088,24 @@ var NS='http://www.w3.org/2000/svg',TILE='#F2B705',TILE_D='#B98A00',LINE='#D9DEE
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 function num(v){var t=String(v==null?'':v).replace(/[,\s]/g,'');return t===''||isNaN(+t)?null:+t;}
 function S(tag,a,p){var e=document.createElementNS(NS,tag);for(var k in a){if(k==='text')e.textContent=a[k];else e.setAttribute(k,a[k]);}if(p)p.appendChild(e);return e;}
+function agStyle(){if(document.getElementById('ag-style'))return;var e=document.createElement('style');e.id='ag-style';
+  e.textContent='.ag-stack{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0 4px;padding:6px 10px;border:2px dashed #F2D27A;background:#FFFBEF;border-radius:10px;font:800 13px Nunito,sans-serif;color:#0E1C42}'
+   +'.ag-stack.dz-hot{background:#FFF1BF}.ag-stack-n{color:#9E4552}'
+   +'.ag-rowbar{display:inline-flex;gap:2px;padding:3px;border-radius:6px;cursor:grab;touch-action:none;min-height:16px}.ag-rowbar:focus{outline:3px solid #2F6FDE}'
+   +'.ag-rowbar i{display:inline-block;background:#F2B705;border:1.2px solid #B98A00;border-radius:3px}.ag-rowbar.empty{opacity:.55}'
+   +'.ag-wrap.dz-hot .ag-svg{outline:3px dashed #F2B705;outline-offset:2px}.ag-grip:focus rect{stroke:#2F6FDE;stroke-width:3}';
+  document.head.appendChild(e);}
 function areaGrid(root,cfg){
   var U=cfg.unit||{s:'',one:'unit',many:'units'},C=cfg.cols,Rw=cfg.rows,rect=cfg.rect||{x:0,y:0,w:C,h:Rw},mode=cfg.mode||'cover';
   var ROWS=mode==='rows',N=cfg.n||0;
   var st=ls(cfg.key,null)||{t:{},a:{},ok:{},found:[],goal:false,done:false};st.t=st.t||{};st.a=st.a||{};st.ok=st.ok||{};st.found=st.found||[];
   var cur={x:rect.x,y:rect.y},asks=cfg.ask||[];
   root.classList.add('ok-tool','ag');
-  root.innerHTML=(cfg.todo?'<p class="ok-do">'+cfg.todo+'</p>':'')+'<div class="ag-wrap"><svg class="ag-svg" tabindex="0" role="application" aria-label="Grid of 1-'+esc(U.one)+' squares. Tap a square to lay a tile, or drag across squares. Arrow keys move, Space lays or lifts a tile."></svg></div>'+
+  if(ROWS&&K._u13)K._u13.style();agStyle();
+  root.innerHTML=(cfg.todo?'<p class="ok-do">'+cfg.todo+'</p>':'')+(ROWS?'<div class="ag-stack" data-drop="stack"><span class="ag-stack-h">🧱 Tile stack</span><span class="ag-rowbar" data-drag="row" tabindex="0" role="button" aria-label="A row of tiles from the stack. Drag it onto the floor, or press Enter to lay it."></span><span class="ag-stack-n"></span></div>':'')+'<div class="ag-wrap"'+(ROWS?' data-drop="floor"':'')+'><svg class="ag-svg" tabindex="0" role="application" aria-label="Grid of 1-'+esc(U.one)+' squares. Tap a square to lay a tile, or drag across squares. Arrow keys move, Space lays or lifts a tile."></svg></div>'+
     '<div class="ok-sym ag-sym" aria-live="polite"></div>'+(cfg.record?'<div class="ag-found"></div>':'')+
     (asks.length?'<div class="ag-asks">'+asks.map(function(q,i){return '<form class="ag-ask" data-i="'+i+'"><label>'+q.q+' <input type="text" inputmode="numeric" autocomplete="off" aria-label="'+esc(String(q.q).replace(/<[^>]+>/g,''))+'" value="'+esc(st.a[i]||'')+'"> <span class="ag-u">'+esc(q.unit||'')+'</span></label> <button class="ok-btn" type="submit">Check</button><span class="ag-fb" aria-live="polite"></span></form>';}).join('')+'</div>':'')+
-    '<div class="ok-msg" aria-live="polite"></div><div class="ok-row">'+(ROWS?'<button class="ok-btn ag-addrow" type="button">+ Add a row</button><button class="ok-btn ag-droprow" type="button">− Take away a row</button>':'')+'<button class="ok-btn ok-reset" type="button">↺ Clear the tiles</button></div>';
+    '<div class="ok-msg" aria-live="polite"></div><div class="ok-row"><button class="ok-btn ok-reset" type="button">↺ Clear the tiles</button></div>';
   var svg=root.querySelector('.ag-svg'),msg=root.querySelector('.ok-msg'),sym=root.querySelector('.ag-sym');
   function say(t,k){msg.className='ok-msg'+(k?' '+k:'');msg.innerHTML=t||'';}
   function save(){lsSet(cfg.key,st);}
@@ -1151,6 +1161,13 @@ function areaGrid(root,cfg){
       if(cfg.split){var sx=rx+cfg.split.at*z;S('line',{x1:sx,y1:ry-4,x2:sx,y2:ry+rh+4,stroke:'#9E4552','stroke-width':2.5,'stroke-dasharray':'5 4',style:'pointer-events:none'},svg);
         cfg.split.labels.forEach(function(lb,i){var a=i?sx:rx,b=i?rx+rw:sx;S('line',{x1:a,y1:ry+rh+12,x2:b,y2:ry+rh+12,stroke:'#9E4552','stroke-width':1.4,'marker-start':mk,'marker-end':mk},svg);
           S('text',{x:(a+b)/2,y:ry+rh+27,'text-anchor':'middle','font-size':13,'font-weight':800,fill:'#9E4552','font-family':'Nunito,Arial,sans-serif',text:lb},svg);});}}
+    if(ROWS){var ur=usedRows();
+      if(ur){var gy=MT+(ur-1)*z,gp=S('g',{class:'ag-grip','data-drag':'lift',tabindex:0,role:'button','aria-label':'The bottom row. Drag it off the floor to lift it back onto the stack, or press Enter.',style:'cursor:grab;touch-action:none'},svg);
+        S('rect',{x:ML-34,y:gy+2,width:24,height:Math.max(14,z-4),rx:5,fill:'#FFF1BF',stroke:TILE_D,'stroke-width':1.4},gp);
+        S('text',{x:ML-22,y:gy+z/2+5,'text-anchor':'middle','font-size':14,'font-weight':900,fill:TILE_D,'font-family':'Nunito,Arial,sans-serif',style:'pointer-events:none',text:'⠿'},gp);}
+      var bar=root.querySelector('.ag-rowbar'),lft=N-count(),k2=Math.min(C,Math.max(0,lft)),tz=Math.max(10,z-2);
+      bar.innerHTML=new Array(k2+1).join('<i style="width:'+tz+'px;height:'+tz+'px"></i>');bar.classList.toggle('empty',lft<C);
+      root.querySelector('.ag-stack-n').textContent=lft>0?(lft<C?'Not enough for a whole row':''):'The stack is empty';}
     if(document.activeElement===svg)S('rect',{x:ML+cur.x*z+1,y:MT+cur.y*z+1,width:z-2,height:z-2,fill:'none',stroke:'#2F6FDE','stroke-width':3,style:'pointer-events:none'},svg);
     var n=count();sym.innerHTML=cfg.sym?cfg.sym(n,shape(),st):ROWS?'Tiles laid: <b>'+n+'</b> of '+N+' · tiles left: <b>'+(N-n)+'</b>':(cfg.showCount===false?'':'Tiles laid: <b>'+n+'</b>'+(n?' · each tile is 1 square '+esc(U.one):''));
   }
@@ -1173,9 +1190,19 @@ function areaGrid(root,cfg){
   function sr(){live.textContent='Row '+(cur.y+1)+', column '+(cur.x+1)+', '+(st.t[cur.x+'_'+cur.y]?'tile':'empty')+'.';}
   svg.addEventListener('focus',render);svg.addEventListener('blur',render);
   root.querySelector('.ok-reset').onclick=function(){st.t={};save();render();say('');};
-  if(ROWS){root.querySelector('.ag-addrow').onclick=function(){var y=fullRows();if(y>=Rw)return;if(N&&count()+C-[].filter.call(Array(C).fill(0).map(function(_,x){return st.t[x+'_'+y];}),Boolean).length>N){say(cfg.outText||('Not enough tiles left for a whole row. There are '+(N-count())+' left.'),'hint');return;}
-      for(var x=0;x<C;x++)st.t[x+'_'+y]=1;snd.click();after();};
-    root.querySelector('.ag-droprow').onclick=function(){var y=usedRows()-1;if(y<0)return;for(var x=0;x<C;x++)delete st.t[x+'_'+y];snd.click();say('');after();};}
+  /* rows mode: the floor is built by hand. A row from the stack slides in under the last full row; the bottom row is
+     lifted by its grip and dragged off the floor (Dec 2026, Porter: no remote buttons). */
+  function layRow(){var y=fullRows();if(y>=Rw)return;var need=0;for(var x=0;x<C;x++)if(!st.t[x+'_'+y])need++;
+    if(N&&count()+need>N){snd.no();say(cfg.outText||('Not enough tiles left for a whole row. There are '+(N-count())+' left.'),'hint');return;}
+    for(x=0;x<C;x++)st.t[x+'_'+y]=1;snd.click();say('');after();}
+  function liftRow(){var y=usedRows()-1;if(y<0)return;for(var x=0;x<C;x++)delete st.t[x+'_'+y];snd.click();say('');after();}
+  if(ROWS&&K._u13)K._u13.dnd(root,{
+    ghost:function(el){var g=document.createElement('span');g.className='ag-rowbar';var tz=Math.max(10,z-2),k=el.getAttribute('data-drag')==='row'?Math.min(C,N-count()):C;
+      g.innerHTML=new Array(Math.max(1,k)+1).join('<i style="width:'+tz+'px;height:'+tz+'px"></i>');return g;},
+    drop:function(el,t){var w=el.getAttribute('data-drag'),to=t&&t.getAttribute('data-drop');
+      if(w==='row'){if(to==='floor')layRow();else say('Drop the row on the floor.','hint');}
+      else if(w==='lift'){if(to==='floor'){render();say('Drag the row off the floor to lift it.','hint');}else liftRow();}},
+    key:function(el){if(el.getAttribute('data-drag')==='row')layRow();else liftRow();}});
   [].forEach.call(root.querySelectorAll('.ag-ask'),function(f){var i=+f.dataset.i,q=asks[i],inp=f.querySelector('input'),fb=f.querySelector('.ag-fb');
     function mark(){f.classList.add('ok');inp.disabled=true;fb.textContent='✓';}
     if(st.ok[i])mark();
@@ -1191,16 +1218,106 @@ function areaGrid(root,cfg){
 K.areaGrid=areaGrid;
 })(OAOKit);
 
+/* ═══ OAO MATH KIT, part 3b · Tile Mover (Dec 2026, Unit 11 · the 4.11.01 and 4.11.02 payoffs) ═══
+   The same tiles, worked by hand (Porter, Dec 2026: no ▶ buttons that move the object for the student).
+   mode:'reshape' (4.11.01) a strip of tiles (from:{w,h}) and an empty frame (to:{w,h}) below it. The strip is cut into
+                  pieces one frame-row long; grab a piece and drag it into the frame, where it slides into the next empty
+                  row. Drag a row of the frame back up to the strip to return it. Enter moves the next piece, Backspace
+                  takes the last row back.
+   mode:'turn'    (4.11.02) a floor (from:{w,h}) with a round handle on its corner: grab the handle and swing it, and the
+                  whole floor turns with it, settling on the nearest quarter turn. Arrow keys turn it a quarter at a time.
+   The count never changes: cfg.countText(state) writes the line under the picture (e.g. '56 tiles · 8 ft wide').
+   cfg = { key, mode, from:{w,h}, to:{w,h} (reshape), T (tile size, default 16), label (aria), countText(st), onChange(st) } */
+(function(K){
+'use strict';
+var snd=K._snd,ls=K._ls,lsSet=K._lsSet;
+var NS='http://www.w3.org/2000/svg',TILE='#F2B705',TILE_D='#B88600',NAVY='#0E1C42',LINE='#D9DEEA';
+function S(tag,a,p){var e=document.createElementNS(NS,tag);for(var k in a){if(k==='text')e.textContent=a[k];else e.setAttribute(k,a[k]);}if(p)p.appendChild(e);return e;}
+function pt(svg,e){var m=svg.getScreenCTM();if(!m)return {x:0,y:0};var p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;p=p.matrixTransform(m.inverse());return {x:p.x,y:p.y};}
+function tileMove(root,cfg){
+  var mode=cfg.mode||'reshape',T=cfg.T||16,F=cfg.from,G=cfg.to||F,n=F.w*F.h;
+  var st=ls(cfg.key,null)||{};
+  root.classList.add('ok-tool','tm');root.innerHTML='';
+  var svg=S('svg',{class:'tm-svg',tabindex:0,role:'application','aria-label':cfg.label||''},root);
+  var cnt=document.createElement('div');cnt.className='cw-same-n tm-n';cnt.setAttribute('aria-live','polite');
+  var row=document.createElement('div');row.className='cw-same-row';row.appendChild(cnt);root.appendChild(row);
+  function save(){lsSet(cfg.key,st);}
+  function tell(){cnt.textContent=cfg.countText?cfg.countText(st):n+' tiles';if(cfg.onChange)cfg.onChange(st);}
+  if(mode==='reshape'){
+    /* pieces: the strip read row by row, cut into lengths of the frame's width */
+    var PW=G.w,NP=Math.ceil(n/PW),M=6,GAP=26,W=Math.max(F.w,G.w)*T+2*M,FX=M+(W-2*M-G.w*T)/2,SY=M,QY=M+F.h*T+GAP,H=QY+G.h*T+M;
+    if(!st.at||st.at.length!==NP){st.at=[];for(var i=0;i<NP;i++)st.at.push(-1);}   /* -1 = in the strip, r = row r of the frame */
+    svg.setAttribute('viewBox','0 0 '+W+' '+H);
+    var stripX=M+(W-2*M-F.w*T)/2;
+    function home(p){var k=p*PW;return {x:stripX+(k%F.w)*T,y:SY+Math.floor(k/F.w)*T};}
+    function slot(r){return {x:FX,y:QY+r*T};}
+    function len(p){return Math.min(PW,n-p*PW);}
+    function draw(){while(svg.firstChild)svg.removeChild(svg.firstChild);
+      /* the strip's place and the frame, as plain outlines */
+      S('rect',{x:stripX,y:SY,width:F.w*T,height:F.h*T,fill:'none',stroke:LINE,'stroke-width':1.4,'stroke-dasharray':'4 3'},svg);
+      for(var y=0;y<G.h;y++)for(var x=0;x<G.w;x++)S('rect',{x:FX+x*T,y:QY+y*T,width:T,height:T,fill:'#fff',stroke:LINE,'stroke-width':1},svg);
+      S('rect',{x:FX,y:QY,width:G.w*T,height:G.h*T,fill:'none',stroke:NAVY,'stroke-width':2.2,class:'tm-frame'},svg);
+      for(var p=0;p<NP;p++){var o=st.at[p]<0?home(p):slot(st.at[p]),g=S('g',{class:'tm-piece','data-p':p,style:'cursor:grab;touch-action:none'},svg);
+        S('rect',{x:o.x,y:o.y,width:len(p)*T,height:T,fill:'transparent'},g);   /* the gaps between tiles grab too */
+        for(var k=0;k<len(p);k++)S('rect',{x:o.x+k*T+1,y:o.y+1,width:T-2,height:T-2,rx:2,fill:TILE,stroke:TILE_D},g);}
+      tell();}
+    function nextRow(){var used=st.at.filter(function(r){return r>=0;});for(var r=0;r<G.h;r++)if(used.indexOf(r)<0)return r;return -1;}
+    function toFrame(p){var r=nextRow();if(r<0)return false;st.at[p]=r;snd.click();save();draw();return true;}
+    function toStrip(p){st.at[p]=-1;snd.click();save();draw();}
+    var drag=null;
+    svg.addEventListener('pointerdown',function(e){var g=e.target.closest&&e.target.closest('.tm-piece');if(!g)return;e.preventDefault();
+      try{svg.setPointerCapture(e.pointerId);}catch(x){}var q=pt(svg,e);drag={p:+g.getAttribute('data-p'),g:g,x0:q.x,y0:q.y,id:e.pointerId};g.style.cursor='grabbing';});
+    svg.addEventListener('pointermove',function(e){if(!drag||e.pointerId!==drag.id)return;var q=pt(svg,e);drag.g.setAttribute('transform','translate('+(q.x-drag.x0)+','+(q.y-drag.y0)+')');drag.y=q.y;});
+    function up(e){if(!drag||e.pointerId!==drag.id)return;var d=drag;drag=null;var q=pt(svg,e),inFrame=q.y>=QY-T/2,was=st.at[d.p];
+      if(was<0&&inFrame){if(!toFrame(d.p))draw();}
+      else if(was>=0&&q.y<QY-T){toStrip(d.p);}
+      else draw();}
+    svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',function(){if(drag){drag=null;draw();}});
+    svg.addEventListener('keydown',function(e){
+      if(e.key==='Enter'||e.key===' '){e.preventDefault();var p=st.at.indexOf(-1);if(p>=0)toFrame(p);}
+      else if(e.key==='Backspace'||e.key==='Delete'){e.preventDefault();var best=-1,bp=-1;st.at.forEach(function(r,i){if(r>best){best=r;bp=i;}});if(bp>=0)toStrip(bp);}});
+    draw();
+    return {state:st,moved:function(){return st.at.filter(function(r){return r>=0;}).length;},pieces:NP};
+  }
+  /* turn */
+  var D=Math.max(F.w,F.h)*T,PAD=22,WW=D+2*PAD,cx=WW/2,cy=WW/2;
+  svg.setAttribute('viewBox','0 0 '+WW+' '+WW);
+  st.q=st.q||0;   /* quarter turns, 0..3 */
+  var g=S('g',{class:'tm-floor'},svg),x0=cx-F.w*T/2,y0=cy-F.h*T/2;
+  for(var k=0;k<n;k++)S('rect',{x:x0+(k%F.w)*T+1,y:y0+Math.floor(k/F.w)*T+1,width:T-2,height:T-2,rx:2,fill:TILE,stroke:TILE_D},g);
+  S('rect',{x:x0,y:y0,width:F.w*T,height:F.h*T,fill:'none',stroke:NAVY,'stroke-width':2},g);
+  var hd=S('g',{class:'tm-handle',style:'cursor:grab;touch-action:none'},g);
+  S('circle',{cx:x0+F.w*T,cy:y0+F.h*T,r:10,fill:'#fff',stroke:NAVY,'stroke-width':2.4},hd);
+  S('text',{x:x0+F.w*T,y:y0+F.h*T+4.5,'text-anchor':'middle','font-size':12,'font-weight':900,fill:NAVY,'font-family':'Nunito,Arial,sans-serif',style:'pointer-events:none',text:'↻'},hd);
+  var ang=st.q*90;
+  function setA(a){ang=a;g.setAttribute('transform','rotate('+a+' '+cx+' '+cy+')');}
+  function settle(){var q=((Math.round(ang/90)%4)+4)%4,was=st.q;st.q=q;save();setA(q*90);if(q!==was)snd.merge();tell();}
+  var turn=null;
+  function angAt(e){var q=pt(svg,e);return Math.atan2(q.y-cy,q.x-cx)*180/Math.PI;}
+  svg.addEventListener('pointerdown',function(e){if(!(e.target.closest&&e.target.closest('.tm-handle')))return;e.preventDefault();
+    try{svg.setPointerCapture(e.pointerId);}catch(x){}turn={a0:angAt(e),b0:ang,id:e.pointerId};});
+  svg.addEventListener('pointermove',function(e){if(!turn||e.pointerId!==turn.id)return;var d=angAt(e)-turn.a0;setA(turn.b0+d);});
+  function end(e){if(!turn||e.pointerId!==turn.id)return;turn=null;settle();}
+  svg.addEventListener('pointerup',end);svg.addEventListener('pointercancel',end);
+  svg.addEventListener('keydown',function(e){var d={ArrowRight:90,ArrowDown:90,ArrowLeft:-90,ArrowUp:-90}[e.key];if(!d)return;e.preventDefault();setA(ang+d);settle();});
+  setA(ang);tell();
+  return {state:st,turns:function(){return st.q;}};
+}
+K.tileMove=tileMove;
+})(OAOKit);
+
 /* ═══ OAO MATH KIT, part 4 · Shape Cutter (Nov 2026, Unit 11 · 4.11.03 area of composite figures) ═══
    Dimensions 11-3: "see the rectangles". A shape drawn on graph paper, to scale, side lengths on dimension lines OUTSIDE it.
    mode:'split'  an L or T: students click a dashed grid line inside the shape to cut it; each part gets its own color and
                  letter. When every part is a rectangle, they type each part's sides and area, then the total.
                  ways:2 asks for a second, different split (same total). cuts:[…] + fixed:true draws given cuts (parts glued in a row).
    mode:'away'   a whole rectangle with cut-outs tinted a different color (a notch, a door): area of the whole first, then
-                 "Lift out" moves each cut-out beside the shape, then its area, then whole − cut-outs.
-   mode:'border' an inner rectangle (a mirror) and a border p wide: "+ Border on the left / right / top / bottom" lay the border
-                 tiles one side at a time while the dimension lines grow as sums (2 + 8 + 2 in). Then outer sides, outer area,
-                 inner area, border = outer − inner.
+                 the student grabs each cut-out and drags it out of the shape (it lands beside it), then its area, then
+                 whole − cut-outs.
+   mode:'border' an inner rectangle (a mirror) and a border p wide: four border strips lie in a tray under the picture (two
+                 the height of the frame, two the width of the mirror). The student drags each strip against a side of the
+                 mirror, where it snaps on, while the dimension lines grow as sums (2 + 8 + 2 in). Then outer sides, outer
+                 area, inner area, border = outer − inner. (Dec 2026, Porter: no buttons that lay the border or lift out.)
    cfg = { key, unit:{s,one,many}, mode, cell, todo, w, h (split/away), holes:[{x,y,w,h,name}] (split: notches; away: cut-outs),
            dims:[{x1,y1,x2,y2,side:'top'|'bottom'|'left'|'right',text}] (split), dimW, dimH (away), parts (split, default 2),
            ways (split, default 1), cuts:['v4','h5'] + fixed, inner:{w,h,name}, p (border), innerName,
@@ -1218,7 +1335,14 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp
 function num(v){var t=String(v==null?'':v).replace(/[,\s]/g,'');return t===''||isNaN(+t)?null:+t;}
 function S(tag,a,p){var e=document.createElementNS(NS,tag);for(var k in a){if(k==='text')e.textContent=a[k];else e.setAttribute(k,a[k]);}if(p)p.appendChild(e);return e;}
 
-function shapeCutter(root,cfg){
+function scStyle(){if(document.getElementById('sc-style'))return;var e=document.createElement('style');e.id='sc-style';
+  e.textContent='.sc-tray{display:flex;flex-wrap:wrap;align-items:flex-start;gap:12px;margin:8px 0;padding:8px 10px;border:2px dashed #F2D27A;background:#FFFBEF;border-radius:10px}'
+   +'.sc-tray-h{flex-basis:100%;font:800 13px Nunito,sans-serif;color:#0E1C42}'
+   +'.sc-strip{display:inline-block;cursor:grab;touch-action:none;padding:2px;border-radius:5px}.sc-strip:focus{outline:3px solid #2F6FDE}'
+   +'.sc-strip-g{display:inline-grid;gap:1px}.sc-strip-g i{background:#F2B705;border:1px solid #B98A00;border-radius:2px}'
+   +'.sc-wrap.dz-hot .sc-svg{outline:3px dashed #F2B705;outline-offset:2px}.sc-hole:focus rect{stroke:#2F6FDE;stroke-width:3}';
+  document.head.appendChild(e);}
+function shapeCutter(root,cfg){scStyle();
   var U=cfg.unit||{s:'',one:'unit',many:'units'},mode=cfg.mode||'split',key=cfg.key,us=U.s;
   var st=ls(key,null)||{};st.cuts=st.cuts||[];st.ways=st.ways||[];st.ok=st.ok||{};st.a=st.a||{};st.sides=st.sides||{};
   if(cfg.fixed)st.cuts=(cfg.cuts||[]).slice();
@@ -1309,11 +1433,14 @@ function shapeCutter(root,cfg){
       S('circle',{cx:cx,cy:cy,r:15,fill:'#fff',stroke:PART_D[i%4],'stroke-width':2.5,style:'pointer-events:none'},svg);
       S('text',{x:cx,y:cy+6,'text-anchor':'middle','font-size':17,'font-weight':900,fill:PART_D[i%4],'font-family':FONT,style:'pointer-events:none',text:LET[i]},svg);});
   }
-  function drawAway(){var lift=!!st.lifted;
-    for(var y=0;y<O.h;y++)for(var x=0;x<O.w;x++){var h=inHole(x,y);if(h&&lift)continue;cellRect(x,y,h?'#F6D9DD':'#FFF1BF',h?'#E4A9B2':'#EAD27A');}
+  function holeAt(x,y){for(var i=0;i<holes.length;i++){var h=holes[i];if(x>=h.x&&x<h.x+h.w&&y>=h.y&&y<h.y+h.h)return i;}return -1;}
+  function drawAway(){st.lift=st.lift||{};if(st.lifted)holes.forEach(function(h,i){st.lift[i]=1;});
+    for(var y=0;y<O.h;y++)for(var x=0;x<O.w;x++){var hi=holeAt(x,y);if(hi>=0&&st.lift[hi])continue;cellRect(x,y,hi>=0?'#F6D9DD':'#FFF1BF',hi>=0?'#E4A9B2':'#EAD27A');}
     outline(function(a,b){return a>=0&&b>=0&&a<O.w&&b<O.h;},NAVY,3);
     dim(0,0,O.w,0,'top',cfg.dimW||O.w+' '+us);dim(0,0,0,O.h,'left',cfg.dimH||O.h+' '+us);
-    var oy=0;holes.forEach(function(hl,i){var hx=lift?O.w+1:hl.x,hy=lift?oy:hl.y;oy+=hl.h+2;
+    var oy=0;holes.forEach(function(hl,i){var lift=!!st.lift[i],hx=lift?O.w+1:hl.x,hy=lift?oy:hl.y;oy+=hl.h+2;
+      if(!lift&&!st.done){var hg=S('g',{class:'sc-hole','data-hole':i,tabindex:0,role:'button','aria-label':'The '+(hl.name||'cut-out')+'. Drag it out of the shape, or press Enter.',style:'cursor:grab;touch-action:none'},svg);
+        S('rect',{x:ML+hl.x*z,y:MT+hl.y*z,width:hl.w*z,height:hl.h*z,fill:'transparent'},hg);}
       if(lift){outline(function(a,b){return a>=hl.x&&a<hl.x+hl.w&&b>=hl.y&&b<hl.y+hl.h;},RUST,2,'6 4');
         for(var yy=0;yy<hl.h;yy++)for(var xx=0;xx<hl.w;xx++)cellRect(hx+xx,hy+yy,'#F6D9DD','#E4A9B2');}
       outline(function(a,b){return a>=hx&&a<hx+hl.w&&b>=hy&&b<hy+hl.h;},RUST,3);
@@ -1393,9 +1520,7 @@ function shapeCutter(root,cfg){
     if(!has('whole'))form('whole',(cfg.wholeName||'The whole rectangle')+': '+O.w+' × '+O.h+' = []',[whole],'square '+U.many,{hint:'Multiply the two outside sides.',
       mistakes:[{v:O.w+O.h,text:'That adds the sides. Area multiplies: length × width.'},{v:2*(O.w+O.h),text:'That is the distance around. Area is the square '+U.many+' that cover it.'}]});
     if(!st.ok.whole)return;
-    var lb=row.querySelector('.sc-lift');
-    if(!st.lifted){if(!lb){lb=document.createElement('button');lb.type='button';lb.className='ok-btn sc-lift';lb.textContent='⬆ Lift out the '+holes.map(function(h){return h.name;}).join(' and the ');
-        row.insertBefore(lb,row.firstChild);lb.onclick=function(){st.lifted=1;save();snd.split();lb.remove();render();flow();};}return;}
+    if(!st.lifted){say('Now grab the '+holes.map(function(h){return h.name;}).join(' and the ')+' and drag '+(holes.length>1?'them':'it')+' out of the '+(cfg.wholeName||'shape').replace(/^The /,'').toLowerCase()+'.','hint');return;}
     var left=whole;for(var i=0;i<holes.length;i++){var h=holes[i],id='h'+i;left-=h.w*h.h;
       if(!has(id))form(id,'The '+h.name+': '+h.w+' × '+h.h+' = []',[h.w*h.h],'square '+U.many,{hint:'The '+h.name+' is a rectangle too. Multiply its two sides.'});if(!st.ok[id])return;}
     if(!has('left'))form('left',(cfg.leftName||'What is left')+': '+whole+' − '+holes.map(function(h){return h.w*h.h;}).join(' − ')+' = []',[left],'square '+U.many,{hint:'Subtract the cut-out from the whole.',
@@ -1414,12 +1539,48 @@ function shapeCutter(root,cfg){
   function finish(){if(st.done){return;}st.done=1;save();snd.done();if(cfg.doneText||cfg.goalText)say(cfg.doneText||cfg.goalText,'good');if(cfg.onDone)cfg.onDone(root);}
 
   /* ── controls ── */
-  if(mode==='border'){tools.innerHTML='<div class="sc-sides" role="group" aria-label="Lay the border">'+
-      [['left','⬅ Border on the left'],['right','Border on the right ➡'],['top','⬆ Border on the top'],['bottom','⬇ Border on the bottom']].map(function(s){
-        return '<button type="button" class="ok-btn sc-side" data-side="'+s[0]+'"'+(st.sides[s[0]]?' disabled':'')+'>'+s[1]+'</button>';}).join('')+'</div>';
-    [].forEach.call(tools.querySelectorAll('.sc-side'),function(b){b.onclick=function(){st.sides[b.dataset.side]=1;save();b.disabled=true;snd.merge();render();
-      var left=['left','right','top','bottom'].filter(function(k){return !st.sides[k];});
-      say(left.length?'The border is '+P+' '+U.many+' wide on that side. '+left.length+' side'+(left.length>1?'s':'')+' to go.':'The border goes all the way around. Look at the outside lines: '+P+' is added on BOTH sides.',left.length?'':'good');flow();};});}
+  /* border: four strips in a tray, dragged against the mirror by hand */
+  var STRIPS=[{id:'s0',v:true},{id:'s1',v:true},{id:'s2',v:false},{id:'s3',v:false}];
+  function stripHTML(v,sz){var c=v?P:inner.w,r=v?O.h:P,t='';for(var k=0;k<c*r;k++)t+='<i></i>';
+    return '<span class="sc-strip-g" style="grid-template-columns:repeat('+c+','+sz+'px);grid-auto-rows:'+sz+'px">'+t+'</span>';}
+  function trayRender(){if(mode!=='border')return;st.used=st.used||{};
+    var left=STRIPS.filter(function(q){return !st.used[q.id];}),tz=Math.max(8,Math.round(z*0.62));
+    tools.innerHTML=left.length?'<div class="sc-tray" data-drop="tray"><span class="sc-tray-h">Border strips</span>'+left.map(function(q){
+      return '<span class="sc-strip" data-drag="'+q.id+'" data-v="'+(q.v?1:0)+'" tabindex="0" role="button" aria-label="A border strip, '+P+' '+(P===1?U.one:U.many)+' wide, '+(q.v?'as tall as the whole frame':'as long as the '+(cfg.innerName||'mirror'))+'. Drag it against a side, or press Enter.">'+stripHTML(q.v,tz)+'</span>';}).join('')+'</div>':'';}
+  function laySide(side,qid){if(st.sides[side]){say('There is already a strip on that side.','hint');snd.no();return false;}
+    st.sides[side]=1;st.used=st.used||{};st.used[qid]=1;save();snd.merge();render();trayRender();
+    var left=['left','right','top','bottom'].filter(function(k){return !st.sides[k];});
+    say(left.length?'The border is '+P+' '+U.many+' wide on that side. '+left.length+' side'+(left.length>1?'s':'')+' to go.':'The border goes all the way around. Look at the outside lines: '+P+' is added on BOTH sides.',left.length?'':'good');flow();return true;}
+  function gridAt(e){var m=svg.getScreenCTM(),p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;p=p.matrixTransform(m.inverse());return {x:(p.x-ML)/z,y:(p.y-MT)/z};}
+  if(mode==='border'&&K._u13){K._u13.style();
+    root.querySelector('.sc-wrap').setAttribute('data-drop','frame');
+    K._u13.dnd(root,{
+      ghost:function(el){var g=document.createElement('span');g.className='sc-strip';g.innerHTML=stripHTML(el.getAttribute('data-v')==='1',Math.max(8,z-2));return g;},
+      drop:function(el,t,e){var v=el.getAttribute('data-v')==='1',q=el.getAttribute('data-drag');
+        if(!t||t.getAttribute('data-drop')!=='frame'||!e)return;var g=gridAt(e),side=null;
+        if(v&&g.y>-2&&g.y<O.h+2){if(g.x>-3&&g.x<P+1.5)side='left';else if(g.x>P+inner.w-1.5&&g.x<O.w+3)side='right';}
+        if(!v&&g.x>-2&&g.x<O.w+2){if(g.y>-3&&g.y<P+1.5)side='top';else if(g.y>P+inner.h-1.5&&g.y<O.h+3)side='bottom';}
+        if(!side){snd.no();say(v?'This strip stands up. Lay it right against the left or right side of the '+(cfg.innerName||'mirror')+'.':'This strip lies flat. Lay it right against the top or bottom of the '+(cfg.innerName||'mirror')+'.','hint');return;}
+        laySide(side,q);},
+      key:function(el){var v=el.getAttribute('data-v')==='1',sides=v?['left','right']:['top','bottom'],k=sides.filter(function(x){return !st.sides[x];})[0];if(k)laySide(k,el.getAttribute('data-drag'));}});
+    trayRender();}
+  /* away: grab a cut-out and drag it out of the shape (only once the whole is found) */
+  if(mode==='away'){var hd=null;
+    function liftHole(i){st.lift=st.lift||{};st.lift[i]=1;if(holes.every(function(h,k){return st.lift[k];}))st.lifted=1;save();snd.split();render();
+      if(!st.lifted)say('The '+holes[i].name+' is out. Now the '+holes.filter(function(h,k){return !st.lift[k];}).map(function(h){return h.name;}).join(' and the ')+'.','good');else say('');flow();}
+    svg.addEventListener('pointerdown',function(e){var g=e.target.closest&&e.target.closest('.sc-hole');if(!g||!svg.contains(g))return;e.preventDefault();
+      if(!st.ok.whole){snd.no();say('Find the whole first, as if nothing were cut out. Then lift it out.','hint');return;}
+      try{svg.setPointerCapture(e.pointerId);}catch(x){}hd={i:+g.getAttribute('data-hole'),g:g,a:gridAt(e),id:e.pointerId};g.style.cursor='grabbing';});
+    svg.addEventListener('pointermove',function(e){if(!hd||e.pointerId!==hd.id)return;var b=gridAt(e);
+      /* the cut-out itself rides along: its cells are redrawn under the hand */
+      hd.g.setAttribute('transform','translate('+((b.x-hd.a.x)*z)+','+((b.y-hd.a.y)*z)+')');hd.b=b;
+      if(!hd.ghost){hd.ghost=1;var h=holes[hd.i];for(var yy=0;yy<h.h;yy++)for(var xx=0;xx<h.w;xx++)S('rect',{x:ML+(h.x+xx)*z,y:MT+(h.y+yy)*z,width:z,height:z,fill:'#F6D9DD',stroke:RUST,'stroke-width':1},hd.g);}});
+    function holeUp(e){if(!hd||e.pointerId!==hd.id)return;var d=hd;hd=null;var h=holes[d.i],b=d.b||d.a,dx=b.x-d.a.x,dy=b.y-d.a.y;
+      var nx=h.x+dx,ny=h.y+dy,out=nx>=O.w-h.w/2||ny>=O.h-h.h/2||nx<=-h.w/2||ny<=-h.h/2;
+      if(out)liftHole(d.i);else{render();say('Drag it all the way out of the '+(cfg.wholeName||'shape').replace(/^The /,'').toLowerCase()+'.','hint');}}
+    svg.addEventListener('pointerup',holeUp);svg.addEventListener('pointercancel',holeUp);
+    svg.addEventListener('keydown',function(e){if(e.key!=='Enter'&&e.key!==' ')return;var g=e.target.closest&&e.target.closest('.sc-hole');if(!g)return;e.preventDefault();
+      if(!st.ok.whole){say('Find the whole first, as if nothing were cut out. Then lift it out.','hint');return;}liftHole(+g.getAttribute('data-hole'));});}
   if(mode==='split'&&!cfg.fixed){var rb=document.createElement('button');rb.type='button';rb.className='ok-btn ok-reset';rb.textContent='↺ Take away the cuts';row.appendChild(rb);
     rb.onclick=function(){if(st.done)return;st.cuts=[];save();asksEl.innerHTML='';say('');render();};}
   function toggle(id){if(cfg.fixed||st.done||row.querySelector('.sc-again'))return;
@@ -1447,6 +1608,11 @@ K.shapeCutter=shapeCutter;
    Dimensions 11-4: students build a fence with toothpicks, each one 1 unit long, and walk the distance around.
    Rails are laid ONE unit at a time along the edge of a garden drawn on graph paper, side lengths on dimension
    lines OUTSIDE it, the way Dimensions draws it. The tool never adds the sides up for them.
+   Laying (Dec 2026, Porter: no remote buttons): grab the loose end of the fencing on the coil and drag it along an edge;
+   one rail unrolls for each grid unit it passes, starting at a side's corner or at the end of the fence already on that
+   side, and it carries on round a corner onto the next side. Drag the end back along the side to roll rails up, or drop
+   a side's end knob on the coil to roll that whole side up. Keyboard: arrow keys pick a rail slot, Space lays the next
+   rail or lifts the last one.
    mode:'walk'     the garden's two sides are given. Students lay rails all the way around, the running total ticks
                    up side by side, then they type the distance around.
    mode:'missing'  a set length of fencing (cfg.total) and ONE side given (cfg.known). The two short sides start at
@@ -1508,16 +1674,15 @@ function fenceBuilder(root,cfg){
 
   root.classList.add('ok-tool','fb');
   root.innerHTML=(cfg.todo?'<p class="ok-do">'+cfg.todo+'</p>':'')
-    +'<div class="fb-wrap"><svg class="fb-svg" tabindex="0" role="application" aria-label="A '+esc(NAME)+' on grid paper. Each rail of fence is 1 '+esc(U.one)+' long. Tap a gap in the fence to lay a rail, or tap a rail to lift it. Arrow keys move, Space lays or lifts."></svg></div>'
-    +'<div class="fb-sides"></div>'
+    +'<div class="fb-wrap"><svg class="fb-svg" tabindex="0" role="application" aria-label="A '+esc(NAME)+' on grid paper. Each rail of fence is 1 '+esc(U.one)+' long. Grab the loose end of the fencing on the coil and drag it along an edge to unroll rails; drag back to roll them up. Arrow keys pick a rail slot, Space lays the next rail or lifts the last one."></svg></div>'
     +'<div class="ok-sym fb-sym" aria-live="polite"></div>'
     +(cfg.record?'<div class="ag-found fb-found"></div>':'')
     +(asks.length?'<div class="ag-asks fb-asks">'+asks.map(function(q,i){
         return '<form class="ag-ask fb-ask" data-i="'+i+'" data-id="'+esc(q.id||i)+'"><label>'+q.q+' <input type="text" inputmode="numeric" autocomplete="off" aria-label="'+esc(String(q.q).replace(/<[^>]+>/g,''))+'" value="'+esc(st.a[i]||'')+'"> <span class="ag-u">'+esc(q.unit||U.s)+'</span></label> <button class="ok-btn" type="submit">Check</button><span class="ag-fb" aria-live="polite"></span></form>';}).join('')+'</div>':'')
     +'<div class="ok-msg" aria-live="polite"></div>'
-    +'<div class="ok-row"><button class="ok-btn fb-next" type="button">🚧 Lay the next side</button><button class="ok-btn ok-reset" type="button">↺ Take the fence down</button></div>';
+    +'<div class="ok-row"><button class="ok-btn ok-reset" type="button">↺ Take the fence down</button></div>';
   var svg=root.querySelector('.fb-svg'),msg=root.querySelector('.ok-msg'),sym=root.querySelector('.fb-sym'),
-      sideRow=root.querySelector('.fb-sides'),asksEl=root.querySelector('.fb-asks');
+      asksEl=root.querySelector('.fb-asks');
   if(asksEl&&!cfg.askNow&&mode!=='free')asksEl.hidden=!(st.goal||st.done);
   function say(t,k){msg.className='ok-msg'+(k?' '+k:'');msg.innerHTML=t||'';}
   function save(){lsSet(cfg.key,st);}
@@ -1577,7 +1742,7 @@ function fenceBuilder(root,cfg){
       say(cfg.needText||'Your numbers are right. Now lay the fence all the way around so you can see it.','hint');}
 
   /* ── drawing ────────────────────────────────────────────────────────── */
-  var z=30,ML=56,MT=40,MR=SUPPLY?132:76,MB=34;   /* room on the right for the dimension line AND the coil */
+  var z=30,ML=56,MT=40,MR=132,MB=34;   /* room on the right for the dimension line AND the coil */
   function slots(){   /* every rail slot, in reading order, for the keyboard and for hit-testing */
     var out=[],k;
     for(k=0;k<MAX.t;k++)out.push({side:'t',i:k});
@@ -1591,6 +1756,8 @@ function fenceBuilder(root,cfg){
     if(side==='b')return {x:i,y:H,horiz:true};
     if(side==='l')return {x:0,y:i,horiz:false};
     return {x:W,y:i,horiz:false};}
+  function endXY(k,W,H){var c=st.s[k],X=function(u){return ML+u*z;},Y=function(u){return MT+u*z;};
+    return k==='t'?{x:X(c),y:Y(0)}:k==='b'?{x:X(c),y:Y(H)}:k==='l'?{x:X(0),y:Y(c)}:{x:X(W),y:Y(c)};}
   function render(){
     var W=curW(),H=curH(),rows=Math.max(H,mode==='walk'?cfg.h:CAP),cols=Math.max(W,MAX.t);
     var avail=Math.max(260,(root.clientWidth||640)-8);
@@ -1639,13 +1806,19 @@ function fenceBuilder(root,cfg){
       S('line',{x1:X(W)+22,y1:Y(0),x2:X(W)+22,y2:Y(H),stroke:NAVY,'stroke-width':1.6,'marker-start':mk,'marker-end':mk},svg);
       S('text',{x:X(W)+30,y:Y(H/2)+5,'font-size':15,'font-weight':800,fill:NAVY,'font-family':FONT,text:txt},svg);}
     dimTop();dimRight();
-    /* the coil of fencing still to use */
-    if(SUPPLY){
-      var cx=X(cols)+78,cy=MT+16,r=left()>0?Math.max(7,Math.min(17,5+left())):0;
-      if(r){for(var q=0;q<3;q++)S('circle',{cx:cx,cy:cy,r:r-q*3.2,fill:'none',stroke:WOOD,'stroke-width':2.4},svg);}
-      else S('text',{x:cx,y:cy+5,'text-anchor':'middle','font-size':15,fill:WOOD_D,'font-family':FONT,text:'✓'},svg);
-      S('text',{x:cx,y:cy+r+18,'text-anchor':'middle','font-size':12,'font-weight':800,fill:WOOD_D,'font-family':FONT,
-        text:left()+' '+U.s+' left'},svg);}
+    /* the coil of fencing, always beside the garden; its loose end is what the student grabs */
+    var cx=X(cols)+78,cy=MT+16,r=(!SUPPLY||left()>0)?(SUPPLY?Math.max(7,Math.min(17,5+left())):15):0,cg=S('g',{class:'fb-coil','data-drop':'coil'},svg);
+    S('circle',{cx:cx,cy:cy+8,r:26,fill:'transparent'},cg);   /* somewhere to drop a side's end, even when the coil is used up */
+    if(r){for(var q=0;q<3;q++)S('circle',{cx:cx,cy:cy,r:r-q*3.2,fill:q?'none':'#FFF8EC',stroke:WOOD,'stroke-width':2.4},cg);
+      S('circle',{cx:cx-r-4,cy:cy+r-2,r:9,fill:'#fff',stroke:WOOD_D,'stroke-width':2.4,class:'fb-grab','data-end':'coil',style:'cursor:grab;touch-action:none'},cg);
+      S('text',{x:cx-r-4,y:cy+r+2,'text-anchor':'middle','font-size':10,'font-weight':900,fill:WOOD_D,'font-family':FONT,style:'pointer-events:none',text:'✋'},cg);}
+    else S('text',{x:cx,y:cy+5,'text-anchor':'middle','font-size':15,fill:WOOD_D,'font-family':FONT,text:'✓'},cg);
+    S('text',{x:cx,y:cy+Math.max(r,8)+18,'text-anchor':'middle','font-size':12,'font-weight':800,fill:WOOD_D,'font-family':FONT,
+      text:SUPPLY?left()+' '+U.s+' left':'fencing'},cg);
+    /* the end of the fence on each side: a knob to grab and carry on, or drop on the coil */
+    SIDE.forEach(function(k){if(!st.s[k])return;var e=endXY(k,W,H);
+      S('circle',{cx:e.x,cy:e.y,r:7,fill:WOOD,stroke:'#fff','stroke-width':2,class:'fb-grab','data-end':k,style:'cursor:grab;touch-action:none'},svg);});
+    wire=S('g',{style:'pointer-events:none'},svg);
     /* keyboard cursor */
     if(document.activeElement===svg){var sl=slots()[cur];
       if(sl){var g2=geom(sl.side,sl.i,W,H),gx2=X(g2.x),gy2=Y(g2.y);
@@ -1657,41 +1830,55 @@ function fenceBuilder(root,cfg){
       ? 'Rails used: <b>'+laid()+'</b> of '+RAILS+(closed()&&left()===0?' · this '+NAME+' is '+Math.min(st.s.t,st.s.r)+' by '+Math.max(st.s.t,st.s.r)+' '+U.many:'')
       : 'Fence laid: '+(parts.length>1?parts.join(' + ')+' = ':'')+'<b>'+laid()+'</b> '+(laid()===1?U.one:U.many)
         +(SUPPLY?' · on the coil: <b>'+left()+'</b> '+(left()===1?U.one:U.many):'');
-    /* the per-side buttons under the picture */
-    sideRow.innerHTML=SIDE.map(function(k){
-      return '<button class="ok-btn fb-side" type="button" data-s="'+k+'">'+({t:'↑',r:'→',b:'↓',l:'←'}[k])+' '
-        +SIDE_NAME[k].replace('the ','')+': <b>'+st.s[k]+'</b></button>';}).join('');
   }
 
   /* ── input ──────────────────────────────────────────────────────────── */
   function hit(e){var t=document.elementFromPoint(e.clientX,e.clientY);
     t=t&&t.closest&&t.closest('[data-s]');return t&&svg.contains(t)?t:null;}
-  svg.addEventListener('pointerdown',function(e){var t=hit(e);if(!t)return;e.preventDefault();
-    var side=t.getAttribute('data-s'),i=+t.getAttribute('data-i');
-    /* a rail goes next to the ones already there: tapping a gap fills up to it, tapping a rail lifts back to it */
-    var want=i<st.s[side]?i:i+1;
-    if(set(side,want)){snd.click();after();}});
+  /* unrolling: the drag owns one side at a time and follows the pointer along it, rail by rail, from the run's end */
+  var drag=null,wire=null;
+  function pt(e){var m=svg.getScreenCTM(),p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;p=p.matrixTransform(m.inverse());return p;}
+  function grow(side,i){   /* lay or roll rails so the side ends at slot i (laid) */
+    var want=i+1,have=st.s[side];if(want===have)return false;
+    if(want>have&&SUPPLY&&left()<want-have){want=have+left();
+      if(!drag.warned){drag.warned=1;say('There is not enough fencing left. You have <b>'+amt(left())+'</b> on the coil.','hint');snd.no();}
+      if(want===have)return false;}
+    st.s[side]=Math.max(0,Math.min(MAX[side],want));return true;}
+  svg.addEventListener('pointerdown',function(e){var g=e.target.closest&&e.target.closest('[data-end]');if(!g||!svg.contains(g))return;e.preventDefault();
+    try{svg.setPointerCapture(e.pointerId);}catch(x){}var w=g.getAttribute('data-end');drag={id:e.pointerId,own:w==='coil'?null:w,from:w,moved:false};});
+  svg.addEventListener('pointermove',function(e){if(!drag||e.pointerId!==drag.id)return;drag.moved=true;
+    var t=hit(e),changed=false;
+    if(t){var side=t.getAttribute('data-s'),i=+t.getAttribute('data-i');
+      /* a side is taken up at its next gap (its corner or its run's end), and only once the hand is well inside that gap,
+         so running down one side past a corner does not catch the side that starts there */
+      if(side!==drag.own&&i===st.s[side]){var q=pt(e),hx=+t.getAttribute('x')+(+t.getAttribute('width'))/2,hy=+t.getAttribute('y')+(+t.getAttribute('height'))/2,
+          horiz=+t.getAttribute('width')>+t.getAttribute('height');
+        if(Math.abs(horiz?q.x-hx:q.y-hy)<=0.3*z)drag.own=side;}
+      if(side===drag.own&&(i<=st.s[side]||i===st.s[side]))changed=grow(side,i);
+      else if(side===drag.own&&i>st.s[side])changed=grow(side,i);}
+    if(changed){drag.changed=true;snd.click();render();}
+    /* the loose end follows the hand */
+    if(wire){while(wire.firstChild)wire.removeChild(wire.firstChild);var q=pt(e);
+      S('circle',{cx:q.x,cy:q.y,r:7,fill:WOOD,stroke:'#fff','stroke-width':2},wire);}});
+  function endDrag(e){if(!drag||e.pointerId!==drag.id)return;var d=drag;drag=null;
+    var t=document.elementFromPoint(e.clientX,e.clientY),onCoil=t&&t.closest&&t.closest('[data-drop="coil"]');
+    if(onCoil&&d.from!=='coil'&&st.s[d.from]){st.s[d.from]=0;snd.split();d.changed=true;}
+    if(d.changed)after();else render();   /* nothing laid: keep what was said (e.g. the coil is empty) */}
+  svg.addEventListener('pointerup',endDrag);svg.addEventListener('pointercancel',endDrag);
   svg.addEventListener('keydown',function(e){
     var L=slots();
     if(e.key==='ArrowRight'||e.key==='ArrowDown'){e.preventDefault();cur=(cur+1)%L.length;render();sr();return;}
     if(e.key==='ArrowLeft'||e.key==='ArrowUp'){e.preventDefault();cur=(cur-1+L.length)%L.length;render();sr();return;}
     if(e.key===' '||e.key==='Enter'){e.preventDefault();var sl=L[cur];if(!sl)return;
-      var want=sl.i<st.s[sl.side]?sl.i:sl.i+1;
-      if(set(sl.side,want)){snd.click();after();}sr();}});
+      /* one rail at a time, next to the run: the next gap lays one, the last rail lifts one */
+      if(sl.i===st.s[sl.side]){drag={warned:0};var ok2=grow(sl.side,sl.i);drag=null;if(ok2){snd.click();after();}}
+      else if(sl.i===st.s[sl.side]-1){st.s[sl.side]--;snd.click();after();}
+      else{snd.no();say('Rails go next to the fence already on '+SIDE_NAME[sl.side]+', starting at its corner.','hint');}
+      sr();}});
   var live=document.createElement('span');live.className='ok-sr';live.setAttribute('aria-live','polite');root.appendChild(live);
   function sr(){var sl=slots()[cur];if(!sl)return;
     live.textContent=SIDE_NAME[sl.side]+', rail '+(sl.i+1)+' of '+MAX[sl.side]+', '+(sl.i<st.s[sl.side]?'laid':'empty')+'.';}
   svg.addEventListener('focus',render);svg.addEventListener('blur',render);
-  sideRow.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.fb-side');if(!b)return;
-    var side=b.getAttribute('data-s');if(set(side,st.s[side]+1)){snd.click();after();}});
-  root.querySelector('.fb-next').onclick=function(){
-    /* both given sides first when one side is known, so the fencing left is easy to see */
-    var order=mode==='missing'?['t','b','r','l']:SIDE;
-    var side=order.filter(function(k){return st.s[k]<MAX[k];})[0];
-    if(!side)return say('Every side is fenced.','good');
-    var room=SUPPLY?Math.min(MAX[side],st.s[side]+left()):MAX[side];
-    if(room===st.s[side])return say('There is no fencing left on the coil.','hint');
-    if(set(side,room)){snd.click();after();}};
   root.querySelector('.ok-reset').onclick=function(){st.s={t:0,r:0,b:0,l:0};save();render();say('');};
   [].forEach.call(root.querySelectorAll('.fb-ask'),function(f){
     var i=+f.dataset.i,q=asks[i],inp=f.querySelector('input'),fb=f.querySelector('.ag-fb');
@@ -1721,8 +1908,10 @@ K.fenceBuilder=fenceBuilder;
    Shape Cutter and the Fence Builder.
      mode 'walk'  (M1): find the two missing sides by subtraction, walk every side once,
                         then add all six sides.
-     mode 'slide' (M2): slide the two cut sides out to the bounding rectangle. The ground
-                        inside changes, but the perimeter does not.
+     mode 'slide' (M2): slide the two cut sides out to the bounding rectangle BY HAND (Dec 2026, Porter: no ▶
+                        button): grab the knob on the short cut side and drag it up to the top line, grab
+                        the knob on the tall cut side and drag it out to the right line. Each side keeps its
+                        length. The ground inside changes, but the perimeter does not.
    The notch is top-right. Perimeter is always 2 × (bw + bh), the same as the rectangle
    that boxes it — that is the whole point of the slide. ───────────────────────────── */
 (function(K){
@@ -1741,7 +1930,8 @@ function perimeterWalker(root,cfg){
   function inShape(x,y){return x>=0&&y>=0&&x<bw&&y<bh&&!inNotch(x,y);}
   var topP=bw-nw,rightP=bh-nh,PERIM=2*(bw+bh),AREA=bw*bh-nw*nh,BAREA=bw*bh;
   var st=ls(cfg.key,null)||{a:{},ok:{},walked:{},slid:false,done:false};
-  st.a=st.a||{};st.ok=st.ok||{};st.walked=st.walked||{};
+  st.a=st.a||{};st.ok=st.ok||{};st.walked=st.walked||{};st.mv=st.mv||{};
+  var live={v:0,h:0};   /* how far a cut side is being dragged right now, in grid units */
   function save(){lsSet(cfg.key,st);}
 
   /* the six sides, clockwise from the top-left corner, with length and whether its number is known */
@@ -1782,7 +1972,14 @@ function perimeterWalker(root,cfg){
     for(y=0;y<bh;y++)for(x=0;x<bw;x++){
       if(inShape(x,y))S('rect',{x:X(x),y:Y(y),width:z,height:z,fill:GRASS,stroke:'none',style:'pointer-events:none'},svg);
       else if(slid)S('rect',{x:X(x),y:Y(y),width:z,height:z,fill:NEW,stroke:'none',style:'pointer-events:none'},svg);}
-    outline(slid?function(a,b){return a>=0&&b>=0&&a<bw&&b<bh;}:inShape,NAVY,3,X,Y);
+    if(slid)outline(function(a,b){return a>=0&&b>=0&&a<bw&&b<bh;},NAVY,3,X,Y);
+    else{ /* the six sides as lines, so the two cut sides can be moved on their own */
+      var ov=st.mv.v?nw:live.v,oh=st.mv.h?nh:live.h;
+      SIDES.forEach(function(sd){var g=sd.seg.slice();
+        if(sd.id==='cutv'){g[0]+=ov;g[2]+=ov;}if(sd.id==='cuth'){g[1]-=oh;g[3]-=oh;}
+        var moved=(sd.id==='cutv'&&ov>0)||(sd.id==='cuth'&&oh>0);
+        if(moved)S('line',{x1:X(sd.seg[0]),y1:Y(sd.seg[1]),x2:X(sd.seg[2]),y2:Y(sd.seg[3]),stroke:NAVY,'stroke-width':1.6,'stroke-dasharray':'5 4',opacity:.5,style:'pointer-events:none'},svg);
+        S('line',{x1:X(g[0]),y1:Y(g[1]),x2:X(g[2]),y2:Y(g[3]),stroke:moved?GOLD_D:NAVY,'stroke-width':moved?4:3,'stroke-linecap':'square',style:'pointer-events:none'},svg);});}
     if(slid){
       outline(inNotch,NEW_D,2,X,Y,'5 4');
       S('line',{x1:X(topP),y1:Y(0)-11,x2:X(bw),y2:Y(0)-11,stroke:NEW_D,'stroke-width':2,'marker-end':'url(#pwA'+cfg.key+')',style:'pointer-events:none'},svg);
@@ -1822,12 +2019,18 @@ function perimeterWalker(root,cfg){
       var hx=Math.min(s.seg[0],s.seg[2]),hy=Math.min(s.seg[1],s.seg[3]),horiz=s.seg[1]===s.seg[3];
       S('rect',{x:horiz?X(hx):X(hx)-8,y:horiz?Y(hy)-8:Y(hy),width:horiz?Math.abs(s.seg[2]-s.seg[0])*z:16,height:horiz?16:Math.abs(s.seg[3]-s.seg[1])*z,
         fill:'transparent','data-side':s.id,class:'pw-hit',style:'cursor:pointer'},svg);});
+    /* slide mode: a knob on each cut side, to drag it out by hand */
+    if(mode==='slide'&&!slid){
+      [['v',X(topP+(st.mv.v?nw:live.v)),Y(nh/2),'⇢',st.mv.v],['h',X(topP+nw/2),Y(nh-(st.mv.h?nh:live.h)),'⇡',st.mv.h]].forEach(function(k){if(k[4])return;
+        var g=S('g',{class:'pw-cut','data-cut':k[0],style:'cursor:grab;touch-action:none'},svg);
+        S('circle',{cx:k[1],cy:k[2],r:10,fill:'#fff',stroke:GOLD_D,'stroke-width':2.6},g);
+        S('text',{x:k[1],y:k[2]+5,'text-anchor':'middle','font-size':14,'font-weight':900,fill:GOLD_D,'font-family':FONT,style:'pointer-events:none',text:k[3]},g);});}
     /* running tally */
     if(slid)sym.innerHTML='One whole rectangle, '+bw+' by '+bh+'. The fence is the same all the way around.';
     else{var w=walkSum();
       sym.innerHTML=mode==='walk'
         ? (w.length?'Walked: '+w.join(' + ')+(allWalked()?' = <b>'+w.reduce(function(a,b){return a+b;},0)+'</b> '+us:''):'Tap each side to walk it. Find a "?" side first.')
-        : 'The '+NAME+' bends around the '+wellName+'. Slide the cut sides out to see the rectangle.';}
+        : 'The '+NAME+' bends around the '+wellName+'. Drag the two cut sides out to the corner to see the rectangle.';}
   }
   function outline(test,col,wd,X,Y,dash){var x,y;for(y=-1;y<=bh;y++)for(x=-1;x<=bw;x++){if(!test(x,y))continue;
     if(!test(x,y-1))S('line',{x1:X(x),y1:Y(y),x2:X(x+1),y2:Y(y),stroke:col,'stroke-width':wd,'stroke-linecap':'square','stroke-dasharray':dash||'',style:'pointer-events:none'},svg);
@@ -1853,7 +2056,7 @@ function perimeterWalker(root,cfg){
 
   function flow(){
     if(mode==='slide'){
-      if(!st.slid){ensureSlideBtn();return;}
+      if(!st.slid)return;
       mkForm('r','The '+NAME+' is now one whole rectangle, '+bw+' by '+bh+'. The fence around it: '+bw+' + '+bh+' doubled =',PERIM,
         {hint:'Add '+bw+' and '+bh+', then double it.',
          mistakes:[{v:BAREA,text:'That is '+bw+' × '+bh+', the ground inside, in square '+us+'. The fence is the distance around the edge.'},
@@ -1874,10 +2077,22 @@ function perimeterWalker(root,cfg){
                  {v:PERIM-nw-nh,text:'You left out the two short sides by the '+wellName+'. They still count. Add all six.'}]});
     if(st.ok.p)finish();}
 
-  function ensureSlideBtn(){if(row.querySelector('.pw-slide'))return;
-    var b=document.createElement('button');b.type='button';b.className='ok-btn pw-slide';b.textContent='▶ Slide the cut sides out';
-    row.appendChild(b);b.onclick=function(){st.slid=1;save();if(snd.split)snd.split();b.remove();render();
-      say('The two cut sides slid out to the corner. Now it is a whole rectangle — but look, the fence did not move.','good');flow();};}
+  /* sliding a cut side by hand: it follows the pointer along its own direction, and stays out once it passes halfway */
+  var cutDrag=null;
+  function cutPt(e){var m=svg.getScreenCTM(),p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(m.inverse());}
+  function placed(){if(st.mv.v&&st.mv.h){st.slid=1;save();if(snd.split)snd.split();render();
+      say('Both cut sides slid out to the corner. Now it is a whole rectangle — but look, the fence did not get any longer or shorter.','good');flow();}
+    else{save();render();say('That side slid out, the same length as before. Now slide the other one.','good');}}
+  svg.addEventListener('pointerdown',function(e){var g=e.target.closest&&e.target.closest('.pw-cut');if(!g||!svg.contains(g)||st.slid)return;e.preventDefault();
+    try{svg.setPointerCapture(e.pointerId);}catch(x){}cutDrag={k:g.getAttribute('data-cut'),id:e.pointerId};});
+  svg.addEventListener('pointermove',function(e){if(!cutDrag||e.pointerId!==cutDrag.id)return;var p=cutPt(e);
+    if(cutDrag.k==='v')live.v=Math.max(0,Math.min(nw,(p.x-(ML+topP*z))/z));else live.h=Math.max(0,Math.min(nh,((MT+nh*z)-p.y)/z));render();});
+  function cutEnd(e){if(!cutDrag||e.pointerId!==cutDrag.id)return;var k=cutDrag.k;cutDrag=null;
+    var far=k==='v'?live.v>=nw/2:live.h>=nh/2;live.v=0;live.h=0;
+    if(far){st.mv[k]=1;placed();}else{render();say(k==='v'?'Drag it all the way out to the right side.':'Drag it all the way up to the top.','hint');}}
+  svg.addEventListener('pointerup',cutEnd);svg.addEventListener('pointercancel',cutEnd);
+  svg.addEventListener('keydown',function(e){if(mode!=='slide'||st.slid)return;var k=e.key==='ArrowRight'?'v':e.key==='ArrowUp'?'h':null;if(!k||st.mv[k])return;
+    e.preventDefault();st.mv[k]=1;placed();});
 
   function finish(){if(st.done)return;st.done=1;save();snd.done();
     var dt=cfg.doneText||(mode==='slide'
@@ -2013,8 +2228,12 @@ K.tenthsStrip=tenthsStrip;
    the deeper blue the rod uses for a whole tenth.
    The board never writes the fraction or the decimal: it shows only what a student can see and count
    (how many squares, how many full columns). The student types every number.
-   cfg = { key, level (0.47, 1.07 ...), mode:'shade'|'read'|'cut', unit:'rod', todo, claim,
-           askFraction:true, askDecimal:true, cuts:[2,5,10,20,50,100] (cut mode), onDone } */
+   cfg = { key, level (0.47, 1.07 ...), mode:'shade'|'read'|'cut'|'frac'|'step', unit:'rod', todo, claim,
+           askFraction:true, askDecimal:true, onDone }
+   By hand (Dec 2026, Porter: no remote buttons): cut and frac modes cut the board with a knife dragged along a grid line
+   (tap a cut to mend it; the board never names the number of groups); step mode adds a hundredth square or a tenth column
+   by dragging it from the tray onto the board, takes one away by dragging it off the board, and breaks a whole by
+   dragging a whole board onto the empty working board. */
 (function(K){
 'use strict';
 var snd=K._snd, ls=K._ls, lsSet=K._lsSet;
@@ -2051,47 +2270,72 @@ function hundredthsBoard(root,cfg){
     +'.hb-cuts,.hb-steps{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0;align-items:center}'
     +'.hb-cut{border:2px solid #Bfe6f4;background:#fff;border-radius:10px;padding:6px 12px;font:800 14px Nunito,sans-serif;color:'+NAVY+';cursor:pointer}'
     +'.hb-cut.on{background:#FFF0E6;border-color:#9e4552;color:#9e4552}'
+    +'.hb-board{position:relative}.hb-cutline{position:absolute;top:0;bottom:0;width:14px;margin-left:-7px;cursor:pointer;z-index:2}'
+    +'.hb-cutline.h{left:0;right:0;top:auto;bottom:auto;width:auto;height:14px;margin:-7px 0 0}.hb-cutline:hover,.hb-cutline:focus{background:rgba(158,69,82,.22);outline:none}'
+    +'.hb-knife{font-size:26px;line-height:1;cursor:grab;touch-action:none;user-select:none;border:2px solid #Bfe6f4;border-radius:10px;padding:4px 10px;background:#fff}.hb-knife:focus{outline:3px solid #2F6FDE}'
+    +'.hb-knife-h{font:800 13px Nunito,sans-serif;color:'+NAVY+'}'
+    +'.hb-knife-ghost{position:fixed;z-index:9999;pointer-events:none;font-size:30px;transform:translate(-20%,-85%) rotate(-35deg)}'
+    +'.hb-preview{position:absolute;background:#9e4552;opacity:.55;pointer-events:none;z-index:3}'
+    +'.hb-steps.dz-hot{background:#FFF0E6}.hb-tray-h{font:800 13px Nunito,sans-serif;color:'+NAVY+';flex-basis:100%}'
+    +'.hb-piece{display:inline-grid;gap:1px;cursor:grab;touch-action:none;padding:4px;border:2px dashed #Bfe6f4;border-radius:8px;background:#fff;vertical-align:top}.hb-piece:focus{outline:3px solid #2F6FDE}'
+    +'.hb-piece i{display:block;width:14px;height:14px;background:'+SKY+';border:1px solid '+EDGE+'}.hb-piece.big i{width:28px;height:28px}'
+    +'.hb-piece-l{font:800 12px Nunito,sans-serif;color:'+BLUE+';align-self:center}'
+    +'.hb-whole[data-drag]{cursor:grab;touch-action:none}.hb-whole[data-drag]:focus{outline:3px solid #2F6FDE}.hb-board.dz-hot{box-shadow:0 0 0 4px #FFD27A}'
     +'@media(max-width:400px){.hb-board{grid-template-columns:repeat(10,28px)}.hb-sq{width:28px;height:28px}}';
     document.head.appendChild(sEl);}
   if(mode==='step'){if(st.v==null)st.v=Math.round((cfg.start||0)*100); if(st.seq==null)st.seq=0;}
+  st.cv=st.cv||[];st.ch=st.ch||[];
   root.innerHTML='<p class="ok-do" aria-live="polite">'+(cfg.todo||'')+'</p>'
     +(cfg.claim?'<div class="hb-claim" style="background:#FFF0E6;border:2px solid #F5C8A0;border-radius:10px;padding:10px 12px;margin:6px 0;font-weight:800;color:#7a4a1a">📋 '+cfg.claim+'</div>':'')
     +(mode==='cut'||mode==='frac'?'<div class="hb-cuts"></div>':'')
-    +(mode==='step'?'<div class="hb-steps"><button type="button" class="hb-cut" data-d="1">+ 1 hundredth</button>'
-      +'<button type="button" class="hb-cut" data-d="10">+ 1 tenth</button>'
-      +'<button type="button" class="hb-cut" data-d="-1">&minus; 1 hundredth</button>'
-      +'<button type="button" class="hb-cut" data-d="-10">&minus; 1 tenth</button></div>':'')
+    +(mode==='step'?'<div class="hb-steps" data-drop="tray"><span class="hb-tray-h">Pieces: drag one onto the board to add it, or drag from the board back here to take it away.</span>'
+      +'<span class="hb-piece" data-drag="p1" tabindex="0" role="button" aria-label="One hundredth, a single small square. Drag it onto the board, or press Enter."><i></i></span><span class="hb-piece-l">one small square</span>'
+      +'<span class="hb-piece" data-drag="p10" tabindex="0" role="button" aria-label="One tenth, a column of ten small squares. Drag it onto the board, or press Enter.">'+new Array(11).join('<i></i>')+'</span><span class="hb-piece-l">one column</span></div>':'')
     +'<div class="hb-wrap"></div><div class="hb-count" aria-live="polite"></div><div class="hb-asks"></div>'
     +'<div class="ok-msg" aria-live="polite"></div>'
     +(mode!=='read'?'<div class="ok-row"><button class="ok-btn hb-clear" type="button">↺ Start over</button></div>':'');
   var wrap=$('.hb-wrap',root), countEl=$('.hb-count',root), asks=$('.hb-asks',root), msg=$('.ok-msg',root);
   function say(t,k){msg.className='ok-msg'+(k?' '+k:'');msg.textContent=t||'';}
   function save(){lsSet(key,st);}
-  function shaded(){return mode==='read'?tgtH:(mode==='step'?(st.v%100):st.sh);}
-  function wholesNow(){return mode==='step'?Math.floor(st.v/100):whole;}
+  function shaded(){return mode==='read'?tgtH:(mode==='step'?(st.full?100:st.v%100):st.sh);}
+  function wholesNow(){return mode==='step'?Math.floor(st.v/100)-(st.full?1:0):whole;}
   /* squares are shaded column by column, top to bottom: square i sits in column (i/10), row (i%10) */
   function idxOf(col,row){return col*10+row;}
   function wholesHTML(n){if(n<=0)return '';var sq='';for(var i=0;i<100;i++)sq+='<span></span>';
     var one='<span class="hb-whole" title="one whole '+unit1+'">'+sq+'</span>',out='';
-    for(var k=0;k<n;k++)out+=one;
+    for(var k=0;k<n;k++)out+=mode==='step'?one.replace('<span class="hb-whole"','<span class="hb-whole" data-drag="whole" tabindex="0" role="button" aria-label="A whole '+unit1+'. Drag it onto the working board to break it into a hundred squares."'):one;
     return '<div class="hb-wholes">'+out+'<span style="font-weight:900;color:'+BLUE+';font-size:20px">+</span></div>';}
   /* cut lines: groups of 10, 20 or 50 squares are whole columns; groups of 1, 2 or 5 are bands of rows */
-  function cutClasses(c,r){
-    if(!st.cut)return '';
-    var per=100/st.cut;
-    if(per%10===0){var cols=per/10;return ((c+1)%cols===0&&c<9)?' cutc':'';}
-    return ((r+1)%per===0&&r<9)?' cutr':'';}
+  function cutClasses(c,r){return (st.cv.indexOf(c+1)>=0?' cutc':'')+(st.ch.indexOf(r+1)>=0?' cutr':'');}
+  /* the groups the student's cuts make: equal only when the lines are evenly spaced both ways */
+  function parts(cuts){var b=[0].concat(cuts.slice().sort(function(x,y){return x-y;}),[10]),sz=[];for(var i=1;i<b.length;i++)sz.push(b[i]-b[i-1]);
+    return {n:sz.length,size:sz[0],eq:sz.every(function(v){return v===sz[0];})};}
+  function groupsOf(cv,ch,sh){var c=parts(cv),r=parts(ch);if(!c.eq||!r.eq)return {equal:false,n:c.n*r.n};
+    var full=0,partial=0;for(var gc=0;gc<c.n;gc++)for(var gr=0;gr<r.n;gr++){var on=0;
+      for(var x=gc*c.size;x<(gc+1)*c.size;x++)for(var y=gr*r.size;y<(gr+1)*r.size;y++)if(idxOf(x,y)<sh)on++;
+      if(on===c.size*r.size)full++;else if(on)partial++;}
+    return {equal:true,n:c.n*r.n,per:c.size*r.size,full:full,partial:partial};}
+  function evenCuts(k){var out=[];for(var i=1;i<k;i++)out.push(i*10/k);return out;}
+  /* the fewest equal groups (so the biggest) that keep every group whole: simplest form */
+  function bestGroups(sh){var best=null;[1,2,5,10].forEach(function(cn){[1,2,5,10].forEach(function(rn){if(cn*rn<2)return;
+      var g=groupsOf(evenCuts(cn),evenCuts(rn),sh);if(!g.partial&&(best===null||g.n<best))best=g.n;});});return best;}
   function draw(){
     var sh=shaded(), sq='';
     for(var c=0;c<10;c++){for(var r=0;r<10;r++){
       var i=idxOf(c,r), on=i<sh, full=(sh>=(c+1)*10);
       sq+='<span class="hb-sq'+(on?(full?' on col':' on'):'')+cutClasses(c,r)+'" data-i="'+i+'" style="grid-column:'+(c+1)+';grid-row:'+(r+1)+'"></span>';}}
-    wrap.innerHTML=wholesHTML(wholesNow())+'<div><div class="hb-board '+(mode==='read'||mode==='step'?'':'hb-work')+'" role="group" aria-label="One whole '+unit1+' in one hundred equal squares, '+sh+' shaded">'+sq+'</div>'
+    var lines='';if(mode==='cut'||mode==='frac'){
+      st.cv.forEach(function(v){lines+='<span class="hb-cutline v" data-cv="'+v+'" tabindex="0" role="button" aria-label="A cut down the board. Tap it to mend it." style="left:'+(v*10)+'%"></span>';});
+      st.ch.forEach(function(h){lines+='<span class="hb-cutline h" data-ch="'+h+'" tabindex="0" role="button" aria-label="A cut across the board. Tap it to mend it." style="top:'+(h*10)+'%"></span>';});}
+    wrap.innerHTML=wholesHTML(wholesNow())+'<div><div class="hb-board '+(mode==='read'||mode==='step'?'':'hb-work')+'"'+(mode==='step'?' data-drop="board" data-drag="take" tabindex="0"':'')+' role="group" aria-label="One whole '+unit1+' in one hundred equal squares, '+sh+' shaded">'+sq+lines+'</div>'
       +'<div class="hb-cap">one whole '+unit1+' &nbsp;·&nbsp; 10 columns of 10</div></div>';
     var cols=Math.floor(sh/10), extra=sh%10, wn=wholesNow();
     countEl.innerHTML='<b>'+sh+'</b> small squares shaded'+(wn>0?' (and <b>'+wn+'</b> whole '+(wn>1?unitS:unit1)+' beside it)':'')
       +'<br><b>'+cols+'</b> full column'+(cols===1?'':'s')+' and <b>'+extra+'</b> more square'+(extra===1?'':'s')
-      +(st.cut?'<br>cut into <b>'+st.cut+'</b> equal groups':'');
+      +((st.cv.length||st.ch.length)?'<br>'+(groupsOf(st.cv,st.ch,sh).equal?'the cuts make equal groups':'the cuts make groups of different sizes'):'');
+    $$('.hb-cutline',wrap).forEach(function(l){function mend(){var v=l.getAttribute('data-cv'),h=l.getAttribute('data-ch');
+        if(v!=null)st.cv=st.cv.filter(function(x){return x!==+v;});else st.ch=st.ch.filter(function(x){return x!==+h;});snd.click&&snd.click();save();draw();check();}
+      l.onclick=mend;l.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();mend();}};});
     if(mode!=='read'&&mode!=='step'){
       $$('.hb-work .hb-sq',root).forEach(function(sqEl){
         sqEl.setAttribute('role','button');sqEl.tabIndex=-1;
@@ -2142,32 +2386,53 @@ function hundredthsBoard(root,cfg){
     if(st.sh===tgtH){say('That is '+st.sh+' squares: '+Math.floor(st.sh/10)+' full column'+(Math.floor(st.sh/10)===1?'':'s')+' and '+(st.sh%10)+' more.','good');buildAsks();}
     else if(st.done){buildAsks();}
   }
-  if(mode==='cut'){
-    var cuts=cfg.cuts||[2,5,10,20,50,100], cw=$('.hb-cuts',root);
-    cw.innerHTML='<span style="font-weight:800;color:'+NAVY+';align-self:center">Cut the board into equal groups:</span>'
-      +cuts.map(function(n){return '<button type="button" class="hb-cut'+(st.cut===n?' on':'')+'" data-n="'+n+'">'+n+' groups</button>';}).join('')
-      +'<button type="button" class="hb-cut hb-nocut" data-n="0">no cut</button>';
-    $$('.hb-cut',cw).forEach(function(b){b.onclick=function(){
-      var n=+b.dataset.n; st.cut=n; save();
-      $$('.hb-cut',cw).forEach(function(x){x.classList.toggle('on',+x.dataset.n===n&&n>0);});
-      draw(); cutCheck();};});
-  }
-  if(mode==='frac'){
-    var F=cfg.frac||{n:1,d:10}, fcuts=cfg.cuts||[2,5,10,20,50,100], fw=$('.hb-cuts',root);
-    fw.innerHTML='<span style="font-weight:800;color:'+NAVY+';align-self:center">Cut the board into equal groups:</span>'
-      +fcuts.map(function(n){return '<button type="button" class="hb-cut'+(st.cut===n?' on':'')+'" data-n="'+n+'">'+n+' groups</button>';}).join('')
-      +'<button type="button" class="hb-cut hb-nocut" data-n="0">no cut</button>';
-    $$('.hb-cut',fw).forEach(function(b2){b2.onclick=function(){
-      var n=+b2.dataset.n; st.cut=n; save();
-      $$('.hb-cut',fw).forEach(function(x){x.classList.toggle('on',+x.dataset.n===n&&n>0);});
-      draw(); fracCheck();};});
+  /* cut and frac: the knife. Pick it up, carry it to the board and drag it along one grid line: the board is cut along
+     that whole line. A cut is mended by tapping it. The board never says how many groups there are. */
+  if(mode==='cut'||mode==='frac'){
+    var kb=$('.hb-cuts',root),kn=null,lineK=0;
+    kb.innerHTML='<span class="hb-knife" tabindex="0" role="button" aria-label="The knife. Drag it along a line of the board to cut the board there. Arrow keys pick a line, Enter cuts it.">🔪</span>'
+      +'<span class="hb-knife-h">Drag the knife along a line of the board to cut it. Tap a cut to mend it.</span>';
+    var knife=$('.hb-knife',kb);
+    function bd(){var b=$('.hb-board',root);return b?b.getBoundingClientRect():null;}
+    /* the stroke is the straight run at the end of the drag (the way in from the tray is left out) */
+    function lineOf(pts){if(pts.length<2)return null;var mean=function(a){return a.reduce(function(s,v){return s+v;},0)/a.length;};
+      function run(ax){var lo=Infinity,hi=-Infinity,k=pts.length-1;for(;k>=0;k--){var v=pts[k][ax];lo=Math.min(lo,v);hi=Math.max(hi,v);if(hi-lo>1.6)break;}return pts.slice(k+1);}
+      var V=run('x'),Hh=run('y'),ext=function(a,ax){var v=a.map(function(p){return p[ax];});return v.length?Math.max.apply(0,v)-Math.min.apply(0,v):0;};
+      var ev=ext(V,'y'),eh=ext(Hh,'x');
+      if(ev>=4&&ev>=eh){var v=Math.round(mean(V.map(function(p){return p.x;})));return v>=1&&v<=9?{v:v}:null;}
+      if(eh>=4){var h=Math.round(mean(Hh.map(function(p){return p.y;})));return h>=1&&h<=9?{h:h}:null;}
+      return null;}
+    function preview(L){var b=$('.hb-board',root);if(!b)return;var p=$('.hb-preview',b);if(!L){if(p)p.remove();return;}
+      if(!p){p=document.createElement('span');p.className='hb-preview';b.appendChild(p);}
+      if(L.v){p.style.cssText='left:calc('+(L.v*10)+'% - 2px);top:0;bottom:0;width:4px';}else{p.style.cssText='top:calc('+(L.h*10)+'% - 2px);left:0;right:0;height:4px';}}
+    function cut(L){if(!L)return;var arr=L.v?st.cv:st.ch,k=L.v||L.h;if(arr.indexOf(k)>=0){say('That line is already cut. Tap a cut to mend it.','hint');return;}
+      arr.push(k);snd.split&&snd.split();save();draw();check();}
+    knife.addEventListener('pointerdown',function(e){if(e.button>0)return;e.preventDefault();try{knife.setPointerCapture(e.pointerId);}catch(x){}
+      var g=document.createElement('span');g.className='hb-knife-ghost';g.textContent='🔪';document.body.appendChild(g);
+      kn={id:e.pointerId,g:g,pts:[]};g.style.left=e.clientX+'px';g.style.top=e.clientY+'px';});
+    knife.addEventListener('pointermove',function(e){if(!kn||e.pointerId!==kn.id)return;kn.g.style.left=e.clientX+'px';kn.g.style.top=e.clientY+'px';
+      var r=bd();if(r&&e.clientX>=r.left-4&&e.clientX<=r.right+4&&e.clientY>=r.top-4&&e.clientY<=r.bottom+4){
+        kn.pts.push({x:(e.clientX-r.left)/(r.width/10),y:(e.clientY-r.top)/(r.height/10)});preview(lineOf(kn.pts));}});
+    function kup(e){if(!kn||e.pointerId!==kn.id)return;var d=kn;kn=null;d.g.remove();preview(null);
+      if(!d.pts.length)return;var L=lineOf(d.pts);
+      if(!L){snd.no&&snd.no();say('Drag the knife straight along one line of the board, from one edge most of the way to the other.','hint');return;}
+      cut(L);}
+    knife.addEventListener('pointerup',kup);knife.addEventListener('pointercancel',kup);
+    /* keyboard: arrows pick a line (left/right: lines down the board, up/down: lines across), Enter cuts it */
+    var KL=[];for(var q=1;q<10;q++)KL.push({v:q});for(q=1;q<10;q++)KL.push({h:q});
+    knife.addEventListener('keydown',function(e){var d={ArrowRight:1,ArrowLeft:-1,ArrowDown:1,ArrowUp:-1}[e.key];
+      if(d){e.preventDefault();var vert=e.key==='ArrowRight'||e.key==='ArrowLeft',lo=vert?0:9;lineK=(lineK<lo||lineK>lo+8)?lo:lo+((lineK-lo+d+9)%9);preview(KL[lineK]);return;}
+      if(e.key==='Enter'||e.key===' '){e.preventDefault();cut(KL[lineK]);preview(null);}
+      if(e.key==='Escape')preview(null);});
+    knife.addEventListener('blur',function(){preview(null);});
   }
   function fracCheck(){
     if(mode!=='frac')return;
-    var F=cfg.frac||{n:1,d:10}, sh=shaded();
-    if(st.cut!==F.d){say('First cut the board into '+F.d+' equal groups, one for each part of the whole.','hint');asks.innerHTML='';built=false;return;}
+    var F=cfg.frac||{n:1,d:10}, sh=shaded(), g=groupsOf(st.cv,st.ch,sh);
+    if(!g.equal||g.n!==F.d){say('First cut the board into '+F.d+' equal groups, one for each part of the whole.','hint');asks.innerHTML='';built=false;return;}
     var per=100/F.d;
-    if(sh!==F.n*per){say('Now shade '+F.n+' whole group'+(F.n===1?'':'s')+'. Each group is '+per+' square'+(per===1?'':'s')+'.','hint');asks.innerHTML='';built=false;return;}
+    if(g.partial||g.full!==F.n){say(g.full+g.partial===0||sh!==F.n*per?'Now shade '+F.n+' whole group'+(F.n===1?'':'s')+'. Each group is '+per+' square'+(per===1?'':'s')+'.'
+        :'The shading fills the board column by column, from the top. Cut with lines that let whole groups fill that way.','hint');asks.innerHTML='';built=false;return;}
     if(built)return;built=true;asks.innerHTML='';need=[];
     say('That is '+F.n+' of the '+F.d+' groups. Now read the board in hundredths.','good');
     function all(){if(need.every(function(r){return r.ok();}))finish();}
@@ -2176,37 +2441,46 @@ function hundredthsBoard(root,cfg){
     need.push(askRow('fd','Write it as a decimal:',decStr(whole,tgtH),unitL,all,'Full columns are tenths; single squares are hundredths.',cfg.exactDecimal));
     all();
   }
-  /* the fewest groups (so the biggest groups) that still keep whole groups shaded = simplest form */
-  function bestCut(sh){var cuts=(cfg.cuts||[2,5,10,20,50,100]).slice().sort(function(a,b){return a-b;}),best=null;
-    cuts.forEach(function(n){var per=100/n; if(best===null&&sh>0&&sh%per===0)best=n;});
-    return best;}
   function cutCheck(){
     if(mode!=='cut')return;
     var sh=shaded();
     if(sh!==tgtH){say('Shade the amount first, then cut the board.','hint');return;}
-    if(!st.cut){say('Now cut the board into equal groups, so that whole groups are shaded.','hint');return;}
-    var per=100/st.cut, best=bestCut(sh);
-    if(sh%per!==0){say('That cut slices through the shaded part. Try a cut where whole groups are shaded.','hint');asks.innerHTML='';built=false;return;}
-    if(best!==null&&st.cut>best){say('Every group is whole, but the groups could be bigger. Try cutting into fewer groups.','hint');asks.innerHTML='';built=false;return;}
+    if(!st.cv.length&&!st.ch.length){say('Now take the knife and cut the board into equal groups, so that whole groups are shaded.','hint');return;}
+    var g=groupsOf(st.cv,st.ch,sh),best=bestGroups(sh),per=g.per;
+    if(!g.equal){say('The groups are not all the same size. Cut so that every group matches.','hint');asks.innerHTML='';built=false;return;}
+    if(g.partial){say('That cut slices through the shaded part. Try a cut where whole groups are shaded.','hint');asks.innerHTML='';built=false;return;}
+    if(best!==null&&g.n>best){say('Every group is whole, but the groups could be bigger. Try fewer cuts.','hint');asks.innerHTML='';built=false;return;}
     if(built)return;built=true;asks.innerHTML='';need=[];
     say('These are the biggest equal groups that still keep whole groups shaded.','good');
     function all(){if(need.every(function(r){return r.ok();}))finish();}
-    need.push(askRow('cn','Shaded groups (the numerator):',String(sh/per),'',all,'Count the groups that are completely shaded.'));
-    need.push(askRow('cd','Groups in the whole board (the denominator):',String(st.cut),'',all,'Count every group on the board, shaded or not.'));
+    need.push(askRow('cn','Shaded groups (the numerator):',String(g.full),'',all,'Count the groups that are completely shaded.'));
+    need.push(askRow('cd','Groups in the whole board (the denominator):',String(g.n),'',all,'Count every group on the board, shaded or not.'));
     (cfg.cutAsk||[]).forEach(function(q,k){need.push(askRow('q'+k,q.q,q.a,q.u||'',all,q.hint));});
     all();
   }
   if(mode==='step'){
-    var seq=cfg.seq||[], sw=$('.hb-steps',root);
-    $$('.hb-cut',sw).forEach(function(bt){bt.onclick=function(){
-      var d=+bt.dataset.d, nv=st.v+d;
-      if(nv<0){say('There is nothing left to take away.','hint');snd.no&&snd.no();return;}
-      var before=Math.floor(st.v/100), after=Math.floor(nv/100);
-      st.v=nv;save();draw();
-      if(after>before)say('The board filled up, so ten tenths became one whole '+unit1+'. The working board starts again at none.','good');
-      else if(after<before)say('A whole '+unit1+' was broken back into a hundred squares.','good');
-      else say('');
-      stepCheck();};});
+    var seq=cfg.seq||[], grab=null;
+    function setWH(w,h){st.full=h===100;st.v=w*100+(st.full?100:h);}
+    function add(d){var w=wholesNow(),h=shaded()+d,rolled=false;if(h>=100){w++;h-=100;rolled=true;}setWH(w,h);save();draw();snd.click&&snd.click();
+      say(rolled?'The board filled up, so ten tenths became one whole '+unit1+'. The working board starts again at none.':'');stepCheck();}
+    function take(d){var w=wholesNow(),h=shaded();
+      if(!h){snd.no&&snd.no();say(w?'The working board is empty. To take away, break a whole '+unit1+': drag one whole board onto the working board.':'There is nothing left to take away.','hint');return;}
+      if(h<d){snd.no&&snd.no();say('There is no full column on the working board to take.','hint');return;}
+      setWH(w,h-d);save();draw();snd.click&&snd.click();say('');stepCheck();}
+    function brk(){var w=wholesNow(),h=shaded();if(!w)return;
+      if(h){snd.no&&snd.no();say('Break a whole only when the working board is empty.','hint');return;}
+      setWH(w-1,100);save();draw();snd.split&&snd.split();say('A whole '+unit1+' was broken back into a hundred squares.','good');stepCheck();}
+    root.addEventListener('pointerdown',function(e){var q=e.target.closest&&e.target.closest('.hb-board .hb-sq');grab=q?+q.dataset.i:null;},true);
+    if(K._u13){K._u13.style();K._u13.dnd(root,{
+      ghost:function(el){var w=el.getAttribute('data-drag'),g=document.createElement('span');g.className='hb-piece big';
+        if(w==='whole')return el.cloneNode(true);
+        var n=w==='p10'?10:w==='p1'?1:(grab!=null&&grab<shaded()&&Math.floor(grab/10)<Math.floor(shaded()/10)?10:1);g.innerHTML=new Array(n+1).join('<i></i>');return g;},
+      drop:function(el,t){var w=el.getAttribute('data-drag'),to=t&&t.getAttribute('data-drop');
+        if(w==='p1'||w==='p10'){if(to==='board')add(w==='p10'?10:1);return;}
+        if(w==='whole'){if(to==='board')brk();return;}
+        if(w==='take'&&to!=='board'){var sh=shaded();if(grab==null||grab>=sh){say('Grab a shaded square to take it off the board.','hint');return;}
+          take(Math.floor(grab/10)<Math.floor(sh/10)?10:1);}},
+      key:function(el){var w=el.getAttribute('data-drag');if(w==='p1')add(1);else if(w==='p10')add(10);else if(w==='whole')brk();else if(w==='take')take(1);}});}
     function stepCheck(){
       if(st.seq>=seq.length)return;
       var want=Math.round(seq[st.seq].a*100);
@@ -2223,8 +2497,8 @@ function hundredthsBoard(root,cfg){
     if(seq.length&&st.seq<seq.length)say(seq[st.seq].say||'','hint');
   }
   var cl=$('.hb-clear',root);
-  if(cl)cl.onclick=function(){st.sh=0;st.cut=0;st.done=false;st.ans={};finished=false;built=false;
-    if(mode==='step'){st.v=Math.round((cfg.start||0)*100);st.seq=0;}
+  if(cl)cl.onclick=function(){st.sh=0;st.cut=0;st.cv=[];st.ch=[];st.done=false;st.ans={};finished=false;built=false;
+    if(mode==='step'){st.v=Math.round((cfg.start||0)*100);st.seq=0;st.full=false;}
     save();asks.innerHTML='';say('');
     $$('.hb-cut',root).forEach(function(x){x.classList.remove('on');});draw();};
   draw();
@@ -2569,7 +2843,7 @@ function dnd(root,o){
     e.preventDefault();drag.g.style.left=(e.clientX-drag.dx)+'px';drag.g.style.top=(e.clientY-drag.dy)+'px';
     var t=at(e.clientX,e.clientY);if(t!==drag.hot){if(drag.hot)drag.hot.classList.remove('dz-hot');drag.hot=t;if(t)t.classList.add('dz-hot');}},{passive:false});
   window.addEventListener('pointerup',function(e){if(!drag||e.pointerId!==drag.id)return;var d=drag;
-    var t=d.on?at(e.clientX,e.clientY):null;drag=null;clear(d);if(d.on)o.drop(d.el,t);});
+    var t=d.on?at(e.clientX,e.clientY):null;drag=null;clear(d);if(d.on)o.drop(d.el,t,e);});
   window.addEventListener('pointercancel',function(){clear(drag);drag=null;});
   root.addEventListener('keydown',function(e){if(e.key!=='Enter'&&e.key!==' ')return;var el=e.target.closest&&e.target.closest('[data-drag]');
     if(!el||!o.key||el.tagName==='INPUT')return;e.preventDefault();o.key(el);});

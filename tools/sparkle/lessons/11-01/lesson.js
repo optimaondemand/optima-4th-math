@@ -139,18 +139,14 @@ function modelThink(m){
   /* the payoff (audit, 3 Nov 2026): once both panels are counted, the SAME 36 tiles move from the strip into the square.
      Shown only after the Think is solved, so it never gives the answer away. */
   var same=sub(m,'cw-same36');same.hidden=true;
-  var T=16,svgNS='http://www.w3.org/2000/svg',W=18*T+12,H=6*T+12;
   var PRED={strip:'Before you counted, you thought the strip needed more gold.',square:'Before you counted, you thought the square panel needed more gold.',same:'Before you counted, you thought they needed the same. You were right!',unsure:'Before you counted, you weren\'t sure.'};
-  same.innerHTML='<div class="cw-predict" hidden><canvas width="32" height="32" aria-hidden="true"></canvas><p></p></div><div class="cw-same-h">🔁 The same gold, a new shape</div><svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="36 gold tiles that cover the strip move into a 6 by 6 square. There are 36 tiles both times."></svg>'+
-    '<div class="cw-same-row"><button type="button" class="ok-btn cw-same-go">▶ Move the 36 tiles into a square</button><span class="cw-same-n">36 tiles</span></div>'+
+  same.innerHTML='<div class="cw-predict" hidden><canvas width="32" height="32" aria-hidden="true"></canvas><p></p></div><div class="cw-same-h">🔁 The same gold, a new shape</div>'+
+    '<p class="cw-same-do">Drag the gold from the strip into the square panel, one piece at a time.</p><div class="cw-same-tm"></div>'+
     '<p class="cw-same-q"><b>Think:</b> What changed? What stayed the same?</p>';
-  var sv=same.querySelector('svg'),tiles=[],shape=0,rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function at(k,sh){return sh?{x:6+(W-12-6*T)/2+(k%6)*T,y:6+Math.floor(k/6)*T}:{x:6+(k%18)*T,y:6+Math.floor(k/18)*T};}
-  for(var k=0;k<36;k++){var r=document.createElementNS(svgNS,'rect');var p0=at(k,0);r.setAttribute('x',p0.x+1);r.setAttribute('y',p0.y+1);r.setAttribute('width',T-2);r.setAttribute('height',T-2);r.setAttribute('rx',2);r.setAttribute('fill','#F2B705');r.setAttribute('stroke','#B88600');sv.appendChild(r);tiles.push(r);}
-  function move(to){var t0=performance.now(),D=rm?0:1400;(function f(now){var q=D?Math.min(1,(now-t0)/D):1;
-    tiles.forEach(function(r,k){var d=Math.min(1,Math.max(0,q*1.6-k/36*0.6)),e=d<.5?2*d*d:1-Math.pow(-2*d+2,2)/2,a=at(k,1-to),b=at(k,to);r.setAttribute('x',a.x+(b.x-a.x)*e+1);r.setAttribute('y',a.y+(b.y-a.y)*e+1);});
-    if(q<1)requestAnimationFrame(f);})(t0);}
-  var go=same.querySelector('.cw-same-go');go.onclick=function(){shape=1-shape;move(shape);go.textContent=shape?'◀ Move them back into the strip':'▶ Move the 36 tiles into a square';};
+  /* Dec 2026 (Porter): the student moves the tiles by hand, no ▶ button: OAOKit.tileMove mode reshape */
+  OAOKit.tileMove(same.querySelector('.cw-same-tm'),{key:'g4-4-11-01-same36',mode:'reshape',from:{w:18,h:2},to:{w:6,h:6},T:16,
+    label:'36 gold tiles cover the strip. Drag them into the empty square panel. There are 36 tiles both times. Enter moves the next piece, Backspace takes one back.',
+    countText:function(s){var m=s.at.filter(function(r){return r>=0;}).length*6;return m===36?'36 tiles · all in the square':m?'36 tiles · '+(36-m)+' in the strip, '+m+' in the square':'36 tiles · all in the strip';}});
   function predict(){var pr=OAOKit._ls('g4-4-11-01-predict',null),box=same.querySelector('.cw-predict');   /* read when shown: the window may come after */
     if(!pr||!PRED[pr.id])return;box.querySelector('p').innerHTML='<b>Leonardo:</b> '+PRED[pr.id]+' You counted 36 sheets for each panel. What do you think now?';box.hidden=false;
     var pc=box.querySelector('canvas');if(pc&&window.CWART)CWART.portrait(pc,'leo',true);}

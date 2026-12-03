@@ -238,7 +238,7 @@ function modelWalk(m){
   function both(){if(done('g4-4-11-05-walk-a')&&done('g4-4-11-05-walk-b'))setJob('j2',m);}
   function mkB(){if(made)return;made=true;b.hidden=false;
     PW(gb,{key:'g4-4-11-05-walk-b',unit:FT,mode:'slide',bw:11,bh:6,notch:{w:3,h:2},name:'pen',wellName:'well',cell:24,
-      todo:'The same pen. Press <b>Slide the cut sides out</b>, then find the fence around the whole rectangle.',
+      todo:'The same pen. Drag the two cut sides out to the corner, then find the fence around the whole rectangle.',
       onDone:both});}
   PW(ga,{key:'g4-4-11-05-walk-a',unit:FT,mode:'walk',bw:11,bh:6,notch:{w:3,h:2},name:'pen',wellName:'well',cell:24,
     todo:'A pen 11 ft by 6 ft, a 3 by 2 corner for the well. Find the two missing sides, tap every side to walk it, then add all six.',

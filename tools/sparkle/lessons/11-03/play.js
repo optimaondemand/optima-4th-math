@@ -29,7 +29,8 @@ let fails=0;function ok(c,m){console.log((c?'ok   ':'FAIL ')+m);if(!c)fails++;}
   const isOk=(root,id)=>p.$eval(root+' .sc-ask[data-id="'+id+'"]',e=>e.classList.contains('ok'));
   async function wrongRight(root,id,wrong,right,what,re){const m=await ans(root,id,wrong);ok(m.length>10&&(!re||re.test(m)),what+': wrong '+wrong.join(',')+' gets a hint ("'+m.slice(0,70)+'…")');
     await ans(root,id,right);ok(await isOk(root,id),what+': '+right.join(',')+' is accepted');}
-  async function sides(root){for(const s of ['left','right','top','bottom']){await center(root);await p.click(root+' .sc-side[data-side="'+s+'"]');}}
+  const HAND=require('../../test/hand.js')(p);
+  async function sides(root){for(const s of ['left','right','top','bottom'])await HAND.scStrip(root,s);}
   const job=id=>p.evaluate(i=>{try{return !!JSON.parse(localStorage.getItem('g4-4-11-03-world')).world.jobs[i];}catch(e){return false;}},id);
 
   // ── Warm-Up
@@ -37,9 +38,11 @@ let fails=0;function ok(c,m){console.log((c?'ok   ':'FAIL ')+m);if(!c)fails++;}
   ok(JSON.parse(await p.evaluate(()=>localStorage.getItem('g4-4-11-03-predict'))||'{}').id==='border','mirror window: the prediction is saved for the page');
   const TH=M('think');
   ok(!!(await p.$(TH+' .sc-ask[data-id="c0"]')),'Think: the answer box is there before any building (try it your own way)');
-  await center(TH);await p.click(TH+' .sc-side[data-side="left"]');ok(/Border tiles laid: 20/.test(await p.textContent(TH+' .sc-sym')),'Think: the left border lays 2 × 10 = 20 sheets (the corners go with the sides)');
+  ok(!(await p.$(TH+' .sc-side')),'Think: no border buttons (Dec 2026: the strips are laid by hand)');ok((await p.$$(TH+' .sc-strip')).length===4,'Think: four border strips lie in the tray');
+  await HAND.scStrip(TH,'left');ok(/Border tiles laid: 20/.test(await p.textContent(TH+' .sc-sym')),'Think: the left border lays 2 × 10 = 20 sheets (the corners go with the sides)');
   ok(/2 \+ 8 in/.test(await p.textContent(TH+' .sc-svg')),'Think: the top line grows as a sum (2 + 8 in)');
-  for(const s of ['right','top','bottom'])await p.click(TH+' .sc-side[data-side="'+s+'"]');
+  for(const s of ['right','top','bottom'])await HAND.scStrip(TH,s);
+  ok((await p.$$(TH+' .sc-strip')).length===0,'Think: the tray is empty once every side has its strip');
   ok(/Border tiles laid: 72/.test(await p.textContent(TH+' .sc-sym')),'Think: four sides lay 72 sheets');
   ok(/2 \+ 8 \+ 2 in/.test(await p.textContent(TH+' .sc-svg')),'Think: the top line shows 2 + 8 + 2, never the total');
   await wrongRight(TH,'c0',[48],[72],'Think border',/covers the mirror|cover the mirror/);ok(await job('j1'),'job 1 done');
@@ -84,7 +87,7 @@ let fails=0;function ok(c,m){console.log((c?'ok   ':'FAIL ')+m);if(!c)fails++;}
   await ans(EA,'w1p0',[4,4,16]);await ans(EA,'w1p1',[10,5,50]);await ans(EA,'w1t',[66]);
   ok(await p.$eval(M('ell')+' > div:nth-child(2)',e=>!e.hidden),'L: round 2 (take away) opens after two splits');
   await wrongRight(EB,'whole',[19],[90],'L whole',/adds the sides/);
-  await center(EB);await p.click(EB+' .sc-lift');ok(!!(await p.$(EB+' .sc-ask[data-id="h0"]')),'L: Lift out moves the corner out and asks its area');
+  ok(!(await p.$(EB+' .sc-lift')),'L: no Lift out button');await HAND.scDragOut(EB,0);ok(!!(await p.$(EB+' .sc-ask[data-id="h0"]')),'L: the corner is dragged out by hand, and its area is asked');
   await ans(EB,'h0',[24]);await wrongRight(EB,'left',[114],[66],'L take away',/NOT part/);ok(await job('j2'),'job 2 done');
   await p.locator('#mk-ell').screenshot({path:path.join(OUT,'job2-ell.png')});
   // Job 3: the T, then three boards
@@ -97,7 +100,7 @@ let fails=0;function ok(c,m){console.log((c?'ok   ':'FAIL ')+m);if(!c)fails++;}
   await p.click('.cw-station[data-st="2"] .cw-st-next button',{force:true});await p.waitForTimeout(1200);
   ok(JSON.stringify(await vis())==='[false,false,true]','Next station opens station 3');
   // Job 4: the wall
-  const WL=M('wall');await ans(WL,'whole',[108]);await center(WL);await p.click(WL+' .sc-lift');
+  const WL=M('wall');await ans(WL,'whole',[108]);await HAND.scDragOut(WL,0);ok(!(await p.$(WL+' .sc-ask[data-id="h0"]')),'Wall: one cut-out out is not enough yet');await HAND.scDragOut(WL,1);
   await ans(WL,'h0',[28]);await ans(WL,'h1',[4]);await wrongRight(WL,'left',[80],[76],'Wall',/window/);ok(await job('j4'),'job 4 done');
   await p.locator('#mk-wall').screenshot({path:path.join(OUT,'job4-wall.png')});
   const t3=await playWin('note',true);ok(t3&&/mistake/.test(t3),'window "note" ends with the written job');
@@ -120,6 +123,7 @@ let fails=0;function ok(c,m){console.log((c?'ok   ':'FAIL ')+m);if(!c)fails++;}
   ok((await p.$$eval('#journal-prove ~ .pq-write .pq-chip.on',x=>x.length))===3,'prove box: lights all 3 chips');
   await p.fill('#ans-1a','88');await p.evaluate(()=>gatherAnswers());const g=await p.inputValue('#gatheredOutput');
   ok(/Today's big idea/.test(g)&&/Words I learned today/.test(g),'journal opens with the big idea and lists the words');
+  await require('../../test/gather-jobs.js')(p,ok);
   await p.click('.pq-mode');ok(await p.evaluate(()=>getComputedStyle(document.querySelector('.cw-slot')).display==='none'),'windows switch hides the windows');await p.click('.pq-mode');
   await p.reload();await p.waitForTimeout(700);await p.evaluate(()=>switchTab('learn'));await p.waitForTimeout(400);
   ok(JSON.stringify(await vis())==='[false,false,true]','Lesson: the open station is remembered after a reload');

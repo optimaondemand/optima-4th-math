@@ -93,7 +93,7 @@ var CW_DATA = {
       {sel:'.mk-board-mount',say:'These are today\'s garden jobs. Each one uses the same big idea.',
         ask:[{q:'Do I have to do the jobs in order?',a:'Yes, please. Each job gets you ready for the next one.'}]},
       {sel:'#mk-think',say:'Look at the fencing and the long side. What do you notice?',
-        ask:[{q:'Can I lay the rails myself?',a:'Yes! Tap a gap in the fence to lay a rail, or use the buttons under the picture.'},
+        ask:[{q:'Can I lay the rails myself?',a:'Yes! Grab the loose end of the fencing on the coil and drag it along the edge. One rail unrolls for every foot.'},
              {q:'Where do I start?',a:'Lay the two long sides first. Then look at what is left on the coil.'}]},
       {sel:'#mk-ways',say:'Four friends, four ways. Which one is like yours?',
         ask:[{q:'Which way is the right way?',a:'All four ways work. Pick the one that makes the most sense to you, and say why.'}]},
@@ -159,7 +159,7 @@ function modelMental(m){
 /* Warm-Up · Think: 30 ft of fencing, long side 11 ft. Any method; no rule is taught here. */
 function modelThink(m){
   fence(m,{key:'g4-4-11-04-think',unit:FT,mode:'missing',total:30,known:11,cell:26,askNow:true,name:'garden',
-    todo:'<b>The Duke\'s garden.</b> Each rail is 1 foot of fence. Tap a gap to lay a rail, or use the buttons. Use every foot of the fencing.',
+    todo:'<b>The Duke\'s garden.</b> Each rail is 1 foot of fence. Grab the loose end on the coil and drag it along an edge to unroll rails. Use every foot of the fencing.',
     mistakes:{two:[{v:30,text:'30 feet is ALL the fencing. The two long sides are only part of it.'}],
               short:[{v:11,text:'11 feet is the long side. The short side is shorter, or the garden would be a square.'},
                      {v:19,text:'That takes one long side away from the fencing. There are two long sides, and then two short ones.'}]},

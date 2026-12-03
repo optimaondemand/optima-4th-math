@@ -40,12 +40,13 @@ let fails=0;function ok(c,m){console.log((c?'ok   ':'FAIL ')+m);if(!c)fails++;}
   ok(t1&&/fifths/.test(t1),'window "guild" ends with the written job');
   ok(!!JSON.parse(await p.evaluate(()=>localStorage.getItem('g4-4-12-06-predict'))||'{}').id,'guild window: the prediction is saved');
 
+  const HAND=require('../../test/hand.js')(p);
   const TH=M('think');await center(TH);
   await p.click(TH+' .hb-sq[data-i="59"]');await p.waitForTimeout(220);
   ok(/cut the board into 5 equal groups/.test(await p.textContent(TH+' .ok-msg')),'shading before cutting is refused: '+(await p.textContent(TH+' .ok-msg')).slice(0,60));
-  await p.click(TH+' .hb-cut[data-n="10"]');await p.waitForTimeout(220);
+  await HAND.hbCutInto(TH,10);
   ok(/cut the board into 5/.test(await p.textContent(TH+' .ok-msg')),'the wrong cut is refused, with no answer given');
-  await p.click(TH+' .hb-cut[data-n="5"]');await p.waitForTimeout(220);
+  await HAND.hbCutInto(TH,5);
   ok((await p.$$eval(TH+' .hb-sq.cutc',x=>x.length))>0,'cutting into fifths draws real lines down the board');
   ok(/3 of the 5 groups|shade 3 whole/.test(await p.textContent(TH+' .ok-msg')),'with the cut right, the board asks for three whole groups');
   await answerNext(TH,'60');await answerNext(TH,'0.6');
@@ -70,7 +71,7 @@ let fails=0;function ok(c,m){console.log((c?'ok   ':'FAIL ')+m);if(!c)fails++;}
   ok(JSON.stringify(await vis())==='[true,false,false]','Lesson: only station 1 shows at first');
 
   const GD=M('guided');await center(GD);
-  await p.click(GD+' .hb-cut[data-n="20"]');await p.waitForTimeout(220);
+  await HAND.hbCutInto(GD,20);
   await p.click(GD+' .hb-sq[data-i="34"]');await p.waitForTimeout(220);
   await answerNext(GD,'35');await answerNext(GD,'0.35');
   ok(await p.$$eval(GD+' .hb-ask input',x=>x.every(e=>e.disabled)),'Your Turn: 7/20 cut, shaded and read as 0.35');
@@ -79,10 +80,10 @@ let fails=0;function ok(c,m){console.log((c?'ok   ':'FAIL ')+m);if(!c)fails++;}
 
   await p.click('.cw-station:not([hidden]) .cw-st-next, .cw-st-next:visible');await p.waitForTimeout(1200);
   const RD=M('reads');await center(RD);
-  await p.click(RD+' .hb-cut[data-n="50"]');await p.waitForTimeout(220);
+  await HAND.hbCutInto(RD,50);
   await p.click(RD+' .hb-sq[data-i="5"]');await p.waitForTimeout(220);
   await answerNext(RD,'6');await answerNext(RD,'0.06');await p.waitForTimeout(500);
-  await p.click(RD+' .hb-cut[data-n="5"] >> nth=1');await p.waitForTimeout(220);
+  await HAND.hbCutInto(RD,5,1);
   await p.click(RD+' .hb-sq[data-i="59"] >> nth=1');await p.waitForTimeout(220);
   await answerNext(RD,'1');await answerNext(RD,'60');await answerNext(RD,'1.6');
   ok(await job('j2'),'job 2 done (3/50 = 0.06, then 1 and 3/5 = 1.6)');
@@ -92,7 +93,7 @@ let fails=0;function ok(c,m){console.log((c?'ok   ':'FAIL ')+m);if(!c)fails++;}
   const t2=await playWin('copy',true);
   ok(t2&&/mistake|real decimal/i.test(t2),'window "copy" ends with the written job');
   const FX=M('fix');await center(FX);
-  await p.click(FX+' .hb-cut[data-n="20"]');await p.waitForTimeout(220);
+  await HAND.hbCutInto(FX,20);
   await p.click(FX+' .hb-sq[data-i="34"]');await p.waitForTimeout(220);
   await answerNext(FX,'35');await answerNext(FX,'0.35');
   ok(await job('j3'),'job 3 done (7/20 is 0.35, not 0.7)');
@@ -106,7 +107,7 @@ let fails=0;function ok(c,m){console.log((c?'ok   ':'FAIL ')+m);if(!c)fails++;}
   for(const [i,v] of [[0,'5'],[1,'45'],[2,'0.45']])await ans1(BN,i,v);
   ok(await isOk1(BN,2),'bonus: renaming 9/20 by five gives 0.45');
   const PV=M('prove');await center(PV);
-  await p.click(PV+' .hb-cut[data-n="5"]');await p.waitForTimeout(220);
+  await HAND.hbCutInto(PV,5);
   await p.click(PV+' .hb-sq[data-i="79"]');await p.waitForTimeout(220);
   await answerNext(PV,'80');await answerNext(PV,'0.8');
   await p.fill('#journal-prove','I cut the board into five groups and shaded four of them, which is eighty squares. Eighty squares is eight whole columns, and a column is a tenth, so it reads 0.8. The same part of the board is shaded, so four fifths and 0.8 are the same amount.');
@@ -135,6 +136,7 @@ let fails=0;function ok(c,m){console.log((c?'ok   ':'FAIL ')+m);if(!c)fails++;}
   ok(await p.evaluate(()=>document.documentElement.scrollWidth)<=392,'no sideways scroll at 390 px');
   await p.screenshot({path:path.join(OUT,'page-390.png'),fullPage:true});
 
+  await require('../../test/gather-jobs.js')(p,ok);   /* Gather My Answers: every typed answer under its job */
   ok(!errs.length,'no page errors '+errs.join(' | '));
   console.log(fails?fails+' FAIL':'play-through passed');
   await b.close();process.exit(fails?1:0);

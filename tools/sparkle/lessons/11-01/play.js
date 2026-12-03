@@ -45,6 +45,10 @@ let fails=0;function ok(c,m){console.log((c?'ok   ':'FAIL ')+m);if(!c)fails++;}
   ok(await job('j1'),'job 1 done');
   await p.waitForTimeout(900);ok(await p.$eval('.cw-same36',e=>!e.hidden),'Think solved: the same 36 tiles appear');
   ok(/you thought the strip needed more gold/.test(await p.textContent('.cw-same36')),'Leonardo comes back to the prediction');
+  { const HAND=require('../../test/hand.js')(p);
+    ok(!(await p.$('.cw-same-go')),'payoff: no ▶ button (Dec 2026: the tiles are moved by hand)');
+    await HAND.tileCarry('.cw-same36',3);ok(/18 in the strip, 18 in the square/.test(await p.textContent('.cw-same36 .tm-n')),'payoff: three pieces carried into the square, 36 tiles all the time');
+    await HAND.tileCarry('.cw-same36',3);ok(/all in the square/.test(await p.textContent('.cw-same36 .tm-n')),'payoff: all 36 tiles now fill the square'); }
   await p.locator('.cw-same36').screenshot({path:path.join(OUT,'same36.png')});
   await p.fill('#journal-notice','I notice the strip is long and thin and it uses feet. I wonder which needs more gold?');
   ok((await p.$$eval('#journal-notice ~ .pq-write .pq-chip.on',x=>x.length))===2,'notice box: a natural answer lights both chips');
@@ -112,6 +116,7 @@ let fails=0;function ok(c,m){console.log((c?'ok   ':'FAIL ')+m);if(!c)fails++;}
   ok((await p.$$eval('#journal-prove ~ .pq-write .pq-chip.on',x=>x.length))===2,'prove box: lights both chips');
   await p.evaluate(()=>gatherAnswers());const g=await p.inputValue('#gatheredOutput');
   ok(/Today's big idea/.test(g)&&/Words I learned today/.test(g),'journal opens with the big idea and lists the words');
+  await require('../../test/gather-jobs.js')(p,ok);
   // clean mode hides the windows, the page still works
   await p.click('.pq-mode');ok(await p.evaluate(()=>getComputedStyle(document.querySelector('.cw-slot')).display==='none'),'windows switch hides the windows');
   await p.click('.pq-mode');

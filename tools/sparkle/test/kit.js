@@ -1,6 +1,7 @@
 // Plays every kit tool on tools/sparkle/kit-demo.html by tap AND drag. node tools/sparkle/test/kit.js
 const H=require('./harness.js');const path=require('path');
 (async()=>{const {b,p,errs}=await H('tools/sparkle/kit-demo.html',1150,900);let bad=0;const ok=(c,m)=>{if(!c)bad++;console.log((c?'ok   ':'FAIL ')+m);};
+const HAND=require('./hand.js')(p);
 const drag=async(src,dst)=>{const a=await p.$(src);await a.scrollIntoViewIfNeeded();const r=await a.boundingBox();const t=await p.$(dst);await t.scrollIntoViewIfNeeded();const q=await t.boundingBox();
   await p.mouse.move(r.x+r.width/2,r.y+r.height/2);await p.mouse.down();await p.mouse.move(r.x+r.width/2+10,r.y+r.height/2+10,{steps:3});await p.mouse.move(q.x+q.width/2,q.y+q.height/2,{steps:8});await p.mouse.up();await p.waitForTimeout(100);};
 // two-unit mat: build by tap + drag, copy, trade both ways
@@ -118,36 +119,37 @@ await p.click('#d-ch summary');await p.fill('#d-ch input','12');await p.click('#
  await p.click(S+' .sc-cut[data-cut="h3"]');await p.click(S+' .sc-cut[data-cut="v3"]');await A(S,'w0p0',[3,5,15]);await A(S,'w0p1',[3,3,9]);await A(S,'w0t',[30]);ok(/30 is the whole|whole/.test(await msgOf(S)),'shape cutter: the whole rectangle as the total gets a hint');
  await A(S,'w0t',[24]);await p.click(S+' .sc-again');await p.focus(S+' .sc-cut[data-cut="v3"]');await p.keyboard.press('Enter');ok(/already split/.test(await msgOf(S)),'shape cutter: the same split twice is refused (keyboard)');
  await p.focus(S+' .sc-cut[data-cut="h2"]');await p.keyboard.press('Enter');await A(S,'w1p0',[3,2,6]);await A(S,'w1p1',[6,3,18]);await A(S,'w1t',[24]);ok(/same total/.test(await msgOf(S)),'shape cutter: two different splits, the same total');
- const T='#d-sca';await A(T,'whole',[35]);await p.click(T+' .sc-lift');await A(T,'h0',[6]);await A(T,'left',[41]);ok(/NOT part/.test(await msgOf(T)),'shape cutter: adding the cut-out on gets a hint');await A(T,'left',[29]);
+ const T='#d-sca';await HAND.scDragOut(T,0);ok(/whole first/.test(await msgOf(T)),'shape cutter: the door stays until the whole is found');await A(T,'whole',[35]);ok(!(await p.$(T+' .sc-lift')),'shape cutter: no Lift out button');await HAND.scDragOut(T,0);await A(T,'h0',[6]);await A(T,'left',[41]);ok(/NOT part/.test(await msgOf(T)),'shape cutter: adding the cut-out on gets a hint');await A(T,'left',[29]);
  ok(await p.$$eval(T+' .sc-ask.ok',x=>x.length)===3,'shape cutter: take away 35 − 6 = 29');
- const B='#d-scb';for(const s of ['left','right','top','bottom'])await p.click(B+' .sc-side[data-side="'+s+'"]');ok(/1 \+ 5 \+ 1 in/.test(await p.textContent(B+' .sc-svg')),'shape cutter: the border lines show 1 + 5 + 1');
+ const B='#d-scb';ok(!(await p.$(B+' .sc-side'))&&(await p.$$(B+' .sc-strip')).length===4,'shape cutter: four border strips in the tray, no side buttons');for(const s of ['left','right','top','bottom'])await HAND.scStrip(B,s);ok(/1 \+ 5 \+ 1 in/.test(await p.textContent(B+' .sc-svg')),'shape cutter: the border lines show 1 + 5 + 1');
  await A(B,'ow',[6]);ok(/BOTH/.test(await msgOf(B)),'shape cutter: one side only gets the both-sides hint');await A(B,'ow',[7]);await A(B,'oh',[5]);await A(B,'oa',[35]);await A(B,'ia',[15]);await A(B,'bd',[20]);
  ok(await p.$$eval(B+' .sc-ask.ok',x=>x.length)===5,'shape cutter: border 35 − 15 = 20');}
 // fence builder: walk, a set length of fencing with one side given, and a fixed number of rails
 {const msgOf=r=>p.evaluate(x=>{const m=document.querySelectorAll(x+' .ok-msg');return m[m.length-1].textContent;},r);
- const W='#d-fbw';for(let i=0;i<4;i++)await p.click(W+' .fb-next');
+ ok(!(await p.$('#d-fbw .fb-next, #d-fbw .fb-side')),'fence builder: no Lay-the-next-side or side buttons');
+ const W='#d-fbw';await HAND.fbUnroll(W,HAND.fbSide('t',0,7));await HAND.fbUnroll(W,HAND.fbSide('r',0,4),'t');await HAND.fbUnroll(W,HAND.fbSide('b',0,7));await HAND.fbUnroll(W,HAND.fbSide('l',0,4),'b');
  ok(/7 \+ 4 \+ 7 \+ 4 = 22/.test(await p.textContent(W+' .fb-sym')),'fence builder: the sides are shown side by side, never added up');
  await p.fill(W+' .fb-ask input','28');await p.click(W+' .fb-ask button');ok(/area/.test(await msgOf(W)),'fence builder: the area gets the perimeter-is-the-edge hint');
  await p.fill(W+' .fb-ask input','22');await p.click(W+' .fb-ask button');ok(await p.$$eval(W+' .fb-ask.ok',x=>x.length)===1,'fence builder: walk 7 + 4 + 7 + 4 = 22');
- const M='#d-fbm';await p.click(M+' .fb-next');await p.click(M+' .fb-next');
+ const M='#d-fbm';await HAND.fbUnroll(M,HAND.fbSide('t',0,7));await HAND.fbUnroll(M,HAND.fbSide('b',0,7));
  ok(/8 feet.*on the coil/s.test(await msgOf(M)),'fence builder: after both long sides, the coil still holds 8 ft');
- for(let i=0;i<5;i++)await p.click(M+' .fb-side[data-s="r"]');for(let i=0;i<3;i++)await p.click(M+' .fb-side[data-s="l"]');
+ await HAND.fbUnroll(M,HAND.fbSide('r',0,5));await HAND.fbUnroll(M,HAND.fbSide('l',0,3));
  ok(/do not match/.test(await msgOf(M)),'fence builder: 5 and 3 do not close the garden');
- await p.click(M+' .fb-side[data-s="l"]');ok(/not enough fencing/.test(await msgOf(M)),'fence builder: a rail too many is refused');
- await p.click(M+' .ok-reset');for(const s2 of ['t','b'])for(let i=0;i<7;i++)await p.click(M+' .fb-side[data-s="'+s2+'"]');
- for(const s2 of ['r','l'])for(let i=0;i<4;i++)await p.click(M+' .fb-side[data-s="'+s2+'"]');
+ await HAND.fbUnroll(M,[['l',3]],'l');ok(/not enough fencing/.test(await msgOf(M)),'fence builder: a rail too many is refused');
+ await HAND.fbRollUp(M,'l');ok(/on the coil: 3/.test(await p.textContent(M+' .fb-sym')),'fence builder: a side\'s end dropped on the coil rolls it up');
+ await p.click(M+' .ok-reset');await HAND.fbUnroll(M,HAND.fbSide('t',0,7).concat(HAND.fbSide('r',0,4)));await HAND.fbUnroll(M,HAND.fbSide('b',0,7));await HAND.fbUnroll(M,HAND.fbSide('l',0,4));
  ok(/on the coil: 0/.test(await p.textContent(M+' .fb-sym')),'fence builder: 7 + 4 + 7 + 4 uses all 22 ft');
  const MA=async(i,v)=>{const f=await p.$$(M+' .fb-ask');await (await f[i].$('input')).fill(String(v));await (await f[i].$('button')).click();};
  await MA(0,7);ok(/ONE long side/.test(await msgOf(M)),'fence builder: one long side gets the two-of-them hint');
  await MA(0,14);await MA(1,8);await MA(2,8);ok(/share it|Split it in two/.test(await msgOf(M)),'fence builder: both short sides as one gets the share hint');
  await MA(2,4);ok(await p.$$eval(M+' .fb-ask.ok',x=>x.length)===3,'fence builder: 22 − 14 = 8, each short side 4');
  const F='#d-fbf';for(const [L,Wd] of [[4,1],[3,2]]){await p.click(F+' .ok-reset');
-   for(const s2 of ['t','b'])for(let i=0;i<L;i++)await p.click(F+' .fb-side[data-s="'+s2+'"]');
-   for(const s2 of ['r','l'])for(let i=0;i<Wd;i++)await p.click(F+' .fb-side[data-s="'+s2+'"]');}
+   for(const s2 of ['t','b'])await HAND.fbUnroll(F,HAND.fbSide(s2,0,L));for(const s2 of ['r','l'])await HAND.fbUnroll(F,HAND.fbSide(s2,0,Wd));}
  ok(/1 by 4 ft/.test(await p.textContent(F+' .fb-found'))&&/2 by 3 ft/.test(await p.textContent(F+' .fb-found')),'fence builder: the same 10 rails make gardens of 4 and 6 square feet');
- // a slot is tapped straight on the picture, not only with the side buttons
+ // a tap on the picture lays nothing: the fence is unrolled from the coil (Dec 2026)
  await p.click(F+' .ok-reset');await p.click(F+' .fb-hit[data-s="t"][data-i="2"]');
- ok(/Rails used: 3/.test(await p.textContent(F+' .fb-sym')),'fence builder: tapping the third slot lays 3 rails');}
+ ok(/Rails used: 0/.test(await p.textContent(F+' .fb-sym')),'fence builder: a tap does not lay rails');
+ await HAND.fbUnroll(F,HAND.fbSide('t',0,3).concat(HAND.fbSide('t',0,2).reverse()));ok(/Rails used: 1/.test(await p.textContent(F+' .fb-sym')),'fence builder: dragging the end back rolls rails up');}
 // perimeter walker: walk (find missing sides, add all six), slide (out to the bounding rectangle)
 {const msgOf=r=>p.evaluate(x=>{const m=document.querySelectorAll(x+' .ok-msg');return m[m.length-1].textContent;},r);
  const PW='#d-pww';await p.$eval(PW,e=>e.scrollIntoView({block:'center'}));
@@ -158,9 +160,24 @@ await p.click('#d-ch summary');await p.fill('#d-ch input','12');await p.click('#
  await A('p',50);ok(/ground inside/.test(await msgOf(PW)),'perimeter walker: the area total gets the edge hint');
  await A('p',30);ok(await p.$$eval(PW+' .pw-ask.ok',x=>x.length)===3,'perimeter walker: all six sides add to 30');
  const PS='#d-pws';await p.$eval(PS,e=>e.scrollIntoView({block:'center'}));
- await p.click(PS+' .pw-slide');ok(!!(await p.$(PS+' .pw-ask[data-id="r"]')),'perimeter walker: slide reveals the bounding-rectangle question');
+ ok(!(await p.$(PS+' .pw-slide')),'perimeter walker: no Slide button');await HAND.pwSlideOut(PS,'h');await HAND.pwSlideOut(PS,'v');ok(!!(await p.$(PS+' .pw-ask[data-id="r"]')),'perimeter walker: both cut sides dragged out reveal the bounding-rectangle question');
  await p.fill(PS+' .pw-ask[data-id="r"] input','30');await p.click(PS+' .pw-ask[data-id="r"] button');
  ok(/Same fence|keeps the perimeter/.test(await msgOf(PS)),'perimeter walker: the slide shows the perimeter does not change');}
+// area grid rows: a row from the stack, the bottom row lifted by its grip
+{const R='#d-agr';ok(!(await p.$(R+' .ag-addrow')),'area grid rows: no row buttons');await HAND.agRowFromStack(R,4);ok(/20 of 20/.test(await p.textContent(R+' .ag-sym')),'area grid rows: 4 rows from the stack lay all 20 tiles');
+ await HAND.agLiftRow(R);ok(/15 of 20/.test(await p.textContent(R+' .ag-sym')),'area grid rows: the bottom row lifts off by its grip');}
+// tile mover: carry the strip into the square; turn the floor
+{await HAND.tileCarry('#d-tmr',4);ok(/16 in the square/.test(await p.textContent('#d-tmr .tm-n')),'tile mover: 4 pieces carried into the 4 by 4 square');
+ await HAND.floorTurn('#d-tmt');ok(/5 wide/.test(await p.textContent('#d-tmt .tm-n')),'tile mover: the floor turned a quarter by its handle');}
+// hundredths board: the knife (cut and mend) and the pieces (on, off, break a whole)
+{const C='#d-hbc';await p.click(C+' .hb-sq[data-i="59"]');await HAND.hbKnife(C,'v',3);ok(/not all the same size/.test(await p.textContent(C+' .ok-msg')),'hundredths board: unequal groups are named as unequal');await HAND.hbMend(C,'v',3);
+ await HAND.hbKnife(C,'v',5);ok(/slices through/.test(await p.textContent(C+' .ok-msg')),'hundredths board: a cut through the shading is refused');
+ await HAND.hbMend(C,'v',5);ok((await p.$$(C+' .hb-cutline')).length===0,'hundredths board: a tapped cut is mended');
+ await HAND.hbCutInto(C,5);ok(/biggest equal groups/.test(await p.textContent(C+' .ok-msg'))&&!/5 equal/.test(await p.textContent(C+' .hb-count')),'hundredths board: 4 knife cuts make the biggest groups; the board never names the count');
+ const S='#d-hbs';await HAND.hbPieceOn(S,'p1');ok(/2 whole rods/.test(await p.textContent(S+' .hb-count'))&&/none/.test(await p.textContent(S+' .ok-msg')),'hundredths board: a square on fills the board and it rolls into a whole');
+ await HAND.hbBreakWhole(S);ok(/100 small squares/.test(await p.textContent(S+' .hb-count')),'hundredths board: a whole dragged onto the empty board breaks into 100');
+ await HAND.hbPieceOff(S,95);ok(/90 small squares/.test(await p.textContent(S+' .hb-count')),'hundredths board: a full column dragged off takes a tenth');
+ await HAND.hbPieceOn(S,'p1');await HAND.hbPieceOff(S,90);ok(/90 small squares/.test(await p.textContent(S+' .hb-count')),'hundredths board: a square dragged off the last column takes a hundredth');}
 await p.screenshot({path:path.join(H.REPO,'tools/sparkle/out/kit-1150.png'),fullPage:true});
 await p.setViewportSize({width:390,height:844});await p.waitForTimeout(300);ok(await p.evaluate(()=>document.documentElement.scrollWidth)<=390,'kit: no sideways scroll at 390');
 await p.screenshot({path:path.join(H.REPO,'tools/sparkle/out/kit-390.png'),fullPage:true});

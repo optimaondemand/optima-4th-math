@@ -94,8 +94,11 @@ let fails=0;function ok(c,m){console.log((c?'ok   ':'FAIL ')+m);if(!c)fails++;}
   const WK=M('walk');
   await ansPW(WK,'a',8);await ansPW(WK,'b',4);await ansPW(WK,'p',34);
   await p.waitForTimeout(300);
-  ok(!!(await p.$(WK+' .pw-slide')),'Job 2: round 2 (slide) opens when round 1 is done');
-  await center(WK+' .pw-slide');await p.click(WK+' .pw-slide');await p.waitForTimeout(200);
+  ok(!!(await p.$(WK+' .pw-cut')),'Job 2: round 2 (slide) opens when round 1 is done, with a knob on each cut side');
+  ok(!(await p.$(WK+' .pw-slide')),'Job 2: no Slide button (Dec 2026: the sides are slid by hand)');
+  { const HAND=require('../../test/hand.js')(p);
+    await HAND.pwSlideOut(WK,'v');ok(/Now slide the other one/.test(await lastMsg(WK))&&!(await p.$(WK+' .pw-ask[data-id="r"]')),'Job 2: one cut side slid out, the other still to go');
+    await HAND.pwSlideOut(WK,'h');await p.waitForTimeout(200); }
   await wrongRightPW(WK,'r',66,34,'Job 2 slide',/ground inside|one long side/);
   ok(/Same fence|keeps the perimeter/.test(await lastMsg(WK)),'Job 2: the slide shows the perimeter does not change');
   ok(await job('j2'),'job 2 done');
@@ -177,6 +180,7 @@ let fails=0;function ok(c,m){console.log((c?'ok   ':'FAIL ')+m);if(!c)fails++;}
   ok(await p.evaluate(()=>document.documentElement.scrollWidth)<=392,'no sideways scroll at 390 px');
   await p.screenshot({path:path.join(OUT,'page-390.png'),fullPage:true});
 
+  await require('../../test/gather-jobs.js')(p,ok);   /* Gather My Answers: every typed answer under its job */
   ok(!errs.length,'no page errors '+errs.join(' | '));
   console.log(fails?fails+' FAIL':'play-through passed');
   await b.close();process.exit(fails?1:0);

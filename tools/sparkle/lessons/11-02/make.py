@@ -137,7 +137,7 @@ STUDY = ('<div class="activity bl-slate" id="mk-worked" style="margin-top:16px;"
 
 DUKE = act('mk-duke', SLATE, '📜', 'The Duke\'s Letter: 48 Sheets, 4 in Wide', 'Job 2 · Find the missing side',
   job('Remember the Duke\'s letter? He wants a gold panel that uses exactly <strong>48</strong> gold sheets, and it must be <strong>4 in</strong> wide. <strong>How long must the panel be?</strong>',
-      ['Lay rows of 4 gold sheets, or press <b>+ Add a row</b>, until all 48 are used.',
+      ['Lay rows of 4 gold sheets, or drag rows from the tile stack, until all 48 are used.',
        'Count the rows. Type the length in inches.',
        'Then type that length in feet.'])
   + tip('atlas', 'Each row of 4 sheets adds 1 inch to the length. Count the rows, and you know the length!') + model('duke'), cls='bl-slate', extra=' style="margin-top:16px;"')
