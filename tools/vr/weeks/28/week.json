@@ -48,14 +48,14 @@
   "today": "Today you will build a 60° angle with 2 rays, and your photo will show the protractor and the 60°.",
   "allowVideo": false,
   "doneWhen": [
-   "2 rays that start at 1 point",
+   "2 rays that start at 1 point, with 1 telescope along the red ray",
    "1 protractor with its center on that point",
    "1 six, 1 zero and 1 degree sign: 60°"
   ],
   "look": "An <b>angle</b> is made by 2 rays that start at the same point, the <b>vertex</b>. We measure angles in <b>degrees</b> (°). Put the protractor’s center on the vertex and one ray on 0.",
   "groups": [
    {
-    "title": "📐 The angle",
+    "title": "📐 The sighting",
     "models": [
      {
       "name": "Blue Ray",
@@ -82,6 +82,15 @@
       "say": "protractor",
       "draw": {
        "protractor": 1
+      }
+     },
+     {
+      "name": "Antique Telescope",
+      "word": "Antique Telescope",
+      "count": 1,
+      "say": "old telescope",
+      "draw": {
+       "obj": "telescope"
       }
      }
     ]
@@ -138,13 +147,14 @@
     ]
    },
    {
-    "title": "Write the measure",
+    "title": "Aim the telescope and label it",
     "lines": [
+     "Type <b>Antique Telescope</b> and lay it along the Red Ray.",
      "Lay out 6, 0 and the degree sign next to the angle."
     ]
    }
   ],
-  "photoFit": "both rays, the protractor and 60°"
+  "photoFit": "both rays, the protractor, the telescope and 60°"
  },
  "sketchbook": {
   "title": "Fill in al-Biruni’s sketchbook",

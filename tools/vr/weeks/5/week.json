@@ -45,75 +45,66 @@
  "stamp": "Seal of Atlas · The Seedling Rows",
  "sealLine": "Atlas adds your photo to the commission book.",
  "vr": {
-  "today": "Today you will build the 3 factor pairs of 12, and your photo will show all 3 rows.",
+  "today": "Today you will build rod trains that are all 12 long, and your photo will show the factor pairs.",
   "allowVideo": false,
   "doneWhen": [
-   "3 rows, one for each factor pair",
-   "3 times signs, one in each row",
-   "Each row multiplies to 12"
+   "1 top train: 1 Orange rod and 1 Red rod, 12 units long",
+   "2 Green rods, then 3 Purple rods, then 4 Light Green rods: each train 12 long",
+   "6 Red rods in the last train, also 12 long"
   ],
-  "look": "A <b>factor</b> divides a number with nothing left over. A <b>factor pair</b> is 2 factors that multiply to make the number. 2 × 6 = 12, so 2 and 6 are a factor pair of 12.",
+  "look": "A <b>factor</b> divides a number with nothing left over. A <b>factor pair</b> is 2 factors that multiply to make the number. 3 Purple rods of 4 make 12, so 3 and 4 are a factor pair.",
   "groups": [
    {
-    "title": "🔢 The factors",
+    "title": "📏 The 12 train",
     "models": [
      {
-      "name": "Number One",
-      "word": "Number One",
-      "count": 2,
-      "say": "the number 1",
-      "draw": {
-       "num": "1"
-      }
-     },
-     {
-      "name": "Number Two",
-      "word": "Number Two",
-      "count": 2,
-      "say": "the number 2",
-      "draw": {
-       "num": "2"
-      }
-     },
-     {
-      "name": "Number Six",
-      "word": "Number Six",
+      "name": "Cuisenaire Rod – Orange",
+      "word": "Cuisenaire",
       "count": 1,
-      "say": "the number 6",
+      "say": "Orange rod, 10 units long",
       "draw": {
-       "num": "6"
+       "cuis": "Orange"
       }
      },
      {
-      "name": "Number Three",
-      "word": "Number Three",
-      "count": 1,
-      "say": "the number 3",
+      "name": "Cuisenaire Rod – Red",
+      "word": "Cuisenaire",
+      "count": 7,
+      "say": "Red rod, 2 units long",
       "draw": {
-       "num": "3"
-      }
-     },
-     {
-      "name": "Number Four",
-      "word": "Number Four",
-      "count": 1,
-      "say": "the number 4",
-      "draw": {
-       "num": "4"
+       "cuis": "Red"
       }
      }
     ]
    },
    {
-    "title": "✖️ The sign",
+    "title": "🌱 The seedling rows",
     "models": [
      {
-      "name": "Multiplication Sign",
-      "word": "Multiplication Sign",
-      "count": 3,
-      "say": "times sign",
+      "name": "Cuisenaire Rod – Green",
+      "word": "Cuisenaire",
+      "count": 2,
+      "say": "Green rod, 6 units long",
       "draw": {
-       "sign": "×"
+       "cuis": "Green"
+      }
+     },
+     {
+      "name": "Cuisenaire Rod – Purple",
+      "word": "Cuisenaire",
+      "count": 3,
+      "say": "Purple rod, 4 units long",
+      "draw": {
+       "cuis": "Purple"
+      }
+     },
+     {
+      "name": "Cuisenaire Rod – Light Green",
+      "word": "Cuisenaire",
+      "count": 4,
+      "say": "Light Green rod, 3 units long",
+      "draw": {
+       "cuis": "Light Green"
       }
      }
     ]
@@ -121,27 +112,30 @@
   ],
   "build": [
    {
-    "title": "Build the first pair",
+    "title": "Lay the 12 train",
     "lines": [
-     "Type <b>Number One</b> in <b>Filter models</b>.",
-     "Lay out 1, a times sign, then 1 and 2 for 12."
+     "Type <b>Cuisenaire</b> in <b>Filter models</b>.",
+     "Lay an Orange rod and a Red rod end to end.",
+     "That train is 12 long."
     ]
    },
    {
-    "title": "Build the second pair",
+    "title": "Match it with equal rods",
     "lines": [
-     "Under it, lay out 2, a times sign and 6."
+     "Under it, lay 2 Green rods end to end.",
+     "Under that, lay 3 Purple rods.",
+     "Under that, lay 4 Light Green rods."
     ]
    },
    {
-    "title": "Build the third pair",
+    "title": "Find one more pair",
     "lines": [
-     "Under that, lay out 3, a times sign and 4.",
-     "Check that each row makes 12."
+     "Lay 6 Red rods in the last row.",
+     "Check every row is 12 long."
     ]
    }
   ],
-  "photoFit": "all 3 rows"
+  "photoFit": "all 5 trains, lined up on the left"
  },
  "sketchbook": {
   "title": "Fill in Atlas’s sketchbook",
@@ -196,8 +190,8 @@
     "starter": "My build shows ___ because ___."
    },
    {
-    "lead": "Tell how you know you found every factor pair.",
-    "starter": "I know I found them all because ___."
+    "lead": "Tell which two trains show the same factor pair.",
+    "starter": "The ___ train and the ___ train show the same pair because ___."
    }
   ]
  },

@@ -46,17 +46,17 @@
  "stamp": "Seal of Stevin · The Dike Stake",
  "sealLine": "Stevin adds your photo to the commission book.",
  "vr": {
-  "today": "Today you will build 2.4 on a decimal chart, and your photo will show 2.4 = 24 tenths.",
+  "today": "Today you will build 2.4 on a chart and a number line, and your photo will show the stake.",
   "allowVideo": false,
   "doneWhen": [
    "2 one discs and 4 tenth discs on the chart",
-   "1 Number Two and 1 Number Four in the chart: 2.4",
-   "1 equal sign, then 2 and 4 to the right: 24 tenths"
+   "1 two and 1 four in the chart: 2.4",
+   "1 number line from 2 to 3, with 1 red ray at mark 4"
   ],
   "look": "A <b>tenth</b> is 1 of 10 equal parts of a whole. 10 tenths make 1 whole, so 2 wholes are 20 tenths. The <b>decimal point</b> on the chart sits between the ones and the tenths.",
   "groups": [
    {
-    "title": "🪙 The discs and chart",
+    "title": "🪙 The chart",
     "models": [
      {
       "name": "Place Value Chart (Decimals)",
@@ -84,16 +84,11 @@
       "draw": {
        "disc": "0.1"
       }
-     }
-    ]
-   },
-   {
-    "title": "🔢 The digits",
-    "models": [
+     },
      {
       "name": "Number Two",
       "word": "Number Two",
-      "count": 2,
+      "count": 1,
       "say": "the number 2",
       "draw": {
        "num": "2"
@@ -102,19 +97,33 @@
      {
       "name": "Number Four",
       "word": "Number Four",
-      "count": 2,
+      "count": 1,
       "say": "the number 4",
       "draw": {
        "num": "4"
       }
+     }
+    ]
+   },
+   {
+    "title": "📏 The dike line",
+    "models": [
+     {
+      "name": "Number Line 10",
+      "word": "Number Line 10",
+      "count": 1,
+      "say": "number line with 10 equal parts",
+      "draw": {
+       "nline": 10
+      }
      },
      {
-      "name": "Equal Sign",
-      "word": "Equal Sign",
+      "name": "Red Ray",
+      "word": "Red Ray",
       "count": 1,
-      "say": "equal sign",
+      "say": "red ray",
       "draw": {
-       "sign": "="
+       "ray": "Red"
       }
      }
     ]
@@ -122,29 +131,29 @@
   ],
   "build": [
    {
-    "title": "Set up the chart",
+    "title": "Build 2.4 on the chart",
     "lines": [
-     "Type <b>Chart (Decimals)</b> in <b>Filter models</b>.",
-     "Lay the chart flat."
+     "Type <b>Chart (Decimals)</b> and lay the chart flat.",
+     "Type <b>Disc 1</b> and put 2 discs in the ones.",
+     "Type <b>Disc 0.1</b> and put 4 discs in the tenths."
     ]
    },
    {
-    "title": "Build 2.4 with discs",
+    "title": "Write the digits",
     "lines": [
-     "Type <b>Disc 1</b> and put 2 discs that say 1 in the ones.",
-     "Type <b>Disc 0.1</b> and put 4 tenth discs in the tenths."
+     "Put a 2 in the ones and a 4 in the tenths."
     ]
    },
    {
-    "title": "Write 2.4 as tenths",
+    "title": "Mark the stake",
     "lines": [
-     "Put a 2 in the ones and a 4 in the tenths.",
-     "Put an equal sign to the right of the chart.",
-     "Lay out 2 and 4 after it for 24 tenths."
+     "Type <b>Number Line 10</b> and lay it under the chart.",
+     "Its ends are 2 and 3.",
+     "Point a <b>Red Ray</b> at mark 4."
     ]
    }
   ],
-  "photoFit": "the chart, the discs and the row"
+  "photoFit": "the chart and the number line"
  },
  "sketchbook": {
   "title": "Fill in Stevin’s sketchbook",
@@ -199,8 +208,8 @@
     "starter": "My build shows ___ because ___."
    },
    {
-    "lead": "Tell why 2.4 is the same as 24 tenths.",
-    "starter": "2.4 is the same as 24 tenths because ___."
+    "lead": "Tell how many tenths are in 2.4.",
+    "starter": "2.4 is ___ tenths because ___."
    }
   ]
  },

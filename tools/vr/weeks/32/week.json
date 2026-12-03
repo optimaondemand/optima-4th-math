@@ -45,13 +45,12 @@
  "stamp": "Seal of Dürer · The Toy Box Frame",
  "sealLine": "Dürer adds your photo to the commission book.",
  "vr": {
-  "today": "Today you will build a box frame and its net, and your photo will show your counts.",
+  "today": "Today you will set out the straws for a box frame, and your photo will show your counts.",
   "allowVideo": false,
   "doneWhen": [
-   "1 box frame and 1 flat net beside it",
-   "1 six by the net: 6 faces",
-   "1 eight by the box: 8 corners",
-   "1 and 2 side by side by the box: 12 edges"
+   "1 box frame with 1 cube on each of its 8 corners",
+   "12 rods for the edges: 4 Orange, 4 Yellow and 4 Red",
+   "1 flat net beside them: 6 faces"
   ],
   "look": "A <b>cuboid</b> is a box shape. It has 6 <b>faces</b> (flat sides), 12 <b>edges</b> (where 2 faces meet) and 8 corners. A <b>net</b> is the flat shape that folds up into the box.",
   "groups": [
@@ -68,6 +67,15 @@
       }
      },
      {
+      "name": "Centimeter Cube",
+      "word": "Centimeter Cube",
+      "count": 8,
+      "say": "cube for a corner",
+      "draw": {
+       "cube": 1
+      }
+     },
+     {
       "name": "Net of a Rectangular Prism",
       "word": "Net of a Rectangular",
       "count": 1,
@@ -79,42 +87,33 @@
     ]
    },
    {
-    "title": "🔢 The counts",
+    "title": "🥤 The straws",
     "models": [
      {
-      "name": "Number Six",
-      "word": "Number Six",
-      "count": 1,
-      "say": "the number 6",
+      "name": "Cuisenaire Rod – Orange",
+      "word": "Cuisenaire",
+      "count": 4,
+      "say": "Orange rod, 10 units long",
       "draw": {
-       "num": "6"
+       "cuis": "Orange"
       }
      },
      {
-      "name": "Number Eight",
-      "word": "Number Eight",
-      "count": 1,
-      "say": "the number 8",
+      "name": "Cuisenaire Rod – Yellow",
+      "word": "Cuisenaire",
+      "count": 4,
+      "say": "Yellow rod, 5 units long",
       "draw": {
-       "num": "8"
+       "cuis": "Yellow"
       }
      },
      {
-      "name": "Number One",
-      "word": "Number One",
-      "count": 1,
-      "say": "the number 1",
+      "name": "Cuisenaire Rod – Red",
+      "word": "Cuisenaire",
+      "count": 4,
+      "say": "Red rod, 2 units long",
       "draw": {
-       "num": "1"
-      }
-     },
-     {
-      "name": "Number Two",
-      "word": "Number Two",
-      "count": 1,
-      "say": "the number 2",
-      "draw": {
-       "num": "2"
+       "cuis": "Red"
       }
      }
     ]
@@ -122,28 +121,31 @@
   ],
   "build": [
    {
-    "title": "Set out the box and the net",
+    "title": "Mark the corners",
     "lines": [
      "Type <b>Empty Rectangular</b> and bring out the box frame.",
-     "Type <b>Net of a Rectangular</b> and lay the net beside it."
+     "Type <b>Centimeter Cube</b>.",
+     "Put a cube on each corner."
+    ]
+   },
+   {
+    "title": "Set out the straws",
+    "lines": [
+     "Type <b>Cuisenaire</b>.",
+     "Lay 4 Orange rods for the lengths.",
+     "Lay 4 Yellow rods for the widths.",
+     "Lay 4 Red rods for the heights."
     ]
    },
    {
     "title": "Count the faces",
     "lines": [
-     "Count the rectangles in the net.",
-     "Put a 6 by the net."
-    ]
-   },
-   {
-    "title": "Count the corners and edges",
-    "lines": [
-     "Put an 8 by the box for its corners.",
-     "Put a 1 and a 2 by the box for its 12 edges."
+     "Type <b>Net of a Rectangular</b> and lay the net flat.",
+     "Count its rectangles."
     ]
    }
   ],
-  "photoFit": "the box, the net and all the numbers"
+  "photoFit": "the box, the cubes, all 12 rods and the net"
  },
  "sketchbook": {
   "title": "Fill in Dürer’s sketchbook",

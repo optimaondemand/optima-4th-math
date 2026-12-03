@@ -45,67 +45,49 @@
  "stamp": "Seal of Felix · The Fast Finish",
  "sealLine": "Felix adds your photo to the commission book.",
  "vr": {
-  "today": "Today you will build 500 + 235 = 735, and your photo will show the friendly way to add 498 + 237.",
+  "today": "Today you will move 2 ones from 237 to 498, and your photo will show the friendly sum: 735.",
   "allowVideo": false,
   "doneWhen": [
-   "3 models for 500, then 1 plus sign",
-   "3 models for 235",
-   "1 equal sign, then 3 models for 735"
+   "1 pile of 5 hundreds discs: 498 + 2 = 500",
+   "1 pile for 235: 2 hundreds, 3 tens and 5 ones",
+   "1 plus sign between the piles"
   ],
-  "look": "<b>Make friendly</b> means change a number to an easy one. Move 2 from 237 to 498, so you add 500 + 235. The total stays the same.",
+  "look": "<b>Make friendly</b> means change a number to an easy one. Take 2 from 237 and give them to 498, so you add 500 + 235. The total stays the same: 7 hundreds, 3 tens and 5 ones.",
   "groups": [
    {
-    "title": "🔢 The digits",
+    "title": "🪙 The discs",
     "models": [
      {
-      "name": "Number Five",
-      "word": "Number Five",
+      "name": "Place Value Disc 100",
+      "word": "Disc 100",
+      "count": 7,
+      "say": "disc that says 100",
+      "draw": {
+       "disc": "100"
+      }
+     },
+     {
+      "name": "Place Value Disc 10",
+      "word": "Disc 10",
       "count": 3,
-      "say": "the number 5",
+      "say": "disc that says 10",
       "draw": {
-       "num": "5"
+       "disc": "10"
       }
      },
      {
-      "name": "Number Zero",
-      "word": "Number Zero",
-      "count": 2,
-      "say": "the number 0",
+      "name": "Place Value Disc 1",
+      "word": "Disc 1",
+      "count": 5,
+      "say": "disc that says 1",
       "draw": {
-       "num": "0"
-      }
-     },
-     {
-      "name": "Number Two",
-      "word": "Number Two",
-      "count": 1,
-      "say": "the number 2",
-      "draw": {
-       "num": "2"
-      }
-     },
-     {
-      "name": "Number Three",
-      "word": "Number Three",
-      "count": 2,
-      "say": "the number 3",
-      "draw": {
-       "num": "3"
-      }
-     },
-     {
-      "name": "Number Seven",
-      "word": "Number Seven",
-      "count": 1,
-      "say": "the number 7",
-      "draw": {
-       "num": "7"
+       "disc": "1"
       }
      }
     ]
    },
    {
-    "title": "➕ The signs",
+    "title": "➕ The sign",
     "models": [
      {
       "name": "Plus Sign",
@@ -115,15 +97,6 @@
       "draw": {
        "sign": "+"
       }
-     },
-     {
-      "name": "Equal Sign",
-      "word": "Equal Sign",
-      "count": 1,
-      "say": "equal sign",
-      "draw": {
-       "sign": "="
-      }
      }
     ]
    }
@@ -132,26 +105,28 @@
    {
     "title": "Make 498 friendly",
     "lines": [
-     "Type <b>Number Five</b> in <b>Filter models</b>.",
-     "Lay out 5, 0, 0 to make 500.",
-     "Put a plus sign after it."
+     "Type <b>Disc 100</b> in <b>Filter models</b>.",
+     "Make a pile of 5 hundreds.",
+     "That is 498 with the 2 you moved."
     ]
    },
    {
-    "title": "Add the new 235",
+    "title": "Build what is left of 237",
     "lines": [
-     "Lay out 2, 3, 5 after the plus sign.",
-     "Put an equal sign after it."
+     "Make a second pile of 2 hundreds.",
+     "Type <b>Disc 10</b> and add 3 tens.",
+     "Type <b>Disc 1</b> and add 5 ones."
     ]
    },
    {
-    "title": "Show the total",
+    "title": "Join the piles",
     "lines": [
-     "Lay out 7, 3, 5 after the equal sign."
+     "Put a plus sign between the piles.",
+     "Count all the hundreds, tens and ones."
     ]
    }
   ],
-  "photoFit": "the whole row of models"
+  "photoFit": "both piles and the plus sign"
  },
  "sketchbook": {
   "title": "Fill in Felix’s sketchbook",

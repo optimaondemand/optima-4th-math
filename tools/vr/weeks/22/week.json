@@ -49,8 +49,8 @@
   "allowVideo": false,
   "doneWhen": [
    "2 tenth discs and 5 hundredth discs",
-   "1 equal sign, then 1/4 in number models",
-   "1 fourth piece of a circle at the end"
+   "1 equal sign",
+   "4 fourth pieces as a circle, with 1 piece pulled out"
   ],
   "look": "0.25 is 25 hundredths, or 25/100. <b>Simplest form</b> means the smallest numbers that name the same amount. 25/100 = 1/4, because 4 groups of 25 make 100.",
   "groups": [
@@ -78,7 +78,7 @@
     ]
    },
    {
-    "title": "🔢 The fraction",
+    "title": "🥧 One fourth",
     "models": [
      {
       "name": "Equal Sign",
@@ -90,36 +90,9 @@
       }
      },
      {
-      "name": "Number One",
-      "word": "Number One",
-      "count": 1,
-      "say": "the number 1",
-      "draw": {
-       "num": "1"
-      }
-     },
-     {
-      "name": "Divide Bar",
-      "word": "Divide Bar",
-      "count": 1,
-      "say": "fraction bar",
-      "draw": {
-       "sign": "bar"
-      }
-     },
-     {
-      "name": "Number Four",
-      "word": "Number Four",
-      "count": 1,
-      "say": "the number 4",
-      "draw": {
-       "num": "4"
-      }
-     },
-     {
       "name": "Fraction Circle - 1/4",
       "word": "1/4",
-      "count": 1,
+      "count": 4,
       "say": "1/4 piece of a circle",
       "draw": {
        "fc": 4
@@ -137,21 +110,21 @@
     ]
    },
    {
-    "title": "Write it in simplest form",
+    "title": "Build a whole in fourths",
     "lines": [
-     "Put an equal sign after the discs.",
-     "Lay out 1 over a fraction bar over 4."
+     "Type <b>1/4</b> and bring out 4 fourth pieces.",
+     "Push them together into a circle."
     ]
    },
    {
-    "title": "Show 1/4 of a whole",
+    "title": "Show 1/4",
     "lines": [
-     "Type <b>1/4</b> in <b>Filter models</b>.",
-     "Put 1 fourth piece at the end."
+     "Pull 1 piece out of the circle.",
+     "Put an equal sign between the discs and that piece."
     ]
    }
   ],
-  "photoFit": "the discs, the fraction and the piece"
+  "photoFit": "the discs, the sign and the circle"
  },
  "sketchbook": {
   "title": "Fill in Stevin’s sketchbook",

@@ -46,76 +46,31 @@
  "stamp": "Seal of Cora · Pouring the Flasks",
  "sealLine": "Cora adds your photo to the commission book.",
  "vr": {
-  "today": "Today you will build 5 × 1/3 with thirds, and your photo will show 5 thirds: 1 whole and 2 thirds.",
+  "today": "Today you will pour 5 flasks of 1/3 liter together, and your photo will show 1 whole and 2 thirds.",
   "allowVideo": false,
   "doneWhen": [
-   "1 row: 5 × 1/3 =",
-   "3 third pieces put together as 1 whole circle",
-   "2 more third pieces next to it"
+   "5 flasks in a row",
+   "5 third pieces: 3 put together as a circle and 2 more",
+   "1 whole circle beside them to check the size"
   ],
   "look": "5 × 1/3 is 1/3 added 5 times. Three thirds make 1 whole. So 5 thirds is 1 whole and 2 thirds, or 1 2/3.",
   "groups": [
    {
-    "title": "🔢 The row",
+    "title": "🧪 The flasks",
     "models": [
      {
-      "name": "Number Five",
-      "word": "Number Five",
-      "count": 1,
-      "say": "the number 5",
+      "name": "Chem - Flask (250mL)",
+      "word": "Flask (250mL)",
+      "count": 5,
+      "say": "flask",
       "draw": {
-       "num": "5"
-      }
-     },
-     {
-      "name": "Multiplication Sign",
-      "word": "Multiplication Sign",
-      "count": 1,
-      "say": "times sign",
-      "draw": {
-       "sign": "×"
-      }
-     },
-     {
-      "name": "Number One",
-      "word": "Number One",
-      "count": 1,
-      "say": "the number 1",
-      "draw": {
-       "num": "1"
-      }
-     },
-     {
-      "name": "Divide Bar",
-      "word": "Divide Bar",
-      "count": 1,
-      "say": "fraction bar",
-      "draw": {
-       "sign": "bar"
-      }
-     },
-     {
-      "name": "Number Three",
-      "word": "Number Three",
-      "count": 1,
-      "say": "the number 3",
-      "draw": {
-       "num": "3"
-      }
-     },
-     {
-      "name": "Equal Sign",
-      "word": "Equal Sign",
-      "count": 1,
-      "say": "equal sign",
-      "draw": {
-       "sign": "="
+       "obj": "flask"
       }
      }
     ]
    },
    {
-    "title": "🧪 The liters",
+    "title": "🥧 The liters",
     "models": [
      {
       "name": "Fraction Circle - 1/3",
@@ -125,30 +80,44 @@
       "draw": {
        "fc": 3
       }
+     },
+     {
+      "name": "Fraction Circle - 1",
+      "word": "Fraction Circle",
+      "count": 1,
+      "say": "whole circle, 1 piece with no lines",
+      "draw": {
+       "fc": 1
+      }
      }
     ]
    }
   ],
   "build": [
    {
-    "title": "Write 5 × 1/3",
+    "title": "Set out the flasks",
     "lines": [
-     "Type <b>Number Five</b> in <b>Filter models</b>.",
-     "Lay out 5 and a times sign.",
-     "Lay out 1 over a fraction bar over 3.",
-     "Put an equal sign after it."
+     "Type <b>Flask (250mL)</b> in <b>Filter models</b>.",
+     "Set 5 flasks in a row."
     ]
    },
    {
-    "title": "Show the liters",
+    "title": "Put 1/3 by each flask",
     "lines": [
-     "Type <b>1/3</b> in <b>Filter models</b>.",
-     "Put 3 thirds together to make 1 whole circle.",
-     "Lay 2 more thirds next to it."
+     "Type <b>1/3</b> and bring out 5 third pieces.",
+     "Put 1 in front of each flask."
+    ]
+   },
+   {
+    "title": "Pour them together",
+    "lines": [
+     "Push 3 thirds together into a circle.",
+     "Put the other 2 thirds next to it.",
+     "Type <b>Fraction Circle</b> and set a whole circle beside them."
     ]
    }
   ],
-  "photoFit": "the row and all 5 thirds"
+  "photoFit": "the flasks and all the pieces"
  },
  "sketchbook": {
   "title": "Fill in Cora’s sketchbook",

@@ -46,12 +46,12 @@
  "stamp": "Seal of Hazel · How Many More Fans",
  "sealLine": "Hazel adds your photo to the commission book.",
  "vr": {
-  "today": "Today you will build a bar model of two crowds, and your photo will show 5,000 more fans.",
+  "today": "Today you will build a bar model of two crowds, and your photo will show the gap: 5 thousand discs.",
   "allowVideo": false,
   "doneWhen": [
    "1 Blue rod on top: 9,000 fans",
    "1 Purple rod and 1 Yellow rod under it, end to end",
-   "1 row: 9 − 4 = 5"
+   "5 discs that say 1000 on the Yellow rod"
   ],
   "look": "A <b>bar model</b> shows numbers as bars. Each unit on a rod stands for 1,000 fans. The Yellow rod fills the gap, so it shows how many more.",
   "groups": [
@@ -88,51 +88,15 @@
     ]
    },
    {
-    "title": "🔢 The thousands row",
+    "title": "🪙 The gap",
     "models": [
      {
-      "name": "Number Nine",
-      "word": "Number Nine",
-      "count": 1,
-      "say": "the number 9",
+      "name": "Place Value Disc 1000",
+      "word": "Disc 1000",
+      "count": 5,
+      "say": "disc that says 1000",
       "draw": {
-       "num": "9"
-      }
-     },
-     {
-      "name": "Minus Sign",
-      "word": "Minus Sign",
-      "count": 1,
-      "say": "minus sign",
-      "draw": {
-       "sign": "−"
-      }
-     },
-     {
-      "name": "Number Four",
-      "word": "Number Four",
-      "count": 1,
-      "say": "the number 4",
-      "draw": {
-       "num": "4"
-      }
-     },
-     {
-      "name": "Equal Sign",
-      "word": "Equal Sign",
-      "count": 1,
-      "say": "equal sign",
-      "draw": {
-       "sign": "="
-      }
-     },
-     {
-      "name": "Number Five",
-      "word": "Number Five",
-      "count": 1,
-      "say": "the number 5",
-      "draw": {
-       "num": "5"
+       "disc": "1000"
       }
      }
     ]
@@ -155,14 +119,14 @@
     ]
    },
    {
-    "title": "Write it in thousands",
+    "title": "Count the gap in thousands",
     "lines": [
-     "Lay out 9, a minus sign, 4, an equal sign and 5.",
-     "Set the row under the bars."
+     "Type <b>Disc 1000</b> in <b>Filter models</b>.",
+     "Lay 5 discs along the Yellow rod."
     ]
    }
   ],
-  "photoFit": "the bars and the row"
+  "photoFit": "the bars and the discs"
  },
  "sketchbook": {
   "title": "Fill in Hazel’s sketchbook",

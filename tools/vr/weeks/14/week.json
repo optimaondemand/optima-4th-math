@@ -37,7 +37,7 @@
     "The treasure count"
    ]
   ],
-  "note": "A jar holds 6 marbles. 2/3 of them are red. How many marbles are red?"
+  "note": "5 jars hold 10 marbles, the same in each jar. 3/5 of the marbles are red. How many marbles are red?"
  },
  "say": {
   "brief": "Hi, it is Felix. Equal groups make a fraction of a set fast. Let us count the red ones."
@@ -45,22 +45,36 @@
  "stamp": "Seal of Felix · The Treasure Jar",
  "sealLine": "Felix adds your photo to the commission book.",
  "vr": {
-  "today": "Today you will find 2/3 of 6 marbles, and your photo will show 3 equal groups with 4 red marbles.",
+  "today": "Today you will find 3/5 of 10 marbles, and your photo will show 5 jars with 6 red marbles.",
   "allowVideo": false,
   "doneWhen": [
-   "3 groups of 2 marbles",
-   "2 groups are red: 4 red marbles",
-   "1 row next to them: 2/3 = 4"
+   "5 jars with 2 marbles in each",
+   "3 jars of red marbles: 6 red",
+   "2 jars of blue marbles"
   ],
-  "look": "A <b>fraction of a set</b> is part of a group of things. To find 2/3 of 6, make 3 equal groups. Then count the marbles in 2 of the groups.",
+  "look": "A <b>fraction of a set</b> is part of a group of things. To find 3/5 of 10, make 5 equal groups. Then count the marbles in 3 of the groups.",
   "groups": [
+   {
+    "title": "🫙 The jars",
+    "models": [
+     {
+      "name": "Glass Jar Short (Optima Domi)",
+      "word": "Glass Jar Short",
+      "count": 5,
+      "say": "short glass jar",
+      "draw": {
+       "obj": "jar"
+      }
+     }
+    ]
+   },
    {
     "title": "🔴 The marbles",
     "models": [
      {
       "name": "Marbles - Red",
       "word": "Marbles",
-      "count": 4,
+      "count": 6,
       "say": "red marble",
       "draw": {
        "marble": "Red"
@@ -69,60 +83,10 @@
      {
       "name": "Marbles - Blue",
       "word": "Marbles",
-      "count": 2,
+      "count": 4,
       "say": "blue marble",
       "draw": {
        "marble": "Blue"
-      }
-     }
-    ]
-   },
-   {
-    "title": "🔢 The row",
-    "models": [
-     {
-      "name": "Number Two",
-      "word": "Number Two",
-      "count": 1,
-      "say": "the number 2",
-      "draw": {
-       "num": "2"
-      }
-     },
-     {
-      "name": "Divide Bar",
-      "word": "Divide Bar",
-      "count": 1,
-      "say": "fraction bar",
-      "draw": {
-       "sign": "bar"
-      }
-     },
-     {
-      "name": "Number Three",
-      "word": "Number Three",
-      "count": 1,
-      "say": "the number 3",
-      "draw": {
-       "num": "3"
-      }
-     },
-     {
-      "name": "Equal Sign",
-      "word": "Equal Sign",
-      "count": 1,
-      "say": "equal sign",
-      "draw": {
-       "sign": "="
-      }
-     },
-     {
-      "name": "Number Four",
-      "word": "Number Four",
-      "count": 1,
-      "say": "the number 4",
-      "draw": {
-       "num": "4"
       }
      }
     ]
@@ -130,23 +94,22 @@
   ],
   "build": [
    {
-    "title": "Make 3 equal groups",
+    "title": "Make 5 equal groups",
     "lines": [
-     "Type <b>Marbles</b> in <b>Filter models</b>.",
-     "Make 2 groups of 2 red marbles.",
-     "Make 1 group of 2 blue marbles."
+     "Type <b>Glass Jar Short</b> in <b>Filter models</b>.",
+     "Set out 5 jars in a row."
     ]
    },
    {
-    "title": "Write the fraction and the answer",
+    "title": "Fill the jars",
     "lines": [
-     "Lay out 2 over a fraction bar over 3.",
-     "Put an equal sign and a 4 after it.",
-     "Set the row next to the marbles."
+     "Type <b>Marbles</b>.",
+     "Put 2 red marbles in each of 3 jars.",
+     "Put 2 blue marbles in each of the other 2 jars."
     ]
    }
   ],
-  "photoFit": "all 6 marbles and the row"
+  "photoFit": "all 5 jars and their marbles"
  },
  "sketchbook": {
   "title": "Fill in Felix’s sketchbook",
@@ -279,8 +242,8 @@
     "starter": "My build shows ___ because ___."
    },
    {
-    "lead": "Tell why you made 3 groups.",
-    "starter": "I made 3 groups because ___."
+    "lead": "Tell why you made 5 groups.",
+    "starter": "I made 5 groups because ___."
    }
   ]
  },

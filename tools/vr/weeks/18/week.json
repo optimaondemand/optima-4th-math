@@ -46,15 +46,37 @@
  "stamp": "Seal of Felix · The Clock Tower",
  "sealLine": "Felix adds your photo to the commission book.",
  "vr": {
-  "today": "Today you will show 155 minutes with 2 clocks, and your photo will show 155 = 120 + 35.",
+  "today": "Today you will group 155 minutes into hours, and your photo will show 2 hours and 35 minutes.",
   "allowVideo": false,
   "doneWhen": [
-   "2 clocks: 2 hours, or 120 minutes",
-   "1 row: 155 = 120 + 35",
-   "So the trip is 2 hours 35 minutes"
+   "2 groups of 6 tens discs, each with 1 clock: 2 hours",
+   "3 tens discs and 5 ones discs left over: 35 minutes"
   ],
-  "look": "1 <b>hour</b> is 60 minutes. Each clock stands for 1 full hour. 2 hours are 120 minutes, so 155 minutes is 2 hours and 35 minutes.",
+  "look": "1 <b>hour</b> is 60 minutes, or 6 tens. 155 minutes is 15 tens and 5 ones. 12 tens make 2 hours, and 35 minutes are left.",
   "groups": [
+   {
+    "title": "🪙 The minutes",
+    "models": [
+     {
+      "name": "Place Value Disc 10",
+      "word": "Disc 10",
+      "count": 15,
+      "say": "disc that says 10",
+      "draw": {
+       "disc": "10"
+      }
+     },
+     {
+      "name": "Place Value Disc 1",
+      "word": "Disc 1",
+      "count": 5,
+      "say": "disc that says 1",
+      "draw": {
+       "disc": "1"
+      }
+     }
+    ]
+   },
    {
     "title": "🕰️ The hours",
     "models": [
@@ -68,94 +90,31 @@
       }
      }
     ]
-   },
-   {
-    "title": "🔢 The row",
-    "models": [
-     {
-      "name": "Number One",
-      "word": "Number One",
-      "count": 2,
-      "say": "the number 1",
-      "draw": {
-       "num": "1"
-      }
-     },
-     {
-      "name": "Number Five",
-      "word": "Number Five",
-      "count": 3,
-      "say": "the number 5",
-      "draw": {
-       "num": "5"
-      }
-     },
-     {
-      "name": "Equal Sign",
-      "word": "Equal Sign",
-      "count": 1,
-      "say": "equal sign",
-      "draw": {
-       "sign": "="
-      }
-     },
-     {
-      "name": "Number Two",
-      "word": "Number Two",
-      "count": 1,
-      "say": "the number 2",
-      "draw": {
-       "num": "2"
-      }
-     },
-     {
-      "name": "Number Zero",
-      "word": "Number Zero",
-      "count": 1,
-      "say": "the number 0",
-      "draw": {
-       "num": "0"
-      }
-     },
-     {
-      "name": "Plus Sign",
-      "word": "Plus Sign",
-      "count": 1,
-      "say": "plus sign",
-      "draw": {
-       "sign": "+"
-      }
-     },
-     {
-      "name": "Number Three",
-      "word": "Number Three",
-      "count": 1,
-      "say": "the number 3",
-      "draw": {
-       "num": "3"
-      }
-     }
-    ]
    }
   ],
   "build": [
    {
-    "title": "Set out the hours",
+    "title": "Count out 155 minutes",
     "lines": [
-     "Type <b>Clock</b> in <b>Filter models</b>.",
-     "Put 2 clocks side by side."
+     "Type <b>Disc 10</b> and bring out 15 discs.",
+     "Type <b>Disc 1</b> and bring out 5 discs."
     ]
    },
    {
-    "title": "Write the minutes",
+    "title": "Group the hours",
     "lines": [
-     "Under the clocks, lay out 1, 5 and 5.",
-     "Add an equal sign, then 1, 2 and 0.",
-     "Add a plus sign, then 3 and 5."
+     "Make 2 groups of 6 tens.",
+     "Type <b>Clock</b> and put 1 clock by each group."
+    ]
+   },
+   {
+    "title": "Find the minutes left",
+    "lines": [
+     "Set the 3 tens and 5 ones to the side."
     ]
    }
   ],
-  "photoFit": "both clocks and the row"
+  "photoFit": "both hour groups and the minutes left"
  },
  "sketchbook": {
   "title": "Fill in Felix’s sketchbook",

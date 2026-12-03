@@ -47,27 +47,41 @@
  "stamp": "Seal of Atlas · Eggs for the Boat",
  "sealLine": "Atlas adds your photo to the commission book.",
  "vr": {
-  "today": "Today you will pack 10 eggs into cartons of 4, and your photo will show 3 cartons needed.",
+  "today": "Today you will pack 10 eggs into baskets of 4, and your photo will show 3 baskets needed.",
   "allowVideo": false,
   "doneWhen": [
-   "1 Orange rod on top: the 10 eggs",
-   "2 Purple rods and 1 Red rod under it",
-   "1 row: 10 ÷ 4, then 1 Number Three to the side"
+   "10 eggs in 3 baskets: 4, 4 and 2",
+   "1 Purple rod by each full basket",
+   "1 Red rod by the last basket: the 2 left over"
   ],
   "look": "A <b>remainder</b> is what is left after you make equal groups. 10 eggs make 2 full cartons of 4, with 2 left. Every egg must go, so you need 1 more carton.",
   "groups": [
    {
-    "title": "📏 The rods",
+    "title": "🥚 The eggs",
     "models": [
      {
-      "name": "Cuisenaire Rod – Orange",
-      "word": "Cuisenaire",
-      "count": 1,
-      "say": "Orange rod, 10 units long",
+      "name": "Brown Egg",
+      "word": "Brown Egg",
+      "count": 10,
+      "say": "brown egg",
       "draw": {
-       "cuis": "Orange"
+       "obj": "egg"
       }
      },
+     {
+      "name": "Basket",
+      "word": "Basket",
+      "count": 3,
+      "say": "basket",
+      "draw": {
+       "obj": "basket"
+      }
+     }
+    ]
+   },
+   {
+    "title": "📏 The rods",
+    "models": [
      {
       "name": "Cuisenaire Rod – Purple",
       "word": "Cuisenaire",
@@ -87,82 +101,36 @@
       }
      }
     ]
-   },
-   {
-    "title": "🔢 The row",
-    "models": [
-     {
-      "name": "Number One",
-      "word": "Number One",
-      "count": 1,
-      "say": "the number 1",
-      "draw": {
-       "num": "1"
-      }
-     },
-     {
-      "name": "Number Zero",
-      "word": "Number Zero",
-      "count": 1,
-      "say": "the number 0",
-      "draw": {
-       "num": "0"
-      }
-     },
-     {
-      "name": "Divide Sign",
-      "word": "Divide Sign",
-      "count": 1,
-      "say": "divide sign",
-      "draw": {
-       "sign": "÷"
-      }
-     },
-     {
-      "name": "Number Four",
-      "word": "Number Four",
-      "count": 1,
-      "say": "the number 4",
-      "draw": {
-       "num": "4"
-      }
-     },
-     {
-      "name": "Number Three",
-      "word": "Number Three",
-      "count": 1,
-      "say": "the number 3",
-      "draw": {
-       "num": "3"
-      }
-     }
-    ]
    }
   ],
   "build": [
    {
-    "title": "Lay the 10 eggs",
+    "title": "Bring out the eggs",
     "lines": [
-     "Type <b>Cuisenaire</b> in <b>Filter models</b>.",
-     "Lay the Orange rod down."
+     "Type <b>Brown Egg</b> in <b>Filter models</b>.",
+     "Bring out 10 eggs.",
+     "Type <b>Basket</b> and set out baskets as you need them.",
+     "Each basket is one carton."
     ]
    },
    {
-    "title": "Fill the cartons",
+    "title": "Fill the baskets",
     "lines": [
-     "Lay 2 Purple rods under the Orange rod.",
-     "Put the Red rod after them for the 2 left."
+     "Put 4 eggs in the first basket.",
+     "Put 4 eggs in the second basket.",
+     "Put the 2 left over in a third basket."
     ]
    },
    {
-    "title": "Write it and answer",
+    "title": "Show the fours and the leftovers",
     "lines": [
-     "Lay out 1, 0, a divide sign and 4.",
-     "Set a 3 to the side for 3 cartons."
+     "Type <b>Cuisenaire</b>.",
+     "Lay a Purple rod by each full basket.",
+     "Lay a Red rod by the last basket."
     ]
    }
   ],
-  "photoFit": "the rods, the row and the 3"
+  "photoFit": "all 3 baskets, the eggs and the rods"
  },
  "sketchbook": {
   "title": "Fill in Atlas’s sketchbook",

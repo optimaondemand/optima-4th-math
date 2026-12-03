@@ -49,14 +49,46 @@
   "today": "Today you will pay $5 for a $4.40 lamp, and your photo will show the change: 60 cents.",
   "allowVideo": false,
   "doneWhen": [
-   "1 five dollar bill, 1 minus sign, then 4, 4 and 0 for $4.40",
-   "1 equal sign",
-   "2 quarters and 1 dime: 60 cents"
+   "1 table with the price: 4 one dollar bills and 4 dimes",
+   "1 five dollar bill next to it",
+   "1 dime and 2 quarters in front: the change, 60 cents"
   ],
-  "look": "<b>Change</b> is the money you get back. $5.00 − $4.40 = $0.60. That is 60 cents: 2 quarters and 1 dime.",
+  "look": "<b>Change</b> is the money you get back. Count up from $4.40: a dime makes $4.50, and 2 quarters make $5.00. The change is 60 cents.",
   "groups": [
    {
-    "title": "🔢 The price",
+    "title": "🏷️ The price",
+    "models": [
+     {
+      "name": "Small Table",
+      "word": "Small Table",
+      "count": 1,
+      "say": "small table",
+      "draw": {
+       "obj": "table"
+      }
+     },
+     {
+      "name": "One Dollar Bill (Optima Domi)",
+      "word": "One Dollar",
+      "count": 4,
+      "say": "one dollar bill",
+      "draw": {
+       "bill": "1"
+      }
+     },
+     {
+      "name": "Optima Domi Ten Cent",
+      "word": "Ten Cent",
+      "count": 5,
+      "say": "dime (10 cents)",
+      "draw": {
+       "coin": "10"
+      }
+     }
+    ]
+   },
+   {
+    "title": "💵 The payment",
     "models": [
      {
       "name": "Five Dollar Bill (Optima Domi)",
@@ -68,47 +100,6 @@
       }
      },
      {
-      "name": "Minus Sign",
-      "word": "Minus Sign",
-      "count": 1,
-      "say": "minus sign",
-      "draw": {
-       "sign": "−"
-      }
-     },
-     {
-      "name": "Number Four",
-      "word": "Number Four",
-      "count": 2,
-      "say": "the number 4",
-      "draw": {
-       "num": "4"
-      }
-     },
-     {
-      "name": "Number Zero",
-      "word": "Number Zero",
-      "count": 1,
-      "say": "the number 0",
-      "draw": {
-       "num": "0"
-      }
-     },
-     {
-      "name": "Equal Sign",
-      "word": "Equal Sign",
-      "count": 1,
-      "say": "equal sign",
-      "draw": {
-       "sign": "="
-      }
-     }
-    ]
-   },
-   {
-    "title": "🪙 The change",
-    "models": [
-     {
       "name": "Optima Domi Twenty Five Cent",
       "word": "Twenty Five",
       "count": 2,
@@ -116,38 +107,34 @@
       "draw": {
        "coin": "25"
       }
-     },
-     {
-      "name": "Optima Domi Ten Cent",
-      "word": "Ten Cent",
-      "count": 1,
-      "say": "dime (10 cents)",
-      "draw": {
-       "coin": "10"
-      }
      }
     ]
    }
   ],
   "build": [
    {
-    "title": "Pay for the lamp",
+    "title": "Show the price",
     "lines": [
-     "Type <b>Five Dollar</b> and bring out the bill.",
-     "Put a minus sign after it.",
-     "Lay out 4, 4 and 0 for $4.40."
+     "Type <b>Small Table</b> and set it down.",
+     "Type <b>One Dollar</b> and put 4 bills on it.",
+     "Type <b>Ten Cent</b> and add 4 dimes."
     ]
    },
    {
-    "title": "Show the change",
+    "title": "Pay with $5",
     "lines": [
-     "Put an equal sign after the 0.",
-     "Type <b>Twenty Five</b> and lay out 2 quarters.",
-     "Type <b>Ten Cent</b> and add 1 dime."
+     "Type <b>Five Dollar</b> and lay the bill by the table."
+    ]
+   },
+   {
+    "title": "Count up the change",
+    "lines": [
+     "Put 1 more dime in front.",
+     "Type <b>Twenty Five</b> and add 2 quarters."
     ]
    }
   ],
-  "photoFit": "the bill, the price and the change"
+  "photoFit": "the table, the bill and the change"
  },
  "sketchbook": {
   "title": "Fill in Stevin’s sketchbook",

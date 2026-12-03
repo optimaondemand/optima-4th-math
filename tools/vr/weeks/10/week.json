@@ -46,12 +46,12 @@
  "stamp": "Seal of Felix · Pies at the Bakery",
  "sealLine": "Felix adds your photo to the commission book.",
  "vr": {
-  "today": "Today you will show 7 fourths as wholes and fourths, and your photo will show 7/4 = 1 3/4.",
+  "today": "Today you will show 7 fourths two ways, and your photo will show 7/4 = 1 3/4.",
   "allowVideo": false,
   "doneWhen": [
-   "1 whole circle",
-   "3 fourth pieces next to it",
-   "1 row after them: = 1 3/4"
+   "Plate 1: 7 fourth pieces, 4 of them put together as 1 circle",
+   "Plate 2: 1 whole circle and 3 fourth pieces",
+   "1 equal sign between the plates"
   ],
   "look": "An <b>improper fraction</b> has a top number as big as the bottom number, or bigger, like 7/4. A <b>mixed number</b> has a whole number and a fraction, like 1 3/4.",
   "groups": [
@@ -70,7 +70,7 @@
      {
       "name": "Fraction Circle - 1/4",
       "word": "1/4",
-      "count": 3,
+      "count": 10,
       "say": "1/4 piece of a circle",
       "draw": {
        "fc": 4
@@ -79,8 +79,17 @@
     ]
    },
    {
-    "title": "🔢 The mixed number",
+    "title": "🍽️ The plates",
     "models": [
+     {
+      "name": "Ceramic Plate",
+      "word": "Ceramic Plate",
+      "count": 2,
+      "say": "plate",
+      "draw": {
+       "obj": "plate"
+      }
+     },
      {
       "name": "Equal Sign",
       "word": "Equal Sign",
@@ -89,70 +98,34 @@
       "draw": {
        "sign": "="
       }
-     },
-     {
-      "name": "Number One",
-      "word": "Number One",
-      "count": 1,
-      "say": "the number 1",
-      "draw": {
-       "num": "1"
-      }
-     },
-     {
-      "name": "Number Three",
-      "word": "Number Three",
-      "count": 1,
-      "say": "the number 3",
-      "draw": {
-       "num": "3"
-      }
-     },
-     {
-      "name": "Divide Bar",
-      "word": "Divide Bar",
-      "count": 1,
-      "say": "fraction bar",
-      "draw": {
-       "sign": "bar"
-      }
-     },
-     {
-      "name": "Number Four",
-      "word": "Number Four",
-      "count": 1,
-      "say": "the number 4",
-      "draw": {
-       "num": "4"
-      }
      }
     ]
    }
   ],
   "build": [
    {
-    "title": "Show 4 fourths as 1 whole",
+    "title": "Lay out 7 fourths",
     "lines": [
-     "Type <b>Fraction Circle</b> in <b>Filter models</b>.",
-     "Bring out the whole circle with no lines."
+     "Type <b>Ceramic Plate</b> and set out 2 plates.",
+     "Type <b>1/4</b> and put 7 fourths on the first plate.",
+     "Push 4 of them together into a circle."
     ]
    },
    {
-    "title": "Add the other 3 fourths",
+    "title": "Show 1 3/4 the other way",
     "lines": [
-     "Type <b>1/4</b> in <b>Filter models</b>.",
-     "Lay 3 fourth pieces next to the whole."
+     "Type <b>Fraction Circle</b> and put the whole circle on the second plate.",
+     "Add 3 fourth pieces next to it."
     ]
    },
    {
-    "title": "Write the mixed number",
+    "title": "Show they are equal",
     "lines": [
-     "Put an equal sign after the pieces.",
-     "Lay out 1, then 3 over a fraction bar over 4."
+     "Put an equal sign between the plates."
     ]
    }
   ],
-  "photoFit": "the pies and the mixed number"
+  "photoFit": "both plates and the equal sign"
  },
  "sketchbook": {
   "title": "Fill in Felix’s sketchbook",

@@ -49,15 +49,23 @@
   "today": "Today you will share 2.6 kg of rice into 2 sacks, and your photo will show 1.3 kg in each.",
   "allowVideo": false,
   "doneWhen": [
-   "2 groups, each 1 one disc and 3 tenth discs",
-   "1 equal sign after the groups",
-   "1 chart with 1 and 3: 1.3"
+   "2 sacks, each with 1 one disc and 3 tenth discs",
+   "1 chart with 1 and 3: 1.3 in each sack"
   ],
   "look": "To divide 2.6 by 2, share it into 2 equal groups. Share the ones first, then the tenths. Each group gets 1 one and 3 tenths, or 1.3.",
   "groups": [
    {
-    "title": "🪙 The rice",
+    "title": "🌾 The sacks",
     "models": [
+     {
+      "name": "Flour Sack",
+      "word": "Flour Sack",
+      "count": 2,
+      "say": "sack",
+      "draw": {
+       "obj": "sack"
+      }
+     },
      {
       "name": "Place Value Disc 1",
       "word": "Disc 1",
@@ -81,15 +89,6 @@
    {
     "title": "🔢 Each sack",
     "models": [
-     {
-      "name": "Equal Sign",
-      "word": "Equal Sign",
-      "count": 1,
-      "say": "equal sign",
-      "draw": {
-       "sign": "="
-      }
-     },
      {
       "name": "Place Value Chart (Decimals)",
       "word": "Chart (Decimals)",
@@ -122,29 +121,27 @@
   ],
   "build": [
    {
-    "title": "Share the ones",
+    "title": "Set out the sacks",
     "lines": [
-     "Type <b>Disc 1</b> and bring out 2 discs that say 1.",
-     "Put 1 in each of 2 groups."
+     "Type <b>Flour Sack</b> and set out 2 sacks."
     ]
    },
    {
-    "title": "Share the tenths",
+    "title": "Share the ones, then the tenths",
     "lines": [
-     "Type <b>Disc 0.1</b> and bring out 6 tenth discs.",
-     "Put 3 in each group."
+     "Type <b>Disc 1</b> and put 1 disc by each sack.",
+     "Type <b>Disc 0.1</b> and put 3 tenth discs by each sack."
     ]
    },
    {
     "title": "Write one sack",
     "lines": [
-     "Put an equal sign after the groups.",
      "Type <b>Chart (Decimals)</b> and lay the chart down.",
      "Put 1 in the ones and 3 in the tenths."
     ]
    }
   ],
-  "photoFit": "both groups, the sign and the chart"
+  "photoFit": "both sacks and the chart"
  },
  "sketchbook": {
   "title": "Fill in Stevin’s sketchbook",

@@ -37,82 +37,56 @@
     "The shipping desk"
    ]
   ],
-  "note": "2 trucks leave the factory. Each truck carries 20 tires. How many tires is that?"
+  "note": "3 trucks leave the factory. Each truck carries 50 tires. How many tires is that?"
  },
  "say": {
-  "brief": "Hi, it is Cora. Let us show 2 × 20 with tens discs, then check it."
+  "brief": "Hi, it is Cora. Let us load the trucks with tens of tires, then check the total."
  },
  "stamp": "Seal of Cora · The Tire Shop",
  "sealLine": "Cora adds your photo to the commission book.",
  "vr": {
-  "today": "Today you will show 2 groups of 20 with discs, and your photo will show 2 × 20 = 40.",
+  "today": "Today you will load 3 trucks with 5 tens each, and your photo will show 15 tens: 150 tires.",
   "allowVideo": false,
   "doneWhen": [
-   "2 groups, each with 2 discs that say 10",
-   "1 row: 2 × 20 = 40"
+   "3 trucks",
+   "5 discs that say 10 by each truck: 15 tens",
+   "1 trade row: 1 disc that says 100 and 5 that say 10"
   ],
-  "look": "A <b>multiple of 10</b> is a number like 20, 30 or 40. 2 × 20 means 2 groups of 2 tens. That is 4 tens, or 40.",
+  "look": "A <b>multiple of 10</b> is a number like 20, 30 or 50. 3 × 50 is 3 groups of 5 tens. That is 15 tens, or 1 hundred and 5 tens: 150.",
   "groups": [
    {
-    "title": "🪙 The tens",
+    "title": "🚚 The trucks",
     "models": [
      {
-      "name": "Place Value Disc 10",
-      "word": "Disc 10",
-      "count": 4,
-      "say": "disc that says 10",
+      "name": "Cargo Truck",
+      "word": "Cargo Truck",
+      "count": 3,
+      "say": "cargo truck",
       "draw": {
-       "disc": "10"
+       "obj": "truck"
       }
      }
     ]
    },
    {
-    "title": "🔢 The row",
+    "title": "🪙 The tires in tens",
     "models": [
      {
-      "name": "Number Two",
-      "word": "Number Two",
-      "count": 2,
-      "say": "the number 2",
+      "name": "Place Value Disc 10",
+      "word": "Disc 10",
+      "count": 20,
+      "say": "disc that says 10",
       "draw": {
-       "num": "2"
+       "disc": "10"
       }
      },
      {
-      "name": "Multiplication Sign",
-      "word": "Multiplication Sign",
+      "name": "Place Value Disc 100",
+      "word": "Disc 100",
       "count": 1,
-      "say": "times sign",
+      "say": "disc that says 100",
       "draw": {
-       "sign": "×"
-      }
-     },
-     {
-      "name": "Number Zero",
-      "word": "Number Zero",
-      "count": 2,
-      "say": "the number 0",
-      "draw": {
-       "num": "0"
-      }
-     },
-     {
-      "name": "Equal Sign",
-      "word": "Equal Sign",
-      "count": 1,
-      "say": "equal sign",
-      "draw": {
-       "sign": "="
-      }
-     },
-     {
-      "name": "Number Four",
-      "word": "Number Four",
-      "count": 1,
-      "say": "the number 4",
-      "draw": {
-       "num": "4"
+       "disc": "100"
       }
      }
     ]
@@ -120,22 +94,28 @@
   ],
   "build": [
    {
-    "title": "Build the 2 trucks",
+    "title": "Park the trucks",
     "lines": [
-     "Type <b>Disc 10</b> in <b>Filter models</b>.",
-     "Make 2 groups.",
-     "Put 2 discs in each group."
+     "Type <b>Cargo Truck</b> in <b>Filter models</b>.",
+     "Park 3 trucks side by side."
     ]
    },
    {
-    "title": "Write the times fact",
+    "title": "Load 50 tires on each",
     "lines": [
-     "Under the groups, lay out 2, a times sign, 2 and 0.",
-     "Add an equal sign, then 4 and 0."
+     "Type <b>Disc 10</b> and bring out 15 discs.",
+     "Put 5 discs by each truck."
+    ]
+   },
+   {
+    "title": "Trade 10 tens for a hundred",
+    "lines": [
+     "Type <b>Disc 100</b> and bring out 1 disc.",
+     "Lay it in front with 5 more tens discs."
     ]
    }
   ],
-  "photoFit": "both groups and the row"
+  "photoFit": "all 3 trucks and the trade row"
  },
  "sketchbook": {
   "title": "Fill in Cora’s sketchbook",
@@ -291,8 +271,8 @@
     "starter": "My build shows ___ because ___."
    },
    {
-    "lead": "Tell how many tens are in 40.",
-    "starter": "There are ___ tens in 40 because ___."
+    "lead": "Tell how many tens are in 150.",
+    "starter": "There are ___ tens in 150 because ___."
    }
   ]
  },

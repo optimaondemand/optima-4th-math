@@ -35,82 +35,46 @@
    ],
    [
     "For",
-    "Two market stalls"
+    "Three market stalls"
    ]
   ],
-  "note": "24 apples must be shared by 2 stalls. Split 24 into 20 and 4 to share it fast."
+  "note": "36 apples must be shared by 3 stalls. Split 36 into 30 and 6 to share it fast."
  },
  "say": {
-  "brief": "Hi, it is Hazel. Splitting a number makes sharing easy. Let us share 24 apples."
+  "brief": "Hi, it is Hazel. Splitting a number makes sharing easy. Let us share 36 apples."
  },
  "stamp": "Seal of Hazel · Sharing the Apples",
  "sealLine": "Hazel adds your photo to the commission book.",
  "vr": {
-  "today": "Today you will build 24 ÷ 2 = 12, and your photo will show one stall’s share: 1 ten and 2 ones.",
+  "today": "Today you will share 36 apples into 3 baskets, and your photo will show 12 in each.",
   "allowVideo": false,
   "doneWhen": [
-   "1 row: 24 ÷ 2 = 12",
-   "1 share under it: 1 ten disc and 2 one discs"
+   "3 baskets",
+   "1 ten disc and 2 one discs in each basket"
   ],
-  "look": "To <b>divide</b> is to share into equal groups. Split 24 into 20 and 4, then share each part: 20 ÷ 2 = 10 and 4 ÷ 2 = 2. Each stall gets 12.",
+  "look": "To <b>divide</b> is to share into equal groups. Split 36 into 30 and 6. Share the 3 tens, one to each basket, then share the 6 ones.",
   "groups": [
    {
-    "title": "🔢 The row",
+    "title": "🧺 The stalls",
     "models": [
      {
-      "name": "Number Two",
-      "word": "Number Two",
+      "name": "Basket",
+      "word": "Basket",
       "count": 3,
-      "say": "the number 2",
+      "say": "basket",
       "draw": {
-       "num": "2"
-      }
-     },
-     {
-      "name": "Number Four",
-      "word": "Number Four",
-      "count": 1,
-      "say": "the number 4",
-      "draw": {
-       "num": "4"
-      }
-     },
-     {
-      "name": "Divide Sign",
-      "word": "Divide Sign",
-      "count": 1,
-      "say": "divide sign",
-      "draw": {
-       "sign": "÷"
-      }
-     },
-     {
-      "name": "Equal Sign",
-      "word": "Equal Sign",
-      "count": 1,
-      "say": "equal sign",
-      "draw": {
-       "sign": "="
-      }
-     },
-     {
-      "name": "Number One",
-      "word": "Number One",
-      "count": 1,
-      "say": "the number 1",
-      "draw": {
-       "num": "1"
+       "obj": "basket"
       }
      }
     ]
    },
    {
-    "title": "🪙 One share",
+    "title": "🪙 The apples",
     "models": [
      {
       "name": "Place Value Disc 10",
       "word": "Disc 10",
-      "count": 1,
+      "count": 3,
       "say": "disc that says 10",
       "draw": {
        "disc": "10"
@@ -119,7 +83,7 @@
      {
       "name": "Place Value Disc 1",
       "word": "Disc 1",
-      "count": 2,
+      "count": 6,
       "say": "disc that says 1",
       "draw": {
        "disc": "1"
@@ -130,23 +94,28 @@
   ],
   "build": [
    {
-    "title": "Write the division",
+    "title": "Set out the stalls",
     "lines": [
-     "Type <b>Number Two</b> in <b>Filter models</b>.",
-     "Lay out 2, 4, a divide sign and 2.",
-     "Add an equal sign, then 1 and 2."
+     "Type <b>Basket</b> in <b>Filter models</b>.",
+     "Put 3 baskets in a row."
     ]
    },
    {
-    "title": "Show one share",
+    "title": "Share the tens",
     "lines": [
-     "Type <b>Disc 10</b> in <b>Filter models</b>.",
-     "Put 1 ten disc under the row.",
-     "Put 2 discs that say 1 next to it."
+     "Type <b>Disc 10</b> and bring out 3 discs.",
+     "Put 1 in each basket."
+    ]
+   },
+   {
+    "title": "Share the ones",
+    "lines": [
+     "Type <b>Disc 1</b> and bring out 6 discs.",
+     "Put 2 in each basket."
     ]
    }
   ],
-  "photoFit": "the row and the share"
+  "photoFit": "all 3 baskets and their discs"
  },
  "sketchbook": {
   "title": "Fill in Hazel’s sketchbook",
@@ -201,7 +170,7 @@
     "starter": "My build shows ___ because ___."
    },
    {
-    "lead": "Tell how splitting 24 made it easy to share.",
+    "lead": "Tell how splitting 36 made it easy to share.",
     "starter": "Splitting helped because ___."
    }
   ]

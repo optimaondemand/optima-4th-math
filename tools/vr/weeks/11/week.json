@@ -46,63 +46,36 @@
  "stamp": "Seal of Cora · The Banquet Share",
  "sealLine": "Cora adds your photo to the commission book.",
  "vr": {
-  "today": "Today you will share 8 loaves among 3 guests, and your photo will show one guest’s share.",
+  "today": "Today you will share 8 loaves on 3 plates, and your photo will show 2 2/3 on each.",
   "allowVideo": false,
   "doneWhen": [
-   "1 row: 8 ÷ 3 =",
-   "2 whole circles after the row",
-   "2 third pieces next to them: 2 2/3"
+   "3 plates, one for each guest",
+   "2 whole circles on each plate",
+   "2 third pieces on each plate: 2 2/3"
   ],
-  "look": "A fraction is a division. 8 ÷ 3 means 8 shared by 3, so each share is 8/3. That is 2 whole loaves and 2/3 of a loaf.",
+  "look": "A fraction is a division. 8 ÷ 3 means 8 shared by 3. Each guest gets 2 whole loaves, then the last 2 loaves are cut into thirds and shared.",
   "groups": [
    {
-    "title": "🔢 The division",
+    "title": "🍽️ The guests",
     "models": [
      {
-      "name": "Number Eight",
-      "word": "Number Eight",
-      "count": 1,
-      "say": "the number 8",
+      "name": "Ceramic Plate",
+      "word": "Ceramic Plate",
+      "count": 3,
+      "say": "plate",
       "draw": {
-       "num": "8"
-      }
-     },
-     {
-      "name": "Divide Sign",
-      "word": "Divide Sign",
-      "count": 1,
-      "say": "divide sign",
-      "draw": {
-       "sign": "÷"
-      }
-     },
-     {
-      "name": "Number Three",
-      "word": "Number Three",
-      "count": 1,
-      "say": "the number 3",
-      "draw": {
-       "num": "3"
-      }
-     },
-     {
-      "name": "Equal Sign",
-      "word": "Equal Sign",
-      "count": 1,
-      "say": "equal sign",
-      "draw": {
-       "sign": "="
+       "obj": "plate"
       }
      }
     ]
    },
    {
-    "title": "🍞 One share",
+    "title": "🍞 The loaves",
     "models": [
      {
       "name": "Fraction Circle - 1",
       "word": "Fraction Circle",
-      "count": 2,
+      "count": 6,
       "say": "whole circle, 1 piece with no lines",
       "draw": {
        "fc": 1
@@ -111,7 +84,7 @@
      {
       "name": "Fraction Circle - 1/3",
       "word": "1/3",
-      "count": 2,
+      "count": 6,
       "say": "1/3 piece of a circle",
       "draw": {
        "fc": 3
@@ -122,22 +95,28 @@
   ],
   "build": [
    {
-    "title": "Write the division",
+    "title": "Set the table",
     "lines": [
-     "Type <b>Number Eight</b> in <b>Filter models</b>.",
-     "Lay out 8, a divide sign, 3 and an equal sign."
+     "Type <b>Ceramic Plate</b> in <b>Filter models</b>.",
+     "Set out 3 plates."
     ]
    },
    {
-    "title": "Show one guest’s share",
+    "title": "Share the whole loaves",
     "lines": [
-     "Type <b>Fraction Circle</b> in <b>Filter models</b>.",
-     "Put 2 whole circles after the equal sign.",
-     "Type <b>1/3</b> and put 2 third pieces next to them."
+     "Type <b>Fraction Circle</b> and bring out 6 whole circles.",
+     "Put 2 on each plate."
+    ]
+   },
+   {
+    "title": "Cut and share the last 2 loaves",
+    "lines": [
+     "Type <b>1/3</b> and bring out 6 third pieces.",
+     "Put 2 thirds on each plate."
     ]
    }
   ],
-  "photoFit": "the row and the whole share"
+  "photoFit": "all 3 plates"
  },
  "sketchbook": {
   "title": "Fill in Cora’s sketchbook",

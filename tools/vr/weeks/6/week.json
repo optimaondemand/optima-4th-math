@@ -38,92 +38,56 @@
     "A farmer in town"
    ]
   ],
-  "note": "Each frame costs $30. The farmer buys 6 frames. What is the total cost?"
+  "note": "Each frame costs $30. The farmer buys 4 frames. What is the total cost?"
  },
  "say": {
-  "brief": "Hi, it is Felix. Times 30 is a fast trick. Let us find the cost of 6 frames."
+  "brief": "Hi, it is Felix. Times 30 is a fast trick. Let us pay for 4 frames."
  },
  "stamp": "Seal of Felix · The Greenhouse Frames",
  "sealLine": "Felix adds your photo to the commission book.",
  "vr": {
-  "today": "Today you will build 6 × 30 = 180, and your photo will show the cost of 6 frames.",
+  "today": "Today you will pay for 4 frames with ten dollar bills, and your photo will show $120.",
   "allowVideo": false,
   "doneWhen": [
-   "1 row with 8 models: 6 × 30 = 180",
-   "2 zeros: one in 30 and one in 180",
-   "1 equal sign before 180"
+   "4 crates, one for each frame",
+   "3 ten dollar bills on each crate: 12 tens",
+   "1 trade row: 1 hundred dollar bill and 2 ten dollar bills"
   ],
-  "look": "Multiply by 30 in two steps. First 6 × 3 = 18. Then times 10 puts one zero on the end: 180.",
+  "look": "4 × 30 is 4 groups of 3 tens. That is 12 tens. Ten tens make 1 hundred, so 12 tens is 1 hundred and 2 tens: 120.",
   "groups": [
    {
-    "title": "🔢 The digits",
+    "title": "🪴 The frames",
     "models": [
      {
-      "name": "Number Six",
-      "word": "Number Six",
-      "count": 1,
-      "say": "the number 6",
+      "name": "Crate",
+      "word": "Crate",
+      "count": 4,
+      "say": "wooden crate",
       "draw": {
-       "num": "6"
-      }
-     },
-     {
-      "name": "Number Three",
-      "word": "Number Three",
-      "count": 1,
-      "say": "the number 3",
-      "draw": {
-       "num": "3"
-      }
-     },
-     {
-      "name": "Number Zero",
-      "word": "Number Zero",
-      "count": 2,
-      "say": "the number 0",
-      "draw": {
-       "num": "0"
-      }
-     },
-     {
-      "name": "Number One",
-      "word": "Number One",
-      "count": 1,
-      "say": "the number 1",
-      "draw": {
-       "num": "1"
-      }
-     },
-     {
-      "name": "Number Eight",
-      "word": "Number Eight",
-      "count": 1,
-      "say": "the number 8",
-      "draw": {
-       "num": "8"
+       "obj": "crate"
       }
      }
     ]
    },
    {
-    "title": "✖️ The signs",
+    "title": "💵 The money",
     "models": [
      {
-      "name": "Multiplication Sign",
-      "word": "Multiplication Sign",
-      "count": 1,
-      "say": "times sign",
+      "name": "Ten Dollar Bill",
+      "word": "Ten Dollar",
+      "count": 14,
+      "say": "ten dollar bill",
       "draw": {
-       "sign": "×"
+       "bill": "10"
       }
      },
      {
-      "name": "Equal Sign",
-      "word": "Equal Sign",
+      "name": "Hundred Dollar Bill (Optima Domi)",
+      "word": "Hundred Dollar",
       "count": 1,
-      "say": "equal sign",
+      "say": "hundred dollar bill",
       "draw": {
-       "sign": "="
+       "bill": "100"
       }
      }
     ]
@@ -131,21 +95,28 @@
   ],
   "build": [
    {
-    "title": "Build 6 × 30",
+    "title": "Set out the 4 frames",
     "lines": [
-     "Type <b>Number Six</b> in <b>Filter models</b>.",
-     "Lay out 6, a times sign, then 3 and 0."
+     "Type <b>Crate</b> in <b>Filter models</b>.",
+     "Put 4 crates in a row."
     ]
    },
    {
-    "title": "Show the product",
+    "title": "Pay $30 for each frame",
     "lines": [
-     "Put an equal sign after the 0.",
-     "Lay out 1, 8 and 0 after it."
+     "Type <b>Ten Dollar</b> and bring out 12 bills.",
+     "Put 3 bills on each crate."
+    ]
+   },
+   {
+    "title": "Trade 10 tens for a hundred",
+    "lines": [
+     "Type <b>Hundred Dollar</b> and bring out 1 bill.",
+     "Lay it in front with 2 more ten dollar bills."
     ]
    }
   ],
-  "photoFit": "the whole row"
+  "photoFit": "all 4 crates and the trade row"
  },
  "sketchbook": {
   "title": "Fill in Felix’s sketchbook",
@@ -202,8 +173,8 @@
     "starter": "My build shows ___ because ___."
    },
    {
-    "lead": "Tell how the zero in 30 shows up in 180.",
-    "starter": "The zero shows up because ___."
+    "lead": "Tell how 12 tens became 120.",
+    "starter": "12 tens is 120 because ___."
    }
   ]
  },

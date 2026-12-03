@@ -46,18 +46,27 @@
  "stamp": "Seal of Stevin · The Party Coin Jar",
  "sealLine": "Stevin adds your photo to the commission book.",
  "vr": {
-  "today": "Today you will add $0.26 and $0.50 with coins, and your photo will show the sum: 0.76.",
+  "today": "Today you will add $0.26 and $0.50 in a coin jar, and your photo will show the sum.",
   "allowVideo": false,
   "doneWhen": [
-   "1 quarter and 1 penny, then 1 plus sign",
-   "2 quarters after the plus sign",
-   "1 equal sign, then a chart with 7 and 6"
+   "1 jar with 3 quarters and 1 penny",
+   "1 chart: 7 tenth discs in the tenths",
+   "6 hundredth discs in the hundredths: 0.76"
   ],
   "look": "0.5 is 5 tenths, or 50 hundredths. Line up the decimal points, so 0.26 + 0.50 = 0.76. A <b>quarter</b> is 25 cents, or $0.25.",
   "groups": [
    {
-    "title": "🪙 The coins",
+    "title": "🪙 The coin jar",
     "models": [
+     {
+      "name": "Glass Jar Tall (Optima Domi)",
+      "word": "Glass Jar Tall",
+      "count": 1,
+      "say": "tall glass jar",
+      "draw": {
+       "obj": "jar"
+      }
+     },
      {
       "name": "Optima Domi Twenty Five Cent",
       "word": "Twenty Five",
@@ -82,24 +91,6 @@
     "title": "🔢 The sum",
     "models": [
      {
-      "name": "Plus Sign",
-      "word": "Plus Sign",
-      "count": 1,
-      "say": "plus sign",
-      "draw": {
-       "sign": "+"
-      }
-     },
-     {
-      "name": "Equal Sign",
-      "word": "Equal Sign",
-      "count": 1,
-      "say": "equal sign",
-      "draw": {
-       "sign": "="
-      }
-     },
-     {
       "name": "Place Value Chart (Decimals)",
       "word": "Chart (Decimals)",
       "count": 1,
@@ -109,21 +100,21 @@
       }
      },
      {
-      "name": "Number Seven",
-      "word": "Number Seven",
-      "count": 1,
-      "say": "the number 7",
+      "name": "Place Value Disc 0.1",
+      "word": "Disc 0.1",
+      "count": 7,
+      "say": "disc that says 0.1",
       "draw": {
-       "num": "7"
+       "disc": "0.1"
       }
      },
      {
-      "name": "Number Six",
-      "word": "Number Six",
-      "count": 1,
-      "say": "the number 6",
+      "name": "Place Value Disc 0.01",
+      "word": "Disc 0.01",
+      "count": 6,
+      "say": "disc that says 0.01",
       "draw": {
-       "num": "6"
+       "disc": "0.01"
       }
      }
     ]
@@ -131,29 +122,30 @@
   ],
   "build": [
    {
-    "title": "Build $0.26",
+    "title": "Fill the jar",
     "lines": [
-     "Type <b>Twenty Five</b> and bring out 1 quarter.",
-     "Type <b>One Cent</b> and put 1 penny next to it.",
-     "Put a plus sign after them."
+     "Type <b>Glass Jar Tall</b> and set it down.",
+     "Type <b>Twenty Five</b> and put 3 quarters in the jar.",
+     "Type <b>One Cent</b> and add 1 penny."
+    ]
+   },
+   {
+    "title": "Show $0.26 on the chart",
+    "lines": [
+     "Type <b>Chart (Decimals)</b> and lay it down.",
+     "Type <b>Disc 0.1</b> and put 2 discs in the tenths.",
+     "Type <b>Disc 0.01</b> and put 6 discs in the hundredths."
     ]
    },
    {
     "title": "Add $0.50",
     "lines": [
-     "Put 2 quarters after the plus sign."
-    ]
-   },
-   {
-    "title": "Write the sum",
-    "lines": [
-     "Put an equal sign after the quarters.",
-     "Type <b>Chart (Decimals)</b> and lay the chart down.",
-     "Put a 7 in the tenths and a 6 in the hundredths."
+     "Put 5 more tenth discs in the tenths.",
+     "Count the tenths and the hundredths."
     ]
    }
   ],
-  "photoFit": "all the coins and the chart"
+  "photoFit": "the jar and the whole chart"
  },
  "sketchbook": {
   "title": "Fill in Stevin’s sketchbook",

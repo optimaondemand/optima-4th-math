@@ -51,7 +51,7 @@
   "doneWhen": [
    "1 whole circle and 3 fourths, then 1 plus sign",
    "2 more fourths after the plus sign",
-   "1 equal sign, then 2 1/4 in number models"
+   "1 equal sign, then the sum built: 2 whole circles and 1 fourth"
   ],
   "look": "When the fourths add up to 4 fourths or more, they make a new whole. 3/4 + 2/4 = 5/4. That is 1 whole and 1/4 more.",
   "groups": [
@@ -61,7 +61,7 @@
      {
       "name": "Fraction Circle - 1",
       "word": "Fraction Circle",
-      "count": 1,
+      "count": 3,
       "say": "whole circle, 1 piece with no lines",
       "draw": {
        "fc": 1
@@ -70,7 +70,7 @@
      {
       "name": "Fraction Circle - 1/4",
       "word": "1/4",
-      "count": 5,
+      "count": 6,
       "say": "1/4 piece of a circle",
       "draw": {
        "fc": 4
@@ -79,7 +79,7 @@
     ]
    },
    {
-    "title": "🔢 The signs and the sum",
+    "title": "🔣 The signs",
     "models": [
      {
       "name": "Plus Sign",
@@ -98,42 +98,6 @@
       "draw": {
        "sign": "="
       }
-     },
-     {
-      "name": "Number Two",
-      "word": "Number Two",
-      "count": 1,
-      "say": "the number 2",
-      "draw": {
-       "num": "2"
-      }
-     },
-     {
-      "name": "Number One",
-      "word": "Number One",
-      "count": 1,
-      "say": "the number 1",
-      "draw": {
-       "num": "1"
-      }
-     },
-     {
-      "name": "Divide Bar",
-      "word": "Divide Bar",
-      "count": 1,
-      "say": "fraction bar",
-      "draw": {
-       "sign": "bar"
-      }
-     },
-     {
-      "name": "Number Four",
-      "word": "Number Four",
-      "count": 1,
-      "say": "the number 4",
-      "draw": {
-       "num": "4"
-      }
      }
     ]
    }
@@ -143,7 +107,7 @@
     "title": "Build 1 3/4",
     "lines": [
      "Type <b>Fraction Circle</b> in <b>Filter models</b>.",
-     "Lay down the whole circle with no lines.",
+     "Lay down a whole circle with no lines.",
      "Type <b>1/4</b> and put 3 fourths next to it."
     ]
    },
@@ -155,14 +119,14 @@
     ]
    },
    {
-    "title": "Write the sum",
+    "title": "Build the sum",
     "lines": [
      "Put an equal sign after them.",
-     "Lay out 2, then 1 over a fraction bar over 4."
+     "Lay 2 whole circles and 1 fourth after it."
     ]
    }
   ],
-  "photoFit": "all the circles and the sum"
+  "photoFit": "all the circles and both signs"
  },
  "sketchbook": {
   "title": "Fill in Hazel’s sketchbook",

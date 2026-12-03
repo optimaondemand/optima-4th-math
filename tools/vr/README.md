@@ -60,3 +60,6 @@ python3 build_vr2.py weeks/WW/week.json ../../vr-WW.html --repo            # liv
 - No photos and no audio (audio budget 0). Every model picture is a drawing made in build_vr2.py.
 - `"allowVideo": false` in each week's `vr` block. Set it to true to turn on the "or ONE video of 30 seconds or less" line,
   once the headset check confirms video works.
+- **Builds are models, not number sentences** (Porter, 3 Dec 2026). 3 to 8 kinds of models in 2 or 3 groups, up to 24 pieces
+  (the checker warns above 20), and numerals plus signs are a label of 3 pieces at most. Themed objects from vr-assets.csv
+  (crates, baskets, jars, plates, trucks, eggs, a telescope) are welcome as counting units. The model itself shows the answer.

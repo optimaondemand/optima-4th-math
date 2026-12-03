@@ -46,14 +46,14 @@
  "stamp": "Seal of al-Biruni · The Hilltop Sighting",
  "sealLine": "al-Biruni adds your photo to the commission book.",
  "vr": {
-  "today": "Today you will build a 60° angle, and your photo will show its reflex angle: 360 − 60 = 300.",
+  "today": "Today you will step the long way round a 60° angle, and your photo will show 300°.",
   "allowVideo": false,
   "doneWhen": [
    "2 rays from 1 point with a 60° gap",
-   "1 row: 360 − 60 = 300",
-   "4 zeros in the row"
+   "2 protractors back to back around the point: a full turn",
+   "5 cubes the long way round, one for each 60° step, and the label 300"
   ],
-  "look": "A <b>reflex angle</b> is more than 180° and less than 360°. It goes the long way round. A full turn is 360°, so take the small angle away from 360°.",
+  "look": "A <b>reflex angle</b> is more than 180° and less than 360°. It goes the long way round. A full turn is 360°, so 6 steps of 60° go all the way round.",
   "groups": [
    {
     "title": "📐 The angle",
@@ -75,55 +75,46 @@
       "draw": {
        "ray": "Red"
       }
+     },
+     {
+      "name": "Protractor Optima Domi",
+      "word": "Protractor",
+      "count": 2,
+      "say": "protractor",
+      "draw": {
+       "protractor": 1
+      }
      }
     ]
    },
    {
-    "title": "🔢 The row",
+    "title": "🧊 The long way",
     "models": [
+     {
+      "name": "Centimeter Cube",
+      "word": "Centimeter Cube",
+      "count": 5,
+      "say": "cube for one 60° step",
+      "draw": {
+       "cube": 1
+      }
+     },
      {
       "name": "Number Three",
       "word": "Number Three",
-      "count": 2,
+      "count": 1,
       "say": "the number 3",
       "draw": {
        "num": "3"
       }
      },
      {
-      "name": "Number Six",
-      "word": "Number Six",
-      "count": 2,
-      "say": "the number 6",
-      "draw": {
-       "num": "6"
-      }
-     },
-     {
       "name": "Number Zero",
       "word": "Number Zero",
-      "count": 4,
+      "count": 2,
       "say": "the number 0",
       "draw": {
        "num": "0"
-      }
-     },
-     {
-      "name": "Minus Sign",
-      "word": "Minus Sign",
-      "count": 1,
-      "say": "minus sign",
-      "draw": {
-       "sign": "−"
-      }
-     },
-     {
-      "name": "Equal Sign",
-      "word": "Equal Sign",
-      "count": 1,
-      "say": "equal sign",
-      "draw": {
-       "sign": "="
       }
      }
     ]
@@ -135,18 +126,26 @@
     "lines": [
      "Type <b>Blue Ray</b> and lay it down.",
      "Type <b>Red Ray</b>.",
-     "Start it at the same point, with a small 60° gap."
+     "Start it at the same point, with a 60° gap."
     ]
    },
    {
-    "title": "Write the reflex angle",
+    "title": "Make a full turn",
     "lines": [
-     "Lay out 3, 6, 0, a minus sign, then 6 and 0.",
-     "Add an equal sign, then 3, 0 and 0."
+     "Type <b>Protractor</b> and bring out 2.",
+     "Lay them back to back around the point."
+    ]
+   },
+   {
+    "title": "Step the long way round",
+    "lines": [
+     "Type <b>Centimeter Cube</b>.",
+     "Put a cube at each 60° step the long way round.",
+     "Lay out 3, 0 and 0 by the cubes."
     ]
    }
   ],
-  "photoFit": "both rays and the row"
+  "photoFit": "both rays, both protractors and all 5 cubes"
  },
  "sketchbook": {
   "title": "Fill in al-Biruni’s sketchbook",
@@ -279,8 +278,8 @@
     "starter": "My build shows ___ because ___."
    },
    {
-    "lead": "Tell why you took 60 away from 360.",
-    "starter": "I took 60 from 360 because ___."
+    "lead": "Tell how the 5 cubes show 300°.",
+    "starter": "The 5 cubes show 300° because ___."
    }
   ]
  },

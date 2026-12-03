@@ -45,22 +45,22 @@
  "stamp": "Seal of Stevin · The Water Gauge",
  "sealLine": "Stevin adds your photo to the commission book.",
  "vr": {
-  "today": "Today you will round 2.36 to the nearest tenth, and your photo will show 2.36 ≈ 2.4.",
+  "today": "Today you will place 2.36 on a number line, and your photo will show it rounds to 2.4.",
   "allowVideo": false,
   "doneWhen": [
-   "2 charts: 2.36 on the left, 2.4 on the right",
-   "1 approximately sign (≈) between them",
-   "1 number line with 1 red ray at the 6th mark"
+   "1 chart with 2, 3 and 6: 2.36",
+   "1 number line from 2.3 to 2.4, with 1 blue ray at the halfway mark 5",
+   "1 marble at mark 6 and 1 red ray from it to the 2.4 end"
   ],
-  "look": "To <b>round</b> to the nearest tenth, find the 2 tenths the number sits between. 2.36 is between 2.3 and 2.4, past the halfway mark of 2.35. The sign ≈ means <b>about</b>.",
+  "look": "To <b>round</b> to the nearest tenth, find the 2 tenths the number sits between. 2.36 is between 2.3 and 2.4. It is past the halfway mark, so it rounds up to 2.4.",
   "groups": [
    {
-    "title": "🔢 The charts",
+    "title": "🔢 The reading",
     "models": [
      {
       "name": "Place Value Chart (Decimals)",
       "word": "Chart (Decimals)",
-      "count": 2,
+      "count": 1,
       "say": "decimal place value chart",
       "draw": {
        "chart": "dec"
@@ -69,7 +69,7 @@
      {
       "name": "Number Two",
       "word": "Number Two",
-      "count": 2,
+      "count": 1,
       "say": "the number 2",
       "draw": {
        "num": "2"
@@ -92,24 +92,6 @@
       "draw": {
        "num": "6"
       }
-     },
-     {
-      "name": "Number Four",
-      "word": "Number Four",
-      "count": 1,
-      "say": "the number 4",
-      "draw": {
-       "num": "4"
-      }
-     },
-     {
-      "name": "Approximate",
-      "word": "Approximate",
-      "count": 1,
-      "say": "approximately sign (≈)",
-      "draw": {
-       "sign": "≈"
-      }
      }
     ]
    },
@@ -120,9 +102,18 @@
       "name": "Number Line 10",
       "word": "Number Line 10",
       "count": 1,
-      "say": "number line with 10 parts",
+      "say": "number line with 10 equal parts",
       "draw": {
        "nline": 10
+      }
+     },
+     {
+      "name": "Blue Ray",
+      "word": "Blue Ray",
+      "count": 1,
+      "say": "blue ray",
+      "draw": {
+       "ray": "Blue"
       }
      },
      {
@@ -133,6 +124,15 @@
       "draw": {
        "ray": "Red"
       }
+     },
+     {
+      "name": "Marbles - Yellow",
+      "word": "Marbles",
+      "count": 1,
+      "say": "yellow marble",
+      "draw": {
+       "marble": "Yellow"
+      }
      }
     ]
    }
@@ -141,29 +141,27 @@
    {
     "title": "Build 2.36",
     "lines": [
-     "Type <b>Chart (Decimals)</b> in <b>Filter models</b>.",
-     "Lay one chart down.",
+     "Type <b>Chart (Decimals)</b> and lay it down.",
      "Put 2, 3 and 6 in the ones, tenths and hundredths."
     ]
    },
    {
-    "title": "Show where 2.36 sits",
+    "title": "Mark halfway",
     "lines": [
      "Type <b>Number Line 10</b> and lay it under the chart.",
      "Its ends are 2.3 and 2.4.",
-     "Point a Red Ray at the 6th mark."
+     "Point a <b>Blue Ray</b> at mark 5, the halfway mark."
     ]
    },
    {
     "title": "Round it",
     "lines": [
-     "Put the ≈ sign after the chart.",
-     "Lay a second chart after it.",
-     "Put 2 and 4 in its ones and tenths."
+     "Type <b>Marbles</b> and set a marble at mark 6.",
+     "Point a <b>Red Ray</b> from the marble to the closer end."
     ]
    }
   ],
-  "photoFit": "both charts, the sign and the number line"
+  "photoFit": "the chart, the line, both rays and the marble"
  },
  "sketchbook": {
   "title": "Fill in Stevin’s sketchbook",

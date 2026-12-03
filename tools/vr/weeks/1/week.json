@@ -45,75 +45,75 @@
  "stamp": "Seal of Atlas · The Arena Crowds",
  "sealLine": "Atlas adds your photo to the commission book.",
  "vr": {
-  "today": "Today you will build 40,315 > 40,153 with number models, and your photo will show which crowd was bigger.",
+  "today": "Today you will place two stadium crowds on a number line, and your photo will show which crowd is bigger.",
   "allowVideo": false,
   "doneWhen": [
-   "5 number models on the left: 4 0 3 1 5",
-   "5 number models on the right: 4 0 1 5 3",
-   "1 Greater Than sign between them, open side toward 40,315"
+   "1 number line: its left end is 40,000 and its right end is 41,000",
+   "2 rays on the line: red at 40,153 and blue at 40,315",
+   "2 stadiums above the rays, with 1 hundreds disc by the red one and 3 by the blue one"
   ],
-  "look": "To <b>compare</b> means to find which number is bigger. Read both numbers from the left. The first place where the digits are different decides.",
+  "look": "To <b>compare</b>, read both numbers from the left. 40,153 and 40,315 match until the hundreds: 1 hundred against 3 hundreds. On this number line each mark is 100, so the bigger crowd sits farther right.",
   "groups": [
    {
-    "title": "🔢 The digits",
+    "title": "📏 The number line",
     "models": [
      {
-      "name": "Number Four",
-      "word": "Number Four",
-      "count": 2,
-      "say": "the number 4",
+      "name": "Number Line 10",
+      "word": "Number Line 10",
+      "count": 1,
+      "say": "number line with 10 equal parts",
       "draw": {
-       "num": "4"
+       "nline": 10
       }
      },
      {
-      "name": "Number Zero",
-      "word": "Number Zero",
-      "count": 2,
-      "say": "the number 0",
+      "name": "Red Ray",
+      "word": "Red Ray",
+      "count": 1,
+      "say": "red ray",
       "draw": {
-       "num": "0"
+       "ray": "Red"
       }
      },
      {
-      "name": "Number Three",
-      "word": "Number Three",
-      "count": 2,
-      "say": "the number 3",
+      "name": "Blue Ray",
+      "word": "Blue Ray",
+      "count": 1,
+      "say": "blue ray",
       "draw": {
-       "num": "3"
-      }
-     },
-     {
-      "name": "Number One",
-      "word": "Number One",
-      "count": 2,
-      "say": "the number 1",
-      "draw": {
-       "num": "1"
-      }
-     },
-     {
-      "name": "Number Five",
-      "word": "Number Five",
-      "count": 2,
-      "say": "the number 5",
-      "draw": {
-       "num": "5"
+       "ray": "Blue"
       }
      }
     ]
    },
    {
-    "title": "⚖️ The sign",
+    "title": "🏟️ The crowds",
     "models": [
      {
-      "name": "Greater Than",
-      "word": "Greater Than",
+      "name": "Optima Domi Antique Stadium",
+      "word": "Antique Stadium",
       "count": 1,
-      "say": "greater than sign",
+      "say": "stone stadium",
       "draw": {
-       "sign": ">"
+       "obj": "stadium"
+      }
+     },
+     {
+      "name": "Optima Domi Brass Stadium",
+      "word": "Brass Stadium",
+      "count": 1,
+      "say": "brass stadium",
+      "draw": {
+       "obj": "stadium2"
+      }
+     },
+     {
+      "name": "Place Value Disc 100",
+      "word": "Disc 100",
+      "count": 4,
+      "say": "disc that says 100",
+      "draw": {
+       "disc": "100"
       }
      }
     ]
@@ -121,31 +121,32 @@
   ],
   "build": [
    {
-    "title": "Build the first crowd",
+    "title": "Lay the number line",
     "lines": [
-     "Type <b>Number Four</b> in <b>Filter models</b>.",
-     "Find the other digits the same way.",
-     "Lay out 4, 0, 3, 1 and 5 in a row.",
-     "Leave a big gap after the 5."
+     "Type <b>Number Line 10</b> in <b>Filter models</b>.",
+     "Lay it flat.",
+     "The left end is 40,000 and the right end is 41,000.",
+     "Each mark is 100 more."
     ]
    },
    {
-    "title": "Build the second crowd",
+    "title": "Mark the two crowds",
     "lines": [
-     "Lay out 4, 0, 1, 5 and 3 after the gap.",
-     "Check that it reads 40,153."
+     "Point a <b>Red Ray</b> down just past mark 1 for 40,153.",
+     "Point a <b>Blue Ray</b> down just past mark 3 for 40,315."
     ]
    },
    {
-    "title": "Put the sign in the gap",
+    "title": "Set the stadiums and the deciding place",
     "lines": [
-     "Type <b>Greater Than</b> in <b>Filter models</b>.",
-     "Set it in the gap.",
-     "Turn it so the open side faces 40,315."
+     "Type <b>Antique Stadium</b> and set it above the red ray.",
+     "Type <b>Brass Stadium</b> and set it above the blue ray.",
+     "Type <b>Disc 100</b>.",
+     "Put 1 disc by the red ray and 3 by the blue ray."
     ]
    }
   ],
-  "photoFit": "both numbers and the sign"
+  "photoFit": "the whole line, both rays and both stadiums"
  },
  "sketchbook": {
   "title": "Fill in Atlas’s sketchbook",

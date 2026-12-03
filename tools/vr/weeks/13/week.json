@@ -49,19 +49,19 @@
   "today": "Today you will take 3/4 from 2 1/4, and your photo will show what is left: 1 1/2.",
   "allowVideo": false,
   "doneWhen": [
-   "1 whole circle and 2 fourths left in front",
-   "3 fourths moved behind 1 minus sign",
-   "1 row: = 1 1/2"
+   "Row 1: 2 whole circles and 1 fourth",
+   "Row 2: 1 whole circle and 5 fourths, the same amount with 1 whole broken",
+   "3 fourths moved into the basket; 1 whole and 2 fourths left"
   ],
   "look": "You cannot take 3/4 from 1/4. So <b>break</b> 1 whole into 4 fourths. Now 2 1/4 is 1 whole and 5 fourths.",
   "groups": [
    {
-    "title": "🥧 The ribbon",
+    "title": "🎀 The ribbon",
     "models": [
      {
       "name": "Fraction Circle - 1",
       "word": "Fraction Circle",
-      "count": 1,
+      "count": 3,
       "say": "whole circle, 1 piece with no lines",
       "draw": {
        "fc": 1
@@ -70,7 +70,7 @@
      {
       "name": "Fraction Circle - 1/4",
       "word": "1/4",
-      "count": 5,
+      "count": 6,
       "say": "1/4 piece of a circle",
       "draw": {
        "fc": 4
@@ -79,51 +79,15 @@
     ]
    },
    {
-    "title": "🔢 The signs and what is left",
+    "title": "🧺 Cut off",
     "models": [
      {
-      "name": "Minus Sign",
-      "word": "Minus Sign",
+      "name": "Basket",
+      "word": "Basket",
       "count": 1,
-      "say": "minus sign",
+      "say": "basket",
       "draw": {
-       "sign": "−"
-      }
-     },
-     {
-      "name": "Equal Sign",
-      "word": "Equal Sign",
-      "count": 1,
-      "say": "equal sign",
-      "draw": {
-       "sign": "="
-      }
-     },
-     {
-      "name": "Number One",
-      "word": "Number One",
-      "count": 2,
-      "say": "the number 1",
-      "draw": {
-       "num": "1"
-      }
-     },
-     {
-      "name": "Divide Bar",
-      "word": "Divide Bar",
-      "count": 1,
-      "say": "fraction bar",
-      "draw": {
-       "sign": "bar"
-      }
-     },
-     {
-      "name": "Number Two",
-      "word": "Number Two",
-      "count": 1,
-      "say": "the number 2",
-      "draw": {
-       "num": "2"
+       "obj": "basket"
       }
      }
     ]
@@ -131,29 +95,29 @@
   ],
   "build": [
    {
-    "title": "Build 2 1/4 with a whole broken",
+    "title": "Build 2 1/4",
     "lines": [
      "Type <b>Fraction Circle</b> in <b>Filter models</b>.",
-     "Lay down 1 whole circle.",
-     "Type <b>1/4</b> and lay 5 fourths next to it."
+     "Lay 2 whole circles.",
+     "Type <b>1/4</b> and add 1 fourth."
     ]
    },
    {
-    "title": "Take away 3/4",
+    "title": "Break a whole",
     "lines": [
-     "Put a minus sign behind the pieces.",
-     "Move 3 fourths behind the minus sign."
+     "Under it, lay 1 whole circle and 5 fourths.",
+     "That is the same 2 1/4, with 1 whole broken into fourths."
     ]
    },
    {
-    "title": "Write what is left",
+    "title": "Cut off 3/4",
     "lines": [
-     "Put an equal sign in front.",
-     "Lay out 1, then 1 over a fraction bar over 2."
+     "Type <b>Basket</b> and set it beside row 2.",
+     "Move 3 fourths from row 2 into the basket."
     ]
    }
   ],
-  "photoFit": "all the pieces and the row"
+  "photoFit": "both rows and the basket"
  },
  "sketchbook": {
   "title": "Fill in Atlas’s sketchbook",

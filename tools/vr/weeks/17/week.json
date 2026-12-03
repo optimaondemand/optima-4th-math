@@ -45,14 +45,14 @@
  "stamp": "Seal of Atlas · Gus's Rope",
  "sealLine": "Atlas adds your photo to the commission book.",
  "vr": {
-  "today": "Today you will show 41 inches with 1 foot rulers, and your photo will show 41 = 36 + 5.",
+  "today": "Today you will lay a 41 inch rope on rulers, and your photo will show 3 feet 5 inches.",
   "allowVideo": false,
   "doneWhen": [
-   "3 rulers end to end: 36 inches",
-   "1 row: 41 = 36 + 5",
-   "So the rope is 3 feet 5 inches"
+   "4 rulers end to end",
+   "1 rope from the start to inch 5 on the 4th ruler",
+   "1 red ray pointing at the rope’s end"
   ],
-  "look": "1 <b>foot</b> is 12 inches. Each ruler is 1 foot. 3 rulers are 36 inches, so 41 inches is 3 feet and 5 more inches.",
+  "look": "1 <b>foot</b> is 12 inches, and each ruler is 1 foot. 3 rulers are 36 inches. 5 more inches makes 41.",
   "groups": [
    {
     "title": "📏 The rulers",
@@ -60,7 +60,7 @@
      {
       "name": "Ruler Optima Domi",
       "word": "Ruler",
-      "count": 3,
+      "count": 4,
       "say": "ruler, 1 foot long",
       "draw": {
        "ruler": 1
@@ -69,69 +69,24 @@
     ]
    },
    {
-    "title": "🔢 The row",
+    "title": "🪢 The rope",
     "models": [
      {
-      "name": "Number Four",
-      "word": "Number Four",
+      "name": "Rope 1",
+      "word": "Rope 1",
       "count": 1,
-      "say": "the number 4",
+      "say": "rope",
       "draw": {
-       "num": "4"
+       "obj": "rope"
       }
      },
      {
-      "name": "Number One",
-      "word": "Number One",
+      "name": "Red Ray",
+      "word": "Red Ray",
       "count": 1,
-      "say": "the number 1",
+      "say": "red ray",
       "draw": {
-       "num": "1"
-      }
-     },
-     {
-      "name": "Equal Sign",
-      "word": "Equal Sign",
-      "count": 1,
-      "say": "equal sign",
-      "draw": {
-       "sign": "="
-      }
-     },
-     {
-      "name": "Number Three",
-      "word": "Number Three",
-      "count": 1,
-      "say": "the number 3",
-      "draw": {
-       "num": "3"
-      }
-     },
-     {
-      "name": "Number Six",
-      "word": "Number Six",
-      "count": 1,
-      "say": "the number 6",
-      "draw": {
-       "num": "6"
-      }
-     },
-     {
-      "name": "Plus Sign",
-      "word": "Plus Sign",
-      "count": 1,
-      "say": "plus sign",
-      "draw": {
-       "sign": "+"
-      }
-     },
-     {
-      "name": "Number Five",
-      "word": "Number Five",
-      "count": 1,
-      "say": "the number 5",
-      "draw": {
-       "num": "5"
+       "ray": "Red"
       }
      }
     ]
@@ -142,19 +97,25 @@
     "title": "Lay the feet",
     "lines": [
      "Type <b>Ruler</b> in <b>Filter models</b>.",
-     "Lay 3 rulers end to end."
+     "Lay 4 rulers end to end."
     ]
    },
    {
-    "title": "Write the inches",
+    "title": "Lay the rope",
     "lines": [
-     "Under the rulers, lay out 4 and 1.",
-     "Add an equal sign, then 3 and 6.",
-     "Add a plus sign and a 5."
+     "Type <b>Rope 1</b>.",
+     "Stretch it from the start of the first ruler.",
+     "Make it end at inch 5 on the 4th ruler."
+    ]
+   },
+   {
+    "title": "Mark the end",
+    "lines": [
+     "Point a <b>Red Ray</b> at the end of the rope."
     ]
    }
   ],
-  "photoFit": "all 3 rulers and the row"
+  "photoFit": "all 4 rulers, the rope and the ray"
  },
  "sketchbook": {
   "title": "Fill in Atlas’s sketchbook",

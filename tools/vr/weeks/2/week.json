@@ -45,74 +45,66 @@
  "stamp": "Seal of Cora · The Paper's Estimate",
  "sealLine": "Cora adds your photo to the commission book.",
  "vr": {
-  "today": "Today you will show 7 thousands take away 2 thousands, and your photo will show the estimate: 5 thousand discs.",
+  "today": "Today you will round both crowds on a number line, and your photo will show the estimate: 5 thousands left.",
   "allowVideo": false,
   "doneWhen": [
-   "1 row: 7 − 2 = 5",
-   "5 discs that say 1000, lined up after the row"
+   "1 number line from 0 to 10,000, each mark 1,000",
+   "1 red ray at 6,840 and 1 blue ray at 2,170",
+   "7 discs that say 1000: 2 in the basket and 5 left out"
   ],
-  "look": "To <b>round</b> to the nearest thousand, find the closest thousand. 6,840 rounds to 7,000. 2,170 rounds to 2,000. An <b>estimate</b> is a close answer you find fast.",
+  "look": "To <b>round</b> to the nearest thousand, find the closest thousand mark. 6,840 is closest to 7,000 and 2,170 is closest to 2,000. An <b>estimate</b> is a close answer you find fast.",
   "groups": [
    {
-    "title": "🔢 The thousands row",
+    "title": "📏 Rounding",
     "models": [
      {
-      "name": "Number Seven",
-      "word": "Number Seven",
+      "name": "Number Line 10",
+      "word": "Number Line 10",
       "count": 1,
-      "say": "the number 7",
+      "say": "number line with 10 equal parts",
       "draw": {
-       "num": "7"
+       "nline": 10
       }
      },
      {
-      "name": "Minus Sign",
-      "word": "Minus Sign",
+      "name": "Red Ray",
+      "word": "Red Ray",
       "count": 1,
-      "say": "minus sign",
+      "say": "red ray",
       "draw": {
-       "sign": "−"
+       "ray": "Red"
       }
      },
      {
-      "name": "Number Two",
-      "word": "Number Two",
+      "name": "Blue Ray",
+      "word": "Blue Ray",
       "count": 1,
-      "say": "the number 2",
+      "say": "blue ray",
       "draw": {
-       "num": "2"
-      }
-     },
-     {
-      "name": "Equal Sign",
-      "word": "Equal Sign",
-      "count": 1,
-      "say": "equal sign",
-      "draw": {
-       "sign": "="
-      }
-     },
-     {
-      "name": "Number Five",
-      "word": "Number Five",
-      "count": 1,
-      "say": "the number 5",
-      "draw": {
-       "num": "5"
+       "ray": "Blue"
       }
      }
     ]
    },
    {
-    "title": "🪙 The discs",
+    "title": "🪙 The estimate",
     "models": [
      {
       "name": "Place Value Disc 1000",
       "word": "Disc 1000",
-      "count": 5,
+      "count": 7,
       "say": "disc that says 1000",
       "draw": {
        "disc": "1000"
+      }
+     },
+     {
+      "name": "Basket",
+      "word": "Basket",
+      "count": 1,
+      "say": "basket",
+      "draw": {
+       "obj": "basket"
       }
      }
     ]
@@ -120,22 +112,30 @@
   ],
   "build": [
    {
-    "title": "Write the estimate in thousands",
+    "title": "Round the home crowd",
     "lines": [
-     "Type <b>Number Seven</b> in <b>Filter models</b>.",
-     "Lay out 7, a minus sign, 2, an equal sign and 5."
+     "Type <b>Number Line 10</b> in <b>Filter models</b>.",
+     "Lay it flat: 0 on the left and 10,000 on the right.",
+     "Point a <b>Red Ray</b> at 6,840, just before mark 7."
     ]
    },
    {
-    "title": "Show the 5 thousands",
+    "title": "Round the away crowd",
     "lines": [
-     "Type <b>Disc 1000</b> in <b>Filter models</b>.",
-     "Bring out 5 discs.",
-     "Line them up after the 5."
+     "Point a <b>Blue Ray</b> at 2,170, just past mark 2."
+    ]
+   },
+   {
+    "title": "Take away the thousands",
+    "lines": [
+     "Type <b>Disc 1000</b> and bring out 7 discs for 7,000.",
+     "Type <b>Basket</b> and set it down.",
+     "Put 2 discs in the basket for 2,000.",
+     "Count the discs left out."
     ]
    }
   ],
-  "photoFit": "the row and all 5 discs"
+  "photoFit": "the line, both rays, the basket and the discs"
  },
  "sketchbook": {
   "title": "Fill in Cora’s sketchbook",
