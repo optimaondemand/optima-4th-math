@@ -60,10 +60,16 @@ if lt:
 models = [m for g in W['vr']['groups'] for m in g['models']]
 extra = W['vr'].get('extra')
 allm = models + ([extra['model']] if extra else [])
+# Porter, 3 Dec 2026: the build is a model, not a number sentence. More objects are fine; numerals and signs are a label at most.
+NUMSIGN = ('Number ', 'Plus Sign', 'Minus Sign', 'Equal Sign', 'Multiplication Sign', 'Divide Sign', 'Divide Bar', 'Greater Than',
+           'Less Than', 'Approximate', 'Degrees', 'Dollar Sign')
 if not 2 <= len(W['vr']['groups']) <= 3: F('2 or 3 model groups (has %d)' % len(W['vr']['groups']))
-if not 6 <= len(models) <= 8: F('6 to 8 different models, each numeral or sign counts as one (has %d)' % len(models))
+if not 3 <= len(models) <= 8: F('3 to 8 different models (has %d)' % len(models))
+label = sum(m['count'] for m in models if m['name'].startswith(NUMSIGN) and not m['name'].startswith('Number Line'))
+if label > 3: F('numerals and signs are a label only: 3 pieces at most (has %d)' % label)
 pieces = sum(m['count'] for m in models)
-if pieces > 12: F('12 pieces or fewer (has %d)' % pieces)
+if pieces > 24: F('24 pieces or fewer (has %d)' % pieces)
+elif pieces > 20: Wn('%d pieces: check the photo fits and the build stays near 15 minutes' % pieces)
 for m in allm:
     if m['name'] not in objs: F('model not in vr-assets.csv (exact): ' + m['name'])
     if not m.get('word') or m['word'].lower() not in m['name'].lower(): F('search word "%s" is not part of "%s"' % (m.get('word'), m['name']))
@@ -81,7 +87,8 @@ if 'photo' not in vr['today']: F('"Today you will…" must say what the photo sh
 if not isinstance(vr['doneWhen'], list) or not all(re.search(r'\d', x) for x in vr['doneWhen']): F('Done when: a list of short items, each with a number a child can count')
 VERBS = ('Build', 'Make', 'Put', 'Show', 'Lay', 'Learn', 'Start', 'Take', 'Leave', 'Add', 'Set', 'Split', 'Line', 'Fill', 'Pay', 'Mark',
          'Count', 'Find', 'Place', 'Fold', 'Share', 'Write', 'Draw', 'Turn', 'Measure', 'Check', 'Cross', 'Plot', 'Break', 'Group', 'Round',
-         'Join', 'Label', 'Match', 'Cover', 'Pack', 'Pay', 'Mirror')
+         'Join', 'Label', 'Match', 'Cover', 'Pack', 'Pay', 'Mirror',
+         'Trade', 'Park', 'Load', 'Aim', 'Step', 'Pour', 'Cut', 'Bring', 'Lay')
 for b in vr['build']:
     if not b['title'].startswith(VERBS): F('step title must say the goal with a verb: ' + b['title'])
     for l in b['lines']:

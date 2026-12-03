@@ -177,7 +177,25 @@ def draw(s, alt):
         o += ''.join('<line x1="%d" y1="24" x2="%d" y2="96" stroke="%s" stroke-width="2"/>' % (x, x, INK) for x in (57, 103))
         o += txt(34, 41, 'ones', 14, INK, 'Nunito,Arial') + txt(80, 41, 'tenths', 14, INK, 'Nunito,Arial') + txt(126, 41, 'hundredths', 12, INK, 'Nunito,Arial') + '<circle cx="57" cy="82" r="5" fill="%s"/>' % SEP
     elif 'bill' in s:
-        o += '<rect x="20" y="32" width="120" height="58" rx="4" fill="#CFE8C9" stroke="#3d7a3a" stroke-width="3"/>' + txt(80, 72, '$' + s['bill'], 32, '#1E5B1B', 'Nunito,Arial')
+        o += '<rect x="20" y="32" width="120" height="58" rx="4" fill="#CFE8C9" stroke="#3d7a3a" stroke-width="3"/>' + txt(80, 72, '$' + s['bill'], 30 if len(s['bill']) < 3 else 26, '#1E5B1B', 'Nunito,Arial')
+    elif 'obj' in s:
+        k = s['obj']
+        O = {
+            'crate': '<rect x="38" y="38" width="84" height="56" fill="#B9874B" stroke="#6b4a22" stroke-width="3"/><path d="M38 56h84M38 76h84M50 38v56M110 38v56" stroke="#6b4a22" stroke-width="3"/>',
+            'basket': '<path d="M32 56h96l-12 40H44z" fill="#C99A55" stroke="#6b4a22" stroke-width="3"/><path d="M50 56q30 -40 60 0" fill="none" stroke="#6b4a22" stroke-width="5"/><path d="M40 72h80M44 86h72" stroke="#6b4a22" stroke-width="2"/>',
+            'jar': '<rect x="54" y="26" width="52" height="12" rx="3" fill="#8a6a3a"/><rect x="46" y="38" width="68" height="62" rx="12" fill="#D7ECF7" stroke="#2c5a78" stroke-width="3"/>',
+            'plate': '<ellipse cx="80" cy="66" rx="58" ry="24" fill="#fff" stroke="#9aa" stroke-width="3"/><ellipse cx="80" cy="64" rx="38" ry="14" fill="none" stroke="#cdd" stroke-width="2"/>',
+            'egg': '<ellipse cx="80" cy="62" rx="26" ry="34" fill="#C98B5A" stroke="#7a4f2a" stroke-width="3"/><ellipse cx="72" cy="50" rx="7" ry="10" fill="#ffffff55"/>',
+            'flask': '<path d="M70 22h20v30l26 44H44l26-44z" fill="#D7ECF7" stroke="#2c5a78" stroke-width="3"/><path d="M52 82h56l8 14H44z" fill="#7FB3E6"/>',
+            'truck': '<rect x="20" y="40" width="80" height="40" fill="#C0392B" stroke="#7a1d16" stroke-width="3"/><path d="M100 52h24l14 16v12h-38z" fill="#2F6FDE" stroke="#1d3f7a" stroke-width="3"/><circle cx="44" cy="86" r="10" fill="#333"/><circle cx="118" cy="86" r="10" fill="#333"/>',
+            'stadium': '<ellipse cx="80" cy="70" rx="60" ry="26" fill="#C9B79C" stroke="#6b5a40" stroke-width="3"/><ellipse cx="80" cy="66" rx="40" ry="14" fill="#7FA34A" stroke="#6b5a40" stroke-width="2"/><path d="M20 70v-16M140 70v-16" stroke="#6b5a40" stroke-width="3"/>',
+            'stadium2': '<ellipse cx="80" cy="70" rx="60" ry="26" fill="#D8B45A" stroke="#7a5a10" stroke-width="3"/><ellipse cx="80" cy="66" rx="40" ry="14" fill="#7FA34A" stroke="#7a5a10" stroke-width="2"/><path d="M20 70v-16M140 70v-16" stroke="#7a5a10" stroke-width="3"/>',
+            'telescope': '<path d="M30 84L118 36" stroke="#8a6a3a" stroke-width="16" stroke-linecap="round"/><path d="M70 64l-18 38M70 64l14 38" stroke="#4a3a22" stroke-width="4"/>',
+            'rope': '<path d="M16 60c20 -20 30 20 50 0s30 20 50 0s20 20 30 0" fill="none" stroke="#B9874B" stroke-width="9" stroke-linecap="round"/>',
+            'table': '<rect x="24" y="44" width="112" height="14" fill="#9a6a3a" stroke="#5a3a1a" stroke-width="2"/><path d="M36 58v40M124 58v40" stroke="#5a3a1a" stroke-width="7"/>',
+            'sack': '<path d="M52 36h56l12 62H40z" fill="#E6D3A8" stroke="#8a6a3a" stroke-width="3"/><path d="M56 36q24 -14 48 0" fill="none" stroke="#8a6a3a" stroke-width="4"/>',
+        }
+        o += O[k]
     elif 'coin' in s:
         o += '<circle cx="80" cy="60" r="38" fill="#C9CED6" stroke="#7b818a" stroke-width="4"/>' + txt(80, 71, s['coin'] + '¢', 30, '#1E1A2E', 'Nunito,Arial')
     return o + '</svg>'
