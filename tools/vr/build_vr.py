@@ -131,17 +131,24 @@ def build(week_path, out_path, repo=False):
     models_html = ''.join(mb)
 
     # ---------- steps (7; the optional one is the VR-only Extra) ----------
+    # number only the required steps, so the labels match the "0 of N steps done" counter
     steps = []
-    n = len(W['vr']['steps'])
+    n = sum(1 for s in W['vr']['steps'] if not s.get('optional'))
+    k = 0
     for i, s in enumerate(W['vr']['steps']):
         if s.get('where'):
             steps.append('<div class="vr-where">%s</div>' % E(s['where']))
         body = s['html'].replace('@MODELS@', models_html).replace('@CANVAS@', canvas).replace('@SKETCH@', sketch)
         opt = s.get('optional')
-        steps.append('<div class="vr-step%s" data-step="%d"%s><button class="vr-chk" type="button" aria-label="Mark step %d done" aria-pressed="false"></button>'
-                     '<div><div class="sn">%sStep %d of %d · %s %s</div><div class="st">%s</div></div></div>'
-                     % (' vr-opt' if opt else '', i, ' data-optional="1"' if opt else '', i + 1, '<span class="vr-tag">VR only</span>' if opt else '',
-                        i + 1, n, E(s['title']), play(s.get('clip', '')), body))
+        if opt:
+            aria, label = 'Mark the extra step done', ''
+        else:
+            k += 1
+            aria, label = 'Mark step %d done' % k, 'Step %d of %d · ' % (k, n)
+        steps.append('<div class="vr-step%s" data-step="%d"%s><button class="vr-chk" type="button" aria-label="%s" aria-pressed="false"></button>'
+                     '<div><div class="sn">%s%s%s %s</div><div class="st">%s</div></div></div>'
+                     % (' vr-opt' if opt else '', i, ' data-optional="1"' if opt else '', aria, '<span class="vr-tag">VR only</span>' if opt else '',
+                        label, E(s['title']), play(s.get('clip', '')), body))
 
     # ---------- hook: the commission letter ----------
     h = W['hook']

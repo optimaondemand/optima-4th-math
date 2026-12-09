@@ -752,7 +752,7 @@
 <div style="display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;">
 <span style="font-family:'Lora',Georgia,serif;font-size:16px;font-weight:700;color:#0E1C42;max-width:520px;">Estimate <strong>4,975 ÷ 3</strong> by rounding 4,975 to a friendly value. Closest quotient estimate?</span>
 <div class="value-card-row" style="margin:0;">
-<button class="value-card" onclick="pickReadinessRound(this,3,'1500')" style="min-width:80px;"><div class="big" style="font-size:14px;">1,500</div></button>
+<button class="value-card" onclick="pickReadinessRound(this,3,'1600')" style="min-width:80px;"><div class="big" style="font-size:14px;">1,600</div></button>
 <button class="value-card" onclick="pickReadinessRound(this,3,'2000')" style="min-width:80px;"><div class="big" style="font-size:14px;">2,000</div></button>
 <button class="value-card" onclick="pickReadinessRound(this,3,'1000')" style="min-width:80px;"><div class="big" style="font-size:14px;">1,000</div></button>
 </div>
@@ -760,7 +760,7 @@
 </div>
 <div class="inline-feedback" id="rCmpFb"></div>
 </div>
-<div class="reveal-box" id="readinessReveal"><strong>Answers:</strong> For 743 ÷ 3, round to <strong>750</strong> (because 750 = 3 × 250 — divisor-friendly). For 878 ÷ 9, round to <strong>900</strong> (because 900 = 9 × 100). For 4,975 ÷ 3, round to 4,500 → quotient ≈ <strong>1,500</strong>. Pick a rounded dividend the divisor divides cleanly.</div>
+<div class="reveal-box" id="readinessReveal"><strong>Answers:</strong> For 743 ÷ 3, round to <strong>750</strong> (because 750 = 3 × 250 — divisor-friendly). For 878 ÷ 9, round to <strong>900</strong> (because 900 = 9 × 100). For 4,975 ÷ 3, round to 4,800 → quotient ≈ <strong>1,600</strong>. Pick a rounded dividend the divisor divides cleanly.</div>
 <div class="journal-label">✏️ Pick one of the three problems above. Explain why your rounded dividend is divisor-friendly — what makes it easy to divide? <span class="saved-dot" id="dot-r1"></span></div><textarea class="journal-box" data-label="Warm-Up — Readiness: Why divisor-friendly rounding makes the estimate tight" id="journal-r1" oninput="autoSave(this,'dot-r1')" placeholder=""></textarea></div></div>
 
 <div class="activity bl-yellow"><div class="activity-head"><div class="activity-num" style="background:#F5C518;color:#0E1C42;">🤔</div><div><div class="activity-title">Think About It</div><div class="activity-sub">Look closely, then take a guess.</div></div></div><div class="activity-body">
@@ -860,13 +860,13 @@
 </div>
 <div style="background:#E3F8ED;border:2px solid #2DB87A;border-radius:10px;padding:14px;">
 <div style="font-size:11px;color:#1A8A5A;text-transform:uppercase;letter-spacing:.5px;font-weight:900;margin-bottom:6px;">Dion</div>
-<div>Rounds 4,975 → 4,500</div>
-<div style="font-size:20px;font-weight:900;margin-top:4px;">4,500 ÷ 3 = 1,500</div>
+<div>Rounds 4,975 → 4,800</div>
+<div style="font-size:20px;font-weight:900;margin-top:4px;">4,800 ÷ 3 = 1,600</div>
 </div>
 </div>
-<p style="margin-top:14px;text-align:center;font-style:italic;color:#3A4A6B;">Actual: 4,975 ÷ 3 = 1,658 r 1. <strong>Dion’s estimate (1,500) is closest — off by only 158.</strong> Sofia’s 1,000 is way low. Mei’s 2,000 is too high.</p>
+<p style="margin-top:14px;text-align:center;font-style:italic;color:#3A4A6B;">Actual: 4,975 ÷ 3 = 1,658 r 1. <strong>Dion’s estimate (1,600) is closest — off by only 58.</strong> Sofia’s 1,000 is way low. Mei’s 2,000 is too high.</p>
 </div>
-<div class="socratic-box"><div class="socratic-label">🧠 Socratic — Think Like a Mathematician</div><p class="socratic-q">Dion rounded 4,975 to 4,500. Sofia rounded to 3,000. Mei rounded to 6,000. Why does Dion’s rounding give the closest estimate?</p>
+<div class="socratic-box"><div class="socratic-label">🧠 Socratic — Think Like a Mathematician</div><p class="socratic-q">Dion rounded 4,975 to 4,800. Sofia rounded to 3,000. Mei rounded to 6,000. Why does Dion’s rounding give the closest estimate?</p>
 <div class="journal-label">✏️ My thinking <span class="saved-dot" id="dot-soc"></span></div>
 <textarea class="journal-box" data-label="Learn — Socratic: Why divisor-friendly rounding works best" id="journal-soc" oninput="autoSave(this,'dot-soc')" placeholder=""></textarea></div>
 </div></div>
@@ -939,7 +939,7 @@ document.addEventListener('click', function(e){
 /* 4.02.02 — Addition (number-line + decider-digit) */
 const models={}; // empty
 /* Warm-Up readiness: 3 quick rounds */
-const rRoundAnswers={1:'750',2:'900',3:'1500'};
+const rRoundAnswers={1:'750',2:'900',3:'1600'};
 const rRoundDone={1:false,2:false,3:false};
 function pickReadinessRound(btn,pair,val){
   const correct=(val===rRoundAnswers[pair]);
@@ -959,7 +959,7 @@ function pickReadinessRound(btn,pair,val){
     }
   } else {
     btn.classList.add('bad');setTimeout(()=>btn.classList.remove('bad'),350);
-    fb.className='inline-feedback show think';fb.innerHTML=({1:'Not that one. Try it: 3 does not go into 700 or 800 evenly. Which choice is 3 × a round number?',2:'Not that one. 9 does not go into 800 or 1,000 evenly. What is 9 × 100?',3:'Not that one. Round 4,975 to a number 3 divides evenly, like 4,500. 45 hundreds ÷ 3 = ? hundreds.'})[pair]||'Not that one. Pick a nearby number the divisor divides evenly.';
+    fb.className='inline-feedback show think';fb.innerHTML=({1:'Not that one. Try it: 3 does not go into 700 or 800 evenly. Which choice is 3 × a round number?',2:'Not that one. 9 does not go into 800 or 1,000 evenly. What is 9 × 100?',3:'Not that one. Round 4,975 to a number 3 divides evenly, like 4,800. 48 hundreds ÷ 3 = ? hundreds.'})[pair]||'Not that one. Pick a nearby number the divisor divides evenly.';
   }
 }
 /* Rounding Lab (Learn): round 23,847 to a chosen place */
