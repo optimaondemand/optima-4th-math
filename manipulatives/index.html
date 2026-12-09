@@ -171,6 +171,16 @@ details.ways .ways-grid{margin-top:1rem}
 .guide li{margin:.25rem 0}
 .src{font-size:.82rem;color:var(--mute);margin-top:1.4rem}
 .badge.early{background:var(--yellow-l);color:#8a6400}
+/* 3D for VR */
+.vr-intro{max-width:72ch;margin:0 0 .8rem}
+.vr-how{background:#fff;border-radius:16px;box-shadow:var(--shadow);padding:.8rem 1.1rem;margin:0 0 1.1rem;max-width:860px}
+.vr-how summary{cursor:pointer;font-weight:800;color:var(--navy)}
+.vr-how ol{margin:.5rem 0 .2rem 1.2rem;padding:0}.vr-how li{margin:.2rem 0}
+.card.vr{border-top-color:var(--teal,#138A8A)}
+.card.vr img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;background:#DDDDE0;display:block}
+.card.vr .ll a{display:flex;justify-content:space-between;gap:.6rem}
+.card.vr .ll a span.sz{color:var(--mute);font-size:.78rem;white-space:nowrap}
+.card.vr .ll .fr{font-size:.8em}
 .early-note{font-size:.84rem;color:#8a6400;background:var(--yellow-l);border-radius:8px;padding:.3rem .55rem;margin:0}
 .way.more{border-top-color:var(--navy);grid-column:1/-1}
 .way.more .feat{grid-template-columns:repeat(auto-fit,minmax(260px,1fr));column-gap:1.4rem}
@@ -281,6 +291,7 @@ select.fsel{border:2px solid var(--line);border-radius:999px;padding:.3em .8em;m
     <li><button type="button" class="nav-item" data-v="tools">All tools</button></li>
     <li><button type="button" class="nav-item" data-v="lessons">By lesson</button></li>
     <li><button type="button" class="nav-item" data-v="mine">My setups</button></li>
+    <li><button type="button" class="nav-item" data-v="vr3d">3D for VR</button></li>
     <li class="nav-menu"><button type="button" class="nav-item nav-trigger" id="nav-act" aria-expanded="false" aria-controls="nav-act-list"><span class="lbl">Activities</span><svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <ul class="nav-menu-list" id="nav-act-list" hidden aria-label="Activities">
         <li><button type="button" data-v="talks"><svg class="tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Number talks</button></li>
@@ -344,6 +355,7 @@ select.fsel{border:2px solid var(--line);border-radius:999px;padding:.3em .8em;m
 
 <script src="vendor/qrcode.js"></script>
 <script src="data.js"></script>
+<script src="vr3d.js"></script>
 <script src="icons.js"></script>
 <script src="core.js"></script>
 <script src="talks.js"></script>
@@ -622,6 +634,33 @@ select.fsel{border:2px solid var(--line);border-radius:999px;padding:.3em .8em;m
     count(band.reduce(function (n, g) { return n + KIT[g].length; }, 0), 'kit item', 'kit items');
   }
 
+  /* ═══════════ 3D for VR: downloadable .glb pieces (vr3d.js) ═══════════ */
+  function vrGrades(s) { return s.grades && s.grades.length ? s.grades : ((toolById[s.tool] || {}).grades || []); }
+  function vrName(n) { var m = /^1\/(\d+)$/.exec(n); return m ? 'unit fraction ' + OAOM.frac(1, m[1]) : esc(n); }
+  function renderVR() {
+    var all = window.OAOM_VR3D || [];
+    filters(GRADES_ALL, st.tg, function (v) { st.tg = v; store('tg', st.tg); renderVR(); }, 'Grade');
+    var list = all.filter(function (s) { return st.tg === 'all' || vrGrades(s).indexOf(+st.tg) > -1; });
+    var h = '<p class="vr-intro">Real-looking 3D versions of the manipulatives to bring into VR. They match the on-screen tools: same colors, same labels, and big enough to pick up in a headset. Download one piece, or a whole set as a .zip.</p>' +
+      '<details class="vr-how"><summary>How to use them in Arthur</summary><ol>' +
+      '<li>Download the pieces you want. A .zip holds the whole set; unzip it first.</li>' +
+      '<li>Upload the .glb files to Arthur the same way you add other files to your room.</li>' +
+      '<li>Place a piece in the room, then make copies so every student has enough to work with.</li>' +
+      '<li>Each piece is one file, so students can grab, turn and line up the pieces by hand.</li></ol>' +
+      '<p class="om-hint" style="margin:.3rem 0 0">The .glb files also work in most other VR and 3D apps.</p></details><div class="cards">';
+    list.forEach(function (s) {
+      var g = vrGrades(s);
+      h += '<article class="card vr"><img src="vr3d/thumbs/' + s.id + '.jpg" alt="' + esc(s.name) + ' in 3D" loading="lazy"><h3>' + esc(s.name) + '</h3>' +
+        '<div class="badges">' + runs(g).map(function (r) { return '<span class="badge">' + r + '</span>'; }).join('') + '<span class="badge kit">' + s.pieces.length + (s.pieces.length === 1 ? ' piece' : ' pieces') + '</span></div>' +
+        '<p class="what">' + esc(s.what) + '</p>' +
+        '<details><summary>Download one piece</summary><div class="ll">' + s.pieces.map(function (p) { return '<a href="vr3d/' + esc(p.file) + '" download><span>' + vrName(p.name) + '</span><span class="sz">' + esc(p.size) + ' cm</span></a>'; }).join('') + '</div></details>' +
+        '<div class="om-row"><a class="om-btn small primary" href="vr3d/zips/' + s.id + '.zip" download>Download the set (.zip)</a>' + (toolById[s.tool] ? openBtn(OAOM.toolURL(s.tool), 'Open the 2D tool ↗') : '') + '</div></article>';
+    });
+    h += '</div>';
+    view.innerHTML = list.length ? h : h.replace('<div class="cards"></div>', '<p class="empty">No 3D sets for this grade yet.</p>');
+    count(list.length, 'set', 'sets');
+  }
+
   function renderGuide() {
     view.innerHTML = '<div class="guide">' +
       '<h2>Open tools, any problem</h2><ul><li>Every tool opens clean, like handing a student the real manipulative. Use it with any problem: the lesson, the workbook, the Independent Practice, a question in live class.</li><li>Lesson tags only suggest which tools fit and set them up sensibly (decimal places on the disc mat for decimals, feet and inches on the Trade Mat for customary length). They never set a problem.</li></ul>' +
@@ -857,8 +896,8 @@ select.fsel{border:2px solid var(--line);border-radius:999px;padding:.3em .8em;m
 
   function render() {
     paintNav(); noFilters();
-    if (!{ lessons: 1, tools: 1, kit: 1, guide: 1, mine: 1, talks: 1, puzzles: 1, facts: 1, games: 1 }[st.v]) st.v = 'tools';
-    ({ lessons: renderLessons, tools: renderTools, kit: renderKit, guide: renderGuide, mine: renderMine, talks: renderTalks, puzzles: renderPuzzles, facts: renderFacts, games: renderGames })[st.v]();
+    if (!{ lessons: 1, tools: 1, kit: 1, guide: 1, mine: 1, talks: 1, puzzles: 1, facts: 1, games: 1, vr3d: 1 }[st.v]) st.v = 'tools';
+    ({ lessons: renderLessons, tools: renderTools, kit: renderKit, guide: renderGuide, mine: renderMine, talks: renderTalks, puzzles: renderPuzzles, facts: renderFacts, games: renderGames, vr3d: renderVR })[st.v]();
   }
   function goTab(v) { st.v = v; store('v', v); st.find = ''; render(); document.querySelector('.lib-nav').scrollIntoView({ behavior: 'smooth' }); }
   var ways = document.getElementById('ways'); if (ways) { ways.open = store('ways') !== 'closed' && store('ways') !== 'open' ? true : store('ways') === 'open'; ways.addEventListener('toggle', function () { store('ways', ways.open ? 'open' : 'closed'); }); }

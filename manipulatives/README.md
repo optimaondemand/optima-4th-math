@@ -22,6 +22,7 @@ Open `index.html` on GitHub Pages. Teachers hand students an open, on-screen man
 - `games.js` + `games.html`: 24 games that run on the tools (Nim, Pig, Fill the Stairs, Blockout, Fraction War, Close to 1…), each a rules card with the tool under it; `?g=<id>`, `&st=1`, `&print=1`.
 - `puzzles.js` + `puzzle.html`: 38 puzzles with two written hints each; teacher view has Fill one box and the answer key; `&print=1` worksheets and party packs.
 - `lesson-tools.js`: one line in a lesson page (`<script src="manipulatives/lesson-tools.js" defer></script>`) adds a "Math tools for this lesson" bar above the footer, read from the tags. Every Grade 4 lesson page has it.
+- `vr3d.js` + `vr3d/`: the **3D for VR** tab. 94 `.glb` pieces in 14 sets (`vr3d/<set>/`), one `.zip` per set (`vr3d/zips/`) and a picture per set (`vr3d/thumbs/`). Each set's `grades` is empty by default and uses the grades of the matching 2D tool. List grades there (like `[3, 4]`) to set your own. The Blender source and build scripts are in `C:\repos\Claude outputs\vr-3d-manipulatives`.
 - `sw.js`: offline support (network first, cache fallback).
 - `vendor/qrcode.js`: QR code generator (MIT, Kazuhiko Arase).
 

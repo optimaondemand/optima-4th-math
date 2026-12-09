@@ -1,0 +1,601 @@
+/* OAO Math Manipulatives: 3D pieces for VR (Arthur and other headset apps). One .glb per piece in vr3d/<set>/.
+   grades: leave [] to use the grades of the matching 2D tool in data.js, or list your own, like [3, 4].
+   Rebuild the models from "Claude outputs/vr-3d-manipulatives/_build" in Blender. */
+var OAOM_VR3D = [
+ {
+  "id": "base-ten-blocks",
+  "name": "Base-ten blocks",
+  "tool": "blocks",
+  "what": "A one, a ten, a hundred and a thousand cube, with a line around every unit.",
+  "grades": [],
+  "pieces": [
+   {
+    "name": "one",
+    "file": "base-ten-blocks/base-ten-one.glb",
+    "size": "3.0 × 3.0 × 3.0"
+   },
+   {
+    "name": "ten",
+    "file": "base-ten-blocks/base-ten-ten.glb",
+    "size": "3.0 × 30.0 × 3.0"
+   },
+   {
+    "name": "hundred",
+    "file": "base-ten-blocks/base-ten-hundred.glb",
+    "size": "30.0 × 30.0 × 3.0"
+   },
+   {
+    "name": "thousand",
+    "file": "base-ten-blocks/base-ten-thousand.glb",
+    "size": "30.0 × 30.0 × 30.0"
+   }
+  ]
+ },
+ {
+  "id": "place-value-discs",
+  "name": "Place value discs",
+  "tool": "discs",
+  "what": "Discs from 1,000,000 down to 0.001, labeled on both sides.",
+  "grades": [],
+  "pieces": [
+   {
+    "name": "1,000,000",
+    "file": "place-value-discs/disc-1000000.glb",
+    "size": "7.5 × 7.5 × 1.2"
+   },
+   {
+    "name": "100,000",
+    "file": "place-value-discs/disc-100000.glb",
+    "size": "7.5 × 7.5 × 1.2"
+   },
+   {
+    "name": "10,000",
+    "file": "place-value-discs/disc-10000.glb",
+    "size": "7.5 × 7.5 × 1.2"
+   },
+   {
+    "name": "1,000",
+    "file": "place-value-discs/disc-1000.glb",
+    "size": "7.5 × 7.5 × 1.2"
+   },
+   {
+    "name": "100",
+    "file": "place-value-discs/disc-100.glb",
+    "size": "7.5 × 7.5 × 1.2"
+   },
+   {
+    "name": "10",
+    "file": "place-value-discs/disc-10.glb",
+    "size": "7.5 × 7.5 × 1.2"
+   },
+   {
+    "name": "1",
+    "file": "place-value-discs/disc-1.glb",
+    "size": "7.5 × 7.5 × 1.2"
+   },
+   {
+    "name": "0.1",
+    "file": "place-value-discs/disc-0-1.glb",
+    "size": "7.5 × 7.5 × 1.2"
+   },
+   {
+    "name": "0.01",
+    "file": "place-value-discs/disc-0-01.glb",
+    "size": "7.5 × 7.5 × 1.2"
+   },
+   {
+    "name": "0.001",
+    "file": "place-value-discs/disc-0-001.glb",
+    "size": "7.5 × 7.5 × 1.2"
+   }
+  ]
+ },
+ {
+  "id": "fraction-tiles",
+  "name": "Fraction tiles",
+  "tool": "fbars",
+  "what": "A 1 whole bar and unit fraction tiles from halves to twelfths. They line up end to end.",
+  "grades": [],
+  "pieces": [
+   {
+    "name": "1 whole",
+    "file": "fraction-tiles/fractiontile-1-whole.glb",
+    "size": "59.9 × 5.0 × 1.7"
+   },
+   {
+    "name": "1/2",
+    "file": "fraction-tiles/fractiontile-1-2.glb",
+    "size": "29.9 × 5.0 × 1.7"
+   },
+   {
+    "name": "1/3",
+    "file": "fraction-tiles/fractiontile-1-3.glb",
+    "size": "19.9 × 5.0 × 1.7"
+   },
+   {
+    "name": "1/4",
+    "file": "fraction-tiles/fractiontile-1-4.glb",
+    "size": "14.9 × 5.0 × 1.7"
+   },
+   {
+    "name": "1/5",
+    "file": "fraction-tiles/fractiontile-1-5.glb",
+    "size": "11.9 × 5.0 × 1.7"
+   },
+   {
+    "name": "1/6",
+    "file": "fraction-tiles/fractiontile-1-6.glb",
+    "size": "9.9 × 5.0 × 1.7"
+   },
+   {
+    "name": "1/7",
+    "file": "fraction-tiles/fractiontile-1-7.glb",
+    "size": "8.5 × 5.0 × 1.7"
+   },
+   {
+    "name": "1/8",
+    "file": "fraction-tiles/fractiontile-1-8.glb",
+    "size": "7.4 × 5.0 × 1.7"
+   },
+   {
+    "name": "1/9",
+    "file": "fraction-tiles/fractiontile-1-9.glb",
+    "size": "6.6 × 5.0 × 1.7"
+   },
+   {
+    "name": "1/10",
+    "file": "fraction-tiles/fractiontile-1-10.glb",
+    "size": "5.9 × 5.0 × 1.7"
+   },
+   {
+    "name": "1/11",
+    "file": "fraction-tiles/fractiontile-1-11.glb",
+    "size": "5.4 × 5.0 × 1.7"
+   },
+   {
+    "name": "1/12",
+    "file": "fraction-tiles/fractiontile-1-12.glb",
+    "size": "4.9 × 5.0 × 1.7"
+   }
+  ]
+ },
+ {
+  "id": "fraction-circles",
+  "name": "Fraction circles",
+  "tool": "fcircles",
+  "what": "A whole circle and unit fraction slices from halves to twelfths. Every slice turns around the circle’s center.",
+  "grades": [],
+  "pieces": [
+   {
+    "name": "1 whole",
+    "file": "fraction-circles/fractioncircle-1-whole.glb",
+    "size": "30.0 × 30.0 × 1.7"
+   },
+   {
+    "name": "1/2",
+    "file": "fraction-circles/fractioncircle-1-2.glb",
+    "size": "30.0 × 15.0 × 1.7"
+   },
+   {
+    "name": "1/3",
+    "file": "fraction-circles/fractioncircle-1-3.glb",
+    "size": "26.0 × 15.0 × 1.7"
+   },
+   {
+    "name": "1/4",
+    "file": "fraction-circles/fractioncircle-1-4.glb",
+    "size": "21.2 × 15.0 × 1.7"
+   },
+   {
+    "name": "1/5",
+    "file": "fraction-circles/fractioncircle-1-5.glb",
+    "size": "17.6 × 15.0 × 1.7"
+   },
+   {
+    "name": "1/6",
+    "file": "fraction-circles/fractioncircle-1-6.glb",
+    "size": "15.0 × 15.0 × 1.7"
+   },
+   {
+    "name": "1/7",
+    "file": "fraction-circles/fractioncircle-1-7.glb",
+    "size": "13.0 × 15.0 × 1.7"
+   },
+   {
+    "name": "1/8",
+    "file": "fraction-circles/fractioncircle-1-8.glb",
+    "size": "11.5 × 15.0 × 1.7"
+   },
+   {
+    "name": "1/9",
+    "file": "fraction-circles/fractioncircle-1-9.glb",
+    "size": "10.3 × 15.0 × 1.7"
+   },
+   {
+    "name": "1/10",
+    "file": "fraction-circles/fractioncircle-1-10.glb",
+    "size": "9.3 × 15.0 × 1.7"
+   },
+   {
+    "name": "1/11",
+    "file": "fraction-circles/fractioncircle-1-11.glb",
+    "size": "8.5 × 15.0 × 1.7"
+   },
+   {
+    "name": "1/12",
+    "file": "fraction-circles/fractioncircle-1-12.glb",
+    "size": "7.8 × 15.0 × 1.7"
+   }
+  ]
+ },
+ {
+  "id": "unit-cubes",
+  "name": "Unit cubes",
+  "tool": "cubes",
+  "what": "Cubes in 8 colors for building and counting volume.",
+  "grades": [],
+  "pieces": [
+   {
+    "name": "blue",
+    "file": "unit-cubes/unitcube-blue.glb",
+    "size": "6.0 × 6.0 × 6.0"
+   },
+   {
+    "name": "green",
+    "file": "unit-cubes/unitcube-green.glb",
+    "size": "6.0 × 6.0 × 6.0"
+   },
+   {
+    "name": "orange",
+    "file": "unit-cubes/unitcube-orange.glb",
+    "size": "6.0 × 6.0 × 6.0"
+   },
+   {
+    "name": "pink",
+    "file": "unit-cubes/unitcube-pink.glb",
+    "size": "6.0 × 6.0 × 6.0"
+   },
+   {
+    "name": "red",
+    "file": "unit-cubes/unitcube-red.glb",
+    "size": "6.0 × 6.0 × 6.0"
+   },
+   {
+    "name": "teal",
+    "file": "unit-cubes/unitcube-teal.glb",
+    "size": "6.0 × 6.0 × 6.0"
+   },
+   {
+    "name": "violet",
+    "file": "unit-cubes/unitcube-violet.glb",
+    "size": "6.0 × 6.0 × 6.0"
+   },
+   {
+    "name": "yellow",
+    "file": "unit-cubes/unitcube-yellow.glb",
+    "size": "6.0 × 6.0 × 6.0"
+   }
+  ]
+ },
+ {
+  "id": "geometric-solids",
+  "name": "Geometric solids",
+  "tool": "solids",
+  "what": "Cube, rectangular prism, cylinder, sphere, cone, two pyramids and a triangular prism.",
+  "grades": [],
+  "pieces": [
+   {
+    "name": "cube",
+    "file": "geometric-solids/solid-cube.glb",
+    "size": "15.0 × 15.0 × 15.0"
+   },
+   {
+    "name": "rectangular prism",
+    "file": "geometric-solids/solid-rectangular-prism.glb",
+    "size": "21.0 × 12.0 × 10.5"
+   },
+   {
+    "name": "cylinder",
+    "file": "geometric-solids/solid-cylinder.glb",
+    "size": "14.2 × 14.2 × 15.0"
+   },
+   {
+    "name": "sphere",
+    "file": "geometric-solids/solid-sphere.glb",
+    "size": "15.7 × 15.7 × 15.7"
+   },
+   {
+    "name": "cone",
+    "file": "geometric-solids/solid-cone.glb",
+    "size": "15.7 × 15.7 × 15.7"
+   },
+   {
+    "name": "square pyramid",
+    "file": "geometric-solids/solid-square-pyramid.glb",
+    "size": "15.0 × 15.0 × 14.2"
+   },
+   {
+    "name": "triangular prism",
+    "file": "geometric-solids/solid-triangular-prism.glb",
+    "size": "16.5 × 15.0 × 13.5"
+   },
+   {
+    "name": "triangular pyramid",
+    "file": "geometric-solids/solid-triangular-pyramid.glb",
+    "size": "12.9 × 14.9 × 13.5"
+   }
+  ]
+ },
+ {
+  "id": "pattern-blocks",
+  "name": "Pattern blocks",
+  "tool": "pattern",
+  "what": "Hexagon, trapezoid, both rhombuses, triangle and square.",
+  "grades": [],
+  "pieces": [
+   {
+    "name": "blue rhombus",
+    "file": "pattern-blocks/patternblock-blue-rhombus.glb",
+    "size": "11.2 × 6.5 × 2.5"
+   },
+   {
+    "name": "hexagon",
+    "file": "pattern-blocks/patternblock-hexagon.glb",
+    "size": "15.0 × 13.0 × 2.5"
+   },
+   {
+    "name": "square",
+    "file": "pattern-blocks/patternblock-square.glb",
+    "size": "7.5 × 7.5 × 2.5"
+   },
+   {
+    "name": "tan rhombus",
+    "file": "pattern-blocks/patternblock-tan-rhombus.glb",
+    "size": "14.0 × 3.8 × 2.5"
+   },
+   {
+    "name": "trapezoid",
+    "file": "pattern-blocks/patternblock-trapezoid.glb",
+    "size": "15.0 × 6.5 × 2.5"
+   },
+   {
+    "name": "triangle",
+    "file": "pattern-blocks/patternblock-triangle.glb",
+    "size": "7.5 × 6.5 × 2.5"
+   }
+  ]
+ },
+ {
+  "id": "tangram",
+  "name": "Tangram",
+  "tool": "tangram",
+  "what": "All 7 pieces. Together they make a square.",
+  "grades": [],
+  "pieces": [
+   {
+    "name": "large triangle (blue)",
+    "file": "tangram/tangram-large-triangle-blue.glb",
+    "size": "15.0 × 30.0 × 1.5"
+   },
+   {
+    "name": "large triangle (red)",
+    "file": "tangram/tangram-large-triangle-red.glb",
+    "size": "30.0 × 15.0 × 1.5"
+   },
+   {
+    "name": "medium triangle",
+    "file": "tangram/tangram-medium-triangle.glb",
+    "size": "15.0 × 15.0 × 1.5"
+   },
+   {
+    "name": "parallelogram",
+    "file": "tangram/tangram-parallelogram.glb",
+    "size": "22.5 × 7.5 × 1.5"
+   },
+   {
+    "name": "small triangle (orange)",
+    "file": "tangram/tangram-small-triangle-orange.glb",
+    "size": "15.0 × 7.5 × 1.5"
+   },
+   {
+    "name": "small triangle (yellow)",
+    "file": "tangram/tangram-small-triangle-yellow.glb",
+    "size": "7.5 × 15.0 × 1.5"
+   },
+   {
+    "name": "square",
+    "file": "tangram/tangram-square.glb",
+    "size": "15.0 × 15.0 × 1.5"
+   }
+  ]
+ },
+ {
+  "id": "color-tiles",
+  "name": "Color tiles",
+  "tool": "tiles",
+  "what": "Square tiles in 4 colors for area and perimeter.",
+  "grades": [],
+  "pieces": [
+   {
+    "name": "blue",
+    "file": "color-tiles/colortile-blue.glb",
+    "size": "7.5 × 7.5 × 1.5"
+   },
+   {
+    "name": "green",
+    "file": "color-tiles/colortile-green.glb",
+    "size": "7.5 × 7.5 × 1.5"
+   },
+   {
+    "name": "red",
+    "file": "color-tiles/colortile-red.glb",
+    "size": "7.5 × 7.5 × 1.5"
+   },
+   {
+    "name": "yellow",
+    "file": "color-tiles/colortile-yellow.glb",
+    "size": "7.5 × 7.5 × 1.5"
+   }
+  ]
+ },
+ {
+  "id": "cuisenaire-rods",
+  "name": "Cuisenaire rods",
+  "tool": "cuisenaire",
+  "what": "Rods 1 to 10 in the classic colors, numbered on top.",
+  "grades": [],
+  "pieces": [
+   {
+    "name": "1 (white)",
+    "file": "cuisenaire-rods/cuisenaire-01-white.glb",
+    "size": "3.0 × 3.0 × 3.1"
+   },
+   {
+    "name": "2 (red)",
+    "file": "cuisenaire-rods/cuisenaire-02-red.glb",
+    "size": "6.0 × 3.0 × 3.1"
+   },
+   {
+    "name": "3 (light green)",
+    "file": "cuisenaire-rods/cuisenaire-03-light-green.glb",
+    "size": "9.0 × 3.0 × 3.1"
+   },
+   {
+    "name": "4 (purple)",
+    "file": "cuisenaire-rods/cuisenaire-04-purple.glb",
+    "size": "12.0 × 3.0 × 3.1"
+   },
+   {
+    "name": "5 (yellow)",
+    "file": "cuisenaire-rods/cuisenaire-05-yellow.glb",
+    "size": "15.0 × 3.0 × 3.1"
+   },
+   {
+    "name": "6 (dark green)",
+    "file": "cuisenaire-rods/cuisenaire-06-dark-green.glb",
+    "size": "18.0 × 3.0 × 3.1"
+   },
+   {
+    "name": "7 (black)",
+    "file": "cuisenaire-rods/cuisenaire-07-black.glb",
+    "size": "21.0 × 3.0 × 3.1"
+   },
+   {
+    "name": "8 (brown)",
+    "file": "cuisenaire-rods/cuisenaire-08-brown.glb",
+    "size": "24.0 × 3.0 × 3.1"
+   },
+   {
+    "name": "9 (blue)",
+    "file": "cuisenaire-rods/cuisenaire-09-blue.glb",
+    "size": "27.0 × 3.0 × 3.1"
+   },
+   {
+    "name": "10 (orange)",
+    "file": "cuisenaire-rods/cuisenaire-10-orange.glb",
+    "size": "30.0 × 3.0 × 3.1"
+   }
+  ]
+ },
+ {
+  "id": "two-color-counters",
+  "name": "Two-color counters",
+  "tool": "counters",
+  "what": "Red on one side, yellow on the other. Copy one to make as many as you need.",
+  "grades": [],
+  "pieces": [
+   {
+    "name": "red and yellow counter",
+    "file": "two-color-counters/counter-red-yellow.glb",
+    "size": "6.0 × 6.0 × 0.9"
+   }
+  ]
+ },
+ {
+  "id": "dice",
+  "name": "Dice",
+  "tool": "dice",
+  "what": "A six-sided die. Opposite faces add to 7.",
+  "grades": [],
+  "pieces": [
+   {
+    "name": "six-sided die",
+    "file": "dice/die-6-sided.glb",
+    "size": "6.0 × 6.0 × 6.0"
+   }
+  ]
+ },
+ {
+  "id": "balance-and-weights",
+  "name": "Pan balance and weights",
+  "tool": "scale",
+  "what": "A pan balance, 10 g to 200 g weights and a mystery box to weigh.",
+  "grades": [],
+  "pieces": [
+   {
+    "name": "pan balance",
+    "file": "balance-and-weights/balance-pan-balance.glb",
+    "size": "71.0 × 21.0 × 35.2"
+   },
+   {
+    "name": "10 g",
+    "file": "balance-and-weights/weight-10g.glb",
+    "size": "3.6 × 3.6 × 3.1"
+   },
+   {
+    "name": "20 g",
+    "file": "balance-and-weights/weight-20g.glb",
+    "size": "4.2 × 4.2 × 3.7"
+   },
+   {
+    "name": "50 g",
+    "file": "balance-and-weights/weight-50g.glb",
+    "size": "5.2 × 5.2 × 4.5"
+   },
+   {
+    "name": "100 g",
+    "file": "balance-and-weights/weight-100g.glb",
+    "size": "6.2 × 6.2 × 5.3"
+   },
+   {
+    "name": "200 g",
+    "file": "balance-and-weights/weight-200g.glb",
+    "size": "7.4 × 7.4 × 6.5"
+   },
+   {
+    "name": "mystery box",
+    "file": "balance-and-weights/balance-mystery-box.glb",
+    "size": "12.2 × 9.2 × 9.1"
+   }
+  ]
+ },
+ {
+  "id": "beaker",
+  "name": "Beaker",
+  "tool": "beaker",
+  "what": "A 1,000 mL beaker with marks every 50 mL, plus 100, 250 and 500 mL of water.",
+  "grades": [],
+  "pieces": [
+   {
+    "name": "1,000 mL beaker",
+    "file": "beaker/beaker-1000-ml.glb",
+    "size": "16.3 × 16.3 × 19.7"
+   },
+   {
+    "name": "100 mL of water",
+    "file": "beaker/beaker-water-100-ml.glb",
+    "size": "15.0 × 15.0 × 1.6"
+   },
+   {
+    "name": "250 mL of water",
+    "file": "beaker/beaker-water-250-ml.glb",
+    "size": "15.0 × 15.0 × 4.1"
+   },
+   {
+    "name": "500 mL of water",
+    "file": "beaker/beaker-water-500-ml.glb",
+    "size": "15.0 × 15.0 × 8.2"
+   }
+  ]
+ }
+];
