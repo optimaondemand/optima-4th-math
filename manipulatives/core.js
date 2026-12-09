@@ -453,6 +453,8 @@ var OAOM = (function () {
     if (!keepHist) histReset(id, S);
     document.title = m.name + ' · OAO Math Tools';
     $('#om-title').textContent = m.name;
+    var v3 = $('#om-3d'), set3 = (window.OAOM_VR3D || []).filter(function (x) { return x.tool === id; })[0];
+    if (v3) { v3.hidden = !set3; if (set3) { v3.href = 'vr3d/zips/' + set3.id + '.zip'; v3.setAttribute('aria-label', 'Download ' + set3.name + ' in 3D for VR'); } }
     var hl = $('#om-howlist'); if (hl) hl.innerHTML = howFor(m).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('');
     var hll = $('#om-howlinks');
     if (hll) { var D = window.OAOM_DATA || {}, isStu = document.body.classList.contains('student'), links = '';
@@ -656,7 +658,7 @@ var OAOM = (function () {
       (isBoard ? '' : '<details class="om-menu om-noprint"><summary class="om-btn small" aria-label="More">More ▾</summary><div class="om-menuitems">' +
         (isEmbed ? '' : '<button class="om-btn small" id="om-big" aria-label="Big-screen mode"><span aria-hidden="true">⛶</span> <span class="lbl">Big screen</span></button>') +
         '<button class="om-btn small" id="om-print" aria-label="Print"><span aria-hidden="true">🖨</span> <span class="lbl">Print</span></button>' +
-        (isStudent ? '' : '<button class="om-btn small" id="om-pic" aria-label="Download a picture" title="Download a picture (PNG or JPEG)"><span aria-hidden="true">🖼</span> <span class="lbl">Picture</span></button><button class="om-btn small" id="om-save" aria-label="Save this setup" title="Save this setup to My setups"><span aria-hidden="true">💾</span> <span class="lbl">Save setup</span></button>') + '</div></details>') +
+        (isStudent ? '' : '<button class="om-btn small" id="om-pic" aria-label="Download a picture" title="Download a picture (PNG or JPEG)"><span aria-hidden="true">🖼</span> <span class="lbl">Picture</span></button><button class="om-btn small" id="om-save" aria-label="Save this setup" title="Save this setup to My setups"><span aria-hidden="true">💾</span> <span class="lbl">Save setup</span></button><a class="om-btn small" id="om-3d" hidden download title="Download the 3D pieces for VR (.zip of .glb files)"><span aria-hidden="true">🥽</span> <span class="lbl">3D for VR</span></a>') + '</div></details>') +
       (isBoard ? '<button class="om-btn small" id="om-print" aria-label="Print" title="Print"><span class="lbl">Print</span><span aria-hidden="true">🖨</span></button>' + (isStudent ? '' : '<button class="om-btn small" id="om-pic" aria-label="Download a picture"><span class="lbl">Picture</span><span aria-hidden="true">🖼</span></button><button class="om-btn small" id="om-save" aria-label="Save this setup"><span class="lbl">Save setup</span><span aria-hidden="true">💾</span></button>') : '') +
       (isStudent ? '<button class="om-btn small primary" id="om-turnin" aria-label="Turn in my work"><span class="lbl">Turn in my work</span><span aria-hidden="true">📤</span></button>' : '<button class="om-btn small primary" id="om-share" aria-label="Share"><span class="lbl">Share</span><span aria-hidden="true">🔗</span></button>') + '</div></header>' +
       '<nav class="om-tabs" id="om-tabs" role="tablist" hidden></nav><p class="om-lessonnote" id="om-lnote" hidden></p>' +

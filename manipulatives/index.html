@@ -177,6 +177,7 @@ details.ways .ways-grid{margin-top:1rem}
 .vr-how summary{cursor:pointer;font-weight:800;color:var(--navy)}
 .vr-how ol{margin:.5rem 0 .2rem 1.2rem;padding:0}.vr-how li{margin:.2rem 0}
 .card.vr{border-top-color:var(--teal,#138A8A)}
+.om-btn.vr3d-dl{border-color:#138A8A}
 .card.vr img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;background:#DDDDE0;display:block}
 .card.vr .ll a{display:flex;justify-content:space-between;gap:.6rem}
 .card.vr .ll a span.sz{color:var(--mute);font-size:.78rem;white-space:nowrap}
@@ -539,7 +540,7 @@ select.fsel{border:2px solid var(--line);border-radius:999px;padding:.3em .8em;m
           '<details><summary>Student directions</summary><ol style="margin:.3rem 0 0 1.1rem;padding:0">' + t.how.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol></details>' +
           (isEarly(t) ? '<p class="early-note">Suggested for ' + runs(t.grades).join(', ') + '. No OAO lessons are tagged yet.</p>' :
           used.length ? '<details><summary>Fits ' + used.length + ' lesson' + (used.length === 1 ? '' : 's') + '</summary><div class="ll">' + used.map(function (l) { var tt = l.tools.filter(function (x) { return x.t === t.id; })[0]; return '<a href="' + esc(toolLink(tt)) + '" target="_blank" rel="noopener"><b>' + l.id + '</b> ' + esc(l.title) + '</a>'; }).join('') + '</div></details>' : '') +
-          '<div class="om-row">' + openBtn(OAOM.toolURL(t.id), 'Open', 'primary') + openBtn(OAOM.toolURL(t.id, null, '&board=1'), 'Big screen') + '<button class="om-btn small" data-share="' + t.id + '">Share</button></div></article>';
+          '<div class="om-row">' + openBtn(OAOM.toolURL(t.id), 'Open', 'primary') + openBtn(OAOM.toolURL(t.id, null, '&board=1'), 'Big screen') + '<button class="om-btn small" data-share="' + t.id + '">Share</button>' + vrBtn(t.id) + '</div></article>';
       });
       out += '</div></section>';
     });
@@ -635,6 +636,8 @@ select.fsel{border:2px solid var(--line);border-radius:999px;padding:.3em .8em;m
   }
 
   /* ═══════════ 3D for VR: downloadable .glb pieces (vr3d.js) ═══════════ */
+  function vrSetFor(tool) { return (window.OAOM_VR3D || []).filter(function (s) { return s.tool === tool; })[0]; }
+  function vrBtn(tool) { var s = vrSetFor(tool); return s ? '<a class="om-btn small vr3d-dl" href="vr3d/zips/' + s.id + '.zip" download aria-label="Download ' + esc(s.name) + ' in 3D for VR" title="' + s.pieces.length + ' pieces as .glb files in a .zip. See them all in the 3D for VR tab.">🥽 3D for VR</a>' : ''; }
   function vrGrades(s) { return s.grades && s.grades.length ? s.grades : ((toolById[s.tool] || {}).grades || []); }
   function vrName(n) { var m = /^1\/(\d+)$/.exec(n); return m ? 'unit fraction ' + OAOM.frac(1, m[1]) : esc(n); }
   function renderVR() {
