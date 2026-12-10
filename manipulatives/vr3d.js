@@ -603,8 +603,251 @@ var OAOM_VR3D = [
 /* Story kits: a story world + a teaching guide + the 3D pieces, for one unit. Each lives in vr3d/stories/<id>/
    (index.html = the guide, hero.jpg, thumb.jpg, <id>.zip, <id>-scene.glb, pieces/, "Teaching guide.pdf"). */
 var OAOM_VR3D_STORIES = [
- {"id": "rosas-pie-shop", "title": "Rosa's Pie Shop", "feel": "Modern", "grades": [4], "unit": "Unit 6: Fractions", "lessons": "4.06.01 to 4.06.06",
-  "what": "Students run a corner pie shop for the day: cut, count, compare and share cherry pies and pepperoni pizzas to fill the orders. Story, orders for each lesson with answers, and 20 pieces."},
- {"id": "ahmes-bread", "title": "Ahmes's Bread", "feel": "Classical", "grades": [4], "unit": "Unit 6: Fractions", "lessons": "4.06.01 to 4.06.06",
-  "what": "Thebes, about 1550 BC. Students help Ahmes the scribe share loaves fairly, using bread problems from his real papyrus. Story, history notes, a problem for each lesson, and 11 pieces."}
+ {
+  "id": "rosas-pie-shop",
+  "title": "Rosa's Pie Shop",
+  "feel": "Modern",
+  "grades": [
+   4
+  ],
+  "unit": "Unit 6: Fractions",
+  "lessons": "4.06.01 to 4.06.06",
+  "what": "Students run a corner pie shop for the day: cut, count, compare and share cherry pies and pepperoni pizzas to fill the orders. Story, orders for each lesson with answers, and 20 pieces.",
+  "scene": "rosas-pie-shop-scene.glb",
+  "lessonOrders": {
+   "4.06.01": {
+    "card": "A customer wants half a cherry pie, but the only pie left is cut into eighths. How many slices make half?",
+    "ans": "4 eighths. 4/8 = 1/2",
+    "ask": "Could you make half a pie with fourths? With sixths? With fifths? Why not fifths?"
+   },
+   "4.06.02": {
+    "card": "Sam has 5 sixths of a pie. Lu has 7 eighths of the same size pie. Who has more?",
+    "ans": "Lu. Each pie is missing one slice, and 1/8 is smaller than 1/6.",
+    "ask": "Did you need a common denominator? What did you look at instead?"
+   },
+   "4.06.03": {
+    "card": "At closing time there are 15 eighths of pie on the counter. Fill the tins. How many whole pies? How many slices are left?",
+    "ans": "1 whole pie and 7 eighths. 15/8 = 1 7/8",
+    "ask": "How many more slices would fill the second tin?"
+   },
+   "4.06.04": {
+    "card": "At closing time there are 15 eighths of pie on the counter. Fill the tins. How many whole pies? How many slices are left?",
+    "ans": "1 whole pie and 7 eighths. 15/8 = 1 7/8",
+    "ask": "How did you know when a tin was full?"
+   },
+   "4.06.05": {
+    "card": "A party orders 4 and 1 half pizzas. Rosa cuts every pizza in half. How many halves is that?",
+    "ans": "9 halves. 4 1/2 = 9/2",
+    "ask": "What if Rosa cut them into fourths instead?"
+   },
+   "4.06.06": {
+    "card": "5 pizzas are shared equally by 8 friends. How much does each friend get?",
+    "ans": "5/8 of a pizza each. 5 ÷ 8 = 5/8",
+    "ask": "Why did you cut each pizza into 8 pieces?"
+   }
+  },
+  "pieces": [
+   {
+    "name": "Cherry pie, whole",
+    "size": "30 cm across",
+    "file": "pie-whole.glb"
+   },
+   {
+    "name": "Cherry pie slice, 1/2",
+    "size": "15 cm long",
+    "file": "pie-1-2.glb"
+   },
+   {
+    "name": "Cherry pie slice, 1/3",
+    "size": "15 cm long",
+    "file": "pie-1-3.glb"
+   },
+   {
+    "name": "Cherry pie slice, 1/4",
+    "size": "15 cm long",
+    "file": "pie-1-4.glb"
+   },
+   {
+    "name": "Cherry pie slice, 1/6",
+    "size": "15 cm long",
+    "file": "pie-1-6.glb"
+   },
+   {
+    "name": "Cherry pie slice, 1/8",
+    "size": "15 cm long",
+    "file": "pie-1-8.glb"
+   },
+   {
+    "name": "Cherry pie slice, 1/12",
+    "size": "15 cm long",
+    "file": "pie-1-12.glb"
+   },
+   {
+    "name": "Pepperoni pizza, whole",
+    "size": "30 cm across",
+    "file": "pizza-whole.glb"
+   },
+   {
+    "name": "Pizza slice, 1/2",
+    "size": "15 cm long",
+    "file": "pizza-1-2.glb"
+   },
+   {
+    "name": "Pizza slice, 1/3",
+    "size": "15 cm long",
+    "file": "pizza-1-3.glb"
+   },
+   {
+    "name": "Pizza slice, 1/4",
+    "size": "15 cm long",
+    "file": "pizza-1-4.glb"
+   },
+   {
+    "name": "Pizza slice, 1/6",
+    "size": "15 cm long",
+    "file": "pizza-1-6.glb"
+   },
+   {
+    "name": "Pizza slice, 1/8",
+    "size": "15 cm long",
+    "file": "pizza-1-8.glb"
+   },
+   {
+    "name": "Pizza slice, 1/12",
+    "size": "15 cm long",
+    "file": "pizza-1-12.glb"
+   },
+   {
+    "name": "Pie tin (empty)",
+    "size": "35 cm across",
+    "file": "shop-pie-tin.glb"
+   },
+   {
+    "name": "Pizza pan (empty)",
+    "size": "33 cm across",
+    "file": "shop-pizza-pan.glb"
+   },
+   {
+    "name": "Shop counter",
+    "size": "146 × 61 × 92 cm",
+    "file": "shop-counter.glb"
+   },
+   {
+    "name": "Cake stand",
+    "size": "37 cm across",
+    "file": "shop-cake-stand.glb"
+   },
+   {
+    "name": "Pizza box, lid open",
+    "size": "34 × 43 cm",
+    "file": "shop-pizza-box.glb"
+   },
+   {
+    "name": "\"Today's Orders\" chalkboard",
+    "size": "56 × 104 cm",
+    "file": "shop-chalkboard.glb"
+   }
+  ]
+ },
+ {
+  "id": "ahmes-bread",
+  "title": "Ahmes's Bread",
+  "feel": "Classical",
+  "grades": [
+   4
+  ],
+  "unit": "Unit 6: Fractions",
+  "lessons": "4.06.01 to 4.06.06",
+  "what": "Thebes, about 1550 BC. Students help Ahmes the scribe share loaves fairly, using bread problems from his real papyrus. Story, history notes, a problem for each lesson, and 11 pieces.",
+  "scene": "ahmes-bread-scene.glb",
+  "lessonOrders": {
+   "4.06.01": {
+    "card": "Is 2 tenths of a loaf the same as 1 fifth? Lay the slices side by side and check.",
+    "ans": "Yes. 2/10 = 1/5",
+    "ask": "Ahmes could have cut fifths instead. Would the builders get more bread? Less?"
+   },
+   "4.06.02": {
+    "card": "One builder gets 6 tenths of a loaf. Is that more or less than half a loaf?",
+    "ans": "More. Half a loaf is 5/10, and 6/10 is one tenth more.",
+    "ask": "How much more bread would a builder need to have a whole loaf?"
+   },
+   "4.06.03": {
+    "card": "The basket has 12 fifths of a loaf in it. How many whole loaves can you put back together? What is left?",
+    "ans": "2 whole loaves and 2 fifths. 12/5 = 2 2/5",
+    "ask": "How many more fifths would make 3 whole loaves?"
+   },
+   "4.06.04": {
+    "card": "The basket has 12 fifths of a loaf in it. How many whole loaves can you put back together? What is left?",
+    "ans": "2 whole loaves and 2 fifths. 12/5 = 2 2/5",
+    "ask": "How did you know when a loaf was whole again?"
+   },
+   "4.06.05": {
+    "card": "The night guards need 5 and 1 half loaves. If you cut every loaf in half, how many halves is that?",
+    "ans": "11 halves. 5 1/2 = 11/2",
+    "ask": "How many guards could each get one half?"
+   },
+   "4.06.06": {
+    "card": "Ahmes's own problem: share 2 loaves among 10 builders.",
+    "ans": "2/10 of a loaf each, one tenth from each loaf. 2 ÷ 10 = 2/10",
+    "ask": "Why tenths? Would fifths work too?"
+   }
+  },
+  "pieces": [
+   {
+    "name": "Round loaf, whole",
+    "size": "30 cm across",
+    "file": "loaf-whole.glb"
+   },
+   {
+    "name": "Loaf slice, 1/2",
+    "size": "15 cm long",
+    "file": "loaf-1-2.glb"
+   },
+   {
+    "name": "Loaf slice, 1/3",
+    "size": "15 cm long",
+    "file": "loaf-1-3.glb"
+   },
+   {
+    "name": "Loaf slice, 1/4",
+    "size": "15 cm long",
+    "file": "loaf-1-4.glb"
+   },
+   {
+    "name": "Loaf slice, 1/5",
+    "size": "15 cm long",
+    "file": "loaf-1-5.glb"
+   },
+   {
+    "name": "Loaf slice, 1/6",
+    "size": "15 cm long",
+    "file": "loaf-1-6.glb"
+   },
+   {
+    "name": "Loaf slice, 1/8",
+    "size": "15 cm long",
+    "file": "loaf-1-8.glb"
+   },
+   {
+    "name": "Loaf slice, 1/10",
+    "size": "15 cm long",
+    "file": "loaf-1-10.glb"
+   },
+   {
+    "name": "Reed basket (holds a whole loaf)",
+    "size": "42 cm across",
+    "file": "bakery-reed-basket.glb"
+   },
+   {
+    "name": "Papyrus scroll, \"Sharing loaves\"",
+    "size": "48 × 31 cm",
+    "file": "bakery-papyrus-scroll.glb"
+   },
+   {
+    "name": "Low wooden table",
+    "size": "84 × 52 × 30 cm",
+    "file": "bakery-low-table.glb"
+   }
+  ]
+ }
 ];
