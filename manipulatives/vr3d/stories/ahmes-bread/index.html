@@ -1,0 +1,109 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ahmes&#x27;s Bread · VR story kit · OAO Math</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Lora:wght@700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:'Nunito',system-ui,sans-serif;color:#0E1C42;background:#F5F6FA;line-height:1.5;font-size:17px}
+.wrap{max-width:900px;margin:0 auto;padding:0 1.1rem 3rem}
+header.top{background:#0E1C42;color:#fff;padding:1rem 0 1.4rem}
+header.top .wrap{padding-bottom:0}
+.crumb{font-size:.85rem;opacity:.85}.crumb a{color:#fff}
+h1{font-family:'Lora',Georgia,serif;font-size:2.1rem;margin:.4rem 0 .2rem;line-height:1.15}
+.pitch{font-size:1.1rem;margin:.2rem 0 0;max-width:62ch;opacity:.95}
+.hero{width:100%;border-radius:16px;display:block;margin:1.2rem 0 .6rem;background:#DDDDE0;aspect-ratio:16/10;object-fit:cover}
+.btns{display:flex;flex-wrap:wrap;gap:.6rem;margin:.6rem 0 1.2rem}
+.btn{display:inline-flex;align-items:center;gap:.4em;border:2px solid #C9D0E0;background:#fff;color:#0E1C42;border-radius:999px;padding:.45em 1em;font-weight:800;text-decoration:none;min-height:42px}
+.btn.primary{background:#6B46C1;border-color:#6B46C1;color:#fff}
+.btn:focus-visible{outline:3px solid #F2B705;outline-offset:2px}
+section{background:#fff;border-radius:16px;box-shadow:0 2px 10px rgba(14,28,66,.07);padding:1.1rem 1.3rem;margin:0 0 1rem}
+h2{font-family:'Lora',Georgia,serif;font-size:1.35rem;margin:.1rem 0 .6rem;color:#0E1C42}
+h3{font-size:1.05rem;margin:1rem 0 .3rem}
+.glance{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:.6rem .9rem;margin:0;padding:0;list-style:none}
+.glance li{background:#F1EDFB;border-radius:10px;padding:.5rem .7rem;font-size:.95rem}
+.glance b{display:block;font-size:.75rem;letter-spacing:.04em;text-transform:uppercase;color:#6B46C1}
+.story{font-size:1.12rem;background:#FFF9EC;border-left:6px solid #F2B705}
+.story p{margin:.5rem 0}
+.note{font-size:.88rem;color:#5B6478}
+ol.steps li,ul.tidy li{margin:.3rem 0}
+.order{border:2px solid #E3E7F1;border-radius:12px;padding:.8rem 1rem;margin:.7rem 0;break-inside:avoid}
+.order .tag{display:inline-block;font-size:.75rem;font-weight:800;border-radius:999px;padding:.1em .6em;background:#E5F5EC;color:#23915A;margin-right:.4rem}
+.order .card{font-size:1.08rem;font-weight:800;margin:.35rem 0 .45rem}
+.order dl{display:grid;grid-template-columns:8.5rem 1fr;gap:.25rem .8rem;margin:0;font-size:.95rem}
+.order dt{font-weight:800;color:#5B6478}.order dd{margin:0}
+table.kit{width:100%;border-collapse:collapse;font-size:.92rem}
+table.kit th,table.kit td{text-align:left;padding:.35rem .5rem;border-top:1px solid #E3E7F1;vertical-align:top}
+table.kit th{font-size:.78rem;text-transform:uppercase;letter-spacing:.04em;color:#5B6478}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media (max-width:640px){.two{grid-template-columns:1fr}.order dl{grid-template-columns:1fr}.order dt{margin-top:.3rem}h1{font-size:1.7rem}}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-size:.82em;line-height:1.05;margin:0 .1em}
+.fr span:first-child{border-bottom:2px solid currentColor;padding:0 .15em}
+.fr span:last-child{padding:0 .15em}
+.src{font-size:.85rem;color:#5B6478}.src a{color:#5B6478}
+@media print{body{background:#fff;font-size:12pt}header.top{background:#fff;color:#0E1C42;border-bottom:3px solid #0E1C42}.crumb,.btns{display:none}
+section{box-shadow:none;border:1px solid #E3E7F1}h2{break-after:avoid}.hero{max-height:300px}}
+</style></head><body>
+<header class="top"><div class="wrap"><div class="crumb"><a href="../../../index.html">Math Manipulatives Library</a> › 3D for VR › Story kits</div>
+<h1>Ahmes's Bread</h1><p class="pitch">Thebes, Egypt, about 1550 BC. Students help Ahmes the scribe share loaves fairly among a building crew, using problems from his real papyrus.</p></div></header>
+<main class="wrap">
+<img class="hero" src="hero.jpg" alt="A low wooden table with two round loaves each cut into tenths, a papyrus scroll reading Sharing loaves, and a reed basket with a whole loaf.">
+<div class="btns"><a class="btn primary" href="ahmes-bread.zip" download>⬇ Download the kit (.zip)</a><a class="btn" href="ahmes-bread-scene.glb" download>⬇ Ready-made scene (.glb)</a><a class="btn" href="#" onclick="window.print();return false">🖨 Print this guide</a></div>
+<section><h2>At a glance</h2><ul class="glance">
+<li><b>Grade</b>Grade 4</li>
+<li><b>Unit</b>Unit 6: Fractions</li>
+<li><b>Lessons</b>4.06.01 to 4.06.06, one problem each</li>
+<li><b>Standards</b>MA.4.FR.1.3, MA.4.FR.1.4, MA.4.FR.2.1, MA.4.NSO.2.4</li>
+<li><b>Time</b>15 to 25 minutes</li>
+<li><b>Grouping</b>Pairs: one shares the bread, one writes on the scroll</li>
+<li><b>Feel</b>Classical, calm, real history</li>
+</ul></section>
+<section class="story"><h2>The story (read it aloud)</h2><p>The sun is already hot over Thebes. Down by the river, a crew of builders has been hauling stone since dawn, and now they are hungry. Their pay is bread, round flat loaves fresh from the oven.</p>
+<p>Ahmes the scribe sits on a reed mat with a papyrus scroll across his knees. His job is to make sure every builder gets a fair share. Not a crumb more, and not a crumb less. “Ten builders,” he says, tapping his brush. “Only two loaves. How do I make it fair?”</p>
+<p>He looks up at you. “You can help me. Cut the loaves. Lay out the shares on the table. Then tell me what each builder gets, and I will write it on the scroll.”</p><p class="note">About one minute. Read it before students put on their headsets, or play it in the room.</p></section>
+<section><h2>Why this fits</h2><p>Ahmes is a real person, and so are three of these problems. About 3,500 years ago he wrote a long scroll of math problems, and the very first ones share loaves of bread among 10 men. That is exactly what Lesson 4.06.06 teaches: a fraction is a division. Students get to solve the same problems Egyptian students practiced, with bread they can pick up.</p></section>
+<section><h2>Set up the room</h2><ol class="steps">
+<li><b>Download</b> the kit and unzip it. You get a ready-made scene and every piece as its own file.</li>
+<li><b>Quick start:</b> upload <code>ahmes-bread-scene.glb</code> to Arthur. It has everything already placed: the low table with two loaves, each cut into tenths (Ahmes's 2 loaves for 10 builders), the “Sharing loaves” scroll standing behind them, and a reed basket with a whole loaf.</li>
+<li><b>Build your own:</b> upload the single pieces from the <code>pieces</code> folder instead. Each file is one piece students can pick up.</li>
+<li><b>Make copies</b> of the slices so every student or pair has enough. One whole and its slices per pair works well.</li>
+<li><b>Write the order</b> for today's lesson on the “Sharing loaves” scroll (the orders are below). In Arthur, a sticky note or the room's whiteboard works too.</li></ol>
+<p class="note">The pieces have not been tested in Arthur yet. If Arthur keeps the scene file as one object that won't come apart, use the single pieces. Every piece is 30 cm across, the same size as the fraction circles in the 3D for VR tab, so a slice can sit on a fraction circle piece to check it.</p></section>
+<section><h2>The scroll's problems</h2><p>One per lesson. Each is new: none of these numbers come from the lesson's Independent Practice.</p>
+<div class="order"><span class="tag">4.06.06</span><b>Ahmes's own problem</b>
+<div class="card">“Share 2 loaves among 10 builders.”</div><dl><dt>Students</dt><dd>Cut both loaves into tenths. Give each builder the same number of slices.</dd><dt>Answer</dt><dd><span class="fr"><span>2</span><span>10</span></span> of a loaf each, one tenth from each loaf. 2 ÷ 10 = <span class="fr"><span>2</span><span>10</span></span></dd><dt>Listen for</dt><dd>“Each builder gets one slice from each loaf.”</dd><dt>Then ask</dt><dd>Why tenths? Would fifths work too?</dd></dl></div>
+<div class="order"><span class="tag">4.06.01</span><b>Equivalent fractions</b>
+<div class="card">“Is 2 tenths of a loaf the same as 1 fifth? Lay the slices side by side and check.”</div><dl><dt>Students</dt><dd>Put 2 tenth-slices on top of 1 fifth-slice.</dd><dt>Answer</dt><dd>Yes. <span class="fr"><span>2</span><span>10</span></span> = <span class="fr"><span>1</span><span>5</span></span></dd><dt>Listen for</dt><dd>“The two tenths cover the fifth exactly.”</dd><dt>Then ask</dt><dd>Ahmes could have cut fifths instead. Would the builders get more bread? Less?</dd></dl></div>
+<div class="order"><span class="tag">4.06.06</span><b>Ahmes's own problem</b>
+<div class="card">“Share 6 loaves among 10 builders.”</div><dl><dt>Students</dt><dd>Cut the loaves into tenths and deal them out.</dd><dt>Answer</dt><dd><span class="fr"><span>6</span><span>10</span></span> of a loaf each, which is also <span class="fr"><span>3</span><span>5</span></span>.</dd><dt>Listen for</dt><dd>“Each builder gets 6 tenths.”</dd><dt>Then ask</dt><dd>Ahmes wrote the answer as <span class="fr"><span>1</span><span>2</span></span> + <span class="fr"><span>1</span><span>10</span></span>. Is that the same amount? Show it with slices.</dd></dl></div>
+<div class="order"><span class="tag">4.06.02</span><b>Comparing</b>
+<div class="card">“One builder gets 6 tenths of a loaf. Is that more or less than half a loaf?”</div><dl><dt>Students</dt><dd>Lay 6 tenths next to a half slice.</dd><dt>Answer</dt><dd>More. Half a loaf is <span class="fr"><span>5</span><span>10</span></span>, and <span class="fr"><span>6</span><span>10</span></span> is one tenth more.</dd><dt>Listen for</dt><dd>“Half is 5 tenths.”</dd><dt>Then ask</dt><dd>How much more bread would a builder need to have a whole loaf?</dd></dl></div>
+<div class="order"><span class="tag">4.06.03</span><b>Improper fractions and mixed numbers</b>
+<div class="card">“The basket has 12 fifths of a loaf in it. How many whole loaves can you put back together? What is left?”</div><dl><dt>Students</dt><dd>Fit fifths together into whole loaves, 5 to a loaf.</dd><dt>Answer</dt><dd>2 whole loaves and 2 fifths. <span class="fr"><span>12</span><span>5</span></span> = 2&#8239;<span class="fr"><span>2</span><span>5</span></span></dd><dt>Listen for</dt><dd>“5 fifths make one loaf.”</dd><dt>Then ask</dt><dd>How many more fifths would make 3 whole loaves?</dd></dl></div>
+<div class="order"><span class="tag">4.06.04 to 4.06.05</span><b>Mixed numbers to improper fractions</b>
+<div class="card">“The night guards need 5 and 1 half loaves. If you cut every loaf in half, how many halves is that?”</div><dl><dt>Students</dt><dd>Cut wholes into halves and count them.</dd><dt>Answer</dt><dd>11 halves. 5&#8239;<span class="fr"><span>1</span><span>2</span></span> = <span class="fr"><span>11</span><span>2</span></span></dd><dt>Listen for</dt><dd>“5 loaves is 10 halves, plus 1 more half.”</dd><dt>Then ask</dt><dd>How many guards could each get one half?</dd></dl></div>
+<div class="order"><span class="tag">4.06.06</span><b>Ahmes's own problem</b>
+<div class="card">“Share 7 loaves among 10 builders.”</div><dl><dt>Students</dt><dd>Cut each loaf into tenths and deal them out.</dd><dt>Answer</dt><dd><span class="fr"><span>7</span><span>10</span></span> of a loaf each. 7 ÷ 10 = <span class="fr"><span>7</span><span>10</span></span></dd><dt>Listen for</dt><dd>“One tenth from each of the 7 loaves.”</dd><dt>Then ask</dt><dd>Is <span class="fr"><span>7</span><span>10</span></span> more or less than the share for 6 loaves? Why does that make sense?</dd></dl></div>
+</section>
+<section class="two"><div><h2>Questions to ask</h2><ul class="tidy"><li>What do you notice about the shares? What do you wonder?</li><li>How would a builder know the sharing was fair?</li><li>How many slices does each builder get? How big is each slice?</li><li>Ahmes wrote his answers differently from us. Why do you think we write fractions the way we do now?</li><li>Show me with the bread. Can you prove it another way?</li></ul></div><div><h2>Mix-ups to watch for</h2><ul class="tidy"><li>Giving each builder a whole loaf first when there are fewer loaves than builders.</li><li>Writing 2 ÷ 10 as <span class="fr"><span>10</span><span>2</span></span>: the loaves being shared go on top.</li><li>Thinking <span class="fr"><span>2</span><span>10</span></span> is more bread than <span class="fr"><span>1</span><span>5</span></span> because there are more pieces.</li><li>Counting slices from loaves of different sizes. Every loaf here is the same size, on purpose.</li><li>Forgetting that the leftover pieces in a mixed number are parts of one more loaf.</li></ul></div></section>
+<section class="two"><div><h2>Make it easier</h2><ul class="tidy"><li>Start with halves and fourths, then move to tenths.</li><li>Check each share by laying the slices on the matching fraction circle piece.</li><li>Read the problem together, and let one student be Ahmes and write each answer.</li></ul></div><div><h2>Make it harder</h2><ul class="tidy"><li>Show that <span class="fr"><span>1</span><span>2</span></span> + <span class="fr"><span>1</span><span>10</span></span> = <span class="fr"><span>6</span><span>10</span></span> with slices, the way Ahmes wrote it.</li><li>Ask for a second fair way to share the same loaves.</li><li>Let students write a new sharing problem for a partner.</li></ul></div></section>
+<section><h2>What students turn in</h2><p>Same as the weekly VR page: students take a photo or a 30-second video in the headset and upload it to the Canvas assignment.</p>
+<ul class="tidy"><li><b>Photo:</b> the pieces laid out to show the answer, for example 4 eighths laid out as the builders’ shares.</li>
+<li><b>30-second video:</b> the student says the order, shows the pieces, and says the answer in a full sentence: “Each builder gets <span class="fr"><span>5</span><span>8</span></span> of a loaf, because…”</li>
+<li><b>No headset?</b> Draw the slices on paper and label each one, or use the 2D Fraction Circles tool in the library and turn in a picture.</li></ul></section>
+<section><h2>The history behind it</h2><p><b>Ahmes</b> was an Egyptian scribe. He wrote the <b>Rhind Mathematical Papyrus</b> in Thebes around 1550 BC. He says he was copying an older scroll. Its first six problems share 1, 2, 6, 7, 8 or 9 loaves of bread among 10 men. Problems 2, 3 and 4 are the 2, 6 and 7 loaf problems in this kit.</p>
+<p>Egyptian scribes wrote a share as a sum of unit fractions (fractions with 1 on top). For 6 loaves among 10 men, the papyrus gives <span class="fr"><span>1</span><span>2</span></span> + <span class="fr"><span>1</span><span>10</span></span>. We write <span class="fr"><span>6</span><span>10</span></span>. Both name the same amount of bread.</p>
+<p>The building crew in the story is made up to give the problems a home. The bread problems are real. Say that Ahmes “wrote” or “copied” the problems. Don't say he invented fractions.</p>
+<p class="src">Sources: <a href="https://en.wikipedia.org/wiki/Rhind_Mathematical_Papyrus">Rhind Mathematical Papyrus (Wikipedia)</a> · <a href="https://www.britannica.com/science/mathematics/Mathematics-in-ancient-Egypt">Mathematics in ancient Egypt (Britannica)</a> · <a href="https://www.cut-the-knot.org/arithmetic/RhindPapyrus.shtml">Rhind Papyrus, Problem 4 (cut-the-knot)</a></p></section>
+<section><h2>What's in the kit</h2><table class="kit"><thead><tr><th>Piece</th><th>Size in VR</th><th>File</th></tr></thead><tbody>
+<tr><td>Round loaf, whole</td><td>30 cm across</td><td><a href="pieces/loaf-whole.glb" download><code>loaf-whole.glb</code></a></td></tr>
+<tr><td>Loaf slice, <span class="fr"><span>1</span><span>2</span></span></td><td>15 cm long</td><td><a href="pieces/loaf-1-2.glb" download><code>loaf-1-2.glb</code></a></td></tr>
+<tr><td>Loaf slice, <span class="fr"><span>1</span><span>3</span></span></td><td>15 cm long</td><td><a href="pieces/loaf-1-3.glb" download><code>loaf-1-3.glb</code></a></td></tr>
+<tr><td>Loaf slice, <span class="fr"><span>1</span><span>4</span></span></td><td>15 cm long</td><td><a href="pieces/loaf-1-4.glb" download><code>loaf-1-4.glb</code></a></td></tr>
+<tr><td>Loaf slice, <span class="fr"><span>1</span><span>5</span></span></td><td>15 cm long</td><td><a href="pieces/loaf-1-5.glb" download><code>loaf-1-5.glb</code></a></td></tr>
+<tr><td>Loaf slice, <span class="fr"><span>1</span><span>6</span></span></td><td>15 cm long</td><td><a href="pieces/loaf-1-6.glb" download><code>loaf-1-6.glb</code></a></td></tr>
+<tr><td>Loaf slice, <span class="fr"><span>1</span><span>8</span></span></td><td>15 cm long</td><td><a href="pieces/loaf-1-8.glb" download><code>loaf-1-8.glb</code></a></td></tr>
+<tr><td>Loaf slice, <span class="fr"><span>1</span><span>10</span></span></td><td>15 cm long</td><td><a href="pieces/loaf-1-10.glb" download><code>loaf-1-10.glb</code></a></td></tr>
+<tr><td>Reed basket (holds a whole loaf)</td><td>42 cm across</td><td><a href="pieces/bakery-reed-basket.glb" download><code>bakery-reed-basket.glb</code></a></td></tr>
+<tr><td>Papyrus scroll, “Sharing loaves”</td><td>48 × 31 cm</td><td><a href="pieces/bakery-papyrus-scroll.glb" download><code>bakery-papyrus-scroll.glb</code></a></td></tr>
+<tr><td>Low wooden table</td><td>84 × 52 × 30 cm</td><td><a href="pieces/bakery-low-table.glb" download><code>bakery-low-table.glb</code></a></td></tr>
+</tbody></table><p class="note">.glb files work in Arthur and most other VR and 3D apps. Pieces are VR size: big enough to grab in a headset.</p></section>
+<p class="note">OAO Math · Grade 4 · Unit 6 · VR story kit. Made to match the Math Manipulatives Library.</p></main></body></html>

@@ -178,6 +178,7 @@ details.ways .ways-grid{margin-top:1rem}
 .vr-how ol{margin:.5rem 0 .2rem 1.2rem;padding:0}.vr-how li{margin:.2rem 0}
 .card.vr{border-top-color:var(--teal,#138A8A)}
 .om-btn.vr3d-dl{border-color:#138A8A}
+.card.vr.story{border-top-color:#F2B705}
 .card.vr img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;background:#DDDDE0;display:block}
 .card.vr .ll a{display:flex;justify-content:space-between;gap:.6rem}
 .card.vr .ll a span.sz{color:var(--mute);font-size:.78rem;white-space:nowrap}
@@ -650,7 +651,20 @@ select.fsel{border:2px solid var(--line);border-radius:999px;padding:.3em .8em;m
       '<li>Upload the .glb files to Arthur the same way you add other files to your room.</li>' +
       '<li>Place a piece in the room, then make copies so every student has enough to work with.</li>' +
       '<li>Each piece is one file, so students can grab, turn and line up the pieces by hand.</li></ol>' +
-      '<p class="om-hint" style="margin:.3rem 0 0">The .glb files also work in most other VR and 3D apps.</p></details><div class="cards">';
+      '<p class="om-hint" style="margin:.3rem 0 0">The .glb files also work in most other VR and 3D apps.</p></details>';
+    var stories = (window.OAOM_VR3D_STORIES || []).filter(function (k) { return st.tg === 'all' || k.grades.indexOf(+st.tg) > -1; });
+    if (stories.length) {
+      h += '<section class="group"><h2>Story kits</h2><p class="vr-intro">A story world for a unit, a teaching guide and the pieces to act it out. Read the guide to decide if it fits your class.</p><div class="cards">';
+      stories.forEach(function (k) {
+        var base = 'vr3d/stories/' + k.id + '/';
+        h += '<article class="card vr story"><img src="' + base + 'thumb.jpg" alt="' + esc(k.title) + ' scene in 3D" loading="lazy"><h3>' + esc(k.title) + '</h3>' +
+          '<div class="badges">' + runs(k.grades).map(function (r) { return '<span class="badge">' + r + '</span>'; }).join('') + '<span class="badge kit">' + esc(k.unit) + '</span><span class="badge model">' + esc(k.feel) + '</span></div>' +
+          '<p class="what">' + esc(k.what) + '</p><p class="kitl"><b>Lessons:</b> ' + esc(k.lessons) + '</p>' +
+          '<div class="om-row"><a class="om-btn small primary" href="' + base + 'index.html" target="_blank" rel="noopener">Read the teaching guide ↗</a><a class="om-btn small" href="' + base + k.id + '.zip" download>Download the kit (.zip)</a></div></article>';
+      });
+      h += '</div></section><section class="group"><h2>Manipulatives</h2>';
+    }
+    h += '<div class="cards">';
     list.forEach(function (s) {
       var g = vrGrades(s);
       h += '<article class="card vr"><img src="vr3d/thumbs/' + s.id + '.jpg" alt="' + esc(s.name) + ' in 3D" loading="lazy"><h3>' + esc(s.name) + '</h3>' +
@@ -659,9 +673,9 @@ select.fsel{border:2px solid var(--line);border-radius:999px;padding:.3em .8em;m
         '<details><summary>Download one piece</summary><div class="ll">' + s.pieces.map(function (p) { return '<a href="vr3d/' + esc(p.file) + '" download><span>' + vrName(p.name) + '</span><span class="sz">' + esc(p.size) + ' cm</span></a>'; }).join('') + '</div></details>' +
         '<div class="om-row"><a class="om-btn small primary" href="vr3d/zips/' + s.id + '.zip" download>Download the set (.zip)</a>' + (toolById[s.tool] ? openBtn(OAOM.toolURL(s.tool), 'Open the 2D tool ↗') : '') + '</div></article>';
     });
-    h += '</div>';
+    h += '</div>' + (stories.length ? '</section>' : '');
     view.innerHTML = list.length ? h : h.replace('<div class="cards"></div>', '<p class="empty">No 3D sets for this grade yet.</p>');
-    count(list.length, 'set', 'sets');
+    count(list.length + stories.length, 'set', 'sets');
   }
 
   function renderGuide() {

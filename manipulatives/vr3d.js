@@ -599,3 +599,12 @@ var OAOM_VR3D = [
   ]
  }
 ];
+
+/* Story kits: a story world + a teaching guide + the 3D pieces, for one unit. Each lives in vr3d/stories/<id>/
+   (index.html = the guide, hero.jpg, thumb.jpg, <id>.zip, <id>-scene.glb, pieces/, "Teaching guide.pdf"). */
+var OAOM_VR3D_STORIES = [
+ {"id": "rosas-pie-shop", "title": "Rosa's Pie Shop", "feel": "Modern", "grades": [4], "unit": "Unit 6: Fractions", "lessons": "4.06.01 to 4.06.06",
+  "what": "Students run a corner pie shop for the day: cut, count, compare and share cherry pies and pepperoni pizzas to fill the orders. Story, orders for each lesson with answers, and 20 pieces."},
+ {"id": "ahmes-bread", "title": "Ahmes's Bread", "feel": "Classical", "grades": [4], "unit": "Unit 6: Fractions", "lessons": "4.06.01 to 4.06.06",
+  "what": "Thebes, about 1550 BC. Students help Ahmes the scribe share loaves fairly, using bread problems from his real papyrus. Story, history notes, a problem for each lesson, and 11 pieces."}
+];
