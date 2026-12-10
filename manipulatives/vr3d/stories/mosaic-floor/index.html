@@ -1,0 +1,98 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Mosaic Floor · VR story kit · OAO Math</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Lora:wght@700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:'Nunito',system-ui,sans-serif;color:#0E1C42;background:#F5F6FA;line-height:1.5;font-size:17px}
+.wrap{max-width:900px;margin:0 auto;padding:0 1.1rem 3rem}
+header.top{background:#0E1C42;color:#fff;padding:1rem 0 1.4rem}
+header.top .wrap{padding-bottom:0}
+.crumb{font-size:.85rem;opacity:.85}.crumb a{color:#fff}
+h1{font-family:'Lora',Georgia,serif;font-size:2.1rem;margin:.4rem 0 .2rem;line-height:1.15}
+.pitch{font-size:1.1rem;margin:.2rem 0 0;max-width:62ch;opacity:.95}
+.hero{width:100%;border-radius:16px;display:block;margin:1.2rem 0 .6rem;background:#DDDDE0;aspect-ratio:16/10;object-fit:cover}
+.btns{display:flex;flex-wrap:wrap;gap:.6rem;margin:.6rem 0 1.2rem}
+.btn{display:inline-flex;align-items:center;gap:.4em;border:2px solid #C9D0E0;background:#fff;color:#0E1C42;border-radius:999px;padding:.45em 1em;font-weight:800;text-decoration:none;min-height:42px}
+.btn.primary{background:#6B46C1;border-color:#6B46C1;color:#fff}
+.btn:focus-visible{outline:3px solid #F2B705;outline-offset:2px}
+section{background:#fff;border-radius:16px;box-shadow:0 2px 10px rgba(14,28,66,.07);padding:1.1rem 1.3rem;margin:0 0 1rem}
+h2{font-family:'Lora',Georgia,serif;font-size:1.35rem;margin:.1rem 0 .6rem;color:#0E1C42}
+h3{font-size:1.05rem;margin:1rem 0 .3rem}
+.glance{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:.6rem .9rem;margin:0;padding:0;list-style:none}
+.glance li{background:#F1EDFB;border-radius:10px;padding:.5rem .7rem;font-size:.95rem}
+.glance b{display:block;font-size:.75rem;letter-spacing:.04em;text-transform:uppercase;color:#6B46C1}
+.story{font-size:1.12rem;background:#FFF9EC;border-left:6px solid #F2B705}
+.story p{margin:.5rem 0}
+.note{font-size:.88rem;color:#5B6478}
+ol.steps li,ul.tidy li{margin:.3rem 0}
+.order{border:2px solid #E3E7F1;border-radius:12px;padding:.8rem 1rem;margin:.7rem 0;break-inside:avoid}
+.order .tag{display:inline-block;font-size:.75rem;font-weight:800;border-radius:999px;padding:.1em .6em;background:#E5F5EC;color:#23915A;margin-right:.4rem}
+.order .card{font-size:1.08rem;font-weight:800;margin:.35rem 0 .45rem}
+.order dl{display:grid;grid-template-columns:8.5rem 1fr;gap:.25rem .8rem;margin:0;font-size:.95rem}
+.order dt{font-weight:800;color:#5B6478}.order dd{margin:0}
+table.kit{width:100%;border-collapse:collapse;font-size:.92rem}
+table.kit th,table.kit td{text-align:left;padding:.35rem .5rem;border-top:1px solid #E3E7F1;vertical-align:top}
+table.kit th{font-size:.78rem;text-transform:uppercase;letter-spacing:.04em;color:#5B6478}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media (max-width:640px){.two{grid-template-columns:1fr}.order dl{grid-template-columns:1fr}.order dt{margin-top:.3rem}h1{font-size:1.7rem}}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-size:.82em;line-height:1.05;margin:0 .1em}
+.fr span:first-child{border-bottom:2px solid currentColor;padding:0 .15em}
+.fr span:last-child{padding:0 .15em}
+.src{font-size:.85rem;color:#5B6478}.src a{color:#5B6478}
+@media print{body{background:#fff;font-size:12pt}header.top{background:#fff;color:#0E1C42;border-bottom:3px solid #0E1C42}.crumb,.btns{display:none}
+section{box-shadow:none;border:1px solid #E3E7F1}h2{break-after:avoid}.hero{max-height:300px}}
+</style></head><body>
+<header class="top"><div class="wrap"><div class="crumb"><a href="../../../index.html">Math Manipulatives Library</a> › 3D for VR › Story kits</div>
+<h1>The Mosaic Floor</h1><p class="pitch">Rome, in the days of the Colosseum. Marcus the mosaic maker builds floors from squares, strips and tiles. Students put pieces together, take some away and share them to fill his jobs.</p></div></header>
+<main class="wrap">
+<img class="hero" src="hero.jpg" alt="A wooden work table with an orange mosaic square, gold mosaic strips, small red-orange tiles and a wax tablet that says Jobs.">
+<div class="btns"><a class="btn primary" href="#setup">⬇ Files for today's lesson</a><a class="btn" href="mosaic-floor.zip" download>⬇ Whole kit (.zip)</a><a class="btn" href="mosaic-floor-scene.glb" download>⬇ Ready-made scene (.glb)</a><a class="btn" href="#" onclick="window.print();return false">🖨 Print this guide</a></div>
+<section><h2>At a glance</h2><ul class="glance">
+<li><b>Grade</b>Grade 5</li>
+<li><b>Unit</b>Unit 10: Decimal Operations (Master Builders: the Colosseum)</li>
+<li><b>Lessons</b>5.10.01 to 5.10.03, Quarter 3, weeks 19 to 20</li>
+<li><b>Standards</b>MA.5.NSO.2.3 (5.10.01 to 5.10.02), MA.5.NSO.2.5 (5.10.03)</li>
+<li><b>Time</b>15 to 20 minutes</li>
+<li><b>Grouping</b>Pairs: one builds, one checks and writes the tally</li>
+<li><b>Feel</b>Classical, calm, simple</li>
+</ul></section>
+<section class="story"><h2>The story (read it aloud)</h2><p>Rome, almost 2,000 years ago. Across town the Colosseum is going up, and Marcus the mosaic maker is busy laying floors. A mosaic is a picture made of small square stones. Marcus keeps his pieces simple: every big square is 10 strips, and every strip is 10 tiles.</p>
+<p>“One square is one whole,” Marcus says. “A strip is one tenth. A tile is one hundredth. Know that, and you can count any floor.”</p>
+<p>His jobs are on the wax tablet. Build each amount, put pieces together or take some away, and tell Marcus how much floor he has.</p><p class="note">About one minute. Read it before students put on their headsets, or play it in the room.</p></section>
+<section><h2>Why this fits</h2><p>Unit 10 adds, subtracts and multiplies decimals on a place-value chart with discs. The mosaic pieces show the same idea in something students can pick up: a square is 1, a strip is 0.1 and a tile is 0.01, in the Number Discs colors. Ten tiles really do make a strip, and ten strips really do cover a square, so every trade is something students can see. The pieces stop at hundredths, so the jobs do too. Lesson 5.10.04 (3.8 × 6.7, estimating first) is too big to build with them, so the kit leaves it out.</p></section>
+<section id="setup"><h2>Set up the room</h2><ol class="steps">
+<li><b>Pick today's lesson</b> in the table below and download just its files. Each lesson needs only 5 to 5 pieces.</li>
+<li><b>Upload</b> them to My Files at xr.optimaed.com, then bring them into your Arthur room.</li>
+<li><b>Make copies</b> where the set-up note asks for more than one. If a piece won't copy in Arthur, upload its file again.</li>
+<li><b>Write the job</b> for today's lesson on the wax tablet. In Arthur, a sticky note or the room&#8217;s whiteboard works too. The jobs are below.</li></ol>
+<table class="kit lessons"><thead><tr><th>Lesson</th><th>Set up</th><th>Files</th></tr></thead><tbody>
+<tr><td><b>5.10.01</b><br><a href="lessons/mosaic-floor-5.10.01.zip" download>⬇ 5 files (.zip)</a></td><td>Work table with about 2 squares, 15 strips and 10 tiles nearby.</td><td>Mosaic square, 1 whole (10 × 10 tiles)<br>Mosaic strip, 0.1 (10 tiles)<br>Mosaic tile, 0.01<br>Work table<br>Wax tablet, Jobs</td></tr>
+<tr><td><b>5.10.02</b><br><a href="lessons/mosaic-floor-5.10.02.zip" download>⬇ 5 files (.zip)</a></td><td>Work table with about 2 squares, 12 strips and 12 tiles nearby.</td><td>Mosaic square, 1 whole (10 × 10 tiles)<br>Mosaic strip, 0.1 (10 tiles)<br>Mosaic tile, 0.01<br>Work table<br>Wax tablet, Jobs</td></tr>
+<tr><td><b>5.10.03</b><br><a href="lessons/mosaic-floor-5.10.03.zip" download>⬇ 5 files (.zip)</a></td><td>Work table with 7 squares, about 10 strips and 10 tiles nearby.</td><td>Mosaic square, 1 whole (10 × 10 tiles)<br>Mosaic strip, 0.1 (10 tiles)<br>Mosaic tile, 0.01<br>Work table<br>Wax tablet, Jobs</td></tr>
+</tbody></table>
+<p class="note"><b>Want the whole world?</b> The full kit has every piece plus a ready-made scene with the work table with one square, four strips and six tiles, and the wax tablet. The scene file has not been tested in Arthur yet. If it loads as one object that won't come apart, use it as a backdrop and bring in the lesson files for the pieces students handle. A square is 50 cm on each side. A strip is 50 × 5 cm and a tile is 5 × 5 cm, so 10 tiles line up with a strip and 10 strips cover a square. Colors match the Number Discs: orange for 1, gold for 0.1, red-orange for 0.01.</p></section>
+<section><h2>Marcus's jobs</h2><p>One per lesson. Each is new: none of these numbers come from the lesson's Independent Practice.</p>
+<div class="order"><span class="tag">5.10.01</span><b>Adding decimals</b>
+<div class="card">“One crew lays 0.8 of a square. Another crew lays 0.57. How much floor is that in all?”</div><dl><dt>Students</dt><dd>Build 0.8 (8 strips) and 0.57 (5 strips and 7 tiles). Put them together. Trade 10 strips for 1 square.</dd><dt>Answer</dt><dd>1.37 squares. 0.8 + 0.57 = 1.37</dd><dt>Listen for</dt><dd>“Ten strips make a whole square.”</dd><dt>Then ask</dt><dd>Why did you have to trade? How many strips were left after?</dd></dl></div>
+<div class="order"><span class="tag">5.10.02</span><b>Subtracting decimals</b>
+<div class="card">“Marcus has 1.2 squares of floor. He takes away 0.46 for a doorway. How much floor is left?”</div><dl><dt>Students</dt><dd>Build 1.2. You need to take 6 tiles, so break a strip into 10 tiles. You need to take 4 strips, so break the square into 10 strips.</dd><dt>Answer</dt><dd>0.74 of a square. 1.20 − 0.46 = 0.74</dd><dt>Listen for</dt><dd>“I broke a strip into 10 tiles.”</dd><dt>Then ask</dt><dd>Why is 1.2 the same as 1.20?</dd></dl></div>
+<div class="order"><span class="tag">5.10.03</span><b>Multiplying by 0.1</b>
+<div class="card">“Marcus shares 4.3 squares of tiles equally among 10 rooms. How much does each room get? That is 4.3 × 0.1.”</div><dl><dt>Students</dt><dd>Build 4.3. One tenth of a square is a strip, and one tenth of a strip is a tile. Swap every square for a strip and every strip for a tile.</dd><dt>Answer</dt><dd>0.43 of a square. 4.3 × 0.1 = 0.43</dd><dt>Listen for</dt><dd>“Every piece became the next smaller piece.”</dd><dt>Then ask</dt><dd>Is 0.43 more or less than 4.3? Why does that make sense?</dd></dl></div>
+<div class="order"><span class="tag">5.10.03</span><b>Multiplying by 0.01</b>
+<div class="card">“A small fountain needs 0.01 of 7 squares. How much is that? That is 7 × 0.01.”</div><dl><dt>Students</dt><dd>Build 7 squares. One hundredth of a square is a tile. Swap every square for a tile.</dd><dt>Answer</dt><dd>0.07 of a square. 7 × 0.01 = 0.07</dd><dt>Listen for</dt><dd>“Each square became one tile.”</dd><dt>Then ask</dt><dd>How is × 0.01 like doing × 0.1 two times?</dd></dl></div>
+</section>
+<section class="two"><div><h2>Questions to ask</h2><ul class="tidy"><li>Which piece is 1? Which is 0.1? Which is 0.01? How do you know?</li><li>When do you have to trade or break a piece?</li><li>Is your answer more or less than what you started with? Does that make sense?</li><li>Can you show the same amount with different pieces?</li></ul></div><div><h2>Mix-ups to watch for</h2><ul class="tidy"><li>Lining up the last digits instead of the places (adding 0.8 + 0.57 as 8 + 57).</li><li>Leaving 10 or more of one piece instead of trading.</li><li>Taking away from a place that is empty without breaking a bigger piece first.</li><li>Thinking × 0.1 makes a number bigger.</li></ul></div></section>
+<section class="two"><div><h2>Make it easier</h2><ul class="tidy"><li>Start with squares and strips only.</li><li>Say each amount aloud before you build it.</li><li>Use the Number Discs or Decimal Grid tool in the library first.</li></ul></div><div><h2>Make it harder</h2><ul class="tidy"><li>Add three amounts, then take some away.</li><li>Find two different ways to build 1.05.</li><li>Explain why × 0.1 and ÷ 10 give the same answer.</li></ul></div></section>
+<section><h2>What students turn in</h2><p>Same as the weekly VR page: students take a photo or a 30-second video in the headset and upload it to the Canvas assignment.</p>
+<ul class="tidy"><li><b>Photo:</b> the pieces laid out to show the answer, traded as far as they go.</li>
+<li><b>30-second video:</b> the student reads the job, shows the trades or the overlap, and says the answer in a full sentence: “The floor is 1.37 squares, because 10 strips made 1 whole square…”</li>
+<li><b>No headset?</b> Use the Number Discs or Decimal Grid tool in the Math Tools Library and turn in a picture.</li></ul></section>
+<section><h2>The history behind it</h2><p>Roman mosaics were made of small cut stones called <b>tesserae</b>, set in mortar to make floors and pictures. The Colosseum was begun under the emperor Vespasian around AD 70 to 72 and opened by his son Titus in AD 80. Marcus and his workshop are made up for this kit.</p><p class="note">Source: Britannica (Mosaic; Colosseum).</p></section>
+<section><h2>What's in the kit</h2><table class="kit"><thead><tr><th>Piece</th><th>Size in VR</th><th>File</th></tr></thead><tbody>
+<tr><td>Mosaic square, 1 whole (10 × 10 tiles)</td><td>50 × 50 cm</td><td><a href="pieces/mosaic-square-1.glb" download><code>mosaic-square-1.glb</code></a></td></tr>
+<tr><td>Mosaic strip, 0.1 (10 tiles)</td><td>50 × 5 cm</td><td><a href="pieces/mosaic-strip-0-1.glb" download><code>mosaic-strip-0-1.glb</code></a></td></tr>
+<tr><td>Mosaic tile, 0.01</td><td>5 × 5 cm</td><td><a href="pieces/mosaic-tile-0-01.glb" download><code>mosaic-tile-0-01.glb</code></a></td></tr>
+<tr><td>Work table</td><td>160 × 80 × 75 cm</td><td><a href="pieces/mosaic-work-table.glb" download><code>mosaic-work-table.glb</code></a></td></tr>
+<tr><td>Wax tablet, Jobs</td><td>40 × 30 cm, stands up</td><td><a href="pieces/mosaic-wax-tablet.glb" download><code>mosaic-wax-tablet.glb</code></a></td></tr>
+</tbody></table><p class="note">.glb files work in Arthur and most other VR and 3D apps. Pieces are VR size: big enough to grab in a headset.</p></section>
+<p class="note">OAO Math · Grade 5 · Unit 10 (classical) · VR story kit. Made to match the Math Manipulatives Library.</p></main></body></html>

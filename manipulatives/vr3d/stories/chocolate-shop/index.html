@@ -1,0 +1,97 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Chocolate Shop · VR story kit · OAO Math</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Lora:wght@700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:'Nunito',system-ui,sans-serif;color:#0E1C42;background:#F5F6FA;line-height:1.5;font-size:17px}
+.wrap{max-width:900px;margin:0 auto;padding:0 1.1rem 3rem}
+header.top{background:#0E1C42;color:#fff;padding:1rem 0 1.4rem}
+header.top .wrap{padding-bottom:0}
+.crumb{font-size:.85rem;opacity:.85}.crumb a{color:#fff}
+h1{font-family:'Lora',Georgia,serif;font-size:2.1rem;margin:.4rem 0 .2rem;line-height:1.15}
+.pitch{font-size:1.1rem;margin:.2rem 0 0;max-width:62ch;opacity:.95}
+.hero{width:100%;border-radius:16px;display:block;margin:1.2rem 0 .6rem;background:#DDDDE0;aspect-ratio:16/10;object-fit:cover}
+.btns{display:flex;flex-wrap:wrap;gap:.6rem;margin:.6rem 0 1.2rem}
+.btn{display:inline-flex;align-items:center;gap:.4em;border:2px solid #C9D0E0;background:#fff;color:#0E1C42;border-radius:999px;padding:.45em 1em;font-weight:800;text-decoration:none;min-height:42px}
+.btn.primary{background:#6B46C1;border-color:#6B46C1;color:#fff}
+.btn:focus-visible{outline:3px solid #F2B705;outline-offset:2px}
+section{background:#fff;border-radius:16px;box-shadow:0 2px 10px rgba(14,28,66,.07);padding:1.1rem 1.3rem;margin:0 0 1rem}
+h2{font-family:'Lora',Georgia,serif;font-size:1.35rem;margin:.1rem 0 .6rem;color:#0E1C42}
+h3{font-size:1.05rem;margin:1rem 0 .3rem}
+.glance{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:.6rem .9rem;margin:0;padding:0;list-style:none}
+.glance li{background:#F1EDFB;border-radius:10px;padding:.5rem .7rem;font-size:.95rem}
+.glance b{display:block;font-size:.75rem;letter-spacing:.04em;text-transform:uppercase;color:#6B46C1}
+.story{font-size:1.12rem;background:#FFF9EC;border-left:6px solid #F2B705}
+.story p{margin:.5rem 0}
+.note{font-size:.88rem;color:#5B6478}
+ol.steps li,ul.tidy li{margin:.3rem 0}
+.order{border:2px solid #E3E7F1;border-radius:12px;padding:.8rem 1rem;margin:.7rem 0;break-inside:avoid}
+.order .tag{display:inline-block;font-size:.75rem;font-weight:800;border-radius:999px;padding:.1em .6em;background:#E5F5EC;color:#23915A;margin-right:.4rem}
+.order .card{font-size:1.08rem;font-weight:800;margin:.35rem 0 .45rem}
+.order dl{display:grid;grid-template-columns:8.5rem 1fr;gap:.25rem .8rem;margin:0;font-size:.95rem}
+.order dt{font-weight:800;color:#5B6478}.order dd{margin:0}
+table.kit{width:100%;border-collapse:collapse;font-size:.92rem}
+table.kit th,table.kit td{text-align:left;padding:.35rem .5rem;border-top:1px solid #E3E7F1;vertical-align:top}
+table.kit th{font-size:.78rem;text-transform:uppercase;letter-spacing:.04em;color:#5B6478}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media (max-width:640px){.two{grid-template-columns:1fr}.order dl{grid-template-columns:1fr}.order dt{margin-top:.3rem}h1{font-size:1.7rem}}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-size:.82em;line-height:1.05;margin:0 .1em}
+.fr span:first-child{border-bottom:2px solid currentColor;padding:0 .15em}
+.fr span:last-child{padding:0 .15em}
+.src{font-size:.85rem;color:#5B6478}.src a{color:#5B6478}
+@media print{body{background:#fff;font-size:12pt}header.top{background:#fff;color:#0E1C42;border-bottom:3px solid #0E1C42}.crumb,.btns{display:none}
+section{box-shadow:none;border:1px solid #E3E7F1}h2{break-after:avoid}.hero{max-height:300px}}
+</style></head><body>
+<header class="top"><div class="wrap"><div class="crumb"><a href="../../../index.html">Math Manipulatives Library</a> › 3D for VR › Story kits</div>
+<h1>The Chocolate Shop</h1><p class="pitch">At Sweet Spot Chocolates every bar snaps into 10 rows of 10 squares. Students put orders together, break bars apart, and share bars ten ways.</p></div></header>
+<main class="wrap">
+<img class="hero" src="hero.jpg" alt="A shop counter that says CHOCOLATES, with a chocolate bar in a green gift box, four chocolate rows and six single squares.">
+<div class="btns"><a class="btn primary" href="#setup">⬇ Files for today's lesson</a><a class="btn" href="chocolate-shop.zip" download>⬇ Whole kit (.zip)</a><a class="btn" href="chocolate-shop-scene.glb" download>⬇ Ready-made scene (.glb)</a><a class="btn" href="#" onclick="window.print();return false">🖨 Print this guide</a></div>
+<section><h2>At a glance</h2><ul class="glance">
+<li><b>Grade</b>Grade 5</li>
+<li><b>Unit</b>Unit 10: Decimal Operations (modern option)</li>
+<li><b>Lessons</b>5.10.01 to 5.10.03, Quarter 3, weeks 19 to 20</li>
+<li><b>Standards</b>MA.5.NSO.2.3 (5.10.01 to 5.10.02), MA.5.NSO.2.5 (5.10.03)</li>
+<li><b>Time</b>15 to 20 minutes</li>
+<li><b>Grouping</b>Pairs: one fills the order, one checks it</li>
+<li><b>Feel</b>Modern, everyday, a little sweet</li>
+</ul></section>
+<section class="story"><h2>The story (read it aloud)</h2><p>Sweet Spot Chocolates makes one kind of bar: 10 rows of 10 little squares. You can buy a whole bar, a row, or just one square.</p>
+<p>Today the owner, Ms. Park, needs help behind the counter. “A whole bar is 1,” she says. “A row is one tenth of a bar. One square is one hundredth. Snap carefully!”</p>
+<p>Fill the orders. Put pieces together, break bars apart when you need to, and tell Ms. Park exactly how much chocolate each customer gets.</p><p class="note">About one minute. Read it before students put on their headsets, or play it in the room.</p></section>
+<section><h2>Why this fits</h2><p>Unit 10 works with decimals on a place-value chart. A chocolate bar is a hundred grid you can break: 1 bar, 0.1 row, 0.01 square. Adding means putting pieces in one box and trading 10 rows for a bar. Subtracting means breaking a bar or a row when you run short, which is the “break” step on the lesson's chart. Where the mosaic kit builds floors up, this one breaks bars apart. The pieces stop at hundredths, so the jobs do too. Lesson 5.10.04 (3.8 × 6.7, estimating first) is too big to build with them, so the kit leaves it out.</p></section>
+<section id="setup"><h2>Set up the room</h2><ol class="steps">
+<li><b>Pick today's lesson</b> in the table below and download just its files. Each lesson needs only 5 to 5 pieces.</li>
+<li><b>Upload</b> them to My Files at xr.optimaed.com, then bring them into your Arthur room.</li>
+<li><b>Make copies</b> where the set-up note asks for more than one. If a piece won't copy in Arthur, upload its file again.</li>
+<li><b>Write the job</b> for today's lesson on a sticky note or the room&#8217;s whiteboard in Arthur. The jobs are below.</li></ol>
+<table class="kit lessons"><thead><tr><th>Lesson</th><th>Set up</th><th>Files</th></tr></thead><tbody>
+<tr><td><b>5.10.01</b><br><a href="lessons/chocolate-shop-5.10.01.zip" download>⬇ 5 files (.zip)</a></td><td>Counter with the gift box, about 15 rows and 10 squares.</td><td>Chocolate bar, 1 whole (10 × 10 squares)<br>Chocolate row, 0.1 (10 squares)<br>Chocolate square, 0.01<br>Gift box (holds one bar)<br>Shop counter</td></tr>
+<tr><td><b>5.10.02</b><br><a href="lessons/chocolate-shop-5.10.02.zip" download>⬇ 5 files (.zip)</a></td><td>Counter with 2 whole bars, about 10 rows and 10 squares to break into.</td><td>Chocolate bar, 1 whole (10 × 10 squares)<br>Chocolate row, 0.1 (10 squares)<br>Chocolate square, 0.01<br>Gift box (holds one bar)<br>Shop counter</td></tr>
+<tr><td><b>5.10.03</b><br><a href="lessons/chocolate-shop-5.10.03.zip" download>⬇ 5 files (.zip)</a></td><td>Counter with 6 whole bars, about 10 rows and 10 squares.</td><td>Chocolate bar, 1 whole (10 × 10 squares)<br>Chocolate row, 0.1 (10 squares)<br>Chocolate square, 0.01<br>Gift box (holds one bar)<br>Shop counter</td></tr>
+</tbody></table>
+<p class="note"><b>Want the whole world?</b> The full kit has every piece plus a ready-made scene with the counter, a whole bar in a gift box, four rows and six squares. The scene file has not been tested in Arthur yet. If it loads as one object that won't come apart, use it as a backdrop and bring in the lesson files for the pieces students handle. A bar is 40 cm on each side, a row is 40 × 4 cm and a square is 4 × 4 cm, so 10 squares line up with a row and 10 rows make a bar. The gift box holds exactly one bar.</p></section>
+<section><h2>Today's orders</h2><p>One per lesson. Each is new: none of these numbers come from the lesson's Independent Practice.</p>
+<div class="order"><span class="tag">5.10.01</span><b>Adding decimals</b>
+<div class="card">“A customer buys 0.35 of a bar, then comes back for 0.9 of a bar more. How much chocolate is that?”</div><dl><dt>Students</dt><dd>Build 0.35 (3 rows, 5 squares) and 0.9 (9 rows) in the gift box. Trade 10 rows for a whole bar.</dd><dt>Answer</dt><dd>1.25 bars. 0.35 + 0.9 = 1.25</dd><dt>Listen for</dt><dd>“Ten rows make a whole bar.”</dd><dt>Then ask</dt><dd>Why did 0.9 go with the rows and not the squares?</dd></dl></div>
+<div class="order"><span class="tag">5.10.02</span><b>Subtracting decimals</b>
+<div class="card">“The shop has 2 whole bars. A customer buys 0.65 of a bar. How much is left?”</div><dl><dt>Students</dt><dd>Break one bar into 10 rows, then break one row into 10 squares. Take away 6 rows and 5 squares.</dd><dt>Answer</dt><dd>1.35 bars. 2.00 − 0.65 = 1.35</dd><dt>Listen for</dt><dd>“I had to break a bar and then a row.”</dd><dt>Then ask</dt><dd>Why did you need to break two times?</dd></dl></div>
+<div class="order"><span class="tag">5.10.03</span><b>Multiplying by 0.1</b>
+<div class="card">“Ms. Park shares 3.6 bars equally among 10 classes. How much does each class get? That is 3.6 × 0.1.”</div><dl><dt>Students</dt><dd>Each class gets 1 row from every bar and 1 square from every row. Swap every bar for a row and every row for a square.</dd><dt>Answer</dt><dd>0.36 of a bar. 3.6 × 0.1 = 0.36</dd><dt>Listen for</dt><dd>“Every bar became a row, and every row became a square.”</dd><dt>Then ask</dt><dd>Each class gets less than 1 bar. Why does that make sense?</dd></dl></div>
+<div class="order"><span class="tag">5.10.03</span><b>Multiplying by 0.01</b>
+<div class="card">“6 bars are shared equally among 100 students. How much does each student get? That is 6 × 0.01.”</div><dl><dt>Students</dt><dd>One hundredth of a bar is one square. Swap every bar for a square.</dd><dt>Answer</dt><dd>0.06 of a bar. 6 × 0.01 = 0.06</dd><dt>Listen for</dt><dd>“Each bar became one square.”</dd><dt>Then ask</dt><dd>Would each student get more or less with 10 students? How much?</dd></dl></div>
+</section>
+<section class="two"><div><h2>Questions to ask</h2><ul class="tidy"><li>Which piece is 1? Which is 0.1? Which is 0.01?</li><li>When do you have to break a bar or a row?</li><li>Is the answer more or less than what you started with? Does that make sense?</li><li>Could you fill the order with different pieces?</li></ul></div><div><h2>Mix-ups to watch for</h2><ul class="tidy"><li>Thinking 0.9 is less than 0.35 because 9 is less than 35.</li><li>Forgetting to trade 10 rows for a bar.</li><li>Taking squares from an empty place without breaking a row first.</li><li>Thinking × 0.1 makes more chocolate.</li></ul></div></section>
+<section class="two"><div><h2>Make it easier</h2><ul class="tidy"><li>Start with bars and rows only.</li><li>Say each amount aloud before you build it.</li><li>Use the Decimal Grid or Number Discs tool in the library first.</li></ul></div><div><h2>Make it harder</h2><ul class="tidy"><li>Two customers buy 0.48 and 0.67 of a bar. Is one bar enough?</li><li>Find two different ways to pay out 1.1 bars.</li><li>Explain why × 0.01 is the same as ÷ 100.</li></ul></div></section>
+<section><h2>What students turn in</h2><p>Same as the weekly VR page: students take a photo or a 30-second video in the headset and upload it to the Canvas assignment.</p>
+<ul class="tidy"><li><b>Photo:</b> the chocolate laid out to show the answer, traded as far as it goes.</li>
+<li><b>30-second video:</b> the student reads the job, shows the trades or the overlap, and says the answer in a full sentence: “The customer gets 1.25 bars, because 10 rows made 1 whole bar…”</li>
+<li><b>No headset?</b> Use the Number Discs or Decimal Grid tool in the Math Tools Library and turn in a picture.</li></ul></section>
+<section><h2>What's in the kit</h2><table class="kit"><thead><tr><th>Piece</th><th>Size in VR</th><th>File</th></tr></thead><tbody>
+<tr><td>Chocolate bar, 1 whole (10 × 10 squares)</td><td>40 × 40 cm</td><td><a href="pieces/chocolate-bar-1.glb" download><code>chocolate-bar-1.glb</code></a></td></tr>
+<tr><td>Chocolate row, 0.1 (10 squares)</td><td>40 × 4 cm</td><td><a href="pieces/chocolate-row-0-1.glb" download><code>chocolate-row-0-1.glb</code></a></td></tr>
+<tr><td>Chocolate square, 0.01</td><td>4 × 4 cm</td><td><a href="pieces/chocolate-square-0-01.glb" download><code>chocolate-square-0-01.glb</code></a></td></tr>
+<tr><td>Gift box (holds one bar)</td><td>46 × 46 cm</td><td><a href="pieces/chocolate-gift-box.glb" download><code>chocolate-gift-box.glb</code></a></td></tr>
+<tr><td>Shop counter</td><td>170 × 65 × 92 cm</td><td><a href="pieces/chocolate-counter.glb" download><code>chocolate-counter.glb</code></a></td></tr>
+</tbody></table><p class="note">.glb files work in Arthur and most other VR and 3D apps. Pieces are VR size: big enough to grab in a headset.</p></section>
+<p class="note">OAO Math · Grade 5 · Unit 10 (modern) · VR story kit. Made to match the Math Manipulatives Library.</p></main></body></html>

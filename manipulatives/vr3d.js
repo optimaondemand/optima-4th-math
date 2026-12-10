@@ -604,246 +604,94 @@ var OAOM_VR3D = [
    (index.html = the guide, hero.jpg, thumb.jpg, <id>.zip, <id>-scene.glb, pieces/, "Teaching guide.pdf"). */
 var OAOM_VR3D_STORIES = [
  {
-  "id": "pythagoras-workshop",
-  "title": "Pythagoras' Workshop",
+  "id": "pythagoras-garden",
+  "title": "Pythagoras' Garden Path",
   "feel": "Classical",
   "grades": [
    3
   ],
   "unit": "Chapter 9: Fractions",
   "lessons": "3.09.02, 3.09.03, 3.09.04",
-  "what": "Ancient Greece, from the Chapter 9 storybook. Students set a bridge on a monochord whose string is a 0-to-1 number line, and walk a floor line past 1. Story, history notes, a job for each lesson, and 37 pieces.",
-  "scene": "pythagoras-workshop-scene.glb",
+  "what": "Ancient Greece, from the Chapter 9 storybook. A stone path runs from the 0 post to the 1 post. Students lay same-size stepping stones along it and set a lamp where a fraction lives. Story, a job for each lesson with answers, and 8 pieces.",
+  "scene": "pythagoras-garden-scene.glb",
   "pieces": [
    {
-    "name": "Monochord (string = 1 whole, 0 and 1 posts)",
-    "size": "112 × 14 × 16 cm; string 100 cm",
-    "file": "monochord.glb"
+    "name": "Stone path, 0 to 1, with a post at each end",
+    "size": "214 × 57 cm; 0 to 1 is 200 cm",
+    "file": "path-0-to-1.glb"
    },
    {
-    "name": "Bridge (sits on the box; its red tab points to the strip)",
-    "size": "3 × 19 × 15 cm",
-    "file": "monochord-bridge.glb"
+    "name": "Extra path, 1 to 2",
+    "size": "211 × 57 cm; 1 to 2 is 200 cm",
+    "file": "path-1-to-2.glb"
    },
    {
-    "name": "Tick strip, halves",
-    "size": "102 × 3 cm, violet",
-    "file": "tickstrip-halves.glb"
+    "name": "Stepping stone, 1/2",
+    "size": "100 × 30 cm, violet",
+    "file": "stone-1-2.glb"
    },
    {
-    "name": "Tick strip, thirds",
-    "size": "102 × 3 cm, orange-brown",
-    "file": "tickstrip-thirds.glb"
+    "name": "Stepping stone, 1/3",
+    "size": "67 × 30 cm, orange-brown",
+    "file": "stone-1-3.glb"
    },
    {
-    "name": "Tick strip, fourths",
-    "size": "102 × 3 cm, gold",
-    "file": "tickstrip-fourths.glb"
+    "name": "Stepping stone, 1/4",
+    "size": "50 × 30 cm, gold",
+    "file": "stone-1-4.glb"
    },
    {
-    "name": "Tick strip, sixths",
-    "size": "102 × 3 cm, blue",
-    "file": "tickstrip-sixths.glb"
+    "name": "Stepping stone, 1/6",
+    "size": "33 × 30 cm, blue",
+    "file": "stone-1-6.glb"
    },
    {
-    "name": "Tick strip, eighths",
-    "size": "102 × 3 cm, magenta",
-    "file": "tickstrip-eighths.glb"
+    "name": "Stepping stone, 1/8",
+    "size": "25 × 30 cm, magenta",
+    "file": "stone-1-8.glb"
    },
    {
-    "name": "Fraction tag, 1/2",
-    "size": "14 × 20 cm, stands up",
-    "file": "tag-1-2.glb"
-   },
-   {
-    "name": "Fraction tag, 2/2",
-    "size": "14 × 20 cm, stands up",
-    "file": "tag-2-2.glb"
-   },
-   {
-    "name": "Fraction tag, 1/3",
-    "size": "14 × 20 cm, stands up",
-    "file": "tag-1-3.glb"
-   },
-   {
-    "name": "Fraction tag, 2/3",
-    "size": "14 × 20 cm, stands up",
-    "file": "tag-2-3.glb"
-   },
-   {
-    "name": "Fraction tag, 3/3",
-    "size": "14 × 20 cm, stands up",
-    "file": "tag-3-3.glb"
-   },
-   {
-    "name": "Fraction tag, 1/4",
-    "size": "14 × 20 cm, stands up",
-    "file": "tag-1-4.glb"
-   },
-   {
-    "name": "Fraction tag, 2/4",
-    "size": "14 × 20 cm, stands up",
-    "file": "tag-2-4.glb"
-   },
-   {
-    "name": "Fraction tag, 3/4",
-    "size": "14 × 20 cm, stands up",
-    "file": "tag-3-4.glb"
-   },
-   {
-    "name": "Fraction tag, 4/4",
-    "size": "14 × 20 cm, stands up",
-    "file": "tag-4-4.glb"
-   },
-   {
-    "name": "Fraction tag, 5/4",
-    "size": "14 × 20 cm, stands up",
-    "file": "tag-5-4.glb"
-   },
-   {
-    "name": "Fraction tag, 6/4",
-    "size": "14 × 20 cm, stands up",
-    "file": "tag-6-4.glb"
-   },
-   {
-    "name": "Fraction tag, 7/4",
-    "size": "14 × 20 cm, stands up",
-    "file": "tag-7-4.glb"
-   },
-   {
-    "name": "Fraction tag, 8/4",
-    "size": "14 × 20 cm, stands up",
-    "file": "tag-8-4.glb"
-   },
-   {
-    "name": "Fraction tag, 1/6",
-    "size": "14 × 20 cm, stands up",
-    "file": "tag-1-6.glb"
-   },
-   {
-    "name": "Fraction tag, 2/6",
-    "size": "14 × 20 cm, stands up",
-    "file": "tag-2-6.glb"
-   },
-   {
-    "name": "Fraction tag, 3/6",
-    "size": "14 × 20 cm, stands up",
-    "file": "tag-3-6.glb"
-   },
-   {
-    "name": "Fraction tag, 4/6",
-    "size": "14 × 20 cm, stands up",
-    "file": "tag-4-6.glb"
-   },
-   {
-    "name": "Fraction tag, 5/6",
-    "size": "14 × 20 cm, stands up",
-    "file": "tag-5-6.glb"
-   },
-   {
-    "name": "Fraction tag, 6/6",
-    "size": "14 × 20 cm, stands up",
-    "file": "tag-6-6.glb"
-   },
-   {
-    "name": "Fraction tag, 1/8",
-    "size": "14 × 20 cm, stands up",
-    "file": "tag-1-8.glb"
-   },
-   {
-    "name": "Fraction tag, 2/8",
-    "size": "14 × 20 cm, stands up",
-    "file": "tag-2-8.glb"
-   },
-   {
-    "name": "Fraction tag, 3/8",
-    "size": "14 × 20 cm, stands up",
-    "file": "tag-3-8.glb"
-   },
-   {
-    "name": "Fraction tag, 4/8",
-    "size": "14 × 20 cm, stands up",
-    "file": "tag-4-8.glb"
-   },
-   {
-    "name": "Fraction tag, 5/8",
-    "size": "14 × 20 cm, stands up",
-    "file": "tag-5-8.glb"
-   },
-   {
-    "name": "Fraction tag, 6/8",
-    "size": "14 × 20 cm, stands up",
-    "file": "tag-6-8.glb"
-   },
-   {
-    "name": "Fraction tag, 7/8",
-    "size": "14 × 20 cm, stands up",
-    "file": "tag-7-8.glb"
-   },
-   {
-    "name": "Fraction tag, 8/8",
-    "size": "14 × 20 cm, stands up",
-    "file": "tag-8-8.glb"
-   },
-   {
-    "name": "Floor number line, 0 to 2, in fourths",
-    "size": "224 × 36 cm; 0 to 2 is 200 cm",
-    "file": "floornumberline-0-to-2.glb"
-   },
-   {
-    "name": "Marble table",
-    "size": "130 × 60 × 75 cm",
-    "file": "workshop-marble-table.glb"
-   },
-   {
-    "name": "Pythagoras' slate on an easel",
-    "size": "60 × 104 cm",
-    "file": "workshop-slate.glb"
+    "name": "Clay lamp (marks a spot)",
+    "size": "14 × 20 cm",
+    "file": "garden-lamp.glb"
    }
   ],
   "lessonOrders": {
    "3.09.02": {
-    "card": "Pythagoras wants the string cut into thirds. Lay the thirds strip along the front of the monochord, set the bridge on 1 third, and stand the 1 third tag beside it. Then walk the floor line to 5 fourths.",
-    "ans": "1/3 is the first mark after 0 on the thirds strip (1 jump of 3). 5/4 is one fourth past 1.",
-    "ask": "Is 1/3 closer to 0 or to 1? How do you know?",
+    "card": "Pythagoras wants a lamp 1 third of the way to the fountain. Lay third stones from the gate and set the lamp where the first stone ends. Then put the extra path after the fountain and set a lamp at 5 fourths.",
+    "ans": "1/3 is the end of 1 stone out of 3 equal stones. 5/4 is 1 fourth past the 1 post.",
+    "ask": "How many third stones fit from 0 to 1?",
     "files": [
-     "monochord.glb",
-     "monochord-bridge.glb",
-     "tickstrip-thirds.glb",
-     "tickstrip-sixths.glb",
-     "tag-1-3.glb",
-     "tag-6-6.glb",
-     "floornumberline-0-to-2.glb",
-     "tag-5-4.glb"
+     "path-0-to-1.glb",
+     "path-1-to-2.glb",
+     "stone-1-3.glb",
+     "stone-1-4.glb",
+     "garden-lamp.glb"
     ],
-    "setup": "Put the monochord on a table with the thirds strip along its front edge, 0 under the 0 post. Lay the floor line nearby."
+    "setup": "Lay the path on the floor with the extra path after the 1 post. You need about 3 third stones, 5 fourth stones and 2 lamps."
    },
    "3.09.03": {
-    "card": "Put an eighths strip on both monochords. Set one bridge on 4 eighths and the other on 6 eighths. Which part of the string, from 0 to the bridge, is longer?",
-    "ans": "6/8 is longer. 6/8 > 4/8",
-    "ask": "When both strips are eighths, what is the only thing you need to look at?",
+    "card": "Two students walk on two paths side by side. One stops at 4 eighths, the other at 6 eighths. Set a lamp at each spot. Who walked farther?",
+    "ans": "The student at 6 eighths. 6/8 > 4/8",
+    "ask": "When both paths use eighths, what is the only thing you need to look at?",
     "files": [
-     "monochord.glb",
-     "monochord-bridge.glb",
-     "tickstrip-eighths.glb",
-     "tag-4-8.glb",
-     "tag-6-8.glb"
+     "path-0-to-1.glb",
+     "stone-1-8.glb",
+     "garden-lamp.glb"
     ],
-    "setup": "You need 2 monochords, 2 bridges and 2 eighths strips. Set the monochords side by side with the 0 posts lined up."
+    "setup": "You need 2 paths side by side with the 0 posts lined up, about 8 eighth stones for each path, and 2 lamps."
    },
    "3.09.04": {
-    "card": "Put the sixths strip on one monochord and the eighths strip on the other. Set one bridge on 1 sixth and the other on 1 eighth. Which is longer?",
-    "ans": "1/6 is longer. 1/6 > 1/8",
-    "ask": "Why does cutting the string into more parts make each part smaller?",
+    "card": "Lay sixth stones on one path and eighth stones on the other. Set a lamp after 1 stone on each path. Which lamp is farther from the gate?",
+    "ans": "The lamp at 1 sixth. 1/6 > 1/8",
+    "ask": "Why is a sixth stone longer than an eighth stone?",
     "files": [
-     "monochord.glb",
-     "monochord-bridge.glb",
-     "tickstrip-sixths.glb",
-     "tickstrip-eighths.glb",
-     "tag-1-6.glb",
-     "tag-1-8.glb"
+     "path-0-to-1.glb",
+     "stone-1-6.glb",
+     "stone-1-8.glb",
+     "garden-lamp.glb"
     ],
-    "setup": "You need 2 monochords and 2 bridges. Sixths strip on one monochord, eighths strip on the other, 0 posts lined up."
+    "setup": "You need 2 paths side by side with the 0 posts lined up, 6 sixth stones for one path, 8 eighth stones for the other, and 2 lamps."
    }
   }
  },
@@ -856,7 +704,7 @@ var OAOM_VR3D_STORIES = [
   ],
   "unit": "Chapter 9: Fractions",
   "lessons": "3.09.02, 3.09.03, 3.09.04",
-  "what": "Coach Rivera's Field Day. Each running lane is a number line from the start (0) to the finish (1). Students place cones and flags at fractions, compare two lanes, and walk an extra lap past 1. Story, a job for each lesson, and 36 pieces.",
+  "what": "Coach Rivera's Field Day. Each running lane is a number line from the start (0) to the finish (1). Students lay a lane strip beside it, put cones on fractions and walk an extra lap past 1. Story, a job for each lesson with answers, and 8 pieces.",
   "scene": "field-day-scene.glb",
   "pieces": [
    {
@@ -898,164 +746,21 @@ var OAOM_VR3D_STORIES = [
     "name": "Traffic cone",
     "size": "14 × 14 × 28 cm",
     "file": "cone.glb"
-   },
-   {
-    "name": "Flag, 1/2",
-    "size": "47 cm tall, stands up",
-    "file": "flag-1-2.glb"
-   },
-   {
-    "name": "Flag, 2/2",
-    "size": "47 cm tall, stands up",
-    "file": "flag-2-2.glb"
-   },
-   {
-    "name": "Flag, 1/3",
-    "size": "47 cm tall, stands up",
-    "file": "flag-1-3.glb"
-   },
-   {
-    "name": "Flag, 2/3",
-    "size": "47 cm tall, stands up",
-    "file": "flag-2-3.glb"
-   },
-   {
-    "name": "Flag, 3/3",
-    "size": "47 cm tall, stands up",
-    "file": "flag-3-3.glb"
-   },
-   {
-    "name": "Flag, 1/4",
-    "size": "47 cm tall, stands up",
-    "file": "flag-1-4.glb"
-   },
-   {
-    "name": "Flag, 2/4",
-    "size": "47 cm tall, stands up",
-    "file": "flag-2-4.glb"
-   },
-   {
-    "name": "Flag, 3/4",
-    "size": "47 cm tall, stands up",
-    "file": "flag-3-4.glb"
-   },
-   {
-    "name": "Flag, 4/4",
-    "size": "47 cm tall, stands up",
-    "file": "flag-4-4.glb"
-   },
-   {
-    "name": "Flag, 5/4",
-    "size": "47 cm tall, stands up",
-    "file": "flag-5-4.glb"
-   },
-   {
-    "name": "Flag, 6/4",
-    "size": "47 cm tall, stands up",
-    "file": "flag-6-4.glb"
-   },
-   {
-    "name": "Flag, 7/4",
-    "size": "47 cm tall, stands up",
-    "file": "flag-7-4.glb"
-   },
-   {
-    "name": "Flag, 8/4",
-    "size": "47 cm tall, stands up",
-    "file": "flag-8-4.glb"
-   },
-   {
-    "name": "Flag, 1/6",
-    "size": "47 cm tall, stands up",
-    "file": "flag-1-6.glb"
-   },
-   {
-    "name": "Flag, 2/6",
-    "size": "47 cm tall, stands up",
-    "file": "flag-2-6.glb"
-   },
-   {
-    "name": "Flag, 3/6",
-    "size": "47 cm tall, stands up",
-    "file": "flag-3-6.glb"
-   },
-   {
-    "name": "Flag, 4/6",
-    "size": "47 cm tall, stands up",
-    "file": "flag-4-6.glb"
-   },
-   {
-    "name": "Flag, 5/6",
-    "size": "47 cm tall, stands up",
-    "file": "flag-5-6.glb"
-   },
-   {
-    "name": "Flag, 6/6",
-    "size": "47 cm tall, stands up",
-    "file": "flag-6-6.glb"
-   },
-   {
-    "name": "Flag, 1/8",
-    "size": "47 cm tall, stands up",
-    "file": "flag-1-8.glb"
-   },
-   {
-    "name": "Flag, 2/8",
-    "size": "47 cm tall, stands up",
-    "file": "flag-2-8.glb"
-   },
-   {
-    "name": "Flag, 3/8",
-    "size": "47 cm tall, stands up",
-    "file": "flag-3-8.glb"
-   },
-   {
-    "name": "Flag, 4/8",
-    "size": "47 cm tall, stands up",
-    "file": "flag-4-8.glb"
-   },
-   {
-    "name": "Flag, 5/8",
-    "size": "47 cm tall, stands up",
-    "file": "flag-5-8.glb"
-   },
-   {
-    "name": "Flag, 6/8",
-    "size": "47 cm tall, stands up",
-    "file": "flag-6-8.glb"
-   },
-   {
-    "name": "Flag, 7/8",
-    "size": "47 cm tall, stands up",
-    "file": "flag-7-8.glb"
-   },
-   {
-    "name": "Flag, 8/8",
-    "size": "47 cm tall, stands up",
-    "file": "flag-8-8.glb"
-   },
-   {
-    "name": "Coach's whiteboard",
-    "size": "94 × 132 cm",
-    "file": "coach-whiteboard.glb"
    }
   ],
   "lessonOrders": {
    "3.09.02": {
-    "card": "Coach needs a water station 1 sixth of the way down the lane. Lay the sixths strip beside the lane, put a cone on 1 sixth, and stand the 1 sixth flag next to it. Then put a flag at 7 fourths on the extra-lap lane.",
+    "card": "Coach needs a water station 1 sixth of the way down the lane. Lay the sixths strip beside the lane and put a cone on 1 sixth. Then put a cone at 7 fourths on the extra-lap lane.",
     "ans": "1/6 is the first mark after the start on the sixths strip (1 jump of 6). 7/4 is 3 fourths past 1.",
     "ask": "Is 1/6 closer to the start or the finish? How do you know?",
     "files": [
      "lane-0-to-1.glb",
      "lanestrip-sixths.glb",
      "lanestrip-eighths.glb",
-     "cone.glb",
-     "flag-1-6.glb",
-     "flag-8-8.glb",
      "lane-0-to-2-extra-lap.glb",
-     "flag-7-4.glb"
+     "cone.glb"
     ],
-    "setup": "Lay the lane on the floor with the sixths strip beside it. Put the extra-lap lane next to it."
+    "setup": "Lay the lane on the floor with the sixths strip beside it, and the extra-lap lane next to it. You need 3 cones."
    },
    "3.09.03": {
     "card": "Two runners stop to tie their shoes. One stops at 3 sixths, the other at 1 sixth. Mark each spot with a cone. Who ran farther?",
@@ -1064,9 +769,7 @@ var OAOM_VR3D_STORIES = [
     "files": [
      "lane-0-to-1.glb",
      "lanestrip-sixths.glb",
-     "cone.glb",
-     "flag-1-6.glb",
-     "flag-3-6.glb"
+     "cone.glb"
     ],
     "setup": "Lay the lane with the sixths strip beside it. You need 2 cones."
    },
@@ -1078,11 +781,9 @@ var OAOM_VR3D_STORIES = [
      "lane-0-to-1.glb",
      "lanestrip-thirds.glb",
      "lanestrip-sixths.glb",
-     "cone.glb",
-     "flag-1-3.glb",
-     "flag-1-6.glb"
+     "cone.glb"
     ],
-    "setup": "You need 2 lanes side by side, starts lined up: thirds strip by lane A, sixths strip by lane B. You need 2 cones."
+    "setup": "You need 2 lanes side by side, starts lined up: the thirds strip by lane A, the sixths strip by lane B, and 2 cones."
    }
   }
  },
@@ -1097,80 +798,6 @@ var OAOM_VR3D_STORIES = [
   "lessons": "4.06.01, 4.06.02, 4.06.03, 4.06.04, 4.06.05, 4.06.06",
   "what": "Thebes, about 1550 BC. Students help Ahmes the scribe share loaves fairly, using bread problems from his real papyrus. Story, history notes, a problem for each lesson, and 11 pieces.",
   "scene": "ahmes-bread-scene.glb",
-  "lessonOrders": {
-   "4.06.01": {
-    "card": "Is 2 tenths of a loaf the same as 1 fifth? Lay the slices side by side and check.",
-    "ans": "Yes. 2/10 = 1/5",
-    "ask": "Ahmes could have cut fifths instead. Would the builders get more bread? Less?",
-    "files": [
-     "bakery-low-table.glb",
-     "loaf-whole.glb",
-     "loaf-1-10.glb",
-     "loaf-1-5.glb"
-    ],
-    "setup": "One whole loaf on the table to compare, about 10 tenth slices and 5 fifth slices."
-   },
-   "4.06.02": {
-    "card": "One builder gets 6 tenths of a loaf. Is that more or less than half a loaf?",
-    "ans": "More. Half a loaf is 5/10, and 6/10 is one tenth more.",
-    "ask": "How much more bread would a builder need to have a whole loaf?",
-    "files": [
-     "bakery-low-table.glb",
-     "loaf-whole.glb",
-     "loaf-1-10.glb",
-     "loaf-1-2.glb"
-    ],
-    "setup": "One whole loaf to compare, about 10 tenth slices and 2 half slices."
-   },
-   "4.06.03": {
-    "card": "The basket has 12 fifths of a loaf in it. How many whole loaves can you put back together? What is left?",
-    "ans": "2 whole loaves and 2 fifths. 12/5 = 2 2/5",
-    "ask": "How many more fifths would make 3 whole loaves?",
-    "files": [
-     "bakery-low-table.glb",
-     "bakery-reed-basket.glb",
-     "loaf-whole.glb",
-     "loaf-1-5.glb"
-    ],
-    "setup": "12 fifth slices in the basket and one whole loaf to compare."
-   },
-   "4.06.04": {
-    "card": "The basket has 12 fifths of a loaf in it. How many whole loaves can you put back together? What is left?",
-    "ans": "2 whole loaves and 2 fifths. 12/5 = 2 2/5",
-    "ask": "How did you know when a loaf was whole again?",
-    "files": [
-     "bakery-low-table.glb",
-     "bakery-reed-basket.glb",
-     "loaf-whole.glb",
-     "loaf-1-5.glb"
-    ],
-    "setup": "12 fifth slices in the basket and one whole loaf to compare."
-   },
-   "4.06.05": {
-    "card": "The night guards need 5 and 1 half loaves. If you cut every loaf in half, how many halves is that?",
-    "ans": "11 halves. 5 1/2 = 11/2",
-    "ask": "How many guards could each get one half?",
-    "files": [
-     "bakery-low-table.glb",
-     "bakery-reed-basket.glb",
-     "loaf-whole.glb",
-     "loaf-1-2.glb"
-    ],
-    "setup": "11 half slices in the basket and one whole loaf to compare."
-   },
-   "4.06.06": {
-    "card": "Ahmes's own problem: share 2 loaves among 10 builders.",
-    "ans": "2/10 of a loaf each, one tenth from each loaf. 2 ÷ 10 = 2/10",
-    "ask": "Why tenths? Would fifths work too?",
-    "files": [
-     "bakery-low-table.glb",
-     "bakery-papyrus-scroll.glb",
-     "loaf-whole.glb",
-     "loaf-1-10.glb"
-    ],
-    "setup": "2 whole loaves on the table and about 20 tenth slices to swap in as students cut."
-   }
-  },
   "pieces": [
    {
     "name": "Round loaf, whole",
@@ -1218,7 +845,7 @@ var OAOM_VR3D_STORIES = [
     "file": "bakery-reed-basket.glb"
    },
    {
-    "name": "Papyrus scroll, \"Sharing loaves\"",
+    "name": "Papyrus scroll, “Sharing loaves”",
     "size": "48 × 31 cm",
     "file": "bakery-papyrus-scroll.glb"
    },
@@ -1227,7 +854,81 @@ var OAOM_VR3D_STORIES = [
     "size": "84 × 52 × 30 cm",
     "file": "bakery-low-table.glb"
    }
-  ]
+  ],
+  "lessonOrders": {
+   "4.06.01": {
+    "card": "Is 2 tenths of a loaf the same as 1 fifth? Lay the slices side by side and check.",
+    "ans": "Yes. 2/10 = 1/5",
+    "ask": "Ahmes could have cut fifths instead. Would the builders get more bread? Less?",
+    "files": [
+     "bakery-low-table.glb",
+     "loaf-whole.glb",
+     "loaf-1-10.glb",
+     "loaf-1-5.glb"
+    ],
+    "setup": "One whole loaf on the table to compare, about 10 tenth slices and 5 fifth slices."
+   },
+   "4.06.02": {
+    "card": "One builder gets 6 tenths of a loaf. Is that more or less than half a loaf?",
+    "ans": "More. Half a loaf is 5/10, and 6/10 is one tenth more.",
+    "ask": "How much more bread would a builder need to have a whole loaf?",
+    "files": [
+     "bakery-low-table.glb",
+     "loaf-whole.glb",
+     "loaf-1-10.glb",
+     "loaf-1-2.glb"
+    ],
+    "setup": "One whole loaf to compare, about 10 tenth slices and 2 half slices."
+   },
+   "4.06.03": {
+    "card": "The basket has 12 fifths of a loaf in it. How many whole loaves can you put back together? What is left?",
+    "ans": "2 whole loaves and 2 fifths. 12/5 = 2 2/5",
+    "ask": "How many more fifths would make 3 whole loaves?",
+    "files": [
+     "bakery-low-table.glb",
+     "bakery-reed-basket.glb",
+     "loaf-whole.glb",
+     "loaf-1-5.glb"
+    ],
+    "setup": "12 fifth slices in the basket and one whole loaf to compare."
+   },
+   "4.06.04": {
+    "card": "The bakers bring 17 fourths of a loaf. Divide to find how many whole loaves that is, then check with the bread.",
+    "ans": "4 whole loaves and 1 fourth. 17 ÷ 4 = 4 r 1, so 17/4 = 4 1/4",
+    "ask": "How could you check your division with multiplication?",
+    "files": [
+     "bakery-low-table.glb",
+     "bakery-reed-basket.glb",
+     "loaf-whole.glb",
+     "loaf-1-4.glb"
+    ],
+    "setup": "17 fourth slices in the basket and one whole loaf to compare."
+   },
+   "4.06.05": {
+    "card": "The night guards need 5 and 1 half loaves. If you cut every loaf in half, how many halves is that?",
+    "ans": "11 halves. 5 1/2 = 11/2",
+    "ask": "How many guards could each get one half?",
+    "files": [
+     "bakery-low-table.glb",
+     "bakery-reed-basket.glb",
+     "loaf-whole.glb",
+     "loaf-1-2.glb"
+    ],
+    "setup": "11 half slices in the basket and one whole loaf to compare."
+   },
+   "4.06.06": {
+    "card": "Ahmes's own problem: share 2 loaves among 10 builders.",
+    "ans": "2/10 of a loaf each, one tenth from each loaf. 2 ÷ 10 = 2/10",
+    "ask": "Why tenths? Would fifths work too?",
+    "files": [
+     "bakery-low-table.glb",
+     "bakery-papyrus-scroll.glb",
+     "loaf-whole.glb",
+     "loaf-1-10.glb"
+    ],
+    "setup": "2 whole loaves on the table and about 20 tenth slices to swap in as students cut."
+   }
+  }
  },
  {
   "id": "rosas-pie-shop",
@@ -1240,82 +941,6 @@ var OAOM_VR3D_STORIES = [
   "lessons": "4.06.01, 4.06.02, 4.06.03, 4.06.04, 4.06.05, 4.06.06",
   "what": "Students run a corner pie shop for the day: cut, count, compare and share cherry pies and pepperoni pizzas to fill the orders. Story, orders for each lesson with answers, and 20 pieces.",
   "scene": "rosas-pie-shop-scene.glb",
-  "lessonOrders": {
-   "4.06.01": {
-    "card": "A customer wants half a cherry pie, but the only pie left is cut into eighths. How many slices make half?",
-    "ans": "4 eighths. 4/8 = 1/2",
-    "ask": "Could you make half a pie with fourths? With sixths? With fifths? Why not fifths?",
-    "files": [
-     "shop-counter.glb",
-     "shop-pie-tin.glb",
-     "pie-whole.glb",
-     "pie-1-8.glb",
-     "pie-1-2.glb"
-    ],
-    "setup": "8 eighth slices in a tin, one half slice and one whole pie to compare."
-   },
-   "4.06.02": {
-    "card": "Sam has 5 sixths of a pie. Lu has 7 eighths of the same size pie. Who has more?",
-    "ans": "Lu. Each pie is missing one slice, and 1/8 is smaller than 1/6.",
-    "ask": "Did you need a common denominator? What did you look at instead?",
-    "files": [
-     "shop-counter.glb",
-     "shop-pie-tin.glb",
-     "pie-1-6.glb",
-     "pie-1-8.glb"
-    ],
-    "setup": "You need 2 tins: 5 sixth slices in one, 7 eighth slices in the other."
-   },
-   "4.06.03": {
-    "card": "At closing time there are 15 eighths of pie on the counter. Fill the tins. How many whole pies? How many slices are left?",
-    "ans": "1 whole pie and 7 eighths. 15/8 = 1 7/8",
-    "ask": "How many more slices would fill the second tin?",
-    "files": [
-     "shop-counter.glb",
-     "shop-pie-tin.glb",
-     "pie-whole.glb",
-     "pie-1-8.glb"
-    ],
-    "setup": "15 eighth slices on the counter and 2 empty tins."
-   },
-   "4.06.04": {
-    "card": "At closing time there are 15 eighths of pie on the counter. Fill the tins. How many whole pies? How many slices are left?",
-    "ans": "1 whole pie and 7 eighths. 15/8 = 1 7/8",
-    "ask": "How did you know when a tin was full?",
-    "files": [
-     "shop-counter.glb",
-     "shop-pie-tin.glb",
-     "pie-whole.glb",
-     "pie-1-8.glb"
-    ],
-    "setup": "15 eighth slices on the counter and 2 empty tins."
-   },
-   "4.06.05": {
-    "card": "A party orders 4 and 1 half pizzas. Rosa cuts every pizza in half. How many halves is that?",
-    "ans": "9 halves. 4 1/2 = 9/2",
-    "ask": "What if Rosa cut them into fourths instead?",
-    "files": [
-     "shop-counter.glb",
-     "shop-pizza-pan.glb",
-     "pizza-whole.glb",
-     "pizza-1-2.glb"
-    ],
-    "setup": "9 half slices on pans and one whole pizza to compare."
-   },
-   "4.06.06": {
-    "card": "5 pizzas are shared equally by 8 friends. How much does each friend get?",
-    "ans": "5/8 of a pizza each. 5 ÷ 8 = 5/8",
-    "ask": "Why did you cut each pizza into 8 pieces?",
-    "files": [
-     "shop-counter.glb",
-     "shop-pizza-pan.glb",
-     "pizza-whole.glb",
-     "pizza-1-8.glb",
-     "pizza-1-4.glb"
-    ],
-    "setup": "5 whole pizzas on the counter and a stack of eighth slices to swap in. For the second job, fourth slices."
-   }
-  },
   "pieces": [
    {
     "name": "Cherry pie, whole",
@@ -1413,260 +1038,246 @@ var OAOM_VR3D_STORIES = [
     "file": "shop-pizza-box.glb"
    },
    {
-    "name": "\"Today's Orders\" chalkboard",
+    "name": "“Today's Orders” chalkboard",
     "size": "56 × 104 cm",
     "file": "shop-chalkboard.glb"
    }
-  ]
+  ],
+  "lessonOrders": {
+   "4.06.01": {
+    "card": "A customer wants half a cherry pie, but the only pie left is cut into eighths. How many slices make half?",
+    "ans": "4 eighths. 4/8 = 1/2",
+    "ask": "Could you make half a pie with fourths? With sixths? With fifths? Why not fifths?",
+    "files": [
+     "shop-counter.glb",
+     "shop-pie-tin.glb",
+     "pie-whole.glb",
+     "pie-1-8.glb",
+     "pie-1-2.glb"
+    ],
+    "setup": "8 eighth slices in a tin, one half slice and one whole pie to compare."
+   },
+   "4.06.02": {
+    "card": "Sam has 5 sixths of a pie. Lu has 7 eighths of the same size pie. Who has more?",
+    "ans": "Lu. Each pie is missing one slice, and 1/8 is smaller than 1/6.",
+    "ask": "Did you need a common denominator? What did you look at instead?",
+    "files": [
+     "shop-counter.glb",
+     "shop-pie-tin.glb",
+     "pie-1-6.glb",
+     "pie-1-8.glb"
+    ],
+    "setup": "You need 2 tins: 5 sixth slices in one, 7 eighth slices in the other."
+   },
+   "4.06.03": {
+    "card": "At closing time there are 15 eighths of pie on the counter. Fill the tins. How many whole pies? How many slices are left?",
+    "ans": "1 whole pie and 7 eighths. 15/8 = 1 7/8",
+    "ask": "How many more slices would fill the second tin?",
+    "files": [
+     "shop-counter.glb",
+     "shop-pie-tin.glb",
+     "pie-whole.glb",
+     "pie-1-8.glb"
+    ],
+    "setup": "15 eighth slices on the counter and 2 empty tins."
+   },
+   "4.06.04": {
+    "card": "A tray holds 14 thirds of a cherry pie. Divide to find how many whole pies that is, then check by filling tins.",
+    "ans": "4 whole pies and 2 thirds. 14 ÷ 3 = 4 r 2, so 14/3 = 4 2/3",
+    "ask": "Why does the denominator stay 3?",
+    "files": [
+     "shop-counter.glb",
+     "shop-pie-tin.glb",
+     "pie-whole.glb",
+     "pie-1-3.glb"
+    ],
+    "setup": "14 third slices on the counter and 5 empty tins."
+   },
+   "4.06.05": {
+    "card": "A party orders 4 and 1 half pizzas. Rosa cuts every pizza in half. How many halves is that?",
+    "ans": "9 halves. 4 1/2 = 9/2",
+    "ask": "What if Rosa cut them into fourths instead?",
+    "files": [
+     "shop-counter.glb",
+     "shop-pizza-pan.glb",
+     "pizza-whole.glb",
+     "pizza-1-2.glb"
+    ],
+    "setup": "9 half slices on pans and one whole pizza to compare."
+   },
+   "4.06.06": {
+    "card": "5 pizzas are shared equally by 8 friends. How much does each friend get?",
+    "ans": "5/8 of a pizza each. 5 ÷ 8 = 5/8",
+    "ask": "Why did you cut each pizza into 8 pieces?",
+    "files": [
+     "shop-counter.glb",
+     "shop-pizza-pan.glb",
+     "pizza-whole.glb",
+     "pizza-1-8.glb",
+     "pizza-1-4.glb"
+    ],
+    "setup": "5 whole pizzas on the counter and a stack of eighth slices to swap in. For the second job, fourth slices."
+   }
+  }
  },
  {
-  "id": "tally-yard",
-  "title": "Vespasian's Tally Yard",
+  "id": "mosaic-floor",
+  "title": "The Mosaic Floor",
   "feel": "Classical",
   "grades": [
    5
   ],
-  "unit": "Unit 10: Decimals",
-  "what": "Rome, about 1,950 years ago, from the Unit 10 Master Builders Colosseum. Students add and subtract on a marble counting board with tally stones, move stones to multiply by 0.1 and 0.01, and lay mosaic tiles to multiply decimals. Story, history notes, a job for each lesson, and 11 pieces.",
-  "scene": "tally-yard-scene.glb",
+  "unit": "Unit 10: Decimal Operations",
+  "lessons": "5.10.01, 5.10.02, 5.10.03",
+  "what": "Rome, in the days of the Colosseum. Marcus the mosaic maker builds floors from squares (1), strips (0.1) and tiles (0.01). Students put pieces together, break them apart and share them ten ways. Story, a job for each lesson with answers, and 5 pieces.",
+  "scene": "mosaic-floor-scene.glb",
   "pieces": [
    {
-    "name": "Counting board (Tens to Thousandths, with a point marker)",
-    "size": "158 × 64 cm",
-    "file": "countingboard.glb"
+    "name": "Mosaic square, 1 whole (10 × 10 tiles)",
+    "size": "50 × 50 cm",
+    "file": "mosaic-square-1.glb"
    },
    {
-    "name": "Tally stone, 10",
-    "size": "9 cm across",
-    "file": "tallystone-10.glb"
+    "name": "Mosaic strip, 0.1 (10 tiles)",
+    "size": "50 × 5 cm",
+    "file": "mosaic-strip-0-1.glb"
    },
    {
-    "name": "Tally stone, 1",
-    "size": "9 cm across",
-    "file": "tallystone-1.glb"
+    "name": "Mosaic tile, 0.01",
+    "size": "5 × 5 cm",
+    "file": "mosaic-tile-0-01.glb"
    },
    {
-    "name": "Tally stone, 0.1",
-    "size": "9 cm across",
-    "file": "tallystone-0-1.glb"
+    "name": "Work table",
+    "size": "160 × 80 × 75 cm",
+    "file": "mosaic-work-table.glb"
    },
    {
-    "name": "Tally stone, 0.01",
-    "size": "9 cm across",
-    "file": "tallystone-0-01.glb"
-   },
-   {
-    "name": "Tally stone, 0.001",
-    "size": "9 cm across",
-    "file": "tallystone-0-001.glb"
-   },
-   {
-    "name": "Mosaic panel, 1 square meter (10 × 10)",
-    "size": "104 × 104 cm; the grid is 100 × 100",
-    "file": "mosaicpanel-1-square-meter.glb"
-   },
-   {
-    "name": "Mosaic tile, 0.01 square meter",
-    "size": "10 × 10 cm",
-    "file": "mosaictile-hundredth.glb"
-   },
-   {
-    "name": "Mosaic strip of ten tiles, 0.1 square meter",
-    "size": "100 × 10 cm",
-    "file": "mosaicstrip-tenth.glb"
-   },
-   {
-    "name": "Vespasian's wax tablet on a stand",
-    "size": "56 × 112 cm",
-    "file": "yard-wax-tablet.glb"
-   },
-   {
-    "name": "Stone work table",
-    "size": "170 × 80 × 70 cm",
-    "file": "yard-stone-table.glb"
+    "name": "Wax tablet, Jobs",
+    "size": "40 × 30 cm, stands up",
+    "file": "mosaic-wax-tablet.glb"
    }
   ],
   "lessonOrders": {
    "5.10.01": {
-    "card": "Two carts of sand arrive: 1.346 measures and 0.785 measures. Put both loads on the board and give Vespasian one number.",
-    "ans": "2.131 measures, with three trades (thousandths, hundredths, tenths).",
-    "ask": "Why did you need three trades? Could you have predicted that?",
+    "card": "One crew lays 0.8 of a square. Another crew lays 0.57. How much floor is that in all?",
+    "ans": "1.37 squares. 0.8 + 0.57 = 1.37 (trade 10 strips for 1 square)",
+    "ask": "Why did you have to trade? How many strips were left after?",
     "files": [
-     "countingboard.glb",
-     "tallystone-1.glb",
-     "tallystone-0-1.glb",
-     "tallystone-0-01.glb",
-     "tallystone-0-001.glb",
-     "yard-wax-tablet.glb"
+     "mosaic-square-1.glb",
+     "mosaic-strip-0-1.glb",
+     "mosaic-tile-0-01.glb",
+     "mosaic-work-table.glb",
+     "mosaic-wax-tablet.glb"
     ],
-    "setup": "Counting board on the table with a pile of about 10 stones of each color."
+    "setup": "Work table with about 2 squares, 15 strips and 10 tiles nearby."
    },
    "5.10.02": {
-    "card": "The yard had 3.2 measures of lime. The mortar crew used 1.465 measures. How much lime is left?",
-    "ans": "1.735 measures. 3.200 − 1.465 = 1.735",
-    "ask": "Why is it helpful to think of 3.2 as 3.200 here?",
+    "card": "Marcus has 1.2 squares of floor. He takes away 0.46 for a doorway. How much floor is left?",
+    "ans": "0.74 of a square. 1.20 − 0.46 = 0.74 (break a strip, then the square)",
+    "ask": "Why is 1.2 the same as 1.20?",
     "files": [
-     "countingboard.glb",
-     "tallystone-1.glb",
-     "tallystone-0-1.glb",
-     "tallystone-0-01.glb",
-     "tallystone-0-001.glb",
-     "yard-wax-tablet.glb"
+     "mosaic-square-1.glb",
+     "mosaic-strip-0-1.glb",
+     "mosaic-tile-0-01.glb",
+     "mosaic-work-table.glb",
+     "mosaic-wax-tablet.glb"
     ],
-    "setup": "Counting board on the table with a pile of about 10 stones of each color."
+    "setup": "Work table with about 2 squares, 12 strips and 12 tiles nearby."
    },
    "5.10.03": {
-    "card": "Vespasian has 26 measures of sand. One section needs 0.1 of it, another needs 0.01 of it. How much for each?",
-    "ans": "26 × 0.1 = 2.6 and 26 × 0.01 = 0.26 (every stone moves one or two columns right).",
-    "ask": "Is the answer bigger or smaller than 26? Why does that make sense?",
+    "card": "Marcus shares 4.3 squares of tiles equally among 10 rooms. How much does each room get? That is 4.3 × 0.1.",
+    "ans": "0.43 of a square. 4.3 × 0.1 = 0.43 (every square becomes a strip, every strip a tile)",
+    "ask": "Is 0.43 more or less than 4.3? Why does that make sense?",
     "files": [
-     "countingboard.glb",
-     "tallystone-10.glb",
-     "tallystone-1.glb",
-     "tallystone-0-1.glb",
-     "tallystone-0-01.glb",
-     "yard-wax-tablet.glb"
+     "mosaic-square-1.glb",
+     "mosaic-strip-0-1.glb",
+     "mosaic-tile-0-01.glb",
+     "mosaic-work-table.glb",
+     "mosaic-wax-tablet.glb"
     ],
-    "setup": "Counting board with 2 tens stones and 6 ones stones, plus spare tenths and hundredths stones."
-   },
-   "5.10.04": {
-    "card": "The emperor's box needs a mosaic panel 0.7 m long and 0.6 m wide. How much of a square meter of tiles is that?",
-    "ans": "0.42 square meters: 42 tiles of 0.01. 0.7 × 0.6 = 0.42",
-    "ask": "With two panels side by side, what is 1.3 × 0.4?",
-    "files": [
-     "mosaicpanel-1-square-meter.glb",
-     "mosaicstrip-tenth.glb",
-     "mosaictile-hundredth.glb",
-     "yard-wax-tablet.glb"
-    ],
-    "setup": "Mosaic panel on the floor, about 10 tenth strips and 50 hundredth tiles."
+    "setup": "Work table with 7 squares, about 10 strips and 10 tiles nearby."
    }
-  },
-  "lessons": "5.10.01, 5.10.02, 5.10.03, 5.10.04"
+  }
  },
  {
-  "id": "science-lab",
-  "title": "The Science Lab",
+  "id": "chocolate-shop",
+  "title": "The Chocolate Shop",
   "feel": "Modern",
   "grades": [
    5
   ],
-  "unit": "Unit 10: Decimals",
-  "what": "A school science lab before Science Night. Students measure liquids in a place-value rack from 10 L down to 0.001 L, swap containers to multiply by 0.1 and 0.01, and cross colored filters on a light table to multiply decimals. Story, a job for each lesson, and 11 pieces.",
-  "scene": "science-lab-scene.glb",
+  "unit": "Unit 10: Decimal Operations",
+  "lessons": "5.10.01, 5.10.02, 5.10.03",
+  "what": "A chocolate shop where every bar snaps into 10 rows of 10 squares: bar 1, row 0.1, square 0.01. Students put orders together, break bars apart and share bars ten ways. Story, a job for each lesson with answers, and 5 pieces.",
+  "scene": "chocolate-shop-scene.glb",
   "pieces": [
    {
-    "name": "Liquid rack, Liters (Tens to Thousandths, with a point marker)",
-    "size": "158 × 44 cm",
-    "file": "liquidrack.glb"
+    "name": "Chocolate bar, 1 whole (10 × 10 squares)",
+    "size": "40 × 40 cm",
+    "file": "chocolate-bar-1.glb"
    },
    {
-    "name": "Jug, 10 L",
-    "size": "23 × 33 cm",
-    "file": "jug-10-l.glb"
+    "name": "Chocolate row, 0.1 (10 squares)",
+    "size": "40 × 4 cm",
+    "file": "chocolate-row-0-1.glb"
    },
    {
-    "name": "Bottle, 1 L",
-    "size": "12 × 25 cm",
-    "file": "bottle-1-l.glb"
+    "name": "Chocolate square, 0.01",
+    "size": "4 × 4 cm",
+    "file": "chocolate-square-0-01.glb"
    },
    {
-    "name": "Beaker, 0.1 L",
-    "size": "10 × 12 cm",
-    "file": "beaker-0-1-l.glb"
+    "name": "Gift box (holds one bar)",
+    "size": "46 × 46 cm",
+    "file": "chocolate-gift-box.glb"
    },
    {
-    "name": "Test tube in a holder, 0.01 L",
-    "size": "5 × 18 cm",
-    "file": "testtube-0-01-l.glb"
-   },
-   {
-    "name": "Vial in a holder, 0.001 L",
-    "size": "3 × 7 cm",
-    "file": "vial-0-001-l.glb"
-   },
-   {
-    "name": "Light table, 1 square meter (10 × 10)",
-    "size": "108 × 108 cm; the grid is 100 × 100",
-    "file": "lighttable-1-square-meter.glb"
-   },
-   {
-    "name": "Filter strip, blue, 0.1 square meter",
-    "size": "100 × 10 cm, see-through",
-    "file": "filterstrip-tenth-blue.glb"
-   },
-   {
-    "name": "Filter strip, gold, 0.1 square meter",
-    "size": "100 × 10 cm, see-through",
-    "file": "filterstrip-tenth-gold.glb"
-   },
-   {
-    "name": "Lab bench",
-    "size": "180 × 80 × 90 cm",
-    "file": "lab-bench.glb"
-   },
-   {
-    "name": "Lab Jobs whiteboard",
-    "size": "94 × 132 cm",
-    "file": "lab-whiteboard.glb"
+    "name": "Shop counter",
+    "size": "170 × 65 × 92 cm",
+    "file": "chocolate-counter.glb"
    }
   ],
   "lessonOrders": {
    "5.10.01": {
-    "card": "The fizzing experiment needs 0.875 L of water and 1.46 L of juice mixed together. How much liquid is that?",
-    "ans": "2.335 L. 0.875 + 1.460 = 2.335",
-    "ask": "Why does writing 1.46 as 1.460 help you line up the bays?",
+    "card": "A customer buys 0.35 of a bar, then comes back for 0.9 of a bar more. How much chocolate is that?",
+    "ans": "1.25 bars. 0.35 + 0.9 = 1.25 (trade 10 rows for a bar)",
+    "ask": "Why did 0.9 go with the rows and not the squares?",
     "files": [
-     "liquidrack.glb",
-     "bottle-1-l.glb",
-     "beaker-0-1-l.glb",
-     "testtube-0-01-l.glb",
-     "vial-0-001-l.glb",
-     "lab-whiteboard.glb"
+     "chocolate-bar-1.glb",
+     "chocolate-row-0-1.glb",
+     "chocolate-square-0-01.glb",
+     "chocolate-gift-box.glb",
+     "chocolate-counter.glb"
     ],
-    "setup": "Rack on the bench with about 10 of each container nearby."
+    "setup": "Counter with the gift box, about 15 rows and 10 squares."
    },
    "5.10.02": {
-    "card": "The big jug holds 2.5 L of salt water. You pour out 0.638 L for the crystal test. How much is left?",
-    "ans": "1.862 L. 2.500 − 0.638 = 1.862",
-    "ask": "Which bays did you have to swap in? Why those?",
+    "card": "The shop has 2 whole bars. A customer buys 0.65 of a bar. How much is left?",
+    "ans": "1.35 bars. 2.00 − 0.65 = 1.35 (break a bar, then a row)",
+    "ask": "Why did you need to break two times?",
     "files": [
-     "liquidrack.glb",
-     "bottle-1-l.glb",
-     "beaker-0-1-l.glb",
-     "testtube-0-01-l.glb",
-     "vial-0-001-l.glb",
-     "lab-whiteboard.glb"
+     "chocolate-bar-1.glb",
+     "chocolate-row-0-1.glb",
+     "chocolate-square-0-01.glb",
+     "chocolate-gift-box.glb",
+     "chocolate-counter.glb"
     ],
-    "setup": "Rack on the bench with about 10 of each container nearby."
+    "setup": "Counter with 2 whole bars, about 10 rows and 10 squares to break into."
    },
    "5.10.03": {
-    "card": "The lab has 37 L of distilled water. Each table gets 0.1 of it, and the plant station gets 0.01 of it. How much for each?",
-    "ans": "37 × 0.1 = 3.7 L and 37 × 0.01 = 0.37 L (every container swaps for the next smaller one).",
-    "ask": "Multiplying by 0.1 is the same as dividing by what?",
+    "card": "Ms. Park shares 3.6 bars equally among 10 classes. How much does each class get? That is 3.6 × 0.1.",
+    "ans": "0.36 of a bar. 3.6 × 0.1 = 0.36",
+    "ask": "Each class gets less than 1 bar. Why does that make sense?",
     "files": [
-     "liquidrack.glb",
-     "jug-10-l.glb",
-     "bottle-1-l.glb",
-     "beaker-0-1-l.glb",
-     "testtube-0-01-l.glb",
-     "lab-whiteboard.glb"
+     "chocolate-bar-1.glb",
+     "chocolate-row-0-1.glb",
+     "chocolate-square-0-01.glb",
+     "chocolate-gift-box.glb",
+     "chocolate-counter.glb"
     ],
-    "setup": "Rack with 3 jugs and 7 bottles, plus spare bottles, beakers and test tubes for the swaps."
-   },
-   "5.10.04": {
-    "card": "A seedling light panel is 0.8 m long and 0.5 m wide. How much of a square meter does it light up?",
-    "ans": "0.4 square meters: 40 overlap squares of 0.01. 0.8 × 0.5 = 0.4",
-    "ask": "With two light tables side by side, what is 1.2 × 0.6?",
-    "files": [
-     "lighttable-1-square-meter.glb",
-     "filterstrip-tenth-blue.glb",
-     "filterstrip-tenth-gold.glb",
-     "lab-whiteboard.glb"
-    ],
-    "setup": "Light table, 8 gold strips and 5 blue strips."
+    "setup": "Counter with 6 whole bars, about 10 rows and 10 squares."
    }
-  },
-  "lessons": "5.10.01, 5.10.02, 5.10.03, 5.10.04"
+  }
  }
 ];

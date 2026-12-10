@@ -1,0 +1,100 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pythagoras&#x27; Garden Path · VR story kit · OAO Math</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Lora:wght@700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:'Nunito',system-ui,sans-serif;color:#0E1C42;background:#F5F6FA;line-height:1.5;font-size:17px}
+.wrap{max-width:900px;margin:0 auto;padding:0 1.1rem 3rem}
+header.top{background:#0E1C42;color:#fff;padding:1rem 0 1.4rem}
+header.top .wrap{padding-bottom:0}
+.crumb{font-size:.85rem;opacity:.85}.crumb a{color:#fff}
+h1{font-family:'Lora',Georgia,serif;font-size:2.1rem;margin:.4rem 0 .2rem;line-height:1.15}
+.pitch{font-size:1.1rem;margin:.2rem 0 0;max-width:62ch;opacity:.95}
+.hero{width:100%;border-radius:16px;display:block;margin:1.2rem 0 .6rem;background:#DDDDE0;aspect-ratio:16/10;object-fit:cover}
+.btns{display:flex;flex-wrap:wrap;gap:.6rem;margin:.6rem 0 1.2rem}
+.btn{display:inline-flex;align-items:center;gap:.4em;border:2px solid #C9D0E0;background:#fff;color:#0E1C42;border-radius:999px;padding:.45em 1em;font-weight:800;text-decoration:none;min-height:42px}
+.btn.primary{background:#6B46C1;border-color:#6B46C1;color:#fff}
+.btn:focus-visible{outline:3px solid #F2B705;outline-offset:2px}
+section{background:#fff;border-radius:16px;box-shadow:0 2px 10px rgba(14,28,66,.07);padding:1.1rem 1.3rem;margin:0 0 1rem}
+h2{font-family:'Lora',Georgia,serif;font-size:1.35rem;margin:.1rem 0 .6rem;color:#0E1C42}
+h3{font-size:1.05rem;margin:1rem 0 .3rem}
+.glance{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:.6rem .9rem;margin:0;padding:0;list-style:none}
+.glance li{background:#F1EDFB;border-radius:10px;padding:.5rem .7rem;font-size:.95rem}
+.glance b{display:block;font-size:.75rem;letter-spacing:.04em;text-transform:uppercase;color:#6B46C1}
+.story{font-size:1.12rem;background:#FFF9EC;border-left:6px solid #F2B705}
+.story p{margin:.5rem 0}
+.note{font-size:.88rem;color:#5B6478}
+ol.steps li,ul.tidy li{margin:.3rem 0}
+.order{border:2px solid #E3E7F1;border-radius:12px;padding:.8rem 1rem;margin:.7rem 0;break-inside:avoid}
+.order .tag{display:inline-block;font-size:.75rem;font-weight:800;border-radius:999px;padding:.1em .6em;background:#E5F5EC;color:#23915A;margin-right:.4rem}
+.order .card{font-size:1.08rem;font-weight:800;margin:.35rem 0 .45rem}
+.order dl{display:grid;grid-template-columns:8.5rem 1fr;gap:.25rem .8rem;margin:0;font-size:.95rem}
+.order dt{font-weight:800;color:#5B6478}.order dd{margin:0}
+table.kit{width:100%;border-collapse:collapse;font-size:.92rem}
+table.kit th,table.kit td{text-align:left;padding:.35rem .5rem;border-top:1px solid #E3E7F1;vertical-align:top}
+table.kit th{font-size:.78rem;text-transform:uppercase;letter-spacing:.04em;color:#5B6478}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media (max-width:640px){.two{grid-template-columns:1fr}.order dl{grid-template-columns:1fr}.order dt{margin-top:.3rem}h1{font-size:1.7rem}}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-size:.82em;line-height:1.05;margin:0 .1em}
+.fr span:first-child{border-bottom:2px solid currentColor;padding:0 .15em}
+.fr span:last-child{padding:0 .15em}
+.src{font-size:.85rem;color:#5B6478}.src a{color:#5B6478}
+@media print{body{background:#fff;font-size:12pt}header.top{background:#fff;color:#0E1C42;border-bottom:3px solid #0E1C42}.crumb,.btns{display:none}
+section{box-shadow:none;border:1px solid #E3E7F1}h2{break-after:avoid}.hero{max-height:300px}}
+</style></head><body>
+<header class="top"><div class="wrap"><div class="crumb"><a href="../../../index.html">Math Manipulatives Library</a> › 3D for VR › Story kits</div>
+<h1>Pythagoras' Garden Path</h1><p class="pitch">A stone path runs through Pythagoras' garden, from the gate post (0) to the fountain post (1). Students lay stepping stones of one size along the path, count them, and set a lamp on the spot.</p></div></header>
+<main class="wrap">
+<img class="hero" src="hero.jpg" alt="A pale stone path on the floor with a post marked 0 at one end and 1 at the other, an extra path running on to 2, colored stepping stones beside it and a clay lamp.">
+<div class="btns"><a class="btn primary" href="#setup">⬇ Files for today's lesson</a><a class="btn" href="pythagoras-garden.zip" download>⬇ Whole kit (.zip)</a><a class="btn" href="pythagoras-garden-scene.glb" download>⬇ Ready-made scene (.glb)</a><a class="btn" href="#" onclick="window.print();return false">🖨 Print this guide</a></div>
+<section><h2>At a glance</h2><ul class="glance">
+<li><b>Grade</b>Grade 3</li>
+<li><b>Chapter</b>Chapter 9: Fractions (Storybook: Pythagoras’ Singing String)</li>
+<li><b>Lessons</b>3.09.02 to 3.09.04, Quarter 3, week 19</li>
+<li><b>Standards</b>MA.3.FR.1.1, MA.3.FR.1.2, MA.3.FR.2.1</li>
+<li><b>Time</b>15 to 20 minutes</li>
+<li><b>Grouping</b>Pairs: one lays the stones, one counts and sets the lamp</li>
+<li><b>Feel</b>Classical, calm, simple</li>
+</ul></section>
+<section class="story"><h2>The story (read it aloud)</h2><p>Hoo! Let's step out of our old book and into Pythagoras' garden. A stone path runs from the garden gate to the fountain. The gate post says 0. The fountain post says 1.</p>
+<p>Pythagoras loves things cut into equal parts, just like his singing string. Tonight his students will walk the path by lamplight, and he wants every lamp in exactly the right spot.</p>
+<p>Lay stepping stones along the path, all the same size, starting at the gate. Count them as you go. Then set the lamp where Pythagoras asks. Ready? Let's walk.</p><p class="note">About one minute. Read it before students put on their headsets, or play it in the room.</p></section>
+<section><h2>Why this fits</h2><p>In Chapter 9 the singing string becomes a number line. The garden path is that number line, big enough to walk on. It runs from 0 to 1, and stepping stones of one size cut it into equal parts, just like fraction tiles. Students count stones from 0 and set the lamp where the stones end, so a fraction becomes a place on the line. The extra path from 1 to 2 gives fractions past 1 somewhere to live.</p></section>
+<section id="setup"><h2>Set up the room</h2><ol class="steps">
+<li><b>Pick today's lesson</b> in the table below and download just its files. Each lesson needs only 3 to 5 pieces.</li>
+<li><b>Upload</b> them to My Files at xr.optimaed.com, then bring them into your Arthur room.</li>
+<li><b>Make copies</b> where the set-up note asks for more than one. If a piece won't copy in Arthur, upload its file again.</li>
+<li><b>Write the job</b> for today's lesson on a sticky note or the room&#8217;s whiteboard in Arthur. The jobs are below.</li></ol>
+<table class="kit lessons"><thead><tr><th>Lesson</th><th>Set up</th><th>Files</th></tr></thead><tbody>
+<tr><td><b>3.09.02</b><br><a href="lessons/pythagoras-garden-3.09.02.zip" download>⬇ 5 files (.zip)</a></td><td>Lay the path on the floor with the extra path after the 1 post. You need about 3 third stones, 5 fourth stones and 2 lamps.</td><td>Stone path, 0 to 1, with a post at each end<br>Extra path, 1 to 2<br>Stepping stone, <span class="fr"><span>1</span><span>3</span></span><br>Stepping stone, <span class="fr"><span>1</span><span>4</span></span><br>Clay lamp (marks a spot)</td></tr>
+<tr><td><b>3.09.03</b><br><a href="lessons/pythagoras-garden-3.09.03.zip" download>⬇ 3 files (.zip)</a></td><td>You need 2 paths side by side with the 0 posts lined up, about 8 eighth stones for each path, and 2 lamps.</td><td>Stone path, 0 to 1, with a post at each end<br>Stepping stone, <span class="fr"><span>1</span><span>8</span></span><br>Clay lamp (marks a spot)</td></tr>
+<tr><td><b>3.09.04</b><br><a href="lessons/pythagoras-garden-3.09.04.zip" download>⬇ 4 files (.zip)</a></td><td>You need 2 paths side by side with the 0 posts lined up, 6 sixth stones for one path, 8 eighth stones for the other, and 2 lamps.</td><td>Stone path, 0 to 1, with a post at each end<br>Stepping stone, <span class="fr"><span>1</span><span>6</span></span><br>Stepping stone, <span class="fr"><span>1</span><span>8</span></span><br>Clay lamp (marks a spot)</td></tr>
+</tbody></table>
+<p class="note"><b>Want the whole world?</b> The full kit has every piece plus a ready-made scene with the path from 0 to 1, the extra path from 1 to 2, two stepping stones of each size beside the path, and a lamp. The scene file has not been tested in Arthur yet. If it loads as one object that won't come apart, use it as a backdrop and bring in the lesson files for the pieces students handle. The path is 2 meters from the 0 post to the 1 post. Each stepping stone is exactly one half, one third, one fourth, one sixth or one eighth of that, so a row of same-size stones ends right at the 1 post. The extra path is another 2 meters, from 1 to 2. The garden is made up for this kit.</p></section>
+<section><h2>Pythagoras' jobs</h2><p>One per lesson. Each is new: none of these numbers come from the lesson's Independent Practice.</p>
+<div class="order"><span class="tag">3.09.02</span><b>Fractions on a number line</b>
+<div class="card">“Pythagoras wants a lamp 1 third of the way to the fountain. Lay third stones from the gate. Set the lamp where the first stone ends.”</div><dl><dt>Students</dt><dd>Start at the 0 post. Lay third stones end to end until you reach the 1 post. Then set the lamp where the first stone ends.</dd><dt>Answer</dt><dd>At the end of 1 stone out of 3 equal stones. That spot is <span class="fr"><span>1</span><span>3</span></span>.</dd><dt>Listen for</dt><dd>“1 stone out of 3 equal stones.”</dd><dt>Then ask</dt><dd>How many third stones fit from 0 to 1?</dd></dl></div>
+<div class="order"><span class="tag">3.09.02</span><b>Past 1</b>
+<div class="card">“Put the extra path after the fountain. Set a lamp at 5 fourths.”</div><dl><dt>Students</dt><dd>Lay fourth stones from 0 and count out loud as you go.</dd><dt>Answer</dt><dd>1 fourth past the 1 post. <span class="fr"><span>4</span><span>4</span></span> is 1, then 1 more fourth.</dd><dt>Listen for</dt><dd>“4 fourths make 1, then 5 fourths.”</dd><dt>Then ask</dt><dd>How many more fourths to reach 2?</dd></dl></div>
+<div class="order"><span class="tag">3.09.03</span><b>Comparing, same denominator</b>
+<div class="card">“Two students walk on two paths side by side. One stops at 4 eighths, the other at 6 eighths. Set a lamp at each spot. Who walked farther?”</div><dl><dt>Students</dt><dd>Line up the 0 posts. Lay eighth stones on both paths. Set a lamp after 4 stones on one path and after 6 stones on the other.</dd><dt>Answer</dt><dd>The student at 6 eighths. <span class="fr"><span>6</span><span>8</span></span> &gt; <span class="fr"><span>4</span><span>8</span></span></dd><dt>Listen for</dt><dd>“Same size stones, and 6 stones is more than 4.”</dd><dt>Then ask</dt><dd>When both paths use eighths, what is the only thing you need to look at?</dd></dl></div>
+<div class="order"><span class="tag">3.09.04</span><b>Comparing, same numerator</b>
+<div class="card">“Lay sixth stones on one path and eighth stones on the other. Set a lamp after 1 stone on each path. Which lamp is farther from the gate?”</div><dl><dt>Students</dt><dd>Line up the 0 posts. Fill each path to 1 first, so you can see how many stones fit. Then set a lamp after the first stone.</dd><dt>Answer</dt><dd>The lamp at 1 sixth. <span class="fr"><span>1</span><span>6</span></span> &gt; <span class="fr"><span>1</span><span>8</span></span></dd><dt>Listen for</dt><dd>“More stones fit, so each stone is shorter.”</dd><dt>Then ask</dt><dd>Why is a sixth stone longer than an eighth stone?</dd></dl></div>
+</section>
+<section class="two"><div><h2>Questions to ask</h2><ul class="tidy"><li>What do you notice about the stones? What do you wonder?</li><li>Where is 0? Where is 1?</li><li>How many stones of this size fit from 0 to 1?</li><li>How many stones did you count before the lamp?</li><li>Can a fraction go past the fountain? Show me on the extra path.</li></ul></div><div><h2>Mix-ups to watch for</h2><ul class="tidy"><li>Starting the stones somewhere other than the 0 post.</li><li>Mixing stone sizes on one path.</li><li>Thinking <span class="fr"><span>1</span><span>8</span></span> is farther than <span class="fr"><span>1</span><span>6</span></span> because 8 is bigger than 6.</li><li>Thinking fractions stop at the fountain post (1).</li></ul></div></section>
+<section class="two"><div><h2>Make it easier</h2><ul class="tidy"><li>Start with the half and fourth stones only.</li><li>Fill the whole path with stones first, then count from 0 to set the lamp.</li><li>Use the Fraction Tiles or Number Line tool in the Math Tools Library first, then try it in VR.</li></ul></div><div><h2>Make it harder</h2><ul class="tidy"><li>Find a spot where a half stone and two fourth stones end in the same place.</li><li>Set a lamp past 1 and have a partner name the fraction.</li><li>Set the lamp at 3 halves. Which other stones also end there?</li></ul></div></section>
+<section><h2>What students turn in</h2><p>Same as the weekly VR page: students take a photo or a 30-second video in the headset and upload it to the Canvas assignment.</p>
+<ul class="tidy"><li><b>Photo:</b> the stones on the path with the lamp at the answer.</li>
+<li><b>30-second video:</b> the student says the job, counts the stones, and answers in a full sentence: “The lamp is at <span class="fr"><span>1</span><span>3</span></span> because it is 1 stone out of 3 equal stones.”</li>
+<li><b>No headset?</b> Use the Fraction Tiles or Number Line tool in the Math Tools Library and turn in a picture, or draw the path and label it.</li></ul></section>
+<section><h2>What's in the kit</h2><table class="kit"><thead><tr><th>Piece</th><th>Size in VR</th><th>File</th></tr></thead><tbody>
+<tr><td>Stone path, 0 to 1, with a post at each end</td><td>214 × 57 cm; 0 to 1 is 200 cm</td><td><a href="pieces/path-0-to-1.glb" download><code>path-0-to-1.glb</code></a></td></tr>
+<tr><td>Extra path, 1 to 2</td><td>211 × 57 cm; 1 to 2 is 200 cm</td><td><a href="pieces/path-1-to-2.glb" download><code>path-1-to-2.glb</code></a></td></tr>
+<tr><td>Stepping stone, <span class="fr"><span>1</span><span>2</span></span></td><td>100 × 30 cm, violet</td><td><a href="pieces/stone-1-2.glb" download><code>stone-1-2.glb</code></a></td></tr>
+<tr><td>Stepping stone, <span class="fr"><span>1</span><span>3</span></span></td><td>67 × 30 cm, orange-brown</td><td><a href="pieces/stone-1-3.glb" download><code>stone-1-3.glb</code></a></td></tr>
+<tr><td>Stepping stone, <span class="fr"><span>1</span><span>4</span></span></td><td>50 × 30 cm, gold</td><td><a href="pieces/stone-1-4.glb" download><code>stone-1-4.glb</code></a></td></tr>
+<tr><td>Stepping stone, <span class="fr"><span>1</span><span>6</span></span></td><td>33 × 30 cm, blue</td><td><a href="pieces/stone-1-6.glb" download><code>stone-1-6.glb</code></a></td></tr>
+<tr><td>Stepping stone, <span class="fr"><span>1</span><span>8</span></span></td><td>25 × 30 cm, magenta</td><td><a href="pieces/stone-1-8.glb" download><code>stone-1-8.glb</code></a></td></tr>
+<tr><td>Clay lamp (marks a spot)</td><td>14 × 20 cm</td><td><a href="pieces/garden-lamp.glb" download><code>garden-lamp.glb</code></a></td></tr>
+</tbody></table><p class="note">.glb files work in Arthur and most other VR and 3D apps. Pieces are VR size: big enough to grab in a headset.</p></section>
+<p class="note">OAO Math · Grade 3 · Chapter 9 (classical) · VR story kit. Made to match the Math Manipulatives Library.</p></main></body></html>
