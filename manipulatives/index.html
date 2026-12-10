@@ -184,6 +184,7 @@ details.ways .ways-grid{margin-top:1rem}
 .lstory img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:8px;background:#DDDDE0}
 .lst-t{font-weight:700}.lst-card{margin:.35rem 0;font-weight:700}.lst-meta{margin:0 0 .5rem;font-size:.9rem;color:var(--mute)}.lst-meta b{color:var(--ink)}
 .lst-ls{display:flex;flex-direction:column;gap:.15rem;margin-top:.2rem}
+.lst-lr{display:flex;justify-content:space-between;align-items:baseline;gap:.6rem}.lst-dl{font-size:.8rem;white-space:nowrap;color:var(--violet)}
 .lst-l{all:unset;cursor:pointer;color:var(--ink);font-size:.86rem}.lst-l:hover,.lst-l:focus-visible{color:var(--violet);text-decoration:underline}.lst-l b{color:var(--violet)}
 @media (max-width:560px){.lstory{grid-template-columns:1fr}}
 .card.vr img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;background:#DDDDE0;display:block}
@@ -424,7 +425,9 @@ select.fsel{border:2px solid var(--line);border-radius:999px;padding:.3em .8em;m
       var od = k.lessonOrders[l.id];
       h += '<div class="lstory"><img src="' + storyBase(k) + 'thumb.jpg" alt="" loading="lazy"><div><div class="lst-t">🥽 VR story kit for this lesson: <b>' + esc(k.title) + '</b> <span class="badge model">' + esc(k.feel) + '</span></div>' +
         '<p class="lst-card">“' + fracTxt(od.card) + '”</p><p class="lst-meta"><b>Answer:</b> ' + fracTxt(od.ans) + (od.ask ? ' · <b>Then ask:</b> ' + fracTxt(od.ask) : '') + '</p>' +
-        '<div class="om-row"><a class="om-btn small primary" href="' + storyBase(k) + 'index.html" target="_blank" rel="noopener">Read the teaching guide ↗</a><a class="om-btn small" href="' + storyBase(k) + k.id + '.zip" download>Download the kit (.zip)</a></div></div></div>';
+        (od.setup ? '<p class="lst-meta"><b>Set up:</b> ' + fracTxt(od.setup) + '</p>' : '') +
+        '<div class="om-row">' + (od.files ? '<a class="om-btn small primary" href="' + storyBase(k) + 'lessons/' + k.id + '-' + l.id + '.zip" download title="' + esc(od.files.join(', ')) + '">⬇ This lesson\'s files (' + od.files.length + ')</a>' : '') +
+        '<a class="om-btn small' + (od.files ? '' : ' primary') + '" href="' + storyBase(k) + 'index.html" target="_blank" rel="noopener">Read the teaching guide ↗</a><a class="om-btn small" href="' + storyBase(k) + k.id + '.zip" download>Whole kit (.zip)</a></div></div></div>';
     });
     return h + '</article>';
   }
@@ -673,13 +676,13 @@ select.fsel{border:2px solid var(--line);border-radius:999px;padding:.3em .8em;m
       '<p class="om-hint" style="margin:.3rem 0 0">The .glb files also work in most other VR and 3D apps.</p></details>';
     var stories = (window.OAOM_VR3D_STORIES || []).filter(function (k) { return st.tg === 'all' || k.grades.indexOf(+st.tg) > -1; });
     if (stories.length) {
-      h += '<section class="group"><h2>Story kits</h2><p class="vr-intro">A story world for a unit, a teaching guide and the pieces to act it out. Read the guide to decide if it fits your class.</p><div class="cards">';
+      h += '<section class="group"><h2>Story kits</h2><p class="vr-intro">A story world for a unit, a teaching guide and the pieces to act it out. Read the guide to decide if it fits your class. Each lesson has its own small download with just the pieces it needs.</p><div class="cards">';
       stories.forEach(function (k) {
         var base = 'vr3d/stories/' + k.id + '/';
         h += '<article class="card vr story"><img src="' + base + 'thumb.jpg" alt="' + esc(k.title) + ' scene in 3D" loading="lazy"><h3>' + esc(k.title) + '</h3>' +
           '<div class="badges">' + runs(k.grades).map(function (r) { return '<span class="badge">' + r + '</span>'; }).join('') + '<span class="badge kit">' + esc(k.unit) + '</span><span class="badge model">' + esc(k.feel) + '</span></div>' +
-          '<p class="what">' + esc(k.what) + '</p><div class="kitl"><b>Fits these lessons:</b><div class="lst-ls">' + Object.keys(k.lessonOrders || {}).sort().map(function (id) { var L = D.lessonById(id); return '<button type="button" class="lst-l" data-golesson="' + id + '"><b>' + id + '</b> ' + esc(L ? L.title : '') + '</button>'; }).join('') + '</div></div>' +
-          '<div class="om-row"><a class="om-btn small primary" href="' + base + 'index.html" target="_blank" rel="noopener">Read the teaching guide ↗</a><a class="om-btn small" href="' + base + k.id + '.zip" download>Download the kit (.zip)</a></div></article>';
+          '<p class="what">' + esc(k.what) + '</p><div class="kitl"><b>Fits these lessons:</b><div class="lst-ls">' + Object.keys(k.lessonOrders || {}).sort().map(function (id) { var L = D.lessonById(id); var od = k.lessonOrders[id]; return '<span class="lst-lr"><button type="button" class="lst-l" data-golesson="' + id + '"><b>' + id + '</b> ' + esc(L ? L.title : '') + '</button>' + (od.files ? '<a class="lst-dl" href="' + base + 'lessons/' + k.id + '-' + id + '.zip" download aria-label="Download the ' + od.files.length + ' files for lesson ' + id + '">⬇ ' + od.files.length + ' files</a>' : '') + '</span>'; }).join('') + '</div></div>' +
+          '<div class="om-row"><a class="om-btn small primary" href="' + base + 'index.html" target="_blank" rel="noopener">Read the teaching guide ↗</a><a class="om-btn small" href="' + base + k.id + '.zip" download>Whole kit (.zip)</a></div></article>';
       });
       h += '</div></section><section class="group"><h2>Manipulatives</h2>';
     }
