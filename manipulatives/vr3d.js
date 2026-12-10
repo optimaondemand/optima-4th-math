@@ -611,7 +611,7 @@ var OAOM_VR3D_STORIES = [
    4
   ],
   "unit": "Unit 6: Fractions",
-  "lessons": "4.06.01 to 4.06.06",
+  "lessons": "4.06.01, 4.06.02, 4.06.03, 4.06.04, 4.06.05, 4.06.06",
   "what": "Students run a corner pie shop for the day: cut, count, compare and share cherry pies and pepperoni pizzas to fill the orders. Story, orders for each lesson with answers, and 20 pieces.",
   "scene": "rosas-pie-shop-scene.glb",
   "lessonOrders": {
@@ -757,7 +757,7 @@ var OAOM_VR3D_STORIES = [
    4
   ],
   "unit": "Unit 6: Fractions",
-  "lessons": "4.06.01 to 4.06.06",
+  "lessons": "4.06.01, 4.06.02, 4.06.03, 4.06.04, 4.06.05, 4.06.06",
   "what": "Thebes, about 1550 BC. Students help Ahmes the scribe share loaves fairly, using bread problems from his real papyrus. Story, history notes, a problem for each lesson, and 11 pieces.",
   "scene": "ahmes-bread-scene.glb",
   "lessonOrders": {
@@ -849,5 +849,221 @@ var OAOM_VR3D_STORIES = [
     "file": "bakery-low-table.glb"
    }
   ]
+ },
+ {
+  "id": "pythagoras-workshop",
+  "title": "Pythagoras' Workshop",
+  "feel": "Classical",
+  "grades": [
+   3
+  ],
+  "unit": "Chapter 9: Fractions",
+  "lessons": "3.09.02, 3.09.03, 3.09.04",
+  "what": "Ancient Greece, from the Chapter 9 storybook. Students slide a bridge along a monochord whose string is a 0-to-1 number line, and walk a floor line past 1. Story, history notes, a job for each lesson, and 37 pieces.",
+  "scene": "pythagoras-workshop-scene.glb",
+  "pieces": [
+   {
+    "name": "Monochord (string = 1 whole, 0 and 1 posts)",
+    "size": "112 × 14 × 16 cm; string 100 cm",
+    "file": "monochord.glb"
+   },
+   {
+    "name": "Sliding bridge",
+    "size": "3 × 8 × 3 cm",
+    "file": "monochord-sliding-bridge.glb"
+   },
+   {
+    "name": "Tick strip, halves",
+    "size": "102 × 3 cm, violet",
+    "file": "tickstrip-halves.glb"
+   },
+   {
+    "name": "Tick strip, thirds",
+    "size": "102 × 3 cm, orange-brown",
+    "file": "tickstrip-thirds.glb"
+   },
+   {
+    "name": "Tick strip, fourths",
+    "size": "102 × 3 cm, gold",
+    "file": "tickstrip-fourths.glb"
+   },
+   {
+    "name": "Tick strip, sixths",
+    "size": "102 × 3 cm, blue",
+    "file": "tickstrip-sixths.glb"
+   },
+   {
+    "name": "Tick strip, eighths",
+    "size": "102 × 3 cm, magenta",
+    "file": "tickstrip-eighths.glb"
+   },
+   {
+    "name": "Fraction tag, 1/2",
+    "size": "14 × 20 cm, stands up",
+    "file": "tag-1-2.glb"
+   },
+   {
+    "name": "Fraction tag, 2/2",
+    "size": "14 × 20 cm, stands up",
+    "file": "tag-2-2.glb"
+   },
+   {
+    "name": "Fraction tag, 1/3",
+    "size": "14 × 20 cm, stands up",
+    "file": "tag-1-3.glb"
+   },
+   {
+    "name": "Fraction tag, 2/3",
+    "size": "14 × 20 cm, stands up",
+    "file": "tag-2-3.glb"
+   },
+   {
+    "name": "Fraction tag, 3/3",
+    "size": "14 × 20 cm, stands up",
+    "file": "tag-3-3.glb"
+   },
+   {
+    "name": "Fraction tag, 1/4",
+    "size": "14 × 20 cm, stands up",
+    "file": "tag-1-4.glb"
+   },
+   {
+    "name": "Fraction tag, 2/4",
+    "size": "14 × 20 cm, stands up",
+    "file": "tag-2-4.glb"
+   },
+   {
+    "name": "Fraction tag, 3/4",
+    "size": "14 × 20 cm, stands up",
+    "file": "tag-3-4.glb"
+   },
+   {
+    "name": "Fraction tag, 4/4",
+    "size": "14 × 20 cm, stands up",
+    "file": "tag-4-4.glb"
+   },
+   {
+    "name": "Fraction tag, 5/4",
+    "size": "14 × 20 cm, stands up",
+    "file": "tag-5-4.glb"
+   },
+   {
+    "name": "Fraction tag, 6/4",
+    "size": "14 × 20 cm, stands up",
+    "file": "tag-6-4.glb"
+   },
+   {
+    "name": "Fraction tag, 7/4",
+    "size": "14 × 20 cm, stands up",
+    "file": "tag-7-4.glb"
+   },
+   {
+    "name": "Fraction tag, 8/4",
+    "size": "14 × 20 cm, stands up",
+    "file": "tag-8-4.glb"
+   },
+   {
+    "name": "Fraction tag, 1/6",
+    "size": "14 × 20 cm, stands up",
+    "file": "tag-1-6.glb"
+   },
+   {
+    "name": "Fraction tag, 2/6",
+    "size": "14 × 20 cm, stands up",
+    "file": "tag-2-6.glb"
+   },
+   {
+    "name": "Fraction tag, 3/6",
+    "size": "14 × 20 cm, stands up",
+    "file": "tag-3-6.glb"
+   },
+   {
+    "name": "Fraction tag, 4/6",
+    "size": "14 × 20 cm, stands up",
+    "file": "tag-4-6.glb"
+   },
+   {
+    "name": "Fraction tag, 5/6",
+    "size": "14 × 20 cm, stands up",
+    "file": "tag-5-6.glb"
+   },
+   {
+    "name": "Fraction tag, 6/6",
+    "size": "14 × 20 cm, stands up",
+    "file": "tag-6-6.glb"
+   },
+   {
+    "name": "Fraction tag, 1/8",
+    "size": "14 × 20 cm, stands up",
+    "file": "tag-1-8.glb"
+   },
+   {
+    "name": "Fraction tag, 2/8",
+    "size": "14 × 20 cm, stands up",
+    "file": "tag-2-8.glb"
+   },
+   {
+    "name": "Fraction tag, 3/8",
+    "size": "14 × 20 cm, stands up",
+    "file": "tag-3-8.glb"
+   },
+   {
+    "name": "Fraction tag, 4/8",
+    "size": "14 × 20 cm, stands up",
+    "file": "tag-4-8.glb"
+   },
+   {
+    "name": "Fraction tag, 5/8",
+    "size": "14 × 20 cm, stands up",
+    "file": "tag-5-8.glb"
+   },
+   {
+    "name": "Fraction tag, 6/8",
+    "size": "14 × 20 cm, stands up",
+    "file": "tag-6-8.glb"
+   },
+   {
+    "name": "Fraction tag, 7/8",
+    "size": "14 × 20 cm, stands up",
+    "file": "tag-7-8.glb"
+   },
+   {
+    "name": "Fraction tag, 8/8",
+    "size": "14 × 20 cm, stands up",
+    "file": "tag-8-8.glb"
+   },
+   {
+    "name": "Floor number line, 0 to 2, in fourths",
+    "size": "224 × 36 cm; 0 to 2 is 200 cm",
+    "file": "floornumberline-0-to-2.glb"
+   },
+   {
+    "name": "Marble table",
+    "size": "130 × 60 × 75 cm",
+    "file": "workshop-marble-table.glb"
+   },
+   {
+    "name": "Pythagoras' slate on an easel",
+    "size": "60 × 104 cm",
+    "file": "workshop-slate.glb"
+   }
+  ],
+  "lessonOrders": {
+   "3.09.02": {
+    "card": "Pythagoras wants the string cut into thirds. Lay the thirds strip under the string, slide the bridge to 1 third, and stand the 1 third tag beside it. Then walk the floor line to 5 fourths.",
+    "ans": "1/3 is the first mark after 0 on the thirds strip (1 jump of 3). 5/4 is one fourth past 1.",
+    "ask": "Is 1/3 closer to 0 or to 1? How do you know?"
+   },
+   "3.09.03": {
+    "card": "Put the eighths strip on both monochords. Slide one bridge to 4 eighths and the other to 6 eighths. Which part of the string, from 0 to the bridge, is longer?",
+    "ans": "6/8 is longer. 6/8 > 4/8",
+    "ask": "When both strips are eighths, what is the only thing you need to look at?"
+   },
+   "3.09.04": {
+    "card": "Put the sixths strip on one monochord and the eighths strip on the other. Slide both bridges to 1 sixth and 1 eighth. Which is longer?",
+    "ans": "1/6 is longer. 1/6 > 1/8",
+    "ask": "Why does cutting the string into more parts make each part smaller?"
+   }
+  }
  }
 ];

@@ -179,6 +179,13 @@ details.ways .ways-grid{margin-top:1rem}
 .card.vr{border-top-color:var(--teal,#138A8A)}
 .om-btn.vr3d-dl{border-color:#138A8A}
 .card.vr.story{border-top-color:#F2B705}
+.chip.story{border-color:#F2B705;background:#FFF8E1}
+.lstory{display:grid;grid-template-columns:150px minmax(0,1fr);gap:.9rem;align-items:start;margin:.9rem 0 0;padding:.8rem;border:2px solid #F2B705;border-radius:12px;background:#FFFCF2}
+.lstory img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:8px;background:#DDDDE0}
+.lst-t{font-weight:700}.lst-card{margin:.35rem 0;font-weight:700}.lst-meta{margin:0 0 .5rem;font-size:.9rem;color:var(--mute)}.lst-meta b{color:var(--ink)}
+.lst-ls{display:flex;flex-direction:column;gap:.15rem;margin-top:.2rem}
+.lst-l{all:unset;cursor:pointer;color:var(--ink);font-size:.86rem}.lst-l:hover,.lst-l:focus-visible{color:var(--violet);text-decoration:underline}.lst-l b{color:var(--violet)}
+@media (max-width:560px){.lstory{grid-template-columns:1fr}}
 .card.vr img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;background:#DDDDE0;display:block}
 .card.vr .ll a{display:flex;justify-content:space-between;gap:.6rem}
 .card.vr .ll a span.sz{color:var(--mute);font-size:.78rem;white-space:nowrap}
@@ -412,7 +419,14 @@ select.fsel{border:2px solid var(--line);border-radius:999px;padding:.3em .8em;m
         (t.tip ? '<div class="tip"><b>Teacher tip:</b> ' + esc(t.tip) + '</div>' : '') +
         '<div class="om-row">' + openBtn(toolLink(t), 'Open') + '<button class="om-btn small" data-tshare="' + l.id + '|' + i + '">Share</button></div></div>';
     });
-    return h + '</div></article>';
+    h += '</div>';
+    storiesFor(l.id).forEach(function (k) {
+      var od = k.lessonOrders[l.id];
+      h += '<div class="lstory"><img src="' + storyBase(k) + 'thumb.jpg" alt="" loading="lazy"><div><div class="lst-t">🥽 VR story kit for this lesson: <b>' + esc(k.title) + '</b> <span class="badge model">' + esc(k.feel) + '</span></div>' +
+        '<p class="lst-card">“' + fracTxt(od.card) + '”</p><p class="lst-meta"><b>Answer:</b> ' + fracTxt(od.ans) + (od.ask ? ' · <b>Then ask:</b> ' + fracTxt(od.ask) : '') + '</p>' +
+        '<div class="om-row"><a class="om-btn small primary" href="' + storyBase(k) + 'index.html" target="_blank" rel="noopener">Read the teaching guide ↗</a><a class="om-btn small" href="' + storyBase(k) + k.id + '.zip" download>Download the kit (.zip)</a></div></div></div>';
+    });
+    return h + '</article>';
   }
 
   /* ---------- search helpers: teacher words → concepts → tools, so "regrouping" finds Number Discs ---------- */
@@ -507,6 +521,7 @@ select.fsel{border:2px solid var(--line);border-radius:999px;padding:.3em .8em;m
       ls.forEach(function (l) {
         h += '<div class="lrow"><span class="id">' + l.id + '</span><div><div class="t"><a href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(l.title) + '</a></div><div class="tl">' +
           l.tools.map(function (t, k) { return '<a class="chip' + (k === 0 ? ' main' : '') + '" href="' + esc(toolLink(t)) + '" target="_blank" rel="noopener" title="' + esc(t.idea || '') + '">' + I[t.t] + esc(toolById[t.t].name) + '</a>'; }).join('') +
+          storiesFor(l.id).map(function (k) { return '<a class="chip story" href="' + storyBase(k) + 'index.html" target="_blank" rel="noopener" title="VR story kit: ' + esc(k.lessonOrders[l.id].card) + '">🥽 ' + esc(k.title) + '</a>'; }).join('') +
           '</div></div><div class="acts"><button class="om-btn small" data-lopen="' + l.id + '">Details</button><button class="om-btn small primary" data-lshare="' + l.id + '">Share</button></div></div>';
       });
       h += '</details>';
@@ -637,6 +652,10 @@ select.fsel{border:2px solid var(--line);border-radius:999px;padding:.3em .8em;m
   }
 
   /* ═══════════ 3D for VR: downloadable .glb pieces (vr3d.js) ═══════════ */
+  /* story kits tagged to a lesson (vr3d.js lessonOrders) */
+  function storiesFor(lid) { return (window.OAOM_VR3D_STORIES || []).filter(function (k) { return k.lessonOrders && k.lessonOrders[lid]; }); }
+  function storyBase(k) { return 'vr3d/stories/' + k.id + '/'; }
+  function fracTxt(t) { return esc(t).replace(/(\d+)\/(\d+)/g, function (m, n, d) { return OAOM.frac(n, d); }); }
   function vrSetFor(tool) { return (window.OAOM_VR3D || []).filter(function (s) { return s.tool === tool; })[0]; }
   function vrBtn(tool) { var s = vrSetFor(tool); return s ? '<a class="om-btn small vr3d-dl" href="vr3d/zips/' + s.id + '.zip" download aria-label="Download ' + esc(s.name) + ' in 3D for VR" title="' + s.pieces.length + ' pieces as .glb files in a .zip. See them all in the 3D for VR tab.">🥽 3D for VR</a>' : ''; }
   function vrGrades(s) { return s.grades && s.grades.length ? s.grades : ((toolById[s.tool] || {}).grades || []); }
@@ -659,7 +678,7 @@ select.fsel{border:2px solid var(--line);border-radius:999px;padding:.3em .8em;m
         var base = 'vr3d/stories/' + k.id + '/';
         h += '<article class="card vr story"><img src="' + base + 'thumb.jpg" alt="' + esc(k.title) + ' scene in 3D" loading="lazy"><h3>' + esc(k.title) + '</h3>' +
           '<div class="badges">' + runs(k.grades).map(function (r) { return '<span class="badge">' + r + '</span>'; }).join('') + '<span class="badge kit">' + esc(k.unit) + '</span><span class="badge model">' + esc(k.feel) + '</span></div>' +
-          '<p class="what">' + esc(k.what) + '</p><p class="kitl"><b>Lessons:</b> ' + esc(k.lessons) + '</p>' +
+          '<p class="what">' + esc(k.what) + '</p><div class="kitl"><b>Fits these lessons:</b><div class="lst-ls">' + Object.keys(k.lessonOrders || {}).sort().map(function (id) { var L = D.lessonById(id); return '<button type="button" class="lst-l" data-golesson="' + id + '"><b>' + id + '</b> ' + esc(L ? L.title : '') + '</button>'; }).join('') + '</div></div>' +
           '<div class="om-row"><a class="om-btn small primary" href="' + base + 'index.html" target="_blank" rel="noopener">Read the teaching guide ↗</a><a class="om-btn small" href="' + base + k.id + '.zip" download>Download the kit (.zip)</a></div></article>';
       });
       h += '</div></section><section class="group"><h2>Manipulatives</h2>';
@@ -676,6 +695,7 @@ select.fsel{border:2px solid var(--line);border-radius:999px;padding:.3em .8em;m
     h += '</div>' + (stories.length ? '</section>' : '');
     view.innerHTML = list.length ? h : h.replace('<div class="cards"></div>', '<p class="empty">No 3D sets for this grade yet.</p>');
     count(list.length + stories.length, 'set', 'sets');
+    view.querySelectorAll('[data-golesson]').forEach(function (b) { b.onclick = function () { st.find = b.dataset.golesson; st.v = 'lessons'; store('v', st.v); document.getElementById('q').value = st.find; render(); }; });
   }
 
   function renderGuide() {
