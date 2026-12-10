@@ -1276,5 +1276,187 @@ var OAOM_VR3D_STORIES = [
     "file": "shop-chalkboard.glb"
    }
   ]
+ },
+ {
+  "id": "tally-yard",
+  "title": "Vespasian's Tally Yard",
+  "feel": "Classical",
+  "grades": [
+   5
+  ],
+  "unit": "Unit 10: Decimals",
+  "what": "Rome, about 1,950 years ago, from the Unit 10 Master Builders Colosseum. Students add and subtract on a marble counting board with tally stones, slide stones to multiply by 0.1 and 0.01, and lay mosaic tiles to multiply decimals. Story, history notes, a job for each lesson, and 11 pieces.",
+  "scene": "tally-yard-scene.glb",
+  "pieces": [
+   {
+    "name": "Counting board (Tens to Thousandths, with a point marker)",
+    "size": "158 × 64 cm",
+    "file": "countingboard.glb"
+   },
+   {
+    "name": "Tally stone, 10",
+    "size": "9 cm across",
+    "file": "tallystone-10.glb"
+   },
+   {
+    "name": "Tally stone, 1",
+    "size": "9 cm across",
+    "file": "tallystone-1.glb"
+   },
+   {
+    "name": "Tally stone, 0.1",
+    "size": "9 cm across",
+    "file": "tallystone-0-1.glb"
+   },
+   {
+    "name": "Tally stone, 0.01",
+    "size": "9 cm across",
+    "file": "tallystone-0-01.glb"
+   },
+   {
+    "name": "Tally stone, 0.001",
+    "size": "9 cm across",
+    "file": "tallystone-0-001.glb"
+   },
+   {
+    "name": "Mosaic panel, 1 square meter (10 × 10)",
+    "size": "104 × 104 cm; the grid is 100 × 100",
+    "file": "mosaicpanel-1-square-meter.glb"
+   },
+   {
+    "name": "Mosaic tile, 0.01 square meter",
+    "size": "10 × 10 cm",
+    "file": "mosaictile-hundredth.glb"
+   },
+   {
+    "name": "Mosaic strip of ten tiles, 0.1 square meter",
+    "size": "100 × 10 cm",
+    "file": "mosaicstrip-tenth.glb"
+   },
+   {
+    "name": "Vespasian's wax tablet on a stand",
+    "size": "56 × 112 cm",
+    "file": "yard-wax-tablet.glb"
+   },
+   {
+    "name": "Stone work table",
+    "size": "170 × 80 × 70 cm",
+    "file": "yard-stone-table.glb"
+   }
+  ],
+  "lessonOrders": {
+   "5.10.01": {
+    "card": "Two carts of sand arrive: 1.346 measures and 0.785 measures. Put both loads on the board and give Vespasian one number.",
+    "ans": "2.131 measures, with three trades (thousandths, hundredths, tenths).",
+    "ask": "Why did you need three trades? Could you have predicted that?"
+   },
+   "5.10.02": {
+    "card": "The yard had 3.2 measures of lime. The mortar crew used 1.465 measures. How much lime is left?",
+    "ans": "1.735 measures. 3.200 − 1.465 = 1.735",
+    "ask": "Why is it helpful to think of 3.2 as 3.200 here?"
+   },
+   "5.10.03": {
+    "card": "Vespasian has 26 measures of sand. One section needs 0.1 of it, another needs 0.01 of it. How much for each?",
+    "ans": "26 × 0.1 = 2.6 and 26 × 0.01 = 0.26 (every stone slides one or two columns right).",
+    "ask": "Is the answer bigger or smaller than 26? Why does that make sense?"
+   },
+   "5.10.04": {
+    "card": "The emperor's box needs a mosaic panel 0.7 m long and 0.6 m wide. How much of a square meter of tiles is that?",
+    "ans": "0.42 square meters: 42 tiles of 0.01. 0.7 × 0.6 = 0.42",
+    "ask": "With two panels side by side, what is 1.3 × 0.4?"
+   }
+  },
+  "lessons": "5.10.01, 5.10.02, 5.10.03, 5.10.04"
+ },
+ {
+  "id": "science-lab",
+  "title": "The Science Lab",
+  "feel": "Modern",
+  "grades": [
+   5
+  ],
+  "unit": "Unit 10: Decimals",
+  "what": "A school science lab before Science Night. Students measure liquids in a place-value rack from 10 L down to 0.001 L, swap containers to multiply by 0.1 and 0.01, and cross colored filters on a light table to multiply decimals. Story, a job for each lesson, and 11 pieces.",
+  "scene": "science-lab-scene.glb",
+  "pieces": [
+   {
+    "name": "Liquid rack, Liters (Tens to Thousandths, with a point marker)",
+    "size": "158 × 44 cm",
+    "file": "liquidrack.glb"
+   },
+   {
+    "name": "Jug, 10 L",
+    "size": "23 × 33 cm",
+    "file": "jug-10-l.glb"
+   },
+   {
+    "name": "Bottle, 1 L",
+    "size": "12 × 25 cm",
+    "file": "bottle-1-l.glb"
+   },
+   {
+    "name": "Beaker, 0.1 L",
+    "size": "10 × 12 cm",
+    "file": "beaker-0-1-l.glb"
+   },
+   {
+    "name": "Test tube in a holder, 0.01 L",
+    "size": "5 × 18 cm",
+    "file": "testtube-0-01-l.glb"
+   },
+   {
+    "name": "Vial in a holder, 0.001 L",
+    "size": "3 × 7 cm",
+    "file": "vial-0-001-l.glb"
+   },
+   {
+    "name": "Light table, 1 square meter (10 × 10)",
+    "size": "108 × 108 cm; the grid is 100 × 100",
+    "file": "lighttable-1-square-meter.glb"
+   },
+   {
+    "name": "Filter strip, blue, 0.1 square meter",
+    "size": "100 × 10 cm, see-through",
+    "file": "filterstrip-tenth-blue.glb"
+   },
+   {
+    "name": "Filter strip, gold, 0.1 square meter",
+    "size": "100 × 10 cm, see-through",
+    "file": "filterstrip-tenth-gold.glb"
+   },
+   {
+    "name": "Lab bench",
+    "size": "180 × 80 × 90 cm",
+    "file": "lab-bench.glb"
+   },
+   {
+    "name": "Lab Jobs whiteboard",
+    "size": "94 × 132 cm",
+    "file": "lab-whiteboard.glb"
+   }
+  ],
+  "lessonOrders": {
+   "5.10.01": {
+    "card": "The fizzing experiment needs 0.875 L of water and 1.46 L of juice mixed together. How much liquid is that?",
+    "ans": "2.335 L. 0.875 + 1.460 = 2.335",
+    "ask": "Why does writing 1.46 as 1.460 help you line up the bays?"
+   },
+   "5.10.02": {
+    "card": "The big jug holds 2.5 L of salt water. You pour out 0.638 L for the crystal test. How much is left?",
+    "ans": "1.862 L. 2.500 − 0.638 = 1.862",
+    "ask": "Which bays did you have to swap in? Why those?"
+   },
+   "5.10.03": {
+    "card": "The lab has 37 L of distilled water. Each table gets 0.1 of it, and the plant station gets 0.01 of it. How much for each?",
+    "ans": "37 × 0.1 = 3.7 L and 37 × 0.01 = 0.37 L (every container swaps for the next smaller one).",
+    "ask": "Multiplying by 0.1 is the same as dividing by what?"
+   },
+   "5.10.04": {
+    "card": "A seedling light panel is 0.8 m long and 0.5 m wide. How much of a square meter does it light up?",
+    "ans": "0.4 square meters: 40 overlap squares of 0.01. 0.8 × 0.5 = 0.4",
+    "ask": "With two light tables side by side, what is 1.2 × 0.6?"
+   }
+  },
+  "lessons": "5.10.01, 5.10.02, 5.10.03, 5.10.04"
  }
 ];
