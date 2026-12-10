@@ -1,0 +1,105 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Sub Shop · VR story kit · OAO Math</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Lora:wght@700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:'Nunito',system-ui,sans-serif;color:#0E1C42;background:#F5F6FA;line-height:1.5;font-size:17px}
+.wrap{max-width:900px;margin:0 auto;padding:0 1.1rem 3rem}
+header.top{background:#0E1C42;color:#fff;padding:1rem 0 1.4rem}
+header.top .wrap{padding-bottom:0}
+.crumb{font-size:.85rem;opacity:.85}.crumb a{color:#fff}
+h1{font-family:'Lora',Georgia,serif;font-size:2.1rem;margin:.4rem 0 .2rem;line-height:1.15}
+.pitch{font-size:1.1rem;margin:.2rem 0 0;max-width:62ch;opacity:.95}
+.hero{width:100%;border-radius:16px;display:block;margin:1.2rem 0 .6rem;background:#DDDDE0;aspect-ratio:16/10;object-fit:cover}
+.btns{display:flex;flex-wrap:wrap;gap:.6rem;margin:.6rem 0 1.2rem}
+.btn{display:inline-flex;align-items:center;gap:.4em;border:2px solid #C9D0E0;background:#fff;color:#0E1C42;border-radius:999px;padding:.45em 1em;font-weight:800;text-decoration:none;min-height:42px}
+.btn.primary{background:#6B46C1;border-color:#6B46C1;color:#fff}
+.btn:focus-visible{outline:3px solid #F2B705;outline-offset:2px}
+section{background:#fff;border-radius:16px;box-shadow:0 2px 10px rgba(14,28,66,.07);padding:1.1rem 1.3rem;margin:0 0 1rem}
+h2{font-family:'Lora',Georgia,serif;font-size:1.35rem;margin:.1rem 0 .6rem;color:#0E1C42}
+h3{font-size:1.05rem;margin:1rem 0 .3rem}
+.glance{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:.6rem .9rem;margin:0;padding:0;list-style:none}
+.glance li{background:#F1EDFB;border-radius:10px;padding:.5rem .7rem;font-size:.95rem}
+.glance b{display:block;font-size:.75rem;letter-spacing:.04em;text-transform:uppercase;color:#6B46C1}
+.story{font-size:1.12rem;background:#FFF9EC;border-left:6px solid #F2B705}
+.story p{margin:.5rem 0}
+.note{font-size:.88rem;color:#5B6478}
+ol.steps li,ul.tidy li{margin:.3rem 0}
+.order{border:2px solid #E3E7F1;border-radius:12px;padding:.8rem 1rem;margin:.7rem 0;break-inside:avoid}
+.order .tag{display:inline-block;font-size:.75rem;font-weight:800;border-radius:999px;padding:.1em .6em;background:#E5F5EC;color:#23915A;margin-right:.4rem}
+.order .card{font-size:1.08rem;font-weight:800;margin:.35rem 0 .45rem}
+.order dl{display:grid;grid-template-columns:8.5rem 1fr;gap:.25rem .8rem;margin:0;font-size:.95rem}
+.order dt{font-weight:800;color:#5B6478}.order dd{margin:0}
+table.kit{width:100%;border-collapse:collapse;font-size:.92rem}
+table.kit th,table.kit td{text-align:left;padding:.35rem .5rem;border-top:1px solid #E3E7F1;vertical-align:top}
+table.kit th{font-size:.78rem;text-transform:uppercase;letter-spacing:.04em;color:#5B6478}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media (max-width:640px){.two{grid-template-columns:1fr}.order dl{grid-template-columns:1fr}.order dt{margin-top:.3rem}h1{font-size:1.7rem}}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-size:.82em;line-height:1.05;margin:0 .1em}
+.fr span:first-child{border-bottom:2px solid currentColor;padding:0 .15em}
+.fr span:last-child{padding:0 .15em}
+.src{font-size:.85rem;color:#5B6478}.src a{color:#5B6478}
+@media print{body{background:#fff;font-size:12pt}header.top{background:#fff;color:#0E1C42;border-bottom:3px solid #0E1C42}.crumb,.btns{display:none}
+section{box-shadow:none;border:1px solid #E3E7F1}h2{break-after:avoid}.hero{max-height:300px}}
+</style></head><body>
+
+<header class="top"><div class="wrap"><div class="crumb"><a href="../../../index.html">Math Manipulatives Library</a> › 3D for VR › Story kits</div>
+<h1>The Sub Shop</h1><p class="pitch">Big Bite Subs makes one giant sub at a time. Students cut, swap and share the pieces so every customer gets the right amount.</p></div></header>
+<main class="wrap">
+<img class="hero" src="hero.jpg" alt="A blue counter that says SUBS. A whole sub sits on a party tray, with six sixth pieces in a row, four small twelfth pieces, a half and a third.">
+<div class="btns"><a class="btn primary" href="#setup">⬇ Files for today's lesson</a><a class="btn" href="sub-shop.zip" download>⬇ Whole kit (.zip)</a><a class="btn" href="sub-shop-scene.glb" download>⬇ Ready-made scene (.glb)</a><a class="btn" href="#" onclick="window.print();return false">🖨 Print this guide</a></div>
+<section><h2>At a glance</h2><ul class="glance">
+<li><b>Grade</b>Grade 3</li>
+<li><b>Chapter</b>Chapter 10: Fractions, Part 2 (modern option)</li>
+<li><b>Lessons</b>3.10.01 to 3.10.07</li>
+<li><b>Standards</b>MA.3.FR.2.2 (3.10.01 to 3.10.02), MA.4.FR.1.3 (3.10.03, a Grade 4 preview), MA.3.FR.2.1 and MA.3.FR.2.2 (3.10.04 to 3.10.05), MA.4.FR.2.2 (3.10.06 to 3.10.07, a Grade 4 preview)</li>
+<li><b>Time</b>15 to 20 minutes</li>
+<li><b>Grouping</b>Pairs: one fills the order, one checks it against a whole sub</li>
+<li><b>Feel</b>Modern, everyday, lunchtime</li>
+</ul></section>
+<section class="story"><h2>The story (read it aloud)</h2><p>Big Bite Subs makes one giant sub at a time, as long as your arm. Mr. Okafor, the owner, cuts it into halves, thirds, sixths or twelfths, depending on who is coming.</p><p>"Here is the rule," he says. "A customer can pay for any amount. You can hand it over in big pieces or small pieces. But it has to be the same amount of sub. Always check it against a whole one."</p><p>Put on your apron. The lunch rush is starting.</p><p class="note">About one minute. Read it before students put on their headsets, or play it in the room.</p></section>
+<section><h2>Why this fits</h2><p>Chapter 10 is about one amount having many names. A long sub is a fraction tile you can eat: hold pieces next to a whole sub and you can see that 2 sixths are as long as 1 third. Swapping one big piece for smaller pieces is the "split every part" idea in 3.10.01 to 3.10.02. Swapping small pieces back for one big piece is simplest form in 3.10.03. Laying two orders side by side compares them, and taking pieces off a tray adds and subtracts. Every piece sits on deli paper in its fraction-tile color, and there are no labels: students count pieces and check lengths.</p></section>
+<section id="setup"><h2>Set up the room</h2><ol class="steps">
+<li><b>Pick today's lesson</b> in the table below and download just its files. Each lesson needs only 4 to 6 pieces.</li>
+<li><b>Upload</b> them to My Files at xr.optimaed.com, then bring them into your Arthur room.</li>
+<li><b>Make copies</b> where the set-up note asks for more than one. If a piece won't copy in Arthur, upload its file again.</li>
+<li><b>Write the job</b> for today's lesson on a sticky note or the room&#8217;s whiteboard in Arthur. The jobs are below.</li></ol>
+<table class="kit lessons"><thead><tr><th>Lesson</th><th>Set up</th><th>Files</th></tr></thead><tbody>
+<tr><td><b>3.10.01</b><br><a href="lessons/sub-shop-3.10.01.zip" download>⬇ 4 files (.zip)</a></td><td>A whole sub on the counter to check against, 5 sixth pieces and 10 twelfth pieces.</td><td>Sub shop counter<br>Sub, 1 whole (navy paper)<br>Sub piece, <span class="fr"><span>1</span><span>6</span></span> (blue paper)<br>Sub piece, <span class="fr"><span>1</span><span>12</span></span> (gray paper)</td></tr>
+<tr><td><b>3.10.02</b><br><a href="lessons/sub-shop-3.10.02.zip" download>⬇ 4 files (.zip)</a></td><td>A whole sub to check against, 2 third pieces and 8 twelfth pieces.</td><td>Sub shop counter<br>Sub, 1 whole (navy paper)<br>Sub piece, <span class="fr"><span>1</span><span>3</span></span> (orange paper)<br>Sub piece, <span class="fr"><span>1</span><span>12</span></span> (gray paper)</td></tr>
+<tr><td><b>3.10.03</b><br><a href="lessons/sub-shop-3.10.03.zip" download>⬇ 6 files (.zip)</a></td><td>4 twelfth pieces on the party tray, a whole sub, 2 sixth pieces and 1 third piece to try.</td><td>Sub shop counter<br>Party tray (holds one whole sub)<br>Sub, 1 whole (navy paper)<br>Sub piece, <span class="fr"><span>1</span><span>3</span></span> (orange paper)<br>Sub piece, <span class="fr"><span>1</span><span>6</span></span> (blue paper)<br>Sub piece, <span class="fr"><span>1</span><span>12</span></span> (gray paper)</td></tr>
+<tr><td><b>3.10.04</b><br><a href="lessons/sub-shop-3.10.04.zip" download>⬇ 4 files (.zip)</a></td><td>2 whole subs side by side, 2 third pieces and about 10 sixth pieces.</td><td>Sub shop counter<br>Sub, 1 whole (navy paper)<br>Sub piece, <span class="fr"><span>1</span><span>3</span></span> (orange paper)<br>Sub piece, <span class="fr"><span>1</span><span>6</span></span> (blue paper)</td></tr>
+<tr><td><b>3.10.05</b><br><a href="lessons/sub-shop-3.10.05.zip" download>⬇ 6 files (.zip)</a></td><td>2 party trays: 5 twelfth pieces on one, 4 sixth pieces on the other. 1 half piece and a whole sub.</td><td>Sub shop counter<br>Party tray (holds one whole sub)<br>Sub, 1 whole (navy paper)<br>Sub piece, <span class="fr"><span>1</span><span>2</span></span> (violet paper)<br>Sub piece, <span class="fr"><span>1</span><span>6</span></span> (blue paper)<br>Sub piece, <span class="fr"><span>1</span><span>12</span></span> (gray paper)</td></tr>
+<tr><td><b>3.10.06</b><br><a href="lessons/sub-shop-3.10.06.zip" download>⬇ 4 files (.zip)</a></td><td>A whole sub on the party tray and 6 sixth pieces next to it.</td><td>Sub shop counter<br>Party tray (holds one whole sub)<br>Sub, 1 whole (navy paper)<br>Sub piece, <span class="fr"><span>1</span><span>6</span></span> (blue paper)</td></tr>
+<tr><td><b>3.10.07</b><br><a href="lessons/sub-shop-3.10.07.zip" download>⬇ 5 files (.zip)</a></td><td>11 twelfth pieces on the party tray, a whole sub to check against and 1 sixth piece.</td><td>Sub shop counter<br>Party tray (holds one whole sub)<br>Sub, 1 whole (navy paper)<br>Sub piece, <span class="fr"><span>1</span><span>6</span></span> (blue paper)<br>Sub piece, <span class="fr"><span>1</span><span>12</span></span> (gray paper)</td></tr>
+</tbody></table>
+<p class="note"><b>Want the whole world?</b> The full kit has every piece plus a ready-made scene with the counter, a whole sub on its party tray, six sixth pieces, four twelfth pieces, a half and a third. The scene file has not been tested in Arthur yet. If it loads as one object that won't come apart, use it as a backdrop and bring in the lesson files for the pieces students handle. The whole sub is 60 cm long, the same as the fraction tile whole in the library. A half is 30 cm, a third 20 cm, a sixth 10 cm and a twelfth 5 cm, so the pieces line up end to end with a whole sub. The party tray holds exactly one whole sub.</p></section>
+<section><h2>Today's jobs</h2><p>One per lesson. Each is new: none of these numbers come from the lesson's Independent Practice. In Arthur, students pick pieces up and set them down; nothing slides or snaps.</p>
+<div class="order"><span class="tag">3.10.01</span><b>Equivalent fractions</b>
+<div class="card">“A soccer team ordered 5 sixths of a sub. Then the coach calls: more kids are coming, so cut it smaller! Swap every sixth for twelfths. How many twelfths is the same amount?”</div><dl><dt>Students</dt><dd>Lay 5 sixth pieces next to a whole sub. Swap each sixth for 2 twelfths, then count.</dd><dt>Answer</dt><dd>10 twelfths. <span class="fr"><span>5</span><span>6</span></span> = <span class="fr"><span>10</span><span>12</span></span></dd><dt>Listen for</dt><dd>"Every sixth turned into 2 twelfths."</dd><dt>Then ask</dt><dd>You have more pieces now. Do you have more sub?</dd></dl></div>
+<div class="order"><span class="tag">3.10.02</span><b>Finding equivalent fractions</b>
+<div class="card">“Grandma Rose wants 2 thirds of a sub, cut into twelfths so all her grandkids can share. How many twelfth pieces go on her tray?”</div><dl><dt>Students</dt><dd>Lay 2 third pieces by a whole sub. Find how many twelfths fit along one third, then along two.</dd><dt>Answer</dt><dd>8 twelfths. <span class="fr"><span>2</span><span>3</span></span> = <span class="fr"><span>8</span><span>12</span></span> (2 × 4 = 8 and 3 × 4 = 12)</dd><dt>Listen for</dt><dd>"4 twelfths fit in every third."</dd><dt>Then ask</dt><dd>Why did the numerator and the denominator both change?</dd></dl></div>
+<div class="order"><span class="tag">3.10.03</span><b>Simplest form</b>
+<div class="card">“After the party, 4 twelfth pieces are left on the tray. Mr. Okafor wants the fewest pieces of one size that make the same amount. What can you swap them for?”</div><dl><dt>Students</dt><dd>Group the twelfths and hold bigger pieces beside them until one piece matches all four.</dd><dt>Answer</dt><dd>1 third. <span class="fr"><span>4</span><span>12</span></span> = <span class="fr"><span>1</span><span>3</span></span> (4 ÷ 4 = 1 and 12 ÷ 4 = 3)</dd><dt>Listen for</dt><dd>"4 twelfths are as long as 1 third."</dd><dt>Then ask</dt><dd>Could you swap them for sixths first? Which name is simplest?</dd></dl></div>
+<div class="order"><span class="tag">3.10.04</span><b>Comparing fractions by re-cutting</b>
+<div class="card">“Maya ate 2 thirds of her sub. Leo ate 5 sixths of his. Their subs were the same size. Who ate more?”</div><dl><dt>Students</dt><dd>Lay each amount beside a whole sub. Swap Maya's thirds for sixths so the pieces match, then count.</dd><dt>Answer</dt><dd>Leo. <span class="fr"><span>2</span><span>3</span></span> = <span class="fr"><span>4</span><span>6</span></span>, and <span class="fr"><span>5</span><span>6</span></span> &gt; <span class="fr"><span>4</span><span>6</span></span></dd><dt>Listen for</dt><dd>"Now both are sixths, so I can count."</dd><dt>Then ask</dt><dd>What did you swap so the pieces were the same size?</dd></dl></div>
+<div class="order"><span class="tag">3.10.05</span><b>Comparing to one half</b>
+<div class="card">“Two trays come back from a party. One has 5 twelfths of a sub. The other has 4 sixths. Without swapping any pieces, hold a half piece next to each. Which tray has more sub?”</div><dl><dt>Students</dt><dd>Lay each amount beside a whole sub and set the half piece next to it.</dd><dt>Answer</dt><dd>The 4 sixths tray. <span class="fr"><span>5</span><span>12</span></span> is less than <span class="fr"><span>1</span><span>2</span></span> and <span class="fr"><span>4</span><span>6</span></span> is more than <span class="fr"><span>1</span><span>2</span></span>, so <span class="fr"><span>4</span><span>6</span></span> &gt; <span class="fr"><span>5</span><span>12</span></span></dd><dt>Listen for</dt><dd>"This one stops before the half. That one goes past it."</dd><dt>Then ask</dt><dd>How did the half piece help you decide without swapping?</dd></dl></div>
+<div class="order"><span class="tag">3.10.06</span><b>Taking away from a whole</b>
+<div class="card">“Mr. Okafor cuts a whole sub into sixths for his family. They eat 4 sixths at lunch. How much sub is left?”</div><dl><dt>Students</dt><dd>Swap the whole sub for 6 sixth pieces on the tray, take 4 away, and count what is left.</dd><dt>Answer</dt><dd>2 sixths of a sub, which is 1 third. 1 − <span class="fr"><span>4</span><span>6</span></span> = <span class="fr"><span>2</span><span>6</span></span></dd><dt>Listen for</dt><dd>"1 whole is 6 sixths."</dd><dt>Then ask</dt><dd>Why did you have to cut the whole sub before you could take some away?</dd></dl></div>
+<div class="order"><span class="tag">3.10.07</span><b>Story problems, two steps</b>
+<div class="card">“The shop has 11 twelfths of a party sub on the tray. Team A takes 4 twelfths. Team B takes 5 twelfths. How much is left? How much more did Team B take than Team A?”</div><dl><dt>Students</dt><dd>Take the pieces off one team at a time. Then lay the two teams' pieces side by side to find the gap.</dd><dt>Answer</dt><dd>2 twelfths are left, which is 1 sixth. <span class="fr"><span>11</span><span>12</span></span> − <span class="fr"><span>4</span><span>12</span></span> − <span class="fr"><span>5</span><span>12</span></span> = <span class="fr"><span>2</span><span>12</span></span> = <span class="fr"><span>1</span><span>6</span></span>. Team B took <span class="fr"><span>1</span><span>12</span></span> more.</dd><dt>Listen for</dt><dd>"Takes away means take off the tray. How much more means find the gap."</dd><dt>Then ask</dt><dd>Which words told you to take away? Which told you to find the gap?</dd></dl></div>
+</section>
+<section class="two"><div><h2>Questions to ask</h2><ul class="tidy"><li>Which is longer: one sixth piece or two twelfth pieces?</li><li>When you swap pieces, does the amount of sub change?</li><li>How can a whole sub help you check your answer?</li><li>Can you name this amount another way?</li></ul></div><div><h2>Mix-ups to watch for</h2><ul class="tidy"><li>Thinking more pieces means more sub.</li><li>Thinking 1 twelfth is bigger than 1 sixth because 12 is bigger than 6.</li><li>Comparing 2 thirds and 5 sixths by looking only at the 2 and the 5.</li><li>Changing the denominator when adding pieces of the same size.</li></ul></div></section>
+<section class="two"><div><h2>Make it easier</h2><ul class="tidy"><li>Start with halves and sixths only.</li><li>Always lay the pieces right next to a whole sub.</li><li>Try the Fraction Bars tool in the library first.</li></ul></div><div><h2>Make it harder</h2><ul class="tidy"><li>Find three names for 2 thirds of a sub.</li><li>Two customers want 1 half and 1 third. Is one whole sub enough?</li><li>Write a sub shop story problem for a partner.</li></ul></div></section>
+<section><h2>What students turn in</h2><p>Same as the weekly VR page: students take a photo or a 30-second video in the headset and upload it to the Canvas assignment.</p><ul class="tidy"><li><b>Photo:</b> the pieces laid next to a whole sub, showing the answer.</li><li><b>30-second video:</b> the student reads the job, shows the pieces and says the answer in a full sentence: "Leo ate more, because 2 thirds is the same as 4 sixths and 5 sixths is more…"</li><li><b>No headset?</b> Use the Fraction Bars tool in the Math Tools Library and turn in a picture.</li></ul></section>
+<section><h2>What's in the kit</h2><table class="kit"><thead><tr><th>Piece</th><th>Size in VR</th><th>File</th></tr></thead><tbody>
+<tr><td>Sub, 1 whole (navy paper)</td><td>60 cm long</td><td><a href="pieces/sub-whole.glb" download><code>sub-whole.glb</code></a></td></tr>
+<tr><td>Sub piece, <span class="fr"><span>1</span><span>2</span></span> (violet paper)</td><td>30 cm</td><td><a href="pieces/sub-1-2.glb" download><code>sub-1-2.glb</code></a></td></tr>
+<tr><td>Sub piece, <span class="fr"><span>1</span><span>3</span></span> (orange paper)</td><td>20 cm</td><td><a href="pieces/sub-1-3.glb" download><code>sub-1-3.glb</code></a></td></tr>
+<tr><td>Sub piece, <span class="fr"><span>1</span><span>6</span></span> (blue paper)</td><td>10 cm</td><td><a href="pieces/sub-1-6.glb" download><code>sub-1-6.glb</code></a></td></tr>
+<tr><td>Sub piece, <span class="fr"><span>1</span><span>12</span></span> (gray paper)</td><td>5 cm</td><td><a href="pieces/sub-1-12.glb" download><code>sub-1-12.glb</code></a></td></tr>
+<tr><td>Party tray (holds one whole sub)</td><td>68 × 22 cm</td><td><a href="pieces/sub-party-tray.glb" download><code>sub-party-tray.glb</code></a></td></tr>
+<tr><td>Sub shop counter</td><td>170 × 65 × 92 cm</td><td><a href="pieces/sub-counter.glb" download><code>sub-counter.glb</code></a></td></tr>
+</tbody></table><p class="note">.glb files work in Arthur and most other VR and 3D apps. Pieces are VR size: big enough to grab in a headset.</p></section>
+<p class="note">OAO Math · Grade 3 · Chapter 10 (modern) · VR story kit. Made to match the Math Manipulatives Library.</p></main></body></html>

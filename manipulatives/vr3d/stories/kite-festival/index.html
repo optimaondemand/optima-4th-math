@@ -1,0 +1,99 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Kite Festival · VR story kit · OAO Math</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Lora:wght@700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:'Nunito',system-ui,sans-serif;color:#0E1C42;background:#F5F6FA;line-height:1.5;font-size:17px}
+.wrap{max-width:900px;margin:0 auto;padding:0 1.1rem 3rem}
+header.top{background:#0E1C42;color:#fff;padding:1rem 0 1.4rem}
+header.top .wrap{padding-bottom:0}
+.crumb{font-size:.85rem;opacity:.85}.crumb a{color:#fff}
+h1{font-family:'Lora',Georgia,serif;font-size:2.1rem;margin:.4rem 0 .2rem;line-height:1.15}
+.pitch{font-size:1.1rem;margin:.2rem 0 0;max-width:62ch;opacity:.95}
+.hero{width:100%;border-radius:16px;display:block;margin:1.2rem 0 .6rem;background:#DDDDE0;aspect-ratio:16/10;object-fit:cover}
+.btns{display:flex;flex-wrap:wrap;gap:.6rem;margin:.6rem 0 1.2rem}
+.btn{display:inline-flex;align-items:center;gap:.4em;border:2px solid #C9D0E0;background:#fff;color:#0E1C42;border-radius:999px;padding:.45em 1em;font-weight:800;text-decoration:none;min-height:42px}
+.btn.primary{background:#6B46C1;border-color:#6B46C1;color:#fff}
+.btn:focus-visible{outline:3px solid #F2B705;outline-offset:2px}
+section{background:#fff;border-radius:16px;box-shadow:0 2px 10px rgba(14,28,66,.07);padding:1.1rem 1.3rem;margin:0 0 1rem}
+h2{font-family:'Lora',Georgia,serif;font-size:1.35rem;margin:.1rem 0 .6rem;color:#0E1C42}
+h3{font-size:1.05rem;margin:1rem 0 .3rem}
+.glance{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:.6rem .9rem;margin:0;padding:0;list-style:none}
+.glance li{background:#F1EDFB;border-radius:10px;padding:.5rem .7rem;font-size:.95rem}
+.glance b{display:block;font-size:.75rem;letter-spacing:.04em;text-transform:uppercase;color:#6B46C1}
+.story{font-size:1.12rem;background:#FFF9EC;border-left:6px solid #F2B705}
+.story p{margin:.5rem 0}
+.note{font-size:.88rem;color:#5B6478}
+ol.steps li,ul.tidy li{margin:.3rem 0}
+.order{border:2px solid #E3E7F1;border-radius:12px;padding:.8rem 1rem;margin:.7rem 0;break-inside:avoid}
+.order .tag{display:inline-block;font-size:.75rem;font-weight:800;border-radius:999px;padding:.1em .6em;background:#E5F5EC;color:#23915A;margin-right:.4rem}
+.order .card{font-size:1.08rem;font-weight:800;margin:.35rem 0 .45rem}
+.order dl{display:grid;grid-template-columns:8.5rem 1fr;gap:.25rem .8rem;margin:0;font-size:.95rem}
+.order dt{font-weight:800;color:#5B6478}.order dd{margin:0}
+table.kit{width:100%;border-collapse:collapse;font-size:.92rem}
+table.kit th,table.kit td{text-align:left;padding:.35rem .5rem;border-top:1px solid #E3E7F1;vertical-align:top}
+table.kit th{font-size:.78rem;text-transform:uppercase;letter-spacing:.04em;color:#5B6478}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media (max-width:640px){.two{grid-template-columns:1fr}.order dl{grid-template-columns:1fr}.order dt{margin-top:.3rem}h1{font-size:1.7rem}}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-size:.82em;line-height:1.05;margin:0 .1em}
+.fr span:first-child{border-bottom:2px solid currentColor;padding:0 .15em}
+.fr span:last-child{padding:0 .15em}
+.src{font-size:.85rem;color:#5B6478}.src a{color:#5B6478}
+@media print{body{background:#fff;font-size:12pt}header.top{background:#fff;color:#0E1C42;border-bottom:3px solid #0E1C42}.crumb,.btns{display:none}
+section{box-shadow:none;border:1px solid #E3E7F1}h2{break-after:avoid}.hero{max-height:300px}}
+</style></head><body>
+
+<header class="top"><div class="wrap"><div class="crumb"><a href="../../../index.html">Math Manipulatives Library</a> › 3D for VR › Story kits</div>
+<h1>The Kite Festival</h1><p class="pitch">The kite club sews triangle sails into kites. Students name each sail, join sails into kites and see where their corners go.</p></div></header>
+<main class="wrap">
+<img class="hero" src="hero.jpg" alt="A red checked picnic blanket with five flat kite sails: a blue, a yellow, a pink and a green triangle and an orange four-sided sail. A wooden square corner lies at the edge.">
+<div class="btns"><a class="btn primary" href="#setup">⬇ Files for today's lesson</a><a class="btn" href="kite-festival.zip" download>⬇ Whole kit (.zip)</a><a class="btn" href="kite-festival-scene.glb" download>⬇ Ready-made scene (.glb)</a><a class="btn" href="#" onclick="window.print();return false">🖨 Print this guide</a></div>
+<section><h2>At a glance</h2><ul class="glance">
+<li><b>Grade</b>Grade 5</li>
+<li><b>Unit</b>Unit 11: Geometry (modern option)</li>
+<li><b>Lessons</b>5.11.03 to 5.11.07</li>
+<li><b>Standards</b>MA.5.GR.1.1 (5.11.03 to 5.11.07)</li>
+<li><b>Time</b>15 to 20 minutes</li>
+<li><b>Grouping</b>Pairs: one builds, one checks with the square corner</li>
+<li><b>Feel</b>Modern, outdoors, windy and bright</li>
+</ul></section>
+<section class="story"><h2>The story (read it aloud)</h2><p>It's the Riverside Kite Festival, and the wind is perfect. Mr. Bell's kite club has a pile of sails on the picnic blanket.</p><p>"Every kite starts as triangles," Mr. Bell says. "We sew two or three sails together to make one kite. But first the judges want every sail named, and the corners checked."</p><p>Each sail has a colored mark in every corner, so you can see which corner is which. Grab a sail and get to work before the wind dies down!</p><p class="note">About one minute. Read it before students put on their headsets, or play it in the room.</p></section>
+<section><h2>Why this fits</h2><p>Unit 11 names triangles and quadrilaterals and adds up their angles. The sails are big, flat shapes students can flip, turn and fit together, with no protractor and no numbers on them. The square corner checks right angles. Fitting a sail's three corners together makes a straight line (180°), and fitting four corners of the patch kite around one point makes a full turn (360°), the same idea as tearing corners off in 5.11.04 and 5.11.06. Two matching triangle sails make one four-sided kite, which is 5.11.07's diagonal, seen from the other side. Lessons 5.11.01, 5.11.02 and 5.11.08 need a protractor and a ruler to measure and draw, so the kit leaves them out.</p></section>
+<section id="setup"><h2>Set up the room</h2><ol class="steps">
+<li><b>Pick today's lesson</b> in the table below and download just its files. Each lesson needs only 2 to 6 pieces.</li>
+<li><b>Upload</b> them to My Files at xr.optimaed.com, then bring them into your Arthur room.</li>
+<li><b>Make copies</b> where the set-up note asks for more than one. If a piece won't copy in Arthur, upload its file again.</li>
+<li><b>Write the job</b> for today's lesson on a sticky note or the room&#8217;s whiteboard in Arthur. The jobs are below.</li></ol>
+<table class="kit lessons"><thead><tr><th>Lesson</th><th>Set up</th><th>Files</th></tr></thead><tbody>
+<tr><td><b>5.11.03</b><br><a href="lessons/kite-festival-5.11.03.zip" download>⬇ 6 files (.zip)</a></td><td>The blanket with one of each triangle sail and the square corner.</td><td>Picnic blanket<br>Blue sail: right isosceles triangle (90°, 45°, 45°)<br>Yellow sail: equilateral triangle (60° each)<br>Green sail: obtuse scalene triangle (30°, 40°, 110°)<br>Pink sail: right scalene triangle (90°, 60°, 30°)<br>Square corner (checks right angles)</td></tr>
+<tr><td><b>5.11.04</b><br><a href="lessons/kite-festival-5.11.04.zip" download>⬇ 2 files (.zip)</a></td><td>The blanket and 3 green sails.</td><td>Picnic blanket<br>Green sail: obtuse scalene triangle (30°, 40°, 110°)</td></tr>
+<tr><td><b>5.11.05</b><br><a href="lessons/kite-festival-5.11.05.zip" download>⬇ 5 files (.zip)</a></td><td>The blanket with 2 blue, 5 yellow and 2 pink sails, and the square corner.</td><td>Picnic blanket<br>Blue sail: right isosceles triangle (90°, 45°, 45°)<br>Yellow sail: equilateral triangle (60° each)<br>Pink sail: right scalene triangle (90°, 60°, 30°)<br>Square corner (checks right angles)</td></tr>
+<tr><td><b>5.11.06</b><br><a href="lessons/kite-festival-5.11.06.zip" download>⬇ 2 files (.zip)</a></td><td>The blanket and 4 orange sails.</td><td>Picnic blanket<br>Orange patch sail, four-sided (about 79°, 77°, 92°, 113°)</td></tr>
+<tr><td><b>5.11.07</b><br><a href="lessons/kite-festival-5.11.07.zip" download>⬇ 2 files (.zip)</a></td><td>The blanket and 2 green sails.</td><td>Picnic blanket<br>Green sail: obtuse scalene triangle (30°, 40°, 110°)</td></tr>
+</tbody></table>
+<p class="note"><b>Want the whole world?</b> The full kit has every piece plus a ready-made scene with the picnic blanket with all five sails and the square corner. The scene file has not been tested in Arthur yet. If it loads as one object that won't come apart, use it as a backdrop and bring in the lesson files for the pieces students handle. The sails are 45 to 60 cm across and lie flat. Both faces look the same, so a sail can be flipped over. Each corner has its own colored mark (white, navy, brown, and teal on the four-sided sail) on both faces.</p></section>
+<section><h2>Today's jobs</h2><p>One per lesson. Each is new: none of these numbers come from the lesson's Independent Practice. In Arthur, students pick pieces up and set them down; nothing slides or snaps.</p>
+<div class="order"><span class="tag">5.11.03</span><b>Naming triangles</b>
+<div class="card">“The judges want every triangle sail named before the kites go up. Hold sails edge to edge to check for equal sides, and use the square corner on each corner. Give each triangle sail two names.”</div><dl><dt>Students</dt><dd>Compare side lengths by laying edges together. Check each corner against the square corner: a match, narrower or wider.</dd><dt>Answer</dt><dd>Blue: right and isosceles. Yellow: equilateral and acute. Green: obtuse and scalene. Pink: right and scalene.</dd><dt>Listen for</dt><dd>"It has a square corner, and two sides are the same length."</dd><dt>Then ask</dt><dd>Why isn't one name enough for a triangle?</dd></dl></div>
+<div class="order"><span class="tag">5.11.04</span><b>The angles in a triangle</b>
+<div class="card">“Before launch, set 3 green sails on the blanket so a different corner of each one meets at the same point, side by side, with no gaps. What do the three corners make?”</div><dl><dt>Students</dt><dd>Turn and flip the sails until the white, navy and brown corners sit tip to tip at one point.</dd><dt>Answer</dt><dd>A straight line, 180°. The green sail's corners are 30°, 40° and 110°, and 30 + 40 + 110 = 180</dd><dt>Listen for</dt><dd>"The three corners make a straight line."</dd><dt>Then ask</dt><dd>Would this work with the pink sail too? Try it.</dd></dl></div>
+<div class="order"><span class="tag">5.11.05</span><b>Naming quadrilaterals</b>
+<div class="card">“The club sews matching sails together to make four-sided kites. Make one kite from 2 blue sails, one from 2 yellow, one from 2 pink, and one from 3 yellow sails in a row. Name each kite.”</div><dl><dt>Students</dt><dd>Join sails along matching edges. Check each kite for equal sides, parallel sides and square corners.</dd><dt>Answer</dt><dd>2 blue: a square. 2 yellow: a rhombus. 2 pink: a rectangle. 3 yellow: a trapezoid.</dd><dt>Listen for</dt><dd>"It has four square corners and four equal sides, so it's a square."</dd><dt>Then ask</dt><dd>The square is also a rectangle and a rhombus. Why?</dd></dl></div>
+<div class="order"><span class="tag">5.11.06</span><b>The angles in a quadrilateral</b>
+<div class="card">“Mr. Bell stakes the orange patch kites down in the grass. Set 4 orange sails so a different corner of each one touches the same point. Is there a gap?”</div><dl><dt>Students</dt><dd>Turn the sails until the white, navy, brown and teal corners meet tip to tip at one point.</dd><dt>Answer</dt><dd>No gap. The four corners go all the way around: 360°. They are about 79°, 77°, 92° and 113°, and together that is 360.</dd><dt>Listen for</dt><dd>"The four corners make a full turn."</dd><dt>Then ask</dt><dd>What would the four corners of a square kite make?</dd></dl></div>
+<div class="order"><span class="tag">5.11.07</span><b>Why a quadrilateral makes 360°</b>
+<div class="card">“Make a new kite: lay 2 green sails together along their longest edge, one flipped over. The kite's four corners are made from the six triangle corners. What do the kite's corners add up to?”</div><dl><dt>Students</dt><dd>Flip one green sail and match the longest edges. Find the two kite corners made from two triangle corners each.</dd><dt>Answer</dt><dd>360°. Each green sail is 180°, and 180 + 180 = 360. The kite's corners are 60° (30 + 30), 110°, 80° (40 + 40) and 110°.</dd><dt>Listen for</dt><dd>"Two triangles make the kite, so 180 and 180."</dd><dt>Then ask</dt><dd>Where is the diagonal on your kite?</dd></dl></div>
+</section>
+<section class="two"><div><h2>Questions to ask</h2><ul class="tidy"><li>Does this corner match the square corner, or is it narrower or wider?</li><li>Which sides are the same length? How do you know?</li><li>What do these corners make when they meet: a square corner, a straight line or a full turn?</li><li>Can this kite belong to more than one family?</li></ul></div><div><h2>Mix-ups to watch for</h2><ul class="tidy"><li>Thinking a triangle has only one name.</li><li>Calling a turned square a diamond and not a square.</li><li>Thinking bigger sails have bigger angle sums.</li><li>Leaving a gap or an overlap when fitting corners together.</li></ul></div></section>
+<section class="two"><div><h2>Make it easier</h2><ul class="tidy"><li>Start with the blue and yellow sails only.</li><li>Check corners with the square corner before naming anything.</li><li>Try the Tangram or Geoboard tool in the library first.</li></ul></div><div><h2>Make it harder</h2><ul class="tidy"><li>Make a kite from 2 pink sails that is not a rectangle. What is it?</li><li>Make a kite from 2 green sails without flipping one. What is it?</li><li>Make a parallelogram from 2 green sails. How did you turn them?</li></ul></div></section>
+<section><h2>What students turn in</h2><p>Same as the weekly VR page: students take a photo or a 30-second video in the headset and upload it to the Canvas assignment.</p><ul class="tidy"><li><b>Photo:</b> the sails laid out to show the answer.</li><li><b>30-second video:</b> the student reads the job, shows the pieces and says the answer in a full sentence: "The three corners make a straight line, so they add up to 180 degrees…"</li><li><b>No headset?</b> Use the Tangram or Geoboard tool in the Math Tools Library and turn in a picture.</li></ul></section>
+<section><h2>What's in the kit</h2><table class="kit"><thead><tr><th>Piece</th><th>Size in VR</th><th>File</th></tr></thead><tbody>
+<tr><td>Blue sail: right isosceles triangle (90°, 45°, 45°)</td><td>45 cm sides</td><td><a href="pieces/kite-right-isosceles.glb" download><code>kite-right-isosceles.glb</code></a></td></tr>
+<tr><td>Yellow sail: equilateral triangle (60° each)</td><td>45 cm sides</td><td><a href="pieces/kite-equilateral.glb" download><code>kite-equilateral.glb</code></a></td></tr>
+<tr><td>Green sail: obtuse scalene triangle (30°, 40°, 110°)</td><td>60 cm long</td><td><a href="pieces/kite-obtuse-scalene.glb" download><code>kite-obtuse-scalene.glb</code></a></td></tr>
+<tr><td>Pink sail: right scalene triangle (90°, 60°, 30°)</td><td>45 × 26 cm</td><td><a href="pieces/kite-right-scalene.glb" download><code>kite-right-scalene.glb</code></a></td></tr>
+<tr><td>Orange patch sail, four-sided (about 79°, 77°, 92°, 113°)</td><td>55 × 38 cm</td><td><a href="pieces/kite-patch-four-sided.glb" download><code>kite-patch-four-sided.glb</code></a></td></tr>
+<tr><td>Square corner (checks right angles)</td><td>40 × 30 cm</td><td><a href="pieces/kite-square-corner.glb" download><code>kite-square-corner.glb</code></a></td></tr>
+<tr><td>Picnic blanket</td><td>180 × 180 cm</td><td><a href="pieces/kite-picnic-blanket.glb" download><code>kite-picnic-blanket.glb</code></a></td></tr>
+</tbody></table><p class="note">.glb files work in Arthur and most other VR and 3D apps. Pieces are VR size: big enough to grab in a headset.</p></section>
+<p class="note">OAO Math · Grade 5 · Unit 11 (modern) · VR story kit. Made to match the Math Manipulatives Library.</p></main></body></html>

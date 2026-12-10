@@ -1,0 +1,103 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Cheese Fair · VR story kit · OAO Math</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Lora:wght@700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:'Nunito',system-ui,sans-serif;color:#0E1C42;background:#F5F6FA;line-height:1.5;font-size:17px}
+.wrap{max-width:900px;margin:0 auto;padding:0 1.1rem 3rem}
+header.top{background:#0E1C42;color:#fff;padding:1rem 0 1.4rem}
+header.top .wrap{padding-bottom:0}
+.crumb{font-size:.85rem;opacity:.85}.crumb a{color:#fff}
+h1{font-family:'Lora',Georgia,serif;font-size:2.1rem;margin:.4rem 0 .2rem;line-height:1.15}
+.pitch{font-size:1.1rem;margin:.2rem 0 0;max-width:62ch;opacity:.95}
+.hero{width:100%;border-radius:16px;display:block;margin:1.2rem 0 .6rem;background:#DDDDE0;aspect-ratio:16/10;object-fit:cover}
+.btns{display:flex;flex-wrap:wrap;gap:.6rem;margin:.6rem 0 1.2rem}
+.btn{display:inline-flex;align-items:center;gap:.4em;border:2px solid #C9D0E0;background:#fff;color:#0E1C42;border-radius:999px;padding:.45em 1em;font-weight:800;text-decoration:none;min-height:42px}
+.btn.primary{background:#6B46C1;border-color:#6B46C1;color:#fff}
+.btn:focus-visible{outline:3px solid #F2B705;outline-offset:2px}
+section{background:#fff;border-radius:16px;box-shadow:0 2px 10px rgba(14,28,66,.07);padding:1.1rem 1.3rem;margin:0 0 1rem}
+h2{font-family:'Lora',Georgia,serif;font-size:1.35rem;margin:.1rem 0 .6rem;color:#0E1C42}
+h3{font-size:1.05rem;margin:1rem 0 .3rem}
+.glance{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:.6rem .9rem;margin:0;padding:0;list-style:none}
+.glance li{background:#F1EDFB;border-radius:10px;padding:.5rem .7rem;font-size:.95rem}
+.glance b{display:block;font-size:.75rem;letter-spacing:.04em;text-transform:uppercase;color:#6B46C1}
+.story{font-size:1.12rem;background:#FFF9EC;border-left:6px solid #F2B705}
+.story p{margin:.5rem 0}
+.note{font-size:.88rem;color:#5B6478}
+ol.steps li,ul.tidy li{margin:.3rem 0}
+.order{border:2px solid #E3E7F1;border-radius:12px;padding:.8rem 1rem;margin:.7rem 0;break-inside:avoid}
+.order .tag{display:inline-block;font-size:.75rem;font-weight:800;border-radius:999px;padding:.1em .6em;background:#E5F5EC;color:#23915A;margin-right:.4rem}
+.order .card{font-size:1.08rem;font-weight:800;margin:.35rem 0 .45rem}
+.order dl{display:grid;grid-template-columns:8.5rem 1fr;gap:.25rem .8rem;margin:0;font-size:.95rem}
+.order dt{font-weight:800;color:#5B6478}.order dd{margin:0}
+table.kit{width:100%;border-collapse:collapse;font-size:.92rem}
+table.kit th,table.kit td{text-align:left;padding:.35rem .5rem;border-top:1px solid #E3E7F1;vertical-align:top}
+table.kit th{font-size:.78rem;text-transform:uppercase;letter-spacing:.04em;color:#5B6478}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media (max-width:640px){.two{grid-template-columns:1fr}.order dl{grid-template-columns:1fr}.order dt{margin-top:.3rem}h1{font-size:1.7rem}}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-size:.82em;line-height:1.05;margin:0 .1em}
+.fr span:first-child{border-bottom:2px solid currentColor;padding:0 .15em}
+.fr span:last-child{padding:0 .15em}
+.src{font-size:.85rem;color:#5B6478}.src a{color:#5B6478}
+@media print{body{background:#fff;font-size:12pt}header.top{background:#fff;color:#0E1C42;border-bottom:3px solid #0E1C42}.crumb,.btns{display:none}
+section{box-shadow:none;border:1px solid #E3E7F1}h2{break-after:avoid}.hero{max-height:300px}}
+</style></head><body>
+
+<header class="top"><div class="wrap"><div class="crumb"><a href="../../../index.html">Math Manipulatives Library</a> › 3D for VR › Story kits</div>
+<h1>The Cheese Fair</h1><p class="pitch">Marta sells cheese at the Saturday fair. Students fill baskets with wheels and wedges, and cut a whole wheel when they run short.</p></div></header>
+<main class="wrap">
+<img class="hero" src="hero.jpg" alt="A wooden market table with a blue cloth. Two navy cheese wheels, a wheel made of six blue wedges, and a half, a fourth and an eighth wedge. A woven basket sits on the ground.">
+<div class="btns"><a class="btn primary" href="#setup">⬇ Files for today's lesson</a><a class="btn" href="cheese-fair.zip" download>⬇ Whole kit (.zip)</a><a class="btn" href="cheese-fair-scene.glb" download>⬇ Ready-made scene (.glb)</a><a class="btn" href="#" onclick="window.print();return false">🖨 Print this guide</a></div>
+<section><h2>At a glance</h2><ul class="glance">
+<li><b>Grade</b>Grade 4</li>
+<li><b>Unit</b>Unit 7: Adding and Subtracting Fractions (classical option)</li>
+<li><b>Lessons</b>4.07.01 to 4.07.06</li>
+<li><b>Standards</b>MA.4.FR.2.2 (4.07.01, 4.07.03 to 4.07.06), MA.4.FR.2.3 (4.07.02), MA.4.AR.1.2 (4.07.03 to 4.07.06)</li>
+<li><b>Time</b>15 to 20 minutes</li>
+<li><b>Grouping</b>Pairs: one is Marta, one is the customer</li>
+<li><b>Feel</b>Classical, a busy market about 700 years ago</li>
+</ul></section>
+<section class="story"><h2>The story (read it aloud)</h2><p>It is Saturday in a market town, about 700 years ago. The square is full of carts, chickens and people shouting prices.</p><p>Marta has the best cheese at the fair. She sells whole wheels, and she cuts wedges for people who want less: halves, fourths, sixths and eighths. Each size is sealed in its own color of wax.</p><p>"When the wedges add up to a whole wheel, call it a wheel," she tells her helper. "And when I run short, cut a fresh wheel. Never cheat a customer!"</p><p class="note">About one minute. Read it before students put on their headsets, or play it in the room.</p></section>
+<section><h2>Why this fits</h2><p>Unit 7 adds and subtracts fractions and mixed numbers. A cheese wheel is a fraction circle with a story: put wedges together in the basket to add, take them away to subtract. When eighths add up to more than a wheel, students see the new whole (regrouping). When the stall runs short, they cut a whole wheel into wedges (borrowing), the same move the lessons use. When sizes don't match, they swap the half wedge for sixths or the fourth for eighths, which is finding a common denominator.</p></section>
+<section id="setup"><h2>Set up the room</h2><ol class="steps">
+<li><b>Pick today's lesson</b> in the table below and download just its files. Each lesson needs only 4 to 5 pieces.</li>
+<li><b>Upload</b> them to My Files at xr.optimaed.com, then bring them into your Arthur room.</li>
+<li><b>Make copies</b> where the set-up note asks for more than one. If a piece won't copy in Arthur, upload its file again.</li>
+<li><b>Write the job</b> for today's lesson on a sticky note or the room&#8217;s whiteboard in Arthur. The jobs are below.</li></ol>
+<table class="kit lessons"><thead><tr><th>Lesson</th><th>Set up</th><th>Files</th></tr></thead><tbody>
+<tr><td><b>4.07.01</b><br><a href="lessons/cheese-fair-4.07.01.zip" download>⬇ 5 files (.zip)</a></td><td>10 eighth wedges, 1 fourth wedge, a whole wheel to compare and the basket.</td><td>Market table<br>Basket (holds one wheel)<br>Cheese wheel, 1 whole (navy wax)<br>Wedge, <span class="fr"><span>1</span><span>8</span></span> (pink wax)<br>Wedge, <span class="fr"><span>1</span><span>4</span></span> (gold wax)</td></tr>
+<tr><td><b>4.07.02</b><br><a href="lessons/cheese-fair-4.07.02.zip" download>⬇ 4 files (.zip)</a></td><td>5 sixth wedges on the table, 1 half wedge and a whole wheel to compare.</td><td>Market table<br>Cheese wheel, 1 whole (navy wax)<br>Wedge, <span class="fr"><span>1</span><span>6</span></span> (blue wax)<br>Wedge, <span class="fr"><span>1</span><span>2</span></span> (violet wax)</td></tr>
+<tr><td><b>4.07.03</b><br><a href="lessons/cheese-fair-4.07.03.zip" download>⬇ 5 files (.zip)</a></td><td>2 whole wheels and 5 sixth wedges in or by the basket, 1 half wedge and 3 more sixth wedges.</td><td>Market table<br>Basket (holds one wheel)<br>Cheese wheel, 1 whole (navy wax)<br>Wedge, <span class="fr"><span>1</span><span>6</span></span> (blue wax)<br>Wedge, <span class="fr"><span>1</span><span>2</span></span> (violet wax)</td></tr>
+<tr><td><b>4.07.04</b><br><a href="lessons/cheese-fair-4.07.04.zip" download>⬇ 4 files (.zip)</a></td><td>2 whole wheels, 3 fourth wedges and about 12 eighth wedges.</td><td>Market table<br>Cheese wheel, 1 whole (navy wax)<br>Wedge, <span class="fr"><span>1</span><span>8</span></span> (pink wax)<br>Wedge, <span class="fr"><span>1</span><span>4</span></span> (gold wax)</td></tr>
+<tr><td><b>4.07.05</b><br><a href="lessons/cheese-fair-4.07.05.zip" download>⬇ 4 files (.zip)</a></td><td>2 whole wheels, 1 sixth wedge, 6 more sixth wedges for the cut wheel, and 1 half wedge.</td><td>Market table<br>Cheese wheel, 1 whole (navy wax)<br>Wedge, <span class="fr"><span>1</span><span>6</span></span> (blue wax)<br>Wedge, <span class="fr"><span>1</span><span>2</span></span> (violet wax)</td></tr>
+<tr><td><b>4.07.06</b><br><a href="lessons/cheese-fair-4.07.06.zip" download>⬇ 5 files (.zip)</a></td><td>3 whole wheels, 1 eighth wedge, 8 more eighth wedges for the cut wheel, 3 fourth wedges and the basket.</td><td>Market table<br>Basket (holds one wheel)<br>Cheese wheel, 1 whole (navy wax)<br>Wedge, <span class="fr"><span>1</span><span>8</span></span> (pink wax)<br>Wedge, <span class="fr"><span>1</span><span>4</span></span> (gold wax)</td></tr>
+</tbody></table>
+<p class="note"><b>Want the whole world?</b> The full kit has every piece plus a ready-made scene with the market table, two whole wheels, six sixth wedges set out as a wheel, a half, a fourth and an eighth wedge, and the basket. The scene file has not been tested in Arthur yet. If it loads as one object that won't come apart, use it as a backdrop and bring in the lesson files for the pieces students handle. A whole wheel is 30 cm across, like the fraction circles in the library. 2 halves, 4 fourths, 6 sixths or 8 eighths fit back into one wheel. The basket holds exactly one whole wheel.</p></section>
+<section><h2>Today's jobs</h2><p>One per lesson. Each is new: none of these numbers come from the lesson's Independent Practice. In Arthur, students pick pieces up and set them down; nothing slides or snaps.</p>
+<div class="order"><span class="tag">4.07.01</span><b>Same denominator</b>
+<div class="card">“The castle cook buys 5 eighths of a wheel in the morning. After lunch she comes back for 5 eighths more. How much cheese did she buy?”</div><dl><dt>Students</dt><dd>Put both orders in the basket. Fit 8 eighths into a wheel, then name what is left over.</dd><dt>Answer</dt><dd>1 <span class="fr"><span>2</span><span>8</span></span> wheels, which is 1 <span class="fr"><span>1</span><span>4</span></span>. <span class="fr"><span>5</span><span>8</span></span> + <span class="fr"><span>5</span><span>8</span></span> = <span class="fr"><span>10</span><span>8</span></span> = 1 <span class="fr"><span>2</span><span>8</span></span> = 1 <span class="fr"><span>1</span><span>4</span></span></dd><dt>Listen for</dt><dd>"Eight eighths made a whole wheel."</dd><dt>Then ask</dt><dd>How did you know it was more than a whole wheel?</dd></dl></div>
+<div class="order"><span class="tag">4.07.02</span><b>Different denominators</b>
+<div class="card">“Marta has 5 sixths of a wheel left. A baker buys half a wheel. How much is left?”</div><dl><dt>Students</dt><dd>The half wedge doesn't match the sixths. Find how many sixths fit in the half wedge, then take that many away.</dd><dt>Answer</dt><dd>2 sixths of a wheel, which is 1 third. <span class="fr"><span>1</span><span>2</span></span> = <span class="fr"><span>3</span><span>6</span></span>, and <span class="fr"><span>5</span><span>6</span></span> − <span class="fr"><span>3</span><span>6</span></span> = <span class="fr"><span>2</span><span>6</span></span> = <span class="fr"><span>1</span><span>3</span></span></dd><dt>Listen for</dt><dd>"Half a wheel is 3 sixths."</dd><dt>Then ask</dt><dd>The half wedge didn't match the sixth wedges. What did you do about it?</dd></dl></div>
+<div class="order"><span class="tag">4.07.03</span><b>A mixed number plus a fraction</b>
+<div class="card">“A monk's basket holds 2 whole wheels and 5 sixths. He buys half a wheel more. How much cheese is in his basket now?”</div><dl><dt>Students</dt><dd>Swap the half wedge for sixths. Add the sixths, and make a whole wheel from 6 of them.</dd><dt>Answer</dt><dd>3 <span class="fr"><span>2</span><span>6</span></span> wheels, which is 3 <span class="fr"><span>1</span><span>3</span></span>. <span class="fr"><span>1</span><span>2</span></span> = <span class="fr"><span>3</span><span>6</span></span>, and 2 <span class="fr"><span>5</span><span>6</span></span> + <span class="fr"><span>3</span><span>6</span></span> = 2 <span class="fr"><span>8</span><span>6</span></span> = 3 <span class="fr"><span>2</span><span>6</span></span></dd><dt>Listen for</dt><dd>"The sixths made another whole wheel."</dd><dt>Then ask</dt><dd>When did the whole number change?</dd></dl></div>
+<div class="order"><span class="tag">4.07.04</span><b>Adding mixed numbers</b>
+<div class="card">“Two farmers bring cheese to Marta: one brings 1 <span class="fr"><span>5</span><span>8</span></span> wheels, the other 1 <span class="fr"><span>3</span><span>4</span></span> wheels. How much is that in all?”</div><dl><dt>Students</dt><dd>Put the wholes together and the wedges together. Swap fourths for eighths, then make a wheel from 8 eighths.</dd><dt>Answer</dt><dd>3 <span class="fr"><span>3</span><span>8</span></span> wheels. <span class="fr"><span>3</span><span>4</span></span> = <span class="fr"><span>6</span><span>8</span></span>. 1 + 1 = 2, and <span class="fr"><span>5</span><span>8</span></span> + <span class="fr"><span>6</span><span>8</span></span> = <span class="fr"><span>11</span><span>8</span></span> = 1 <span class="fr"><span>3</span><span>8</span></span>. 2 + 1 <span class="fr"><span>3</span><span>8</span></span> = 3 <span class="fr"><span>3</span><span>8</span></span></dd><dt>Listen for</dt><dd>"I added wholes to wholes and wedges to wedges."</dd><dt>Then ask</dt><dd>Where did the extra whole wheel come from?</dd></dl></div>
+<div class="order"><span class="tag">4.07.05</span><b>Taking a fraction from a mixed number</b>
+<div class="card">“Marta has 2 <span class="fr"><span>1</span><span>6</span></span> wheels. The innkeeper wants half a wheel, but Marta only has 1 sixth cut. What does she do, and how much is left?”</div><dl><dt>Students</dt><dd>Cut one whole wheel into 6 sixths. Swap the half for sixths, then take them away.</dd><dt>Answer</dt><dd>1 <span class="fr"><span>4</span><span>6</span></span> wheels, which is 1 <span class="fr"><span>2</span><span>3</span></span>. 2 <span class="fr"><span>1</span><span>6</span></span> = 1 <span class="fr"><span>7</span><span>6</span></span>, <span class="fr"><span>1</span><span>2</span></span> = <span class="fr"><span>3</span><span>6</span></span>, and 1 <span class="fr"><span>7</span><span>6</span></span> − <span class="fr"><span>3</span><span>6</span></span> = 1 <span class="fr"><span>4</span><span>6</span></span></dd><dt>Listen for</dt><dd>"I had to cut a whole wheel first."</dd><dt>Then ask</dt><dd>Why cut the wheel into sixths and not eighths?</dd></dl></div>
+<div class="order"><span class="tag">4.07.06</span><b>Subtracting mixed numbers</b>
+<div class="card">“At the end of the day Marta has 3 <span class="fr"><span>1</span><span>8</span></span> wheels. A ship's cook buys 1 <span class="fr"><span>3</span><span>4</span></span> wheels for a long trip. How much cheese does Marta take home?”</div><dl><dt>Students</dt><dd>Swap fourths for eighths. There aren't enough eighths, so cut a whole wheel into 8. Take away the wholes, then the eighths.</dd><dt>Answer</dt><dd>1 <span class="fr"><span>3</span><span>8</span></span> wheels. <span class="fr"><span>3</span><span>4</span></span> = <span class="fr"><span>6</span><span>8</span></span>. 3 <span class="fr"><span>1</span><span>8</span></span> = 2 <span class="fr"><span>9</span><span>8</span></span>, and 2 <span class="fr"><span>9</span><span>8</span></span> − 1 <span class="fr"><span>6</span><span>8</span></span> = 1 <span class="fr"><span>3</span><span>8</span></span></dd><dt>Listen for</dt><dd>"I cut a wheel into eighths so I had enough."</dd><dt>Then ask</dt><dd>How could you tell before you started that you would need to cut a wheel?</dd></dl></div>
+</section>
+<section class="two"><div><h2>Questions to ask</h2><ul class="tidy"><li>Do the wedges match? If not, what can you swap?</li><li>How many of these wedges make a whole wheel?</li><li>When do you need to cut a whole wheel?</li><li>Is your answer more or less than you started with? Does that make sense?</li></ul></div><div><h2>Mix-ups to watch for</h2><ul class="tidy"><li>Adding the denominators: <span class="fr"><span>5</span><span>8</span></span> + <span class="fr"><span>5</span><span>8</span></span> = <span class="fr"><span>10</span><span>16</span></span>.</li><li>Taking a half wedge away from sixths without swapping it first.</li><li>Forgetting to make a wheel when the wedges fill one.</li><li>Cutting a whole wheel, then forgetting it is no longer a whole.</li></ul></div></section>
+<section class="two"><div><h2>Make it easier</h2><ul class="tidy"><li>Start with eighths and fourths only.</li><li>Fit wedges back into a whole wheel before naming them.</li><li>Try the Fraction Circles tool in the library first.</li></ul></div><div><h2>Make it harder</h2><ul class="tidy"><li>Marta has 4 wheels. Three customers buy 1 <span class="fr"><span>1</span><span>2</span></span>, <span class="fr"><span>3</span><span>4</span></span> and <span class="fr"><span>5</span><span>8</span></span>. How much is left?</li><li>Find two different ways to pay out 2 <span class="fr"><span>1</span><span>4</span></span> wheels.</li><li>Write a cheese fair story that needs one cut wheel.</li></ul></div></section>
+<section><h2>What students turn in</h2><p>Same as the weekly VR page: students take a photo or a 30-second video in the headset and upload it to the Canvas assignment.</p><ul class="tidy"><li><b>Photo:</b> the wheels and wedges laid out to show the answer, with full wheels put together.</li><li><b>30-second video:</b> the student reads the job, shows the pieces and says the answer in a full sentence: "Marta takes home 1 <span class="fr"><span>3</span><span>8</span></span> wheels, because she cut a wheel into eighths…"</li><li><b>No headset?</b> Use the Fraction Circles tool in the Math Tools Library and turn in a picture.</li></ul></section>
+<section><h2>What's in the kit</h2><table class="kit"><thead><tr><th>Piece</th><th>Size in VR</th><th>File</th></tr></thead><tbody>
+<tr><td>Cheese wheel, 1 whole (navy wax)</td><td>30 cm across</td><td><a href="pieces/cheese-whole.glb" download><code>cheese-whole.glb</code></a></td></tr>
+<tr><td>Wedge, <span class="fr"><span>1</span><span>2</span></span> (violet wax)</td><td>30 × 15 cm</td><td><a href="pieces/cheese-1-2.glb" download><code>cheese-1-2.glb</code></a></td></tr>
+<tr><td>Wedge, <span class="fr"><span>1</span><span>4</span></span> (gold wax)</td><td>15 cm long</td><td><a href="pieces/cheese-1-4.glb" download><code>cheese-1-4.glb</code></a></td></tr>
+<tr><td>Wedge, <span class="fr"><span>1</span><span>6</span></span> (blue wax)</td><td>15 cm long</td><td><a href="pieces/cheese-1-6.glb" download><code>cheese-1-6.glb</code></a></td></tr>
+<tr><td>Wedge, <span class="fr"><span>1</span><span>8</span></span> (pink wax)</td><td>15 cm long</td><td><a href="pieces/cheese-1-8.glb" download><code>cheese-1-8.glb</code></a></td></tr>
+<tr><td>Market table</td><td>150 × 70 × 81 cm</td><td><a href="pieces/cheese-market-table.glb" download><code>cheese-market-table.glb</code></a></td></tr>
+<tr><td>Basket (holds one wheel)</td><td>40 cm across</td><td><a href="pieces/cheese-basket.glb" download><code>cheese-basket.glb</code></a></td></tr>
+</tbody></table><p class="note">.glb files work in Arthur and most other VR and 3D apps. Pieces are VR size: big enough to grab in a headset.</p></section>
+<section><h2>The history</h2><p>Market towns held weekly fairs in the Middle Ages, and cheese was sold in whole wheels and cut pieces. Marta and her stall are made up for this kit. The bright wax is a later idea: we use it so each size has its own color, like the fraction tiles.</p></section>
+<p class="note">OAO Math · Grade 4 · Unit 7 (classical) · VR story kit. Made to match the Math Manipulatives Library.</p></main></body></html>

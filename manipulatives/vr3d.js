@@ -788,6 +788,146 @@ var OAOM_VR3D_STORIES = [
   }
  },
  {
+  "id": "sub-shop",
+  "title": "The Sub Shop",
+  "feel": "Modern",
+  "grades": [
+   3
+  ],
+  "unit": "Chapter 10: Fractions, Part 2",
+  "lessons": "3.10.01, 3.10.02, 3.10.03, 3.10.04, 3.10.05, 3.10.06, 3.10.07",
+  "what": "Students work the counter at a sub shop: they swap sub pieces for smaller or bigger ones, compare leftovers and share a sub. Story, a job for each lesson with answers, and 7 pieces.",
+  "scene": "sub-shop-scene.glb",
+  "pieces": [
+   {
+    "name": "Sub, 1 whole (navy paper)",
+    "size": "60 cm long",
+    "file": "sub-whole.glb"
+   },
+   {
+    "name": "Sub piece, 1/2 (violet paper)",
+    "size": "30 cm",
+    "file": "sub-1-2.glb"
+   },
+   {
+    "name": "Sub piece, 1/3 (orange paper)",
+    "size": "20 cm",
+    "file": "sub-1-3.glb"
+   },
+   {
+    "name": "Sub piece, 1/6 (blue paper)",
+    "size": "10 cm",
+    "file": "sub-1-6.glb"
+   },
+   {
+    "name": "Sub piece, 1/12 (gray paper)",
+    "size": "5 cm",
+    "file": "sub-1-12.glb"
+   },
+   {
+    "name": "Party tray (holds one whole sub)",
+    "size": "68 × 22 cm",
+    "file": "sub-party-tray.glb"
+   },
+   {
+    "name": "Sub shop counter",
+    "size": "170 × 65 × 92 cm",
+    "file": "sub-counter.glb"
+   }
+  ],
+  "lessonOrders": {
+   "3.10.01": {
+    "card": "A soccer team ordered 5 sixths of a sub. Then the coach calls: more kids are coming, so cut it smaller! Swap every sixth for twelfths. How many twelfths is the same amount?",
+    "ans": "10 twelfths. 5/6 = 10/12",
+    "ask": "You have more pieces now. Do you have more sub?",
+    "files": [
+     "sub-counter.glb",
+     "sub-whole.glb",
+     "sub-1-6.glb",
+     "sub-1-12.glb"
+    ],
+    "setup": "A whole sub on the counter to check against, 5 sixth pieces and 10 twelfth pieces."
+   },
+   "3.10.02": {
+    "card": "Grandma Rose wants 2 thirds of a sub, cut into twelfths so all her grandkids can share. How many twelfth pieces go on her tray?",
+    "ans": "8 twelfths. 2/3 = 8/12 (2 × 4 = 8 and 3 × 4 = 12)",
+    "ask": "Why did the numerator and the denominator both change?",
+    "files": [
+     "sub-counter.glb",
+     "sub-whole.glb",
+     "sub-1-3.glb",
+     "sub-1-12.glb"
+    ],
+    "setup": "A whole sub to check against, 2 third pieces and 8 twelfth pieces."
+   },
+   "3.10.03": {
+    "card": "After the party, 4 twelfth pieces are left on the tray. Mr. Okafor wants the fewest pieces of one size that make the same amount. What can you swap them for?",
+    "ans": "1 third. 4/12 = 1/3 (4 ÷ 4 = 1 and 12 ÷ 4 = 3)",
+    "ask": "Could you swap them for sixths first? Which name is simplest?",
+    "files": [
+     "sub-counter.glb",
+     "sub-party-tray.glb",
+     "sub-whole.glb",
+     "sub-1-3.glb",
+     "sub-1-6.glb",
+     "sub-1-12.glb"
+    ],
+    "setup": "4 twelfth pieces on the party tray, a whole sub, 2 sixth pieces and 1 third piece to try."
+   },
+   "3.10.04": {
+    "card": "Maya ate 2 thirds of her sub. Leo ate 5 sixths of his. Their subs were the same size. Who ate more?",
+    "ans": "Leo. 2/3 = 4/6, and 5/6 > 4/6",
+    "ask": "What did you swap so the pieces were the same size?",
+    "files": [
+     "sub-counter.glb",
+     "sub-whole.glb",
+     "sub-1-3.glb",
+     "sub-1-6.glb"
+    ],
+    "setup": "2 whole subs side by side, 2 third pieces and about 10 sixth pieces."
+   },
+   "3.10.05": {
+    "card": "Two trays come back from a party. One has 5 twelfths of a sub. The other has 4 sixths. Without swapping any pieces, hold a half piece next to each. Which tray has more sub?",
+    "ans": "The 4 sixths tray. 5/12 is less than 1/2 and 4/6 is more than 1/2, so 4/6 > 5/12",
+    "ask": "How did the half piece help you decide without swapping?",
+    "files": [
+     "sub-counter.glb",
+     "sub-party-tray.glb",
+     "sub-whole.glb",
+     "sub-1-2.glb",
+     "sub-1-6.glb",
+     "sub-1-12.glb"
+    ],
+    "setup": "2 party trays: 5 twelfth pieces on one, 4 sixth pieces on the other. 1 half piece and a whole sub."
+   },
+   "3.10.06": {
+    "card": "Mr. Okafor cuts a whole sub into sixths for his family. They eat 4 sixths at lunch. How much sub is left?",
+    "ans": "2 sixths of a sub, which is 1 third. 1 − 4/6 = 2/6",
+    "ask": "Why did you have to cut the whole sub before you could take some away?",
+    "files": [
+     "sub-counter.glb",
+     "sub-party-tray.glb",
+     "sub-whole.glb",
+     "sub-1-6.glb"
+    ],
+    "setup": "A whole sub on the party tray and 6 sixth pieces next to it."
+   },
+   "3.10.07": {
+    "card": "The shop has 11 twelfths of a party sub on the tray. Team A takes 4 twelfths. Team B takes 5 twelfths. How much is left? How much more did Team B take than Team A?",
+    "ans": "2 twelfths are left, which is 1 sixth. 11/12 − 4/12 − 5/12 = 2/12 = 1/6. Team B took 1/12 more.",
+    "ask": "Which words told you to take away? Which told you to find the gap?",
+    "files": [
+     "sub-counter.glb",
+     "sub-party-tray.glb",
+     "sub-whole.glb",
+     "sub-1-6.glb",
+     "sub-1-12.glb"
+    ],
+    "setup": "11 twelfth pieces on the party tray, a whole sub to check against and 1 sixth piece."
+   }
+  }
+ },
+ {
   "id": "ahmes-bread",
   "title": "Ahmes's Bread",
   "feel": "Classical",
@@ -1121,6 +1261,263 @@ var OAOM_VR3D_STORIES = [
   }
  },
  {
+  "id": "cheese-fair",
+  "title": "The Cheese Fair",
+  "feel": "Classical",
+  "grades": [
+   4
+  ],
+  "unit": "Unit 7: Adding and Subtracting Fractions",
+  "lessons": "4.07.01, 4.07.02, 4.07.03, 4.07.04, 4.07.05, 4.07.06",
+  "what": "Students run a cheese stall at a market fair long ago: they join wedges into wheels, swap wedges so they match and cut a whole wheel when there isn't enough. Story, a job for each lesson with answers, and 7 pieces.",
+  "scene": "cheese-fair-scene.glb",
+  "pieces": [
+   {
+    "name": "Cheese wheel, 1 whole (navy wax)",
+    "size": "30 cm across",
+    "file": "cheese-whole.glb"
+   },
+   {
+    "name": "Wedge, 1/2 (violet wax)",
+    "size": "30 × 15 cm",
+    "file": "cheese-1-2.glb"
+   },
+   {
+    "name": "Wedge, 1/4 (gold wax)",
+    "size": "15 cm long",
+    "file": "cheese-1-4.glb"
+   },
+   {
+    "name": "Wedge, 1/6 (blue wax)",
+    "size": "15 cm long",
+    "file": "cheese-1-6.glb"
+   },
+   {
+    "name": "Wedge, 1/8 (pink wax)",
+    "size": "15 cm long",
+    "file": "cheese-1-8.glb"
+   },
+   {
+    "name": "Market table",
+    "size": "150 × 70 × 81 cm",
+    "file": "cheese-market-table.glb"
+   },
+   {
+    "name": "Basket (holds one wheel)",
+    "size": "40 cm across",
+    "file": "cheese-basket.glb"
+   }
+  ],
+  "lessonOrders": {
+   "4.07.01": {
+    "card": "The castle cook buys 5 eighths of a wheel in the morning. After lunch she comes back for 5 eighths more. How much cheese did she buy?",
+    "ans": "1 2/8 wheels, which is 1 1/4. 5/8 + 5/8 = 10/8 = 1 2/8 = 1 1/4",
+    "ask": "How did you know it was more than a whole wheel?",
+    "files": [
+     "cheese-market-table.glb",
+     "cheese-basket.glb",
+     "cheese-whole.glb",
+     "cheese-1-8.glb",
+     "cheese-1-4.glb"
+    ],
+    "setup": "10 eighth wedges, 1 fourth wedge, a whole wheel to compare and the basket."
+   },
+   "4.07.02": {
+    "card": "Marta has 5 sixths of a wheel left. A baker buys half a wheel. How much is left?",
+    "ans": "2 sixths of a wheel, which is 1 third. 1/2 = 3/6, and 5/6 − 3/6 = 2/6 = 1/3",
+    "ask": "The half wedge didn't match the sixth wedges. What did you do about it?",
+    "files": [
+     "cheese-market-table.glb",
+     "cheese-whole.glb",
+     "cheese-1-6.glb",
+     "cheese-1-2.glb"
+    ],
+    "setup": "5 sixth wedges on the table, 1 half wedge and a whole wheel to compare."
+   },
+   "4.07.03": {
+    "card": "A monk's basket holds 2 whole wheels and 5 sixths. He buys half a wheel more. How much cheese is in his basket now?",
+    "ans": "3 2/6 wheels, which is 3 1/3. 1/2 = 3/6, and 2 5/6 + 3/6 = 2 8/6 = 3 2/6",
+    "ask": "When did the whole number change?",
+    "files": [
+     "cheese-market-table.glb",
+     "cheese-basket.glb",
+     "cheese-whole.glb",
+     "cheese-1-6.glb",
+     "cheese-1-2.glb"
+    ],
+    "setup": "2 whole wheels and 5 sixth wedges in or by the basket, 1 half wedge and 3 more sixth wedges."
+   },
+   "4.07.04": {
+    "card": "Two farmers bring cheese to Marta: one brings 1 5/8 wheels, the other 1 3/4 wheels. How much is that in all?",
+    "ans": "3 3/8 wheels. 3/4 = 6/8. 1 + 1 = 2, and 5/8 + 6/8 = 11/8 = 1 3/8. 2 + 1 3/8 = 3 3/8",
+    "ask": "Where did the extra whole wheel come from?",
+    "files": [
+     "cheese-market-table.glb",
+     "cheese-whole.glb",
+     "cheese-1-8.glb",
+     "cheese-1-4.glb"
+    ],
+    "setup": "2 whole wheels, 3 fourth wedges and about 12 eighth wedges."
+   },
+   "4.07.05": {
+    "card": "Marta has 2 1/6 wheels. The innkeeper wants half a wheel, but Marta only has 1 sixth cut. What does she do, and how much is left?",
+    "ans": "1 4/6 wheels, which is 1 2/3. 2 1/6 = 1 7/6, 1/2 = 3/6, and 1 7/6 − 3/6 = 1 4/6",
+    "ask": "Why cut the wheel into sixths and not eighths?",
+    "files": [
+     "cheese-market-table.glb",
+     "cheese-whole.glb",
+     "cheese-1-6.glb",
+     "cheese-1-2.glb"
+    ],
+    "setup": "2 whole wheels, 1 sixth wedge, 6 more sixth wedges for the cut wheel, and 1 half wedge."
+   },
+   "4.07.06": {
+    "card": "At the end of the day Marta has 3 1/8 wheels. A ship's cook buys 1 3/4 wheels for a long trip. How much cheese does Marta take home?",
+    "ans": "1 3/8 wheels. 3/4 = 6/8. 3 1/8 = 2 9/8, and 2 9/8 − 1 6/8 = 1 3/8",
+    "ask": "How could you tell before you started that you would need to cut a wheel?",
+    "files": [
+     "cheese-market-table.glb",
+     "cheese-basket.glb",
+     "cheese-whole.glb",
+     "cheese-1-8.glb",
+     "cheese-1-4.glb"
+    ],
+    "setup": "3 whole wheels, 1 eighth wedge, 8 more eighth wedges for the cut wheel, 3 fourth wedges and the basket."
+   }
+  }
+ },
+ {
+  "id": "treehouse-build",
+  "title": "The Treehouse Build",
+  "feel": "Modern",
+  "grades": [
+   4
+  ],
+  "unit": "Unit 7: Adding and Subtracting Fractions",
+  "lessons": "4.07.01, 4.07.02, 4.07.03, 4.07.04, 4.07.05, 4.07.06",
+  "what": "Students help build a backyard treehouse: they lay planks end to end to add, saw a whole plank into pieces when they run short and match piece sizes. Story, a job for each lesson with answers, and 8 pieces.",
+  "scene": "treehouse-build-scene.glb",
+  "pieces": [
+   {
+    "name": "Plank, 1 whole (navy ends)",
+    "size": "60 cm long",
+    "file": "plank-whole.glb"
+   },
+   {
+    "name": "Plank, 1/2 (violet ends)",
+    "size": "30 cm",
+    "file": "plank-1-2.glb"
+   },
+   {
+    "name": "Plank, 1/3 (orange ends)",
+    "size": "20 cm",
+    "file": "plank-1-3.glb"
+   },
+   {
+    "name": "Plank, 1/4 (gold ends)",
+    "size": "15 cm",
+    "file": "plank-1-4.glb"
+   },
+   {
+    "name": "Plank, 1/6 (blue ends)",
+    "size": "10 cm",
+    "file": "plank-1-6.glb"
+   },
+   {
+    "name": "Plank, 1/8 (pink ends)",
+    "size": "7.5 cm",
+    "file": "plank-1-8.glb"
+   },
+   {
+    "name": "Sawhorse",
+    "size": "90 cm long",
+    "file": "sawhorse.glb"
+   },
+   {
+    "name": "Treehouse deck and tree",
+    "size": "deck 140 × 100 cm, 75 cm high",
+    "file": "treehouse-deck.glb"
+   }
+  ],
+  "lessonOrders": {
+   "4.07.01": {
+    "card": "The railing needs a piece 5 sixths of a plank long and another 4 sixths long, end to end. How long is the railing?",
+    "ans": "1 3/6 planks, which is 1 1/2. 5/6 + 4/6 = 9/6 = 1 3/6 = 1 1/2",
+    "ask": "How could you show the 3 sixths with one piece?",
+    "files": [
+     "treehouse-deck.glb",
+     "plank-whole.glb",
+     "plank-1-6.glb",
+     "plank-1-2.glb"
+    ],
+    "setup": "Deck with 2 whole planks to measure against, 9 sixth pieces and 1 half piece."
+   },
+   "4.07.02": {
+    "card": "Grandpa builds a shelf from a piece 2 thirds of a plank long and a piece 1 sixth long. How long is the shelf?",
+    "ans": "5/6 of a plank. 2/3 = 4/6, and 4/6 + 1/6 = 5/6",
+    "ask": "Which pieces did you swap? Why those and not the sixth?",
+    "files": [
+     "treehouse-deck.glb",
+     "plank-whole.glb",
+     "plank-1-3.glb",
+     "plank-1-6.glb"
+    ],
+    "setup": "Deck with a whole plank, 2 third pieces and about 6 sixth pieces."
+   },
+   "4.07.03": {
+    "card": "The ladder rail is 1 7/8 planks long. It needs 1 fourth of a plank more to reach the deck. How long is it now?",
+    "ans": "2 1/8 planks. 1/4 = 2/8, and 1 7/8 + 2/8 = 1 9/8 = 2 1/8",
+    "ask": "When did the whole number change?",
+    "files": [
+     "treehouse-deck.glb",
+     "plank-whole.glb",
+     "plank-1-8.glb",
+     "plank-1-4.glb"
+    ],
+    "setup": "Deck with 2 whole planks, about 10 eighth pieces and 1 fourth piece."
+   },
+   "4.07.04": {
+    "card": "One side of the floor needs 2 2/3 planks and the other side needs 1 5/6 planks. How much wood is that in all?",
+    "ans": "4 1/2 planks. 2/3 = 4/6. 2 + 1 = 3, and 4/6 + 5/6 = 9/6 = 1 3/6. 3 + 1 3/6 = 4 3/6 = 4 1/2",
+    "ask": "Where did the fourth whole plank come from?",
+    "files": [
+     "treehouse-deck.glb",
+     "plank-whole.glb",
+     "plank-1-3.glb",
+     "plank-1-6.glb",
+     "plank-1-2.glb"
+    ],
+    "setup": "Deck with 4 whole planks, 2 third pieces, about 10 sixth pieces and 1 half piece."
+   },
+   "4.07.05": {
+    "card": "The crew has 3 1/8 planks. The roof needs half a plank, but there is only 1 eighth sawn. What do they do, and how much is left?",
+    "ans": "2 5/8 planks. 1/2 = 4/8. 3 1/8 = 2 9/8, and 2 9/8 − 4/8 = 2 5/8",
+    "ask": "Why saw the plank into eighths and not fourths?",
+    "files": [
+     "sawhorse.glb",
+     "treehouse-deck.glb",
+     "plank-whole.glb",
+     "plank-1-8.glb",
+     "plank-1-2.glb"
+    ],
+    "setup": "3 whole planks (one on the sawhorse), 1 eighth piece, 8 more eighth pieces for the sawn plank, and 1 half piece."
+   },
+   "4.07.06": {
+    "card": "There are 3 1/6 planks left. The door needs 1 2/3 planks. How much wood is left after the door?",
+    "ans": "1 1/2 planks. 2/3 = 4/6. 3 1/6 = 2 7/6, and 2 7/6 − 1 4/6 = 1 3/6 = 1 1/2",
+    "ask": "How could you tell before you started that you would need to saw a plank?",
+    "files": [
+     "sawhorse.glb",
+     "treehouse-deck.glb",
+     "plank-whole.glb",
+     "plank-1-6.glb",
+     "plank-1-3.glb"
+    ],
+    "setup": "3 whole planks (one on the sawhorse), 1 sixth piece, 6 more sixth pieces for the sawn plank, and 2 third pieces."
+   }
+  }
+ },
+ {
   "id": "mosaic-floor",
   "title": "The Mosaic Floor",
   "feel": "Classical",
@@ -1277,6 +1674,114 @@ var OAOM_VR3D_STORIES = [
      "chocolate-counter.glb"
     ],
     "setup": "Counter with 6 whole bars, about 10 rows and 10 squares."
+   }
+  }
+ },
+ {
+  "id": "kite-festival",
+  "title": "The Kite Festival",
+  "feel": "Modern",
+  "grades": [
+   5
+  ],
+  "unit": "Unit 11: Geometry",
+  "lessons": "5.11.03, 5.11.04, 5.11.05, 5.11.06, 5.11.07",
+  "what": "Students get kites ready at a festival: they name triangle sails by sides and corners, join two sails into a four-sided kite and fit corners together to see 180° and 360°. Story, a job for each lesson with answers, and 7 pieces.",
+  "scene": "kite-festival-scene.glb",
+  "pieces": [
+   {
+    "name": "Blue sail: right isosceles triangle (90°, 45°, 45°)",
+    "size": "45 cm sides",
+    "file": "kite-right-isosceles.glb"
+   },
+   {
+    "name": "Yellow sail: equilateral triangle (60° each)",
+    "size": "45 cm sides",
+    "file": "kite-equilateral.glb"
+   },
+   {
+    "name": "Green sail: obtuse scalene triangle (30°, 40°, 110°)",
+    "size": "60 cm long",
+    "file": "kite-obtuse-scalene.glb"
+   },
+   {
+    "name": "Pink sail: right scalene triangle (90°, 60°, 30°)",
+    "size": "45 × 26 cm",
+    "file": "kite-right-scalene.glb"
+   },
+   {
+    "name": "Orange patch sail, four-sided (about 79°, 77°, 92°, 113°)",
+    "size": "55 × 38 cm",
+    "file": "kite-patch-four-sided.glb"
+   },
+   {
+    "name": "Square corner (checks right angles)",
+    "size": "40 × 30 cm",
+    "file": "kite-square-corner.glb"
+   },
+   {
+    "name": "Picnic blanket",
+    "size": "180 × 180 cm",
+    "file": "kite-picnic-blanket.glb"
+   }
+  ],
+  "lessonOrders": {
+   "5.11.03": {
+    "card": "The judges want every triangle sail named before the kites go up. Hold sails edge to edge to check for equal sides, and use the square corner on each corner. Give each triangle sail two names.",
+    "ans": "Blue: right and isosceles. Yellow: equilateral and acute. Green: obtuse and scalene. Pink: right and scalene.",
+    "ask": "Why isn't one name enough for a triangle?",
+    "files": [
+     "kite-picnic-blanket.glb",
+     "kite-right-isosceles.glb",
+     "kite-equilateral.glb",
+     "kite-obtuse-scalene.glb",
+     "kite-right-scalene.glb",
+     "kite-square-corner.glb"
+    ],
+    "setup": "The blanket with one of each triangle sail and the square corner."
+   },
+   "5.11.04": {
+    "card": "Before launch, set 3 green sails on the blanket so a different corner of each one meets at the same point, side by side, with no gaps. What do the three corners make?",
+    "ans": "A straight line, 180°. The green sail's corners are 30°, 40° and 110°, and 30 + 40 + 110 = 180",
+    "ask": "Would this work with the pink sail too? Try it.",
+    "files": [
+     "kite-picnic-blanket.glb",
+     "kite-obtuse-scalene.glb"
+    ],
+    "setup": "The blanket and 3 green sails."
+   },
+   "5.11.05": {
+    "card": "The club sews matching sails together to make four-sided kites. Make one kite from 2 blue sails, one from 2 yellow, one from 2 pink, and one from 3 yellow sails in a row. Name each kite.",
+    "ans": "2 blue: a square. 2 yellow: a rhombus. 2 pink: a rectangle. 3 yellow: a trapezoid.",
+    "ask": "The square is also a rectangle and a rhombus. Why?",
+    "files": [
+     "kite-picnic-blanket.glb",
+     "kite-right-isosceles.glb",
+     "kite-equilateral.glb",
+     "kite-right-scalene.glb",
+     "kite-square-corner.glb"
+    ],
+    "setup": "The blanket with 2 blue, 5 yellow and 2 pink sails, and the square corner."
+   },
+   "5.11.06": {
+    "card": "Mr. Bell stakes the orange patch kites down in the grass. Set 4 orange sails so a different corner of each one touches the same point. Is there a gap?",
+    "ans": "No gap. The four corners go all the way around: 360°. They are about 79°, 77°, 92° and 113°, and together that is 360.",
+    "ask": "What would the four corners of a square kite make?",
+    "files": [
+     "kite-picnic-blanket.glb",
+     "kite-patch-four-sided.glb"
+    ],
+    "setup": "The blanket and 4 orange sails."
+   },
+   "5.11.07": {
+    "card": "Make a new kite: lay 2 green sails together along their longest edge, one flipped over. The kite's four corners are made from the six triangle corners. What do the kite's corners add up to?",
+    "ans": "360°. Each green sail is 180°, and 180 + 180 = 360. The kite's corners are 60° (30 + 30), 110°, 80° (40 + 40) and 110°.",
+    "ask": "Where is the diagonal on your kite?",
+    "files": [
+     "kite-picnic-blanket.glb",
+     "kite-obtuse-scalene.glb"
+    ],
+    "setup": "The blanket and 2 green sails."
    }
   }
  }

@@ -1,0 +1,103 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Treehouse Build · VR story kit · OAO Math</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Lora:wght@700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:'Nunito',system-ui,sans-serif;color:#0E1C42;background:#F5F6FA;line-height:1.5;font-size:17px}
+.wrap{max-width:900px;margin:0 auto;padding:0 1.1rem 3rem}
+header.top{background:#0E1C42;color:#fff;padding:1rem 0 1.4rem}
+header.top .wrap{padding-bottom:0}
+.crumb{font-size:.85rem;opacity:.85}.crumb a{color:#fff}
+h1{font-family:'Lora',Georgia,serif;font-size:2.1rem;margin:.4rem 0 .2rem;line-height:1.15}
+.pitch{font-size:1.1rem;margin:.2rem 0 0;max-width:62ch;opacity:.95}
+.hero{width:100%;border-radius:16px;display:block;margin:1.2rem 0 .6rem;background:#DDDDE0;aspect-ratio:16/10;object-fit:cover}
+.btns{display:flex;flex-wrap:wrap;gap:.6rem;margin:.6rem 0 1.2rem}
+.btn{display:inline-flex;align-items:center;gap:.4em;border:2px solid #C9D0E0;background:#fff;color:#0E1C42;border-radius:999px;padding:.45em 1em;font-weight:800;text-decoration:none;min-height:42px}
+.btn.primary{background:#6B46C1;border-color:#6B46C1;color:#fff}
+.btn:focus-visible{outline:3px solid #F2B705;outline-offset:2px}
+section{background:#fff;border-radius:16px;box-shadow:0 2px 10px rgba(14,28,66,.07);padding:1.1rem 1.3rem;margin:0 0 1rem}
+h2{font-family:'Lora',Georgia,serif;font-size:1.35rem;margin:.1rem 0 .6rem;color:#0E1C42}
+h3{font-size:1.05rem;margin:1rem 0 .3rem}
+.glance{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:.6rem .9rem;margin:0;padding:0;list-style:none}
+.glance li{background:#F1EDFB;border-radius:10px;padding:.5rem .7rem;font-size:.95rem}
+.glance b{display:block;font-size:.75rem;letter-spacing:.04em;text-transform:uppercase;color:#6B46C1}
+.story{font-size:1.12rem;background:#FFF9EC;border-left:6px solid #F2B705}
+.story p{margin:.5rem 0}
+.note{font-size:.88rem;color:#5B6478}
+ol.steps li,ul.tidy li{margin:.3rem 0}
+.order{border:2px solid #E3E7F1;border-radius:12px;padding:.8rem 1rem;margin:.7rem 0;break-inside:avoid}
+.order .tag{display:inline-block;font-size:.75rem;font-weight:800;border-radius:999px;padding:.1em .6em;background:#E5F5EC;color:#23915A;margin-right:.4rem}
+.order .card{font-size:1.08rem;font-weight:800;margin:.35rem 0 .45rem}
+.order dl{display:grid;grid-template-columns:8.5rem 1fr;gap:.25rem .8rem;margin:0;font-size:.95rem}
+.order dt{font-weight:800;color:#5B6478}.order dd{margin:0}
+table.kit{width:100%;border-collapse:collapse;font-size:.92rem}
+table.kit th,table.kit td{text-align:left;padding:.35rem .5rem;border-top:1px solid #E3E7F1;vertical-align:top}
+table.kit th{font-size:.78rem;text-transform:uppercase;letter-spacing:.04em;color:#5B6478}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media (max-width:640px){.two{grid-template-columns:1fr}.order dl{grid-template-columns:1fr}.order dt{margin-top:.3rem}h1{font-size:1.7rem}}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-size:.82em;line-height:1.05;margin:0 .1em}
+.fr span:first-child{border-bottom:2px solid currentColor;padding:0 .15em}
+.fr span:last-child{padding:0 .15em}
+.src{font-size:.85rem;color:#5B6478}.src a{color:#5B6478}
+@media print{body{background:#fff;font-size:12pt}header.top{background:#fff;color:#0E1C42;border-bottom:3px solid #0E1C42}.crumb,.btns{display:none}
+section{box-shadow:none;border:1px solid #E3E7F1}h2{break-after:avoid}.hero{max-height:300px}}
+</style></head><body>
+
+<header class="top"><div class="wrap"><div class="crumb"><a href="../../../index.html">Math Manipulatives Library</a> › 3D for VR › Story kits</div>
+<h1>The Treehouse Build</h1><p class="pitch">The Ramos family is building a treehouse. Students lay planks end to end, and saw a whole plank when they run short.</p></div></header>
+<main class="wrap">
+<img class="hero" src="hero.jpg" alt="A wooden deck on four posts beside a big tree. Two whole planks and some shorter planks with painted ends lie on the deck. A sawhorse stands nearby.">
+<div class="btns"><a class="btn primary" href="#setup">⬇ Files for today's lesson</a><a class="btn" href="treehouse-build.zip" download>⬇ Whole kit (.zip)</a><a class="btn" href="treehouse-build-scene.glb" download>⬇ Ready-made scene (.glb)</a><a class="btn" href="#" onclick="window.print();return false">🖨 Print this guide</a></div>
+<section><h2>At a glance</h2><ul class="glance">
+<li><b>Grade</b>Grade 4</li>
+<li><b>Unit</b>Unit 7: Adding and Subtracting Fractions (modern option)</li>
+<li><b>Lessons</b>4.07.01 to 4.07.06</li>
+<li><b>Standards</b>MA.4.FR.2.2 (4.07.01, 4.07.03 to 4.07.06), MA.4.FR.2.3 (4.07.02), MA.4.AR.1.2 (4.07.03 to 4.07.06)</li>
+<li><b>Time</b>15 to 20 minutes</li>
+<li><b>Grouping</b>Pairs: one measures, one saws and checks</li>
+<li><b>Feel</b>Modern, backyard, hands-on</li>
+</ul></section>
+<section class="story"><h2>The story (read it aloud)</h2><p>The Ramos family is building a treehouse in the big oak out back. Grandpa Ray has the saw, the planks and a plan.</p><p>"Every plank is one whole," he says. "I can saw one into halves, thirds, fourths, sixths or eighths. The ends are painted so we can tell them apart."</p><p>"Lay the pieces end to end to see how long something is. And if we run short, we saw a whole plank. Measure twice, cut once!"</p><p class="note">About one minute. Read it before students put on their headsets, or play it in the room.</p></section>
+<section><h2>Why this fits</h2><p>Unit 7 adds and subtracts fractions and mixed numbers. A plank is a fraction bar you can build with: lay pieces end to end to add and take them off to subtract. When the pieces add up past a whole plank, students lay a whole plank beside them to see the regroup. When they run short, they saw a whole plank into pieces, which is borrowing. Swapping a third for 2 sixths is finding a common denominator. The cheese fair kit uses round wheels; this one uses straight lengths, like the lessons' bar models.</p></section>
+<section id="setup"><h2>Set up the room</h2><ol class="steps">
+<li><b>Pick today's lesson</b> in the table below and download just its files. Each lesson needs only 4 to 5 pieces.</li>
+<li><b>Upload</b> them to My Files at xr.optimaed.com, then bring them into your Arthur room.</li>
+<li><b>Make copies</b> where the set-up note asks for more than one. If a piece won't copy in Arthur, upload its file again.</li>
+<li><b>Write the job</b> for today's lesson on a sticky note or the room&#8217;s whiteboard in Arthur. The jobs are below.</li></ol>
+<table class="kit lessons"><thead><tr><th>Lesson</th><th>Set up</th><th>Files</th></tr></thead><tbody>
+<tr><td><b>4.07.01</b><br><a href="lessons/treehouse-build-4.07.01.zip" download>⬇ 4 files (.zip)</a></td><td>Deck with 2 whole planks to measure against, 9 sixth pieces and 1 half piece.</td><td>Treehouse deck and tree<br>Plank, 1 whole (navy ends)<br>Plank, <span class="fr"><span>1</span><span>6</span></span> (blue ends)<br>Plank, <span class="fr"><span>1</span><span>2</span></span> (violet ends)</td></tr>
+<tr><td><b>4.07.02</b><br><a href="lessons/treehouse-build-4.07.02.zip" download>⬇ 4 files (.zip)</a></td><td>Deck with a whole plank, 2 third pieces and about 6 sixth pieces.</td><td>Treehouse deck and tree<br>Plank, 1 whole (navy ends)<br>Plank, <span class="fr"><span>1</span><span>3</span></span> (orange ends)<br>Plank, <span class="fr"><span>1</span><span>6</span></span> (blue ends)</td></tr>
+<tr><td><b>4.07.03</b><br><a href="lessons/treehouse-build-4.07.03.zip" download>⬇ 4 files (.zip)</a></td><td>Deck with 2 whole planks, about 10 eighth pieces and 1 fourth piece.</td><td>Treehouse deck and tree<br>Plank, 1 whole (navy ends)<br>Plank, <span class="fr"><span>1</span><span>8</span></span> (pink ends)<br>Plank, <span class="fr"><span>1</span><span>4</span></span> (gold ends)</td></tr>
+<tr><td><b>4.07.04</b><br><a href="lessons/treehouse-build-4.07.04.zip" download>⬇ 5 files (.zip)</a></td><td>Deck with 4 whole planks, 2 third pieces, about 10 sixth pieces and 1 half piece.</td><td>Treehouse deck and tree<br>Plank, 1 whole (navy ends)<br>Plank, <span class="fr"><span>1</span><span>3</span></span> (orange ends)<br>Plank, <span class="fr"><span>1</span><span>6</span></span> (blue ends)<br>Plank, <span class="fr"><span>1</span><span>2</span></span> (violet ends)</td></tr>
+<tr><td><b>4.07.05</b><br><a href="lessons/treehouse-build-4.07.05.zip" download>⬇ 5 files (.zip)</a></td><td>3 whole planks (one on the sawhorse), 1 eighth piece, 8 more eighth pieces for the sawn plank, and 1 half piece.</td><td>Sawhorse<br>Treehouse deck and tree<br>Plank, 1 whole (navy ends)<br>Plank, <span class="fr"><span>1</span><span>8</span></span> (pink ends)<br>Plank, <span class="fr"><span>1</span><span>2</span></span> (violet ends)</td></tr>
+<tr><td><b>4.07.06</b><br><a href="lessons/treehouse-build-4.07.06.zip" download>⬇ 5 files (.zip)</a></td><td>3 whole planks (one on the sawhorse), 1 sixth piece, 6 more sixth pieces for the sawn plank, and 2 third pieces.</td><td>Sawhorse<br>Treehouse deck and tree<br>Plank, 1 whole (navy ends)<br>Plank, <span class="fr"><span>1</span><span>6</span></span> (blue ends)<br>Plank, <span class="fr"><span>1</span><span>3</span></span> (orange ends)</td></tr>
+</tbody></table>
+<p class="note"><b>Want the whole world?</b> The full kit has every piece plus a ready-made scene with the treehouse deck by the tree with two whole planks and some sawn pieces on it, the sawhorse with a whole plank, and a fourth and an eighth piece on the ground. The scene file has not been tested in Arthur yet. If it loads as one object that won't come apart, use it as a backdrop and bring in the lesson files for the pieces students handle. A whole plank is 60 cm long, the same as the fraction tile whole in the library. A half is 30 cm, a third 20 cm, a fourth 15 cm, a sixth 10 cm and an eighth 7.5 cm. Pieces laid end to end line up with a whole plank. The deck is at table height, so students build on top of it.</p></section>
+<section><h2>Today's jobs</h2><p>One per lesson. Each is new: none of these numbers come from the lesson's Independent Practice. In Arthur, students pick pieces up and set them down; nothing slides or snaps.</p>
+<div class="order"><span class="tag">4.07.01</span><b>Same denominator</b>
+<div class="card">“The railing needs a piece 5 sixths of a plank long and another 4 sixths long, end to end. How long is the railing?”</div><dl><dt>Students</dt><dd>Lay 5 sixths and 4 sixths end to end next to a whole plank. Name what goes past the whole.</dd><dt>Answer</dt><dd>1 <span class="fr"><span>3</span><span>6</span></span> planks, which is 1 <span class="fr"><span>1</span><span>2</span></span>. <span class="fr"><span>5</span><span>6</span></span> + <span class="fr"><span>4</span><span>6</span></span> = <span class="fr"><span>9</span><span>6</span></span> = 1 <span class="fr"><span>3</span><span>6</span></span> = 1 <span class="fr"><span>1</span><span>2</span></span></dd><dt>Listen for</dt><dd>"It goes past one whole plank by 3 sixths."</dd><dt>Then ask</dt><dd>How could you show the 3 sixths with one piece?</dd></dl></div>
+<div class="order"><span class="tag">4.07.02</span><b>Different denominators</b>
+<div class="card">“Grandpa builds a shelf from a piece 2 thirds of a plank long and a piece 1 sixth long. How long is the shelf?”</div><dl><dt>Students</dt><dd>The thirds and the sixth don't match. Swap each third for 2 sixths, then count.</dd><dt>Answer</dt><dd><span class="fr"><span>5</span><span>6</span></span> of a plank. <span class="fr"><span>2</span><span>3</span></span> = <span class="fr"><span>4</span><span>6</span></span>, and <span class="fr"><span>4</span><span>6</span></span> + <span class="fr"><span>1</span><span>6</span></span> = <span class="fr"><span>5</span><span>6</span></span></dd><dt>Listen for</dt><dd>"I swapped the thirds for sixths."</dd><dt>Then ask</dt><dd>Which pieces did you swap? Why those and not the sixth?</dd></dl></div>
+<div class="order"><span class="tag">4.07.03</span><b>A mixed number plus a fraction</b>
+<div class="card">“The ladder rail is 1 <span class="fr"><span>7</span><span>8</span></span> planks long. It needs 1 fourth of a plank more to reach the deck. How long is it now?”</div><dl><dt>Students</dt><dd>Swap the fourth for eighths and add it on. When 8 eighths fill a plank, swap them for a whole.</dd><dt>Answer</dt><dd>2 <span class="fr"><span>1</span><span>8</span></span> planks. <span class="fr"><span>1</span><span>4</span></span> = <span class="fr"><span>2</span><span>8</span></span>, and 1 <span class="fr"><span>7</span><span>8</span></span> + <span class="fr"><span>2</span><span>8</span></span> = 1 <span class="fr"><span>9</span><span>8</span></span> = 2 <span class="fr"><span>1</span><span>8</span></span></dd><dt>Listen for</dt><dd>"The eighths made another whole plank."</dd><dt>Then ask</dt><dd>When did the whole number change?</dd></dl></div>
+<div class="order"><span class="tag">4.07.04</span><b>Adding mixed numbers</b>
+<div class="card">“One side of the floor needs 2 <span class="fr"><span>2</span><span>3</span></span> planks and the other side needs 1 <span class="fr"><span>5</span><span>6</span></span> planks. How much wood is that in all?”</div><dl><dt>Students</dt><dd>Put the wholes together. Swap thirds for sixths, add the sixths, and make a whole from 6 of them.</dd><dt>Answer</dt><dd>4 <span class="fr"><span>1</span><span>2</span></span> planks. <span class="fr"><span>2</span><span>3</span></span> = <span class="fr"><span>4</span><span>6</span></span>. 2 + 1 = 3, and <span class="fr"><span>4</span><span>6</span></span> + <span class="fr"><span>5</span><span>6</span></span> = <span class="fr"><span>9</span><span>6</span></span> = 1 <span class="fr"><span>3</span><span>6</span></span>. 3 + 1 <span class="fr"><span>3</span><span>6</span></span> = 4 <span class="fr"><span>3</span><span>6</span></span> = 4 <span class="fr"><span>1</span><span>2</span></span></dd><dt>Listen for</dt><dd>"Wholes with wholes, pieces with pieces."</dd><dt>Then ask</dt><dd>Where did the fourth whole plank come from?</dd></dl></div>
+<div class="order"><span class="tag">4.07.05</span><b>Taking a fraction from a mixed number</b>
+<div class="card">“The crew has 3 <span class="fr"><span>1</span><span>8</span></span> planks. The roof needs half a plank, but there is only 1 eighth sawn. What do they do, and how much is left?”</div><dl><dt>Students</dt><dd>Saw one whole plank into 8 eighths on the sawhorse. Swap the half for eighths, then take them away.</dd><dt>Answer</dt><dd>2 <span class="fr"><span>5</span><span>8</span></span> planks. <span class="fr"><span>1</span><span>2</span></span> = <span class="fr"><span>4</span><span>8</span></span>. 3 <span class="fr"><span>1</span><span>8</span></span> = 2 <span class="fr"><span>9</span><span>8</span></span>, and 2 <span class="fr"><span>9</span><span>8</span></span> − <span class="fr"><span>4</span><span>8</span></span> = 2 <span class="fr"><span>5</span><span>8</span></span></dd><dt>Listen for</dt><dd>"I sawed a whole plank into eighths."</dd><dt>Then ask</dt><dd>Why saw the plank into eighths and not fourths?</dd></dl></div>
+<div class="order"><span class="tag">4.07.06</span><b>Subtracting mixed numbers</b>
+<div class="card">“There are 3 <span class="fr"><span>1</span><span>6</span></span> planks left. The door needs 1 <span class="fr"><span>2</span><span>3</span></span> planks. How much wood is left after the door?”</div><dl><dt>Students</dt><dd>Swap thirds for sixths. There aren't enough sixths, so saw a whole plank into 6. Take away the wholes, then the sixths.</dd><dt>Answer</dt><dd>1 <span class="fr"><span>1</span><span>2</span></span> planks. <span class="fr"><span>2</span><span>3</span></span> = <span class="fr"><span>4</span><span>6</span></span>. 3 <span class="fr"><span>1</span><span>6</span></span> = 2 <span class="fr"><span>7</span><span>6</span></span>, and 2 <span class="fr"><span>7</span><span>6</span></span> − 1 <span class="fr"><span>4</span><span>6</span></span> = 1 <span class="fr"><span>3</span><span>6</span></span> = 1 <span class="fr"><span>1</span><span>2</span></span></dd><dt>Listen for</dt><dd>"I needed more sixths, so I sawed a plank."</dd><dt>Then ask</dt><dd>How could you tell before you started that you would need to saw a plank?</dd></dl></div>
+</section>
+<section class="two"><div><h2>Questions to ask</h2><ul class="tidy"><li>Do the pieces match? If not, what can you swap?</li><li>How many of these pieces make a whole plank?</li><li>When do you need to saw a whole plank?</li><li>Lay a whole plank beside your answer. Does it look right?</li></ul></div><div><h2>Mix-ups to watch for</h2><ul class="tidy"><li>Adding the denominators: <span class="fr"><span>5</span><span>6</span></span> + <span class="fr"><span>4</span><span>6</span></span> = <span class="fr"><span>9</span><span>12</span></span>.</li><li>Laying a third next to sixths and counting it as a sixth.</li><li>Forgetting to trade 6 sixths for a whole plank.</li><li>Sawing a plank into the wrong size pieces.</li></ul></div></section>
+<section class="two"><div><h2>Make it easier</h2><ul class="tidy"><li>Start with sixths and halves only.</li><li>Always lay a whole plank next to the pieces.</li><li>Try the Fraction Bars tool in the library first.</li></ul></div><div><h2>Make it harder</h2><ul class="tidy"><li>The crew has 5 planks. The jobs need 1 <span class="fr"><span>1</span><span>2</span></span>, 2 <span class="fr"><span>3</span><span>4</span></span> and <span class="fr"><span>5</span><span>8</span></span>. Is that enough?</li><li>Find two ways to build 2 <span class="fr"><span>1</span><span>3</span></span> planks.</li><li>Write a treehouse story that needs a sawn plank.</li></ul></div></section>
+<section><h2>What students turn in</h2><p>Same as the weekly VR page: students take a photo or a 30-second video in the headset and upload it to the Canvas assignment.</p><ul class="tidy"><li><b>Photo:</b> the planks laid end to end beside whole planks, showing the answer.</li><li><b>30-second video:</b> the student reads the job, shows the pieces and says the answer in a full sentence: "The door leaves 1 <span class="fr"><span>1</span><span>2</span></span> planks, because I sawed a plank into sixths…"</li><li><b>No headset?</b> Use the Fraction Bars tool in the Math Tools Library and turn in a picture.</li></ul></section>
+<section><h2>What's in the kit</h2><table class="kit"><thead><tr><th>Piece</th><th>Size in VR</th><th>File</th></tr></thead><tbody>
+<tr><td>Plank, 1 whole (navy ends)</td><td>60 cm long</td><td><a href="pieces/plank-whole.glb" download><code>plank-whole.glb</code></a></td></tr>
+<tr><td>Plank, <span class="fr"><span>1</span><span>2</span></span> (violet ends)</td><td>30 cm</td><td><a href="pieces/plank-1-2.glb" download><code>plank-1-2.glb</code></a></td></tr>
+<tr><td>Plank, <span class="fr"><span>1</span><span>3</span></span> (orange ends)</td><td>20 cm</td><td><a href="pieces/plank-1-3.glb" download><code>plank-1-3.glb</code></a></td></tr>
+<tr><td>Plank, <span class="fr"><span>1</span><span>4</span></span> (gold ends)</td><td>15 cm</td><td><a href="pieces/plank-1-4.glb" download><code>plank-1-4.glb</code></a></td></tr>
+<tr><td>Plank, <span class="fr"><span>1</span><span>6</span></span> (blue ends)</td><td>10 cm</td><td><a href="pieces/plank-1-6.glb" download><code>plank-1-6.glb</code></a></td></tr>
+<tr><td>Plank, <span class="fr"><span>1</span><span>8</span></span> (pink ends)</td><td>7.5 cm</td><td><a href="pieces/plank-1-8.glb" download><code>plank-1-8.glb</code></a></td></tr>
+<tr><td>Sawhorse</td><td>90 cm long</td><td><a href="pieces/sawhorse.glb" download><code>sawhorse.glb</code></a></td></tr>
+<tr><td>Treehouse deck and tree</td><td>deck 140 × 100 cm, 75 cm high</td><td><a href="pieces/treehouse-deck.glb" download><code>treehouse-deck.glb</code></a></td></tr>
+</tbody></table><p class="note">.glb files work in Arthur and most other VR and 3D apps. Pieces are VR size: big enough to grab in a headset.</p></section>
+<p class="note">OAO Math · Grade 4 · Unit 7 (modern) · VR story kit. Made to match the Math Manipulatives Library.</p></main></body></html>
