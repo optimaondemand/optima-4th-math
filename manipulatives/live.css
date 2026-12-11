@@ -1,0 +1,12 @@
+/* live sessions: the student's bar and cover (tool.html with &live=) */
+.lv-bar{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;background:var(--green-l);border-bottom:2px solid var(--green);padding:.4rem 1rem;margin-top:4px;font-size:.95rem}
+.lv-bar .lv-sp{flex:1}
+.lv-dot{width:10px;height:10px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(35,145,90,.6);animation:lvp 2s infinite}
+@keyframes lvp{70%{box-shadow:0 0 0 8px rgba(35,145,90,0)}100%{box-shadow:0 0 0 0 rgba(35,145,90,0)}}
+@media (prefers-reduced-motion:reduce){.lv-dot{animation:none}}
+#lv-help[aria-pressed="true"]{background:var(--yellow-l);border-color:var(--yellow);color:var(--navy)}
+.lv-cover{position:fixed;inset:0;z-index:70;background:rgba(14,28,66,.92);display:flex;align-items:center;justify-content:center;padding:1rem}
+.lv-cover[hidden]{display:none}
+.lv-cover .lv-card{background:#fff;border-radius:20px;padding:1.6rem 1.8rem;max-width:480px;text-align:center}
+.lv-cover h2{margin:.2rem 0 .4rem;font-size:1.7rem}
+.lv-eyes{font-size:4rem;line-height:1}

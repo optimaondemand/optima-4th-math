@@ -23,6 +23,7 @@ Open `index.html` on GitHub Pages. Teachers hand students an open, on-screen man
 - `puzzles.js` + `puzzle.html`: 38 puzzles with two written hints each; teacher view has Fill one box and the answer key; `&print=1` worksheets and party packs.
 - `lesson-tools.js`: one line in a lesson page (`<script src="manipulatives/lesson-tools.js" defer></script>`) adds a "Math tools for this lesson" bar above the footer, read from the tags. Every Grade 4 lesson page has it.
 - `vr3d.js` + `vr3d/`: the **3D for VR** tab. 94 `.glb` pieces in 14 sets (`vr3d/<set>/`), one `.zip` per set (`vr3d/zips/`) and a picture per set (`vr3d/thumbs/`). Each set's `grades` is empty by default and uses the grades of the matching 2D tool. List grades there (like `[3, 4]`) to set your own. The Blender source and build scripts are in `C:\repos\Claude outputs\vr-3d-manipulatives`.
+- `live.html`, `live.js`, `live.css`, `live-config.js`, `database.rules.json`: **live sessions** (see below).
 - `sw.js`: offline support (network first, cache fallback).
 - `vendor/qrcode.js`: QR code generator (MIT, Kazuhiko Arase).
 
@@ -56,3 +57,27 @@ Playwright: serve the folder over http (`python3 -m http.server`), abort font re
 ## Workflow
 
 Commit locally; push only when Bethany says so.
+
+## Live sessions (see every student's screen)
+
+Like Nearpod's live mode, for the tools. Library → Activities → **Live session**, or open `live.html`.
+
+1. The teacher picks a tool, a lesson's tools, or a pasted tool link with a setup, and taps **Start the session**. A 5-letter code shows.
+2. Students go to `live.html?join` (or scan the QR code), type the code and their first name, and land in the tool (a student link, `&st=1&live=CODE`). A green "Live with your teacher" bar sits under the header with **✋ I need help**.
+3. The teacher sees a tile for every student that updates as they work (under a second). Students asking for help move to the front with a yellow border. Tap a tile for the big view, then **Back / Next** through students and **Helped** to clear the hand.
+4. Teacher buttons: **Send a new tool** (every screen switches), **Eyes on me** (covers every screen; work is kept), **Hide names** (before you project a student's work), **Smaller tiles**, **End session** (closes every student screen and deletes everything).
+
+How the tiles are drawn: a student sends only the tool id and its state (the same `#s=` setup a share link holds), never a picture. The teacher page draws each tile itself in one hidden `tool.html?lvrender=1` frame, so 30 students cost almost no data. Core hooks: `OAOM.watch(fn)` (called after every saved change and every mount), `OAOM.current()`, `OAOM.mount`, `OAOM.workPicture`.
+
+**Practice mode.** With `firebase: null` in `live-config.js`, sessions run between tabs on one computer (localStorage + BroadcastChannel). Good for trying it out; it does not reach students' computers.
+
+**Turning it on for real (one time, about 10 minutes):**
+1. In the Firebase console, add a project (for example `oao-math-live`). No Google Analytics needed.
+2. Build → **Authentication** → Get started → Sign-in method → turn on **Anonymous**. Students and teachers never type a password.
+3. Build → **Realtime Database** → Create database (United States) → Start in **locked mode**. Then on the **Rules** tab paste `database.rules.json` and Publish (or `firebase deploy --only database`).
+4. Project settings → Your apps → add a **Web** app. Copy its config into `live-config.js` (`apiKey`, `authDomain`, `databaseURL`, `projectId`, `appId`). Commit and push.
+5. Authentication → Settings → **Authorized domains**: add `optimaondemand.github.io`.
+
+The rules let only the teacher who started a session read its students' work, let each student write only their own tile, and cap names at 20 letters and states at 60,000 characters. Nothing is kept after **End session**. A session the teacher never ends stays until someone deletes it in the console (the data is just first names and tool setups).
+
+The free Spark plan covers this: each change is a few hundred bytes, so a class of 30 for 45 minutes is roughly 20–50 MB of the 10 GB a month.

@@ -1,7 +1,7 @@
 /* OAO Math Manipulatives — offline support.
    Network first, cache fallback: a tool that loaded once keeps working on a bad connection, and updates arrive as soon as the network does. */
-var CACHE = 'oaom-v1';
-var CORE = ['index.html', 'tool.html', 'set.html', 'duo.html', 'fluency.html', 'puzzle.html', 'games.html', 'lib.css', 'core.js', 'data.js', 'icons.js', 'talks.js', 'puzzles.js', 'games.js', 'fluency.js', 'vendor/qrcode.js', 'vr3d.js',
+var CACHE = 'oaom-v2';
+var CORE = ['index.html', 'tool.html', 'set.html', 'duo.html', 'fluency.html', 'puzzle.html', 'games.html', 'lib.css', 'core.js', 'data.js', 'icons.js', 'talks.js', 'puzzles.js', 'games.js', 'fluency.js', 'vendor/qrcode.js', 'vr3d.js', 'live.html', 'live.js', 'live.css', 'live-config.js',
   'tools/discs.js', 'tools/number.js', 'tools/fraction-measure.js', 'tools/geometry.js', 'tools/trade.js', 'tools/early.js'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return Promise.all(CORE.map(function (u) { return c.add(u).catch(function () {}); })); }).then(function () { return self.skipWaiting(); }));

@@ -434,7 +434,11 @@ var OAOM = (function () {
   function paintHist() { var u = $('#om-undo'), r = $('#om-redo'); if (u) u.disabled = !hist.past.length; if (r) r.disabled = !hist.future.length; }
   function undo() { if (!cur || !hist.past.length) return; hist.future.push(hist.last); var s = hist.past.pop(); hist.last = s; mount(cur.id, JSON.parse(s), true); saveNow(); }
   function redo() { if (!cur || !hist.future.length) return; hist.past.push(hist.last); var s = hist.future.pop(); hist.last = s; mount(cur.id, JSON.parse(s), true); saveNow(); }
-  function saveNow() { if (!cur) return; if (!params.get('lesson')) history.replaceState(null, '', '#s=' + enc(cur.S)); else if (cur.lessonStates) cur.lessonStates[cur.tab] = clone(cur.S); paintHist(); }
+  /* live session (live.js) listens here: called after every saved change and every mount */
+  var watchers = [];
+  function tell() { watchers.forEach(function (f) { try { f(cur); } catch (e) { if (window.console) console.error(e); } }); }
+  function watch(f) { watchers.push(f); }
+  function saveNow() { if (!cur) return; if (!params.get('lesson')) history.replaceState(null, '', '#s=' + enc(cur.S)); else if (cur.lessonStates) cur.lessonStates[cur.tab] = clone(cur.S); paintHist(); tell(); }
 
   /* one window resize listener owned by core; tools register with api.onResize and core forgets them on the next mount */
   var resizeFns = [], cleanupFns = [];
@@ -556,6 +560,8 @@ var OAOM = (function () {
     h2.innerHTML = S._g ? '<button type="button" class="om-fold" aria-expanded="false">Set up (for teachers) ▸</button>' : 'Set up';
     var fb = h2.querySelector('button'); if (fb) fb.onclick = function () { var open = aside.classList.toggle('folded') === false; fb.setAttribute('aria-expanded', open); fb.textContent = 'Set up (for teachers) ' + (open ? '▾' : '▸'); };
     $('#om-printhead').innerHTML = '<span><b>' + esc(m.name) + '</b>' + '' + '</span><span>Name: ______________________ &nbsp; Date: __________</span>';
+
+    tell();
   }
 
   /* ---------- goal + check-my-answer ----------
@@ -745,5 +751,6 @@ var OAOM = (function () {
     requestAnimationFrame(step);
   }
   return { reduce: reduce, anim: anim, register: register, boot: boot, tools: tools, s: s, svg: svg, hit: hit, el: el, pt: pt, tap: tap, keys: keys, dragTap: dragTap, ghostDrag: ghostDrag, lasso: lasso, cloneGroup: cloneGroup, rootDrag: rootDrag, dragDone: dragDone, focusKey: focusKey, refocus: refocus, speak: speak, clone: clone, clamp: clamp, gcd: gcd, fmt: fmt, frac: frac, mixed: mixed, esc: esc,
-    saved: saved, addSt: addSt, enc: enc, dec: dec, directions: directions, lessonShare: lessonShare, toolShare: toolShare, toolURL: toolURL, lessonURL: lessonURL, share: share, copy: copy, toast: toast, meta: meta };
+    saved: saved, addSt: addSt, enc: enc, dec: dec, directions: directions, lessonShare: lessonShare, toolShare: toolShare, toolURL: toolURL, lessonURL: lessonURL, share: share, copy: copy, toast: toast, meta: meta,
+    mount: mount, workPicture: workPicture, watch: watch, current: function () { return cur; } };
 })();

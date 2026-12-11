@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Live session · OAO Math Tools</title>
+<link rel="stylesheet" href="lib.css">
+<style>
+body{min-height:100vh}
+.lv-wrap{max-width:1180px;margin:0 auto;padding:1rem}
+.lv-panel{background:#fff;border-radius:18px;box-shadow:var(--shadow);padding:1.2rem 1.3rem;margin:1rem 0}
+.lv-panel h2{margin:.1rem 0 .4rem}
+.lv-panel p{margin:.3rem 0 .7rem}
+.lv-field{display:flex;flex-direction:column;gap:.25rem;margin:.6rem 0;font-weight:700}
+.lv-field input,.lv-field select{font:inherit;font-weight:600;padding:.55em .7em;border:2px solid var(--line);border-radius:12px;max-width:420px}
+.lv-or{color:var(--mute);font-weight:700;margin:.2rem 0}
+.lv-warn{background:var(--yellow-l);border-left:5px solid var(--yellow);border-radius:10px;padding:.6rem .8rem;margin:.6rem 0}
+.lv-err{color:var(--red,#D2453B);font-weight:700;min-height:1.3em;margin:.3rem 0}
+/* join */
+.lv-join{max-width:440px;margin:2.5rem auto;text-align:center}
+.lv-join input{font:inherit;font-size:1.6rem;font-weight:800;text-align:center;letter-spacing:.12em;padding:.4em;border:3px solid var(--line);border-radius:14px;width:100%}
+.lv-join input#jn{letter-spacing:0;font-size:1.3rem}
+.lv-join label{display:block;font-weight:800;margin:1rem 0 .35rem;font-size:1.1rem}
+.lv-join .om-btn{font-size:1.15rem;padding:.6em 1.4em;margin-top:1.1rem}
+.lv-wait{font-size:3rem;animation:lvb 1.6s ease-in-out infinite}
+@keyframes lvb{50%{transform:translateY(-8px)}}
+@media (prefers-reduced-motion:reduce){.lv-wait{animation:none}}
+/* teacher session */
+.lv-head{display:flex;flex-wrap:wrap;align-items:center;gap:1rem;background:#fff;border-radius:18px;box-shadow:var(--shadow);padding:.9rem 1.1rem;margin:1rem 0 .6rem}
+.lv-code{font-family:'Nunito',sans-serif;font-weight:800;font-size:2.4rem;letter-spacing:.14em;color:var(--violet);line-height:1}
+.lv-how{font-size:.95rem;color:var(--mute)}
+.lv-how b{color:var(--ink)}
+.lv-count{font-weight:800;font-size:1.1rem}
+.lv-tools{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;margin:0 0 .8rem}
+.lv-tools .sp{flex:1}
+.lv-now{font-weight:700;color:var(--mute)}
+.lv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:.8rem}
+.lv-grid.small{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
+.lv-tile{background:#fff;border:3px solid transparent;border-radius:16px;box-shadow:var(--shadow);padding:.45rem .5rem .55rem;cursor:pointer;text-align:left;font:inherit;color:inherit;display:flex;flex-direction:column;gap:.35rem}
+.lv-tile:hover,.lv-tile:focus-visible{border-color:var(--violet);outline:none}
+.lv-tile.help{border-color:var(--yellow);background:var(--yellow-l)}
+.lv-tile.off{opacity:.5}
+.lv-tile .nm{display:flex;align-items:center;gap:.35rem;font-weight:800}
+.lv-tile .nm .tag{margin-left:auto;font-size:.78rem;font-weight:700;color:var(--mute)}
+.lv-tile .pic{aspect-ratio:4/3;background:var(--bg);border-radius:10px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.lv-tile .pic img{max-width:100%;max-height:100%;object-fit:contain}
+.lv-tile .pic .wait{color:var(--mute);font-size:.9rem}
+.lv-tile .ro{font-size:.8rem;font-weight:700;color:var(--navy);min-height:1.2em;overflow:hidden;max-height:3.4em}
+.lv-bigro{margin:0;min-height:1.5em}
+.lv-tile .ro:empty,.lv-bigro:empty{visibility:hidden}
+.lv-dotg{width:10px;height:10px;border-radius:50%;background:var(--green);flex:none}
+.lv-tile.off .lv-dotg{background:#B7BDCB}
+.lv-empty{text-align:center;color:var(--mute);padding:2.5rem 1rem;background:#fff;border-radius:18px;box-shadow:var(--shadow)}
+body.lv-anon .lv-tile .nm .who{visibility:hidden}
+body.lv-anon .lv-tile .nm .who::before{content:attr(data-n);visibility:visible}
+/* big view */
+.lv-big{position:fixed;inset:0;background:rgba(14,28,66,.75);z-index:50;display:flex;align-items:center;justify-content:center;padding:1rem}
+.lv-big[hidden]{display:none}
+.lv-bigcard{background:#fff;border-radius:18px;max-width:1100px;width:100%;max-height:96vh;display:flex;flex-direction:column;padding:.9rem 1rem;gap:.6rem}
+.lv-bigtop{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+.lv-bigtop h2{margin:0;font-size:1.4rem}
+.lv-bigtop .sp{flex:1}
+.lv-bigpic{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;background:var(--bg);border-radius:12px;overflow:hidden}
+.lv-bigpic img{max-width:100%;max-height:78vh;object-fit:contain}
+.lv-qr{display:flex;flex-direction:column;align-items:center;gap:.4rem}
+.lv-qr img,.lv-qr svg{width:220px;height:220px}
+#lv-render{position:fixed;left:-3000px;top:0;width:1000px;height:760px;border:0;visibility:hidden}
+</style>
+</head>
+<body>
+<header class="om-top"><a class="back om-noprint" href="index.html" id="lv-back">← Library</a><h1 id="lv-title">Live session</h1></header>
+<main class="lv-wrap" id="lv"></main>
+<div class="lv-big" id="lv-big" hidden></div>
+<script src="vendor/qrcode.js"></script>
+<script src="data.js"></script>
+<script src="core.js"></script>
+<script src="live-config.js"></script>
+<script src="live.js"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (s, r) { return (r || document).querySelector(s); }, esc = OAOM.esc;
+  var P = new URLSearchParams(location.search), be = OAOLive.backend(), view = $('#lv');
+  var here = location.href.split('#')[0].split('?')[0];
+  var joinURL = here + '?join';
+  var practiceNote = be.practice ? '<div class="lv-warn"><b>Practice mode.</b> Live sessions only work in tabs on this computer until the school’s Firebase project is set up (see the README). Try it: start a session here, then open the join link in a few more tabs.</div>' : '';
+  function toolOptions(sel) {
+    var groups = {}; OAOM_DATA.tools.forEach(function (t) { (groups[t.g] = groups[t.g] || []).push(t); });
+    return Object.keys(groups).map(function (g) { return '<optgroup label="' + esc(g) + '">' + groups[g].map(function (t) { return '<option value="' + t.id + '"' + (t.id === sel ? ' selected' : '') + '>' + esc(t.name) + '</option>'; }).join('') + '</optgroup>'; }).join('');
+  }
+  /* what to send: a tool, a lesson's tools, or a pasted tool/setup link */
+  function readChoice(root) {
+    var link = ($('[data-f="link"]', root).value || '').trim(), les = ($('[data-f="lesson"]', root).value || '').trim();
+    if (link) {
+      var m = link.match(/[?&]t=([a-z0-9]+)/i), l = link.match(/[?&]lesson=([0-9.]+)/), s = link.match(/#s=([^&]+)/);
+      if (l && OAOM_DATA.lessonById(l[1])) return { lesson: l[1] };
+      if (m && OAOM.tools[m[1]]) return { t: m[1], s: s ? s[1] : null };
+      return { err: 'That link isn’t a tool link from this library. Copy it from a tool’s Share box.' };
+    }
+    if (les) { var L = OAOM_DATA.lessonById(les); if (L && L.tools.length) return { lesson: les }; return { err: 'No tools are tagged for lesson ' + les + '. Check the number (like 4.06.02).' }; }
+    return { t: $('[data-f="tool"]', root).value, s: null };
+  }
+  function choiceName(c) { return c.lesson ? 'Tools for lesson ' + c.lesson : OAOM.meta(c.t).name + (c.s ? ' (your setup)' : ''); }
+  function chooser(sel) {
+    return '<label class="lv-field">A tool<select data-f="tool">' + toolOptions(sel || 'discs') + '</select></label>' +
+      '<p class="lv-or">or</p><label class="lv-field">The tools for a lesson<input data-f="lesson" placeholder="Lesson number, like 4.06.02" autocomplete="off"></label>' +
+      '<p class="lv-or">or</p><label class="lv-field">A tool link with your setup (from a tool’s Share box)<input data-f="link" placeholder="Paste the link" autocomplete="off"></label>';
+  }
+
+  /* =================== STUDENT: join =================== */
+  if (P.has('join')) {
+    document.body.classList.add('student');
+    $('#lv-back').remove(); $('#lv-title').textContent = 'Join your class';
+    var me = {}; try { me = JSON.parse(sessionStorage.getItem('oaolive.me') || '{}'); } catch (e) {}
+    var pre = OAOLive.cleanCode(P.get('join'));
+    view.innerHTML = '<form class="lv-panel lv-join" id="jf" autocomplete="off"><h2>Join the live session</h2>' + (be.practice ? '<p class="om-hint">Practice mode (this computer only)</p>' : '') +
+      '<label for="jc">Class code</label><input id="jc" maxlength="5" inputmode="text" autocapitalize="characters" value="' + esc(pre) + '" aria-describedby="jerr">' +
+      '<label for="jn">Your first name</label><input id="jn" maxlength="20" value="' + esc(me.name || '') + '">' +
+      '<p class="lv-err" id="jerr" role="alert"></p><button class="om-btn primary" type="submit">Join</button></form>';
+    $(pre ? '#jn' : '#jc').focus();
+    $('#jf').onsubmit = function (e) {
+      e.preventDefault();
+      var c = OAOLive.cleanCode($('#jc').value), n = $('#jn').value.trim().replace(/\s+/g, ' ').slice(0, 20), err = $('#jerr');
+      if (c.length !== 5) { err.textContent = 'The code has 5 letters and numbers. Look at your teacher’s screen.'; $('#jc').focus(); return; }
+      if (!n) { err.textContent = 'Type your first name so your teacher knows it’s you.'; $('#jn').focus(); return; }
+      err.textContent = 'Joining…';
+      if (be.practice && me.code !== c) be.newId(); /* practice tabs opened from the teacher's tab would share its id */
+      be.ready().then(function () { return be.get('live/' + c + '/ctl'); }).then(function (ctl) {
+        if (!ctl || !ctl.open) { err.textContent = 'We can’t find that code. Check it with your teacher.'; return; }
+        sessionStorage.setItem('oaolive.me', JSON.stringify({ code: c, name: n }));
+        if (ctl.push) { location.replace(OAOLive.pushURL(c, ctl.push)); return; }
+        /* no tool sent yet: wait here */
+        view.innerHTML = '<div class="lv-panel lv-join"><div class="lv-wait" aria-hidden="true">🧮</div><h2>You’re in, ' + esc(n) + '!</h2><p>Your teacher will send a math tool in a moment.</p></div>';
+        be.on('live/' + c + '/ctl', function (x) { if (x && x.push) location.replace(OAOLive.pushURL(c, x.push)); });
+      }).catch(function () { err.textContent = 'We couldn’t connect. Check your internet and try again.'; });
+    };
+    return;
+  }
+
+  /* =================== TEACHER =================== */
+  var host = {}; try { host = JSON.parse(localStorage.getItem('oaolive.host') || '{}'); } catch (e) {}
+
+  function startScreen(msg) {
+    view.innerHTML = practiceNote + '<section class="lv-panel" id="st"><h2>Start a live session</h2>' +
+      '<p>Students join with a code and work in a math tool on their own screens. You see every screen at once, right here, as they work.</p>' +
+      chooser() + '<p class="lv-err" id="sterr" role="alert">' + (msg || '') + '</p>' +
+      '<div class="om-row"><button class="om-btn primary" id="go">Start the session</button></div>' +
+      '<p class="om-hint">Students type only a first name. Nothing is saved after you end the session.</p></section>';
+    $('#go').onclick = function () {
+      var c = readChoice($('#st')); if (c.err) { $('#sterr').textContent = c.err; return; }
+      $('#sterr').textContent = 'Starting…'; this.disabled = true; var btn = this;
+      be.ready().then(function (uid) {
+        var tries = 0;
+        (function make() {
+          var k = OAOLive.code();
+          be.get('live/' + k + '/owner').then(function (o) {
+            if (o && tries++ < 5) { make(); return; }
+            be.set('live/' + k + '/owner', uid).then(function () {
+              return be.set('live/' + k + '/ctl', { open: true, created: Date.now(), pause: false, push: Object.assign({ n: 1 }, c) });
+            }).then(function () { host = { code: k }; localStorage.setItem('oaolive.host', JSON.stringify(host)); session(k); })
+              .catch(function () { btn.disabled = false; $('#sterr').textContent = 'The session couldn’t start. Check your internet and try again.'; });
+          });
+        })();
+      }).catch(function () { btn.disabled = false; $('#sterr').textContent = 'We couldn’t connect to the live service. Check your internet and try again.'; });
+    };
+  }
+
+  /* hidden renderer: draws each student's tool from their saved state */
+  var rFrame = null, rReady = false, rQueue = [], rBusy = null, rCbs = {};
+  function renderer() {
+    if (rFrame) return;
+    rFrame = document.createElement('iframe'); rFrame.id = 'lv-render'; rFrame.setAttribute('aria-hidden', 'true'); rFrame.tabIndex = -1;
+    rFrame.src = 'tool.html?t=discs&embed=1&plain=1&lvrender=1';
+    document.body.appendChild(rFrame);
+  }
+  window.addEventListener('message', function (e) {
+    if (!rFrame || e.source !== rFrame.contentWindow) return;
+    var d = e.data || {};
+    if (d.lv === 'ready') { rReady = true; pump(); }
+    if (d.lv === 'pic') { var cb = rCbs[d.key]; delete rCbs[d.key]; rBusy = null; if (cb && d.url) cb(d); pump(); }
+  });
+  /* one job per student: a newer state replaces an older one still in the queue; the big view goes first */
+  function draw(key, t, s, w, cb, first) {
+    rQueue = rQueue.filter(function (j) { return j.key !== key; });
+    var job = { key: key, t: t, s: s, w: w, cb: cb };
+    if (first) rQueue.unshift(job); else rQueue.push(job);
+    pump();
+  }
+  function pump() {
+    if (!rReady || rBusy || !rQueue.length) return;
+    rBusy = rQueue.shift(); rCbs[rBusy.key] = rBusy.cb;
+    var b = rBusy; setTimeout(function () { if (rBusy === b) { rBusy = null; delete rCbs[b.key]; pump(); } }, 4000); /* never stall on one bad state */
+    rFrame.contentWindow.postMessage({ lv: 'render', key: b.key, t: b.t, s: b.s, w: b.w }, '*');
+  }
+
+  function session(k) {
+    renderer();
+    var ctl = {}, work = {}, pics = {}, outs = {}, drawn = {}, bigUid = null, order = [];
+    function bigPic(d) { var im = $('#bigimg'); if (im) im.src = d.url; var r = $('#bigro'); if (r) r.innerHTML = d.readout || ''; }
+    var url = joinURL + '=' + k;
+    view.innerHTML = practiceNote +
+      '<div class="lv-head"><div><div class="lv-how">Join at <b>' + esc(joinURL.replace(/^https?:\/\//, '')) + '</b></div><div class="lv-code" aria-label="Class code ' + k.split('').join(' ') + '">' + k + '</div></div>' +
+      '<div class="om-row" style="margin:0"><button class="om-btn small" id="b-qr">Show QR code</button><button class="om-btn small" id="b-copy">Copy join link</button></div><span style="flex:1"></span><div class="lv-count" id="cnt" role="status">0 students</div></div>' +
+      '<div class="lv-tools"><span class="lv-now" id="now"></span><span class="sp"></span>' +
+      '<button class="om-btn small" id="b-send">Send a new tool</button>' +
+      '<button class="om-btn small" id="b-eyes" aria-pressed="false">👀 Eyes on me</button>' +
+      '<button class="om-btn small" id="b-anon" aria-pressed="false" title="Hide names before you project a student’s work">Hide names</button>' +
+      '<button class="om-btn small" id="b-size" aria-pressed="false">Smaller tiles</button>' +
+      '<button class="om-btn small warn" id="b-end">End session</button></div>' +
+      '<div id="grid" class="lv-grid"></div>';
+    $('#b-copy').onclick = function () { OAOM.copy(url, function () { OAOM.toast('Join link copied'); }); };
+    $('#b-qr').onclick = function () {
+      var svg = ''; try { var q = qrcode(0, 'M'); q.addData(url); q.make(); var n = q.getModuleCount(), sc = 8, cv = document.createElement('canvas'); cv.width = cv.height = (n + 8) * sc; var g = cv.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, cv.width, cv.height); g.fillStyle = '#0E1C42'; for (var r = 0; r < n; r++) for (var c2 = 0; c2 < n; c2++) if (q.isDark(r, c2)) g.fillRect((c2 + 4) * sc, (r + 4) * sc, sc, sc); svg = '<img alt="QR code for the join link" src="' + cv.toDataURL() + '">'; } catch (e) { svg = '<p class="om-hint">The QR code couldn’t be made. Use the link.</p>'; }
+      openBig('<div class="lv-bigtop"><h2>Scan to join</h2><span class="sp"></span><button class="om-btn small" data-x>Close</button></div><div class="lv-qr">' + svg + '<div class="lv-code">' + k + '</div><p>' + esc(url) + '</p></div>');
+    };
+    $('#b-eyes').onclick = function () { var on = !ctl.pause; be.update('live/' + k + '/ctl', { pause: on }); };
+    $('#b-anon').onclick = function () { var on = document.body.classList.toggle('lv-anon'); this.setAttribute('aria-pressed', on); };
+    $('#b-size').onclick = function () { var on = $('#grid').classList.toggle('small'); this.setAttribute('aria-pressed', on); };
+    $('#b-end').onclick = function () {
+      if (!confirmBox('End the session? Every student’s screen will close and nothing is kept.', 'End session', function () {
+        be.update('live/' + k + '/ctl', { open: false }).then(function () { return be.remove('live/' + k + '/work'); }).then(function () { return be.remove('live/' + k); }).catch(function () {});
+        localStorage.removeItem('oaolive.host'); closeBig(); startScreen('Session ' + k + ' ended. Nothing was kept.');
+      })) return;
+    };
+    $('#b-send').onclick = function () {
+      openBig('<div class="lv-bigtop"><h2>Send a new tool to everyone</h2><span class="sp"></span><button class="om-btn small" data-x>Cancel</button></div><div id="sendf" style="overflow:auto">' + chooser(ctl.push && ctl.push.t) + '<p class="lv-err" id="snerr" role="alert"></p><div class="om-row"><button class="om-btn primary" id="sendgo">Send to every student</button></div><p class="om-hint">Students’ screens switch to the new tool right away.</p></div>');
+      $('#sendgo').onclick = function () {
+        var c = readChoice($('#sendf')); if (c.err) { $('#snerr').textContent = c.err; return; }
+        be.update('live/' + k + '/ctl', { push: Object.assign({ n: ((ctl.push && ctl.push.n) || 0) + 1 }, c) }); closeBig(); OAOM.toast('Sent: ' + choiceName(c));
+      };
+    };
+
+    be.on('live/' + k + '/ctl', function (x) {
+      if (!x || !x.open) { localStorage.removeItem('oaolive.host'); startScreen(); return; }
+      ctl = x;
+      $('#now').textContent = 'Students have: ' + (x.push ? choiceName(x.push) : 'nothing yet');
+      $('#b-eyes').setAttribute('aria-pressed', x.pause ? 'true' : 'false');
+      $('#b-eyes').innerHTML = x.pause ? '▶ Let them work' : '👀 Eyes on me';
+      paint();
+    });
+    be.on('live/' + k + '/work', function (w) {
+      work = w || {};
+      Object.keys(work).forEach(function (u) {
+        var x = work[u]; if (!x || !x.t) return; var sig = x.t + '|' + x.s;
+        if (drawn[u] === sig) return; drawn[u] = sig;
+        draw(u, x.t, x.s, 520, function (d) { pics[u] = d.url; outs[u] = d.readout || ''; var tl = document.querySelector('[data-u="' + u + '"]'); if (tl && tl.querySelector('img')) { tl.querySelector('img').src = d.url; tl.querySelector('.ro').innerHTML = outs[u]; } else paint(); }, u === bigUid);
+        if (u === bigUid) draw('big', x.t, x.s, 1400, bigPic, true);
+      });
+      paint();
+    });
+
+    function on(x) { return x.on !== false && Date.now() - (x.at || 0) < 60000; }
+    function asking(u) { var x = work[u]; return !!(x && x.help && !(ctl.cleared && ctl.cleared[u] >= x.help)); }
+    function paint() {
+      var g = $('#grid'); if (!g) return;
+      order = Object.keys(work).filter(function (u) { return work[u] && work[u].name; }).sort(function (a, b) {
+        return (asking(b) - asking(a)) || (on(work[b]) - on(work[a])) || String(work[a].name).localeCompare(work[b].name);
+      });
+      var live = order.filter(function (u) { return on(work[u]); }).length;
+      $('#cnt').textContent = live + (live === 1 ? ' student' : ' students') + (order.length > live ? ' (' + (order.length - live) + ' left)' : '');
+      if (!order.length) { g.innerHTML = '<div class="lv-empty" style="grid-column:1/-1"><p style="font-size:1.2rem"><b>Waiting for students…</b></p><p>Put the code on the board. Students go to <b>' + esc(joinURL.replace(/^https?:\/\//, '')) + '</b> and type it with their first name.</p></div>'; return; }
+      var foc = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.u : null;
+      g.innerHTML = order.map(function (u, i) {
+        var x = work[u], h = asking(u), other = ctl.push && !ctl.push.lesson && x.t !== ctl.push.t;
+        return '<button type="button" class="lv-tile' + (h ? ' help' : '') + (on(x) ? '' : ' off') + '" data-u="' + u + '" aria-label="' + esc(x.name) + (h ? ', asking for help' : '') + (on(x) ? '' : ', not connected') + '. Open their screen.">' +
+          '<span class="nm"><span class="lv-dotg" aria-hidden="true"></span><span class="who" data-n="Student ' + (i + 1) + '">' + esc(x.name) + '</span>' + (h ? ' ✋' : '') + '<span class="tag">' + (on(x) ? (other || (ctl.push && ctl.push.lesson) ? esc(OAOM.meta(x.t).name) : '') : 'left') + '</span></span>' +
+          '<span class="pic">' + (pics[u] ? '<img alt="" src="' + pics[u] + '">' : '<span class="wait">Loading…</span>') + '</span><span class="ro om-num">' + (outs[u] || '') + '</span></button>';
+      }).join('');
+      [].forEach.call(g.querySelectorAll('.lv-tile'), function (b) { b.onclick = function () { showBig(b.dataset.u); }; });
+      if (foc) { var f = g.querySelector('[data-u="' + foc + '"]'); if (f) f.focus(); }
+      if (bigUid) paintBigTop();
+    }
+
+    /* one student's screen, big, live */
+    function showBig(u) {
+      bigUid = u; var x = work[u]; if (!x) return;
+      openBig('<div class="lv-bigtop" id="bigtop"></div><div class="lv-bigpic"><img id="bigimg" alt="' + esc(x.name) + '’s screen" src="' + (pics[u] || '') + '"></div><div class="lv-bigro om-readout om-num" id="bigro">' + (outs[u] || '') + '</div>', function () { bigUid = null; });
+      paintBigTop();
+      draw('big', x.t, x.s, 1400, bigPic, true);
+    }
+    function paintBigTop() {
+      var t = $('#bigtop'), x = work[bigUid]; if (!t || !x) return;
+      var i = order.indexOf(bigUid), anon = document.body.classList.contains('lv-anon');
+      t.innerHTML = '<h2>' + (anon ? 'Student ' + (i + 1) : esc(x.name)) + '</h2><span class="om-hint" style="margin:0">' + esc(OAOM.meta(x.t).name) + (on(x) ? ' · live' : ' · left the session') + '</span><span class="sp"></span>' +
+        (asking(bigUid) ? '<button class="om-btn small primary" id="bh">✔ Helped</button>' : '') +
+        '<button class="om-btn small" id="bp" ' + (i <= 0 ? 'disabled' : '') + '>← Back</button><button class="om-btn small" id="bn" ' + (i >= order.length - 1 ? 'disabled' : '') + '>Next →</button><button class="om-btn small" data-x>Close</button>';
+      t.querySelector('[data-x]').onclick = closeBig;
+      if ($('#bh')) $('#bh').onclick = function () { var o = {}; o[bigUid] = Date.now(); be.update('live/' + k + '/ctl/cleared', o); };
+      $('#bp').onclick = function () { if (i > 0) showBig(order[i - 1]); };
+      $('#bn').onclick = function () { if (i < order.length - 1) showBig(order[i + 1]); };
+    }
+    setInterval(paint, 15000); /* "left" shows even when nothing else changes */
+  }
+
+  /* ---------- the one overlay (big view, QR, send, confirm) ---------- */
+  var bigEl = $('#lv-big'), onClose = null, opener = null;
+  function openBig(html, closeFn) {
+    if (bigEl.hidden) opener = document.activeElement;
+    if (onClose) { var f = onClose; onClose = null; f(); }
+    bigEl.innerHTML = '<div class="lv-bigcard" role="dialog" aria-modal="true">' + html + '</div>'; bigEl.hidden = false; onClose = closeFn || null;
+    [].forEach.call(bigEl.querySelectorAll('[data-x]'), function (b) { b.onclick = closeBig; });
+    var f2 = bigEl.querySelector('input,select,button:not([disabled])'); if (f2) f2.focus();
+  }
+  function closeBig() { if (bigEl.hidden) return; bigEl.hidden = true; bigEl.innerHTML = ''; if (onClose) { var f = onClose; onClose = null; f(); } if (opener && opener.focus && document.contains(opener)) opener.focus(); }
+  bigEl.addEventListener('click', function (e) { if (e.target === bigEl) closeBig(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeBig(); });
+  function confirmBox(text, yes, fn) {
+    openBig('<h2 style="margin:0">' + esc(text) + '</h2><div class="om-row" style="justify-content:flex-end"><button class="om-btn small" data-x>Keep going</button><button class="om-btn small warn" id="cy">' + esc(yes) + '</button></div>');
+    $('#cy').onclick = function () { closeBig(); fn(); }; return true;
+  }
+
+  /* pick up a session after a reload */
+  if (host.code) {
+    be.ready().then(function (uid) { return be.get('live/' + host.code + '/owner').then(function (o) { return be.get('live/' + host.code + '/ctl').then(function (c) { return o === uid && c && c.open; }); }); })
+      .then(function (mine) { if (mine) session(host.code); else { localStorage.removeItem('oaolive.host'); startScreen(); } })
+      .catch(function () { startScreen(); });
+  } else startScreen();
+})();
+</script>
+</body>
+</html>
