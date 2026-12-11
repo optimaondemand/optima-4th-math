@@ -17,14 +17,48 @@
           "$uid": {
             ".write": "auth != null && auth.uid === $uid && root.child('live').child($code).child('ctl/open').val() === true",
             ".validate": "newData.hasChildren(['at']) && (data.exists() || newData.hasChildren(['name', 't', 's']))",
-            "name": { ".validate": "newData.isString() && newData.val().length <= 20" },
-            "t": { ".validate": "newData.isString() && newData.val().length <= 20" },
-            "s": { ".validate": "newData.isString() && newData.val().length <= 60000" },
-            "lesson": { ".validate": "newData.isString() && newData.val().length <= 10" },
-            "at": { ".validate": "newData.isNumber()" },
-            "on": { ".validate": "newData.isBoolean()" },
-            "help": { ".validate": "newData.isNumber()" },
-            "$other": { ".validate": false }
+            "name": {
+              ".validate": "newData.isString() && newData.val().length <= 20"
+            },
+            "t": {
+              ".validate": "newData.isString() && newData.val().length <= 20"
+            },
+            "s": {
+              ".validate": "newData.isString() && newData.val().length <= 60000"
+            },
+            "lesson": {
+              ".validate": "newData.isString() && newData.val().length <= 10"
+            },
+            "at": {
+              ".validate": "newData.isNumber()"
+            },
+            "on": {
+              ".validate": "newData.isBoolean()"
+            },
+            "help": {
+              ".validate": "newData.isNumber()"
+            },
+            "$other": {
+              ".validate": false
+            },
+            "hk": {
+              ".validate": "newData.isString() && newData.val().length <= 5"
+            }
+          }
+        },
+        "mark": {
+          ".read": "auth != null && root.child('live').child($code).child('owner').val() === auth.uid",
+          "$uid": {
+            ".read": "auth != null && (auth.uid === $uid || root.child('live').child($code).child('owner').val() === auth.uid)",
+            ".write": "auth != null && root.child('live').child($code).child('owner').val() === auth.uid",
+            ".validate": "!newData.exists() || newData.child('n').isNumber()"
+          }
+        },
+        "fix": {
+          "$uid": {
+            ".read": "auth != null && (auth.uid === $uid || root.child('live').child($code).child('owner').val() === auth.uid)",
+            ".write": "auth != null && root.child('live').child($code).child('owner').val() === auth.uid",
+            ".validate": "newData.child('s').isString() && newData.child('s').val().length <= 60000 && newData.child('t').isString()"
           }
         }
       }

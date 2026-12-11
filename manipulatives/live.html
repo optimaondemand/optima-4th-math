@@ -43,6 +43,13 @@ body{min-height:100vh}
 .lv-tile{background:#fff;border:3px solid transparent;border-radius:16px;box-shadow:var(--shadow);padding:.45rem .5rem .55rem;cursor:pointer;text-align:left;font:inherit;color:inherit;display:flex;flex-direction:column;gap:.35rem}
 .lv-tile:hover,.lv-tile:focus-visible{border-color:var(--violet);outline:none}
 .lv-tile.help{border-color:var(--yellow);background:var(--yellow-l)}
+.lv-tile.check{border-color:var(--green);background:var(--green-l)}
+.lv-tbar{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center}
+.lv-tbar .sp{flex:1}
+.lv-tlbl{font-weight:800;margin-right:.2rem}
+.lv-stk{display:inline-flex;gap:.2rem;flex-wrap:wrap}
+.lv-thint{margin:0;color:var(--mute);font-weight:600;font-size:.92rem;min-height:2.6em}
+.lv-bigframe{width:100%;height:68vh;border:2px solid var(--line);border-radius:12px;background:#fff}
 .lv-tile.off{opacity:.5}
 .lv-tile .nm{display:flex;align-items:center;gap:.35rem;font-weight:800}
 .lv-tile .nm .tag{margin-left:auto;font-size:.78rem;font-weight:700;color:var(--mute)}
@@ -216,9 +223,9 @@ body.lv-anon .lv-tile .nm .who::before{content:attr(data-n);visibility:visible}
     if (d.lv === 'pic') { var cb = rCbs[d.key]; delete rCbs[d.key]; rBusy = null; if (cb && d.url) cb(d); pump(); }
   });
   /* one job per student: a newer state replaces an older one still in the queue; the big view goes first */
-  function draw(key, t, s, w, cb, first) {
+  function draw(key, t, s, w, cb, first, mark) {
     rQueue = rQueue.filter(function (j) { return j.key !== key; });
-    var job = { key: key, t: t, s: s, w: w, cb: cb };
+    var job = { key: key, t: t, s: s, w: w, cb: cb, mark: mark };
     if (first) rQueue.unshift(job); else rQueue.push(job);
     pump();
   }
@@ -226,13 +233,20 @@ body.lv-anon .lv-tile .nm .who::before{content:attr(data-n);visibility:visible}
     if (!rReady || rBusy || !rQueue.length) return;
     rBusy = rQueue.shift(); rCbs[rBusy.key] = rBusy.cb;
     var b = rBusy; setTimeout(function () { if (rBusy === b) { rBusy = null; delete rCbs[b.key]; pump(); } }, 4000); /* never stall on one bad state */
-    rFrame.contentWindow.postMessage({ lv: 'render', key: b.key, t: b.t, s: b.s, w: b.w }, '*');
+    rFrame.contentWindow.postMessage({ lv: 'render', key: b.key, t: b.t, s: b.s, w: b.w, mark: b.mark || null }, '*');
   }
 
   function session(k) {
     renderer();
-    var ctl = {}, work = {}, pics = {}, outs = {}, drawn = {}, bigUid = null, order = [];
-    function bigPic(d) { var im = $('#bigimg'); if (im) im.src = d.url; var r = $('#bigro'); if (r) r.innerHTML = d.readout || ''; }
+    var ctl = {}, work = {}, marks = {}, pics = {}, outs = {}, drawn = {}, bigUid = null, order = [], tframe = null, tReady = false, lastShow = '';
+    /* the teacher's marks for a student count only on the tool they have now */
+    function markFor(u) { var m = marks[u], x = work[u]; return m && ctl.push && m.n === ctl.push.n && x && m.t === x.t ? m : null; }
+    function tile(u) {
+      var x = work[u]; if (!x || !x.t) return; var m = markFor(u), sig = x.t + '|' + x.s + '|' + JSON.stringify(m || 0);
+      if (drawn[u] === sig) return; drawn[u] = sig;
+      draw(u, x.t, x.s, 520, function (d) { pics[u] = d.url; outs[u] = d.readout || ''; var tl = document.querySelector('[data-u="' + u + '"]'); if (tl && tl.querySelector('img')) { tl.querySelector('img').src = d.url; tl.querySelector('.ro').innerHTML = outs[u]; } else paint(); }, u === bigUid, m);
+    }
+    function clean(o) { return JSON.parse(JSON.stringify(o || {})); }
     var url = joinURL + '=' + k;
     view.innerHTML = practiceNote +
       '<div class="lv-head"><div><div class="lv-how">Join at <b>' + esc(joinURL.replace(/^https?:\/\//, '')) + '</b></div><div class="lv-code" aria-label="Class code ' + k.split('').join(' ') + '">' + k + '</div></div>' +
@@ -277,16 +291,28 @@ body.lv-anon .lv-tile .nm .who::before{content:attr(data-n);visibility:visible}
     be.on('live/' + k + '/work', function (w) {
       work = w || {};
       Object.keys(work).forEach(function (u) {
-        var x = work[u]; if (!x || !x.t) return; var sig = x.t + '|' + x.s;
-        if (drawn[u] === sig) return; drawn[u] = sig;
-        draw(u, x.t, x.s, 520, function (d) { pics[u] = d.url; outs[u] = d.readout || ''; var tl = document.querySelector('[data-u="' + u + '"]'); if (tl && tl.querySelector('img')) { tl.querySelector('img').src = d.url; tl.querySelector('.ro').innerHTML = outs[u]; } else paint(); }, u === bigUid);
-        if (u === bigUid) draw('big', x.t, x.s, 1400, bigPic, true);
+        tile(u);
       });
-      paint();
+      paint(); showFrame();
     });
+    be.on('live/' + k + '/mark', function (m) { marks = m || {}; Object.keys(work).forEach(tile); showFrame(); });
+    /* the big view's tool frame talks back: moved pieces go to that student, marks go on their teacher layer */
+    window.addEventListener('message', function (e) {
+      if (!tframe || e.source !== tframe.contentWindow || !bigUid) return;
+      var d = e.data || {}, x = work[bigUid];
+      if (d.lv === 'tready') { tReady = true; lastShow = ''; showFrame(); }
+      if (d.lv === 'fix' && x) { be.set('live/' + k + '/fix/' + bigUid, { n: Date.now(), t: d.t, s: d.s }); }
+      if (d.lv === 'mark' && x && ctl.push) { var mk = clean(d.mark); mk.n = ctl.push.n; mk.t = x.t; marks[bigUid] = mk; be.set('live/' + k + '/mark/' + bigUid, mk); tile(bigUid); }
+    });
+    function showFrame() {
+      if (!tframe || !tReady || !bigUid || !work[bigUid]) return;
+      var x = work[bigUid], m = markFor(bigUid), sig = x.t + '|' + x.s + '|' + JSON.stringify(m || 0); if (sig === lastShow) return; lastShow = sig;
+      tframe.contentWindow.postMessage({ lv: 'show', t: x.t, s: x.s, mark: m || {} }, '*');
+    }
 
     function on(x) { return x.on !== false && Date.now() - (x.at || 0) < 60000; }
     function asking(u) { var x = work[u]; return !!(x && x.help && !(ctl.cleared && ctl.cleared[u] >= x.help)); }
+    function kind(u) { return asking(u) ? (work[u].hk === 'check' ? 'check' : 'help') : ''; }
     function paint() {
       var g = $('#grid'); if (!g) return;
       order = Object.keys(work).filter(function (u) { return work[u] && work[u].name; }).sort(function (a, b) {
@@ -297,9 +323,9 @@ body.lv-anon .lv-tile .nm .who::before{content:attr(data-n);visibility:visible}
       if (!order.length) { g.innerHTML = '<div class="lv-empty" style="grid-column:1/-1"><p style="font-size:1.2rem"><b>Waiting for students…</b></p><p>Put the code on the board. Students go to <b>' + esc(joinURL.replace(/^https?:\/\//, '')) + '</b> and type it with their first name.</p></div>'; return; }
       var foc = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.u : null;
       g.innerHTML = order.map(function (u, i) {
-        var x = work[u], h = asking(u), other = ctl.push && !ctl.push.lesson && x.t !== ctl.push.t;
-        return '<button type="button" class="lv-tile' + (h ? ' help' : '') + (on(x) ? '' : ' off') + '" data-u="' + u + '" aria-label="' + esc(x.name) + (h ? ', asking for help' : '') + (on(x) ? '' : ', not connected') + '. Open their screen.">' +
-          '<span class="nm"><span class="lv-dotg" aria-hidden="true"></span><span class="who" data-n="Student ' + (i + 1) + '">' + esc(x.name) + '</span>' + (h ? ' ✋' : '') + '<span class="tag">' + (on(x) ? (other || (ctl.push && ctl.push.lesson) ? esc(OAOM.meta(x.t).name) : '') : 'left') + '</span></span>' +
+        var x = work[u], h = kind(u), other = ctl.push && !ctl.push.lesson && x.t !== ctl.push.t;
+        return '<button type="button" class="lv-tile' + (h ? ' ' + h : '') + (on(x) ? '' : ' off') + '" data-u="' + u + '" aria-label="' + esc(x.name) + (h === 'help' ? ', asking for help' : h === 'check' ? ', asking you to check their work' : '') + (on(x) ? '' : ', not connected') + '. Open their screen.">' +
+          '<span class="nm"><span class="lv-dotg" aria-hidden="true"></span><span class="who" data-n="Student ' + (i + 1) + '">' + esc(x.name) + '</span>' + (h === 'help' ? ' ✋' : h === 'check' ? ' ✅' : '') + '<span class="tag">' + (on(x) ? (other || (ctl.push && ctl.push.lesson) ? esc(OAOM.meta(x.t).name) : '') : 'left') + '</span></span>' +
           '<span class="pic">' + (pics[u] ? '<img alt="" src="' + pics[u] + '">' : '<span class="wait">Loading…</span>') + '</span><span class="ro om-num">' + (outs[u] || '') + '</span></button>';
       }).join('');
       [].forEach.call(g.querySelectorAll('.lv-tile'), function (b) { b.onclick = function () { showBig(b.dataset.u); }; });
@@ -307,18 +333,33 @@ body.lv-anon .lv-tile .nm .who::before{content:attr(data-n);visibility:visible}
       if (bigUid) paintBigTop();
     }
 
-    /* one student's screen, big, live */
+    /* one student's screen, big and live. The teacher can move pieces (that student's tool changes too),
+       or draw, type notes and add stickers on a teacher layer the student sees but can't erase. */
     function showBig(u) {
-      bigUid = u; var x = work[u]; if (!x) return;
-      openBig('<div class="lv-bigtop" id="bigtop"></div><div class="lv-bigpic"><img id="bigimg" alt="' + esc(x.name) + '’s screen" src="' + (pics[u] || '') + '"></div><div class="lv-bigro om-readout om-num" id="bigro">' + (outs[u] || '') + '</div>', function () { bigUid = null; });
+      bigUid = u; var x = work[u]; if (!x) return; tReady = false; lastShow = '';
+      openBig('<div class="lv-bigtop" id="bigtop"></div>' +
+        '<div class="lv-tbar" role="toolbar" aria-label="Help this student"><span class="lv-tlbl">Help this student:</span>' +
+        '<button class="om-btn small" data-m="off" aria-pressed="true">🖐 Move pieces</button><button class="om-btn small" data-m="pen" aria-pressed="false">✏️ Draw</button><button class="om-btn small" data-m="type" aria-pressed="false">🔤 Type a note</button>' +
+        '<span class="lv-stk">' + ['⭐', '👍', '✔️', '💯', '❓', '👀'].map(function (e2) { return '<button class="om-btn small" data-m="st:' + e2 + '" aria-pressed="false" aria-label="Add a ' + e2 + ' sticker">' + e2 + '</button>'; }).join('') + '</span>' +
+        '<span class="sp"></span><button class="om-btn small" id="tclr">Clear my marks</button></div>' +
+        '<p class="lv-thint" id="thint">Move their pieces right here. They see every move.</p>' +
+        '<iframe class="lv-bigframe" id="tframe" title="' + esc(x.name) + '’s tool"></iframe>', function () { bigUid = null; tframe = null; tReady = false; });
+      tframe = $('#tframe');
+      tframe.src = 'tool.html?t=' + encodeURIComponent(x.t) + '&embed=1&plain=1&st=1&lvteach=1';
+      var hints = { off: 'Move their pieces right here. They see every move.', pen: 'Draw on their work in red. They can see it but can’t erase it.', type: 'Click their work where the note should go, then type. Click your note again to change it.', st: 'Click their work to put the sticker there.' };
+      [].forEach.call(document.querySelectorAll('.lv-tbar [data-m]'), function (b) { b.onclick = function () {
+        [].forEach.call(document.querySelectorAll('.lv-tbar [data-m]'), function (y) { y.setAttribute('aria-pressed', y === b ? 'true' : 'false'); });
+        if (tframe) tframe.contentWindow.postMessage({ lv: 'mode', m: b.dataset.m }, '*');
+        $('#thint').textContent = hints[b.dataset.m.slice(0, 3).replace(':', '')] || hints.st;
+      }; });
+      $('#tclr').onclick = function () { if (tframe) tframe.contentWindow.postMessage({ lv: 'clear' }, '*'); };
       paintBigTop();
-      draw('big', x.t, x.s, 1400, bigPic, true);
     }
     function paintBigTop() {
       var t = $('#bigtop'), x = work[bigUid]; if (!t || !x) return;
-      var i = order.indexOf(bigUid), anon = document.body.classList.contains('lv-anon');
+      var i = order.indexOf(bigUid), anon = document.body.classList.contains('lv-anon'), h = kind(bigUid);
       t.innerHTML = '<h2>' + (anon ? 'Student ' + (i + 1) : esc(x.name)) + '</h2><span class="om-hint" style="margin:0">' + esc(OAOM.meta(x.t).name) + (on(x) ? ' · live' : ' · left the session') + '</span><span class="sp"></span>' +
-        (asking(bigUid) ? '<button class="om-btn small primary" id="bh">✔ Helped</button>' : '') +
+        (h ? '<button class="om-btn small primary" id="bh">' + (h === 'check' ? '✔ Checked' : '✔ Helped') + '</button>' : '') +
         '<button class="om-btn small" id="bp" ' + (i <= 0 ? 'disabled' : '') + '>← Back</button><button class="om-btn small" id="bn" ' + (i >= order.length - 1 ? 'disabled' : '') + '>Next →</button><button class="om-btn small" data-x>Close</button>';
       t.querySelector('[data-x]').onclick = closeBig;
       if ($('#bh')) $('#bh').onclick = function () { var o = {}; o[bigUid] = Date.now(); be.update('live/' + k + '/ctl/cleared', o); };

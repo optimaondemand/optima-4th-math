@@ -752,5 +752,6 @@ var OAOM = (function () {
   }
   return { reduce: reduce, anim: anim, register: register, boot: boot, tools: tools, s: s, svg: svg, hit: hit, el: el, pt: pt, tap: tap, keys: keys, dragTap: dragTap, ghostDrag: ghostDrag, lasso: lasso, cloneGroup: cloneGroup, rootDrag: rootDrag, dragDone: dragDone, focusKey: focusKey, refocus: refocus, speak: speak, clone: clone, clamp: clamp, gcd: gcd, fmt: fmt, frac: frac, mixed: mixed, esc: esc,
     saved: saved, addSt: addSt, enc: enc, dec: dec, directions: directions, lessonShare: lessonShare, toolShare: toolShare, toolURL: toolURL, lessonURL: lessonURL, share: share, copy: copy, toast: toast, meta: meta,
-    mount: mount, workPicture: workPicture, watch: watch, current: function () { return cur; } };
+    mount: mount, workPicture: workPicture, watch: watch, current: function () { return cur; },
+    save: function () { histCommit(); saveNow(); } };
 })();
