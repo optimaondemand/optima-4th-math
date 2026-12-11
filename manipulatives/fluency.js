@@ -174,6 +174,13 @@
   function link(s) { return location.href.split('#')[0].split('?')[0] + '?q=' + O.enc(s); }
 
   /* ================= STUDENT ================= */
+  /* live sessions (live.js) follow a student's progress: every step is sent as an "oaom:progress" event */
+  function tellLive(s, facts, log, cur, r) {
+    var d = { L: label(s), n: facts.length, cur: cur || '', log: log.map(function (x) { return [x.a, x.op, x.b, x.g, x.ok ? 1 : 0, x.ms]; }), fast: log.filter(function (x) { return x.ok && x.ms <= allow(x.ans); }).length, done: !!r };
+    if (r) d.r = { c: r.c, f: r.f, s: r.s, m: r.m, n: r.n, pr: r.pr.map(factStr) };
+    window.OAOM_PROGRESS = d;
+    try { window.dispatchEvent(new CustomEvent('oaom:progress', { detail: d })); } catch (e) {}
+  }
   function student(facts0) {
     var s = S0(P.get('q')), pool = makeFacts(s);
     var facts = facts0 || deal(pool, s.n), log = [], i = 0, t0 = 0, typed = '', busy = false, endAt = 0, tick = null, nextT = null;
@@ -186,6 +193,7 @@
       (s.goal ? '<p class="om-hint">Goal: facts you know fast, in about 3 seconds. It’s fine to use a strategy too.</p>' : '') +
       '<button class="om-btn primary" id="fl-go" style="font-size:1.3rem;min-height:56px;padding:.4em 1.6em">Start</button></div>';
     var go = document.getElementById('fl-go'); go.focus(); go.onclick = begin;
+    tellLive(s, facts, log, '');
 
     function begin() {
       app.innerHTML = '<div class="fl-card fl-stage">' + (s.tm ? '<div class="fl-bar" aria-hidden="true"><span id="fl-bar"></span></div>' : '') +
@@ -207,6 +215,7 @@
       document.getElementById('fl-fact').innerHTML = '<span>' + f.a + '</span><span>' + f.op + '</span><span>' + f.b + '</span><span>=</span><span class="fl-ans" id="fl-ans"></span>';
       document.getElementById('fl-fb').textContent = ''; document.getElementById('fl-fb').className = 'fl-fb';
       t0 = performance.now(); busy = false;
+      tellLive(s, facts, log, factStr(f));
     }
     function key(k) {
       if (busy) return; var ans = document.getElementById('fl-ans'); if (!ans) return;
@@ -219,6 +228,7 @@
       var f = facts[i], ms = Math.round(performance.now() - t0), ok = +typed === f.ans; busy = true;
       log.push({ a: f.a, op: f.op, b: f.b, ans: f.ans, g: +typed, ms: ms, ok: ok });
       var fb = document.getElementById('fl-fb');
+      tellLive(s, facts, log, '');
       if (ok) { fb.className = 'fl-fb ok'; fb.textContent = '✓'; }
       else { fb.className = 'fl-fb no'; fb.textContent = factStr(f) + ' = ' + f.ans; }
       nextT = setTimeout(function () { i++; show(); }, ok ? 450 : 1400);
@@ -226,6 +236,7 @@
     function finish() {
       if (finish.done) return; finish.done = true; clearInterval(tick); clearTimeout(nextT); document.removeEventListener('keydown', onKey);
       var r = summarize(s, log, facts.length);
+      tellLive(s, facts, log, '', r);
       scoreCard(r, false, function again(slow) { finish.done = false; var nf = slow ? deal(r.pr.map(function (x) { return x; }), Math.max(r.pr.length, Math.min(10, r.pr.length * 2))) : shuffle(facts); student(nf.length ? nf : null); });
     }
   }

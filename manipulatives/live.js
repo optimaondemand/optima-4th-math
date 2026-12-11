@@ -100,8 +100,11 @@ var OAOLive = (function () {
   /* the URL a student should be on for a push from the teacher */
   function pushURL(c, push) {
     var base = location.href.split('#')[0].split('?')[0].replace(/[^\/]*$/, '');
-    var q = push.lesson ? 'lesson=' + encodeURIComponent(push.lesson) : 't=' + encodeURIComponent(push.t);
-    return base + 'tool.html?' + q + '&st=1&live=' + c + '&ln=' + push.n + (!push.lesson && push.s ? '#s=' + push.s : '');
+    var tail = '&st=1&live=' + c + '&ln=' + push.n;
+    if (push.kind === 'facts') return base + 'fluency.html?q=' + encodeURIComponent(push.q || '') + tail;
+    if (push.kind === 'puzzle') return base + 'puzzle.html?p=' + encodeURIComponent(push.p) + tail;
+    var q = push.lesson ? 'lesson=' + encodeURIComponent(push.lesson) : 't=' + encodeURIComponent(push.t) + (push.game ? '&game=' + encodeURIComponent(push.game) : '');
+    return base + 'tool.html?' + q + tail + (!push.lesson && push.s ? '#s=' + push.s : '');
   }
 
   /* ---------- marks: notes, stickers and pen lines drawn over the tool ----------
@@ -226,8 +229,21 @@ var OAOLive = (function () {
         if (atEnd || arr.length && arr[arr.length - 1].by === o.me) list.scrollTop = list.scrollHeight;
         return arr;
       },
-      focus: function () { list.scrollTop = list.scrollHeight; ta.focus(); }
+      focus: function () { list.scrollTop = list.scrollHeight; ta.focus(); },
+      toEnd: function () { list.scrollTop = list.scrollHeight; }
     };
+  }
+
+  /* a game sent in a live session: its rules sit above the tool (games.js loads only when needed) */
+  function gameCard(id) {
+    var s = document.createElement('script'); s.src = 'games.js';
+    s.onload = function () {
+      var g = window.OAOM_GAMES && OAOM_GAMES.get(id), card = document.querySelector('.om-stagecard'); if (!g || !card) return;
+      var fx = OAOM_GAMES.fracHTML || function (x) { return OAOM.esc(x); };
+      var d = OAOM.el('details', { class: 'lv-game', open: '' }, '<summary>🎲 Game: ' + OAOM.esc(g.title) + '</summary>' + (g.goal ? '<p class="lv-ggoal">' + fx(g.goal) + '</p>' : '') + '<ol>' + g.rules.map(function (r) { return '<li>' + fx(r) + '</li>'; }).join('') + '</ol>' + (g.win ? '<p><b>To win:</b> ' + fx(g.win) + '</p>' : ''));
+      card.insertBefore(d, card.firstChild.nextSibling);
+    };
+    document.head.appendChild(s);
   }
 
   /* ---------- student side: runs inside tool.html when the URL has &live=CODE ---------- */
@@ -236,12 +252,14 @@ var OAOLive = (function () {
     var me = {}; try { me = JSON.parse(sessionStorage.getItem('oaolive.me') || '{}'); } catch (e) {}
     if (me.code !== c || !me.name) { location.replace('live.html?join=' + c); return; }
     var be = backend(), ln = +params.get('ln') || 0, path, sendT = 0, lastSent = '', help = 0, hk = 'help', mark = null, lastFix = null, uidMe = null;
+    /* an activity page instead of a tool: Fact Check or a puzzle */
+    var act = /fluency\.html$/.test(location.pathname) ? 'facts' : /puzzle\.html$/.test(location.pathname) ? 'puzzle' : null;
     document.body.classList.add('live-on');
     var bar = OAOM.el('div', { class: 'lv-bar om-noprint', role: 'status' }, '<span class="lv-dot" aria-hidden="true"></span><span><b>Live with your teacher</b> · ' + OAOM.esc(me.name) + '</span><span class="lv-sp"></span>' +
       '<button type="button" class="om-btn small" id="lv-help" aria-pressed="false">✋ <span class="lbl">I need help</span></button><button type="button" class="om-btn small" id="lv-check" aria-pressed="false">✅ <span class="lbl">Check my work</span></button><button type="button" class="om-btn small" id="lv-chatb" aria-expanded="false" aria-controls="lv-drawer">💬 <span class="lbl">Chat</span><span class="lv-badge" hidden></span></button>');
     var top = document.querySelector('.om-top'); top.parentNode.insertBefore(bar, top.nextSibling);
     var cover = OAOM.el('div', { class: 'lv-cover', hidden: '' }); document.body.appendChild(cover);
-    var app = document.getElementById('app');
+    var app = document.getElementById('app') || document.getElementById('fl-app') || document.querySelector('main') || document.createElement('div');
     /* private chat with the teacher: a drawer at the bottom right */
     var drawer = OAOM.el('section', { class: 'lv-drawer om-noprint', id: 'lv-drawer', hidden: '', 'aria-label': 'Chat with your teacher' }, '<div class="lv-dhead"><b>Chat with your teacher</b><button type="button" class="om-btn small" data-dx aria-label="Close the chat">✕</button></div><div class="lv-dbody"></div>');
     document.body.appendChild(drawer);
@@ -254,7 +272,7 @@ var OAOLive = (function () {
     function shut(html) { cover.innerHTML = '<div class="lv-card" role="alertdialog" aria-modal="true">' + html + '</div>'; cover.hidden = false; app.inert = true; bar.inert = true; drawer.inert = true; }
     function open() { cover.hidden = true; app.inert = false; bar.inert = false; drawer.inert = false; }
     /* Type button next to the pen: tap it, then tap the tool to put a note there. Tap your own note to change it; empty removes it. */
-    var tb = document.querySelector('.om-toolbar'), penB = document.getElementById('om-pen');
+    var tb = act ? null : document.querySelector('.om-toolbar'), penB = act ? null : document.getElementById('om-pen');
     var typeB = OAOM.el('button', { type: 'button', class: 'om-btn small', id: 'lv-type', 'aria-pressed': 'false', title: 'Type a note on your work' }, '🔤 <span class="lbl">Type</span>');
     if (tb && penB) penB.parentNode.insertBefore(typeB, penB.nextSibling);
     var mine = tools(null, function () { var cur = OAOM.current(); return { notes: (cur && cur.S._lvn) || [] }; },
@@ -263,12 +281,25 @@ var OAOLive = (function () {
     typeB.onclick = function () { typeOn(mine.current !== 'type'); if (mine.current === 'type') OAOM.toast('Tap your work where the note should go.'); };
     if (penB) penB.addEventListener('click', function () { if (penB.getAttribute('aria-pressed') === 'true' && mine.current === 'type') typeOn(false); });
     function layers() {
+      if (act) return;
       var cur = OAOM.current(); if (!cur) return;
       var sl = layer('lv-snotes'); paint(sl, { notes: cur.S._lvn || [] }, false); mine.bind(sl);
       var tl = layer('lv-tlayer'); paint(tl, mark && mark.n === ln && mark.t === cur.id ? mark : null, true);
     }
     window.addEventListener('resize', function () { clearTimeout(layers._t); layers._t = setTimeout(layers, 150); });
-    function snapshot() { var cur = OAOM.current(); if (!cur) return null; return { name: me.name, t: cur.id, s: OAOM.enc(cur.S), lesson: cur.lessonId || null, at: Date.now(), on: true, help: help, hk: hk }; }
+    function actSnap() {
+      var w = { name: me.name, at: Date.now(), on: true, help: help, hk: hk };
+      if (act === 'facts') { w.t = '@facts'; w.s = JSON.stringify(window.OAOM_PROGRESS || { L: 'Fact Check', n: 0, log: [], cur: '', done: false }); return w; }
+      var pz = document.querySelector('.pz'); if (!pz) return null;
+      var cl = pz.cloneNode(true), a = pz.querySelectorAll('input,select,textarea'), b = cl.querySelectorAll('input,select,textarea');
+      for (var i = 0; i < a.length; i++) { b[i].setAttribute('value', a[i].value); if (a[i].tagName === 'TEXTAREA') b[i].textContent = a[i].value; }
+      [].forEach.call(cl.querySelectorAll('.pz-namebar,script'), function (n) { n.remove(); });
+      var html = cl.outerHTML; if (html.length > 50000) html = html.slice(0, 50000);
+      var msg = pz.querySelector('.pz-msg');
+      w.t = '@puzzle'; w.s = JSON.stringify({ id: params.get('p') || '', title: (pz.querySelector('h2') || {}).textContent || 'Puzzle', msg: msg ? msg.textContent : '', html: html });
+      return w;
+    }
+    function snapshot() { if (act) return actSnap(); var cur = OAOM.current(); if (!cur) return null; return { name: me.name, t: cur.id, s: OAOM.enc(cur.S), lesson: cur.lessonId || null, at: Date.now(), on: true, help: help, hk: hk }; }
     function send(force) {
       var w = snapshot(); if (!w || !path) return;
       var j = w.t + '|' + w.s + '|' + w.help + w.hk; if (!force && j === lastSent) return; lastSent = j;
@@ -282,7 +313,9 @@ var OAOLive = (function () {
     }
     function ask(kind) { if (help && hk === kind) help = 0; else { help = Date.now(); hk = kind; } paintHelp(); send(true); }
     helpB.onclick = function () { ask('help'); }; checkB.onclick = function () { ask('check'); };
-    OAOM.watch(function () { layers(); soon(); }); layers();
+    if (!act) { OAOM.watch(function () { layers(); soon(); }); layers(); if (params.get('game')) gameCard(params.get('game')); }
+    else if (act === 'facts') window.addEventListener('oaom:progress', soon);
+    else { ['input', 'click', 'change', 'keyup'].forEach(function (ev) { document.addEventListener(ev, function () { setTimeout(soon, 50); }, true); }); }
     be.ready().then(function (uid) {
       uidMe = uid; path = 'live/' + c + '/work/' + uid;
       be.onLeave(path, { on: false });
@@ -300,10 +333,14 @@ var OAOLive = (function () {
       chatPath = 'live/' + c + '/chat/' + uid;
       be.on(chatPath, function (msgs) {
         var arr = cbox.render(msgs), news = arr.filter(function (m) { return m.by === 't' && m.at > seen; });
-        if (!drawer.hidden) markSeen();
-        else if (news.length) { badge.hidden = false; badge.textContent = news.length; if (lastMsgs !== null && arr.length > lastMsgs) OAOM.toast(news[news.length - 1].a ? 'Your teacher sent you a voice note.' : 'Your teacher sent you a message.'); }
+        var fresh = lastMsgs !== null && arr.length > lastMsgs && arr[arr.length - 1].by === 't';
+        if (fresh && drawer.hidden) { drawer.hidden = false; chatB.setAttribute('aria-expanded', 'true'); } /* a new message from the teacher opens the chat (without taking the student's keyboard focus) */
+        if (!drawer.hidden) { markSeen(); if (fresh) cbox.toEnd(); }
+        else if (news.length) { badge.hidden = false; badge.textContent = news.length; }
+        if (fresh) OAOM.toast(arr[arr.length - 1].a ? 'Your teacher sent you a voice note.' : 'Your teacher sent you a message.');
         lastMsgs = arr.length;
       });
+      if (act) return; /* marks and moved pieces are for tools only */
       /* the teacher's marks: shown on top, never part of the student's own work */
       be.on('live/' + c + '/mark/' + uid, function (m) {
         var before = mark ? JSON.stringify([mark.notes || [], mark.st || []]) : '[[],[]]'; mark = m; layers();

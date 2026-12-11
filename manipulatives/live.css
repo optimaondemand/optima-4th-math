@@ -45,3 +45,8 @@ body.lv-teach{background:#fff}
 .lv-voice{background:var(--violet-l);border-radius:10px;padding:.4rem .5rem;display:flex;flex-direction:column;gap:.3rem}
 .lv-voice[hidden]{display:none}
 .lv-rec.on{background:#FDE8E6;border-color:#D2453B;color:#B3261E}
+/* a game sent in a live session: its rules above the tool */
+.lv-game{background:var(--green-l);border-left:5px solid var(--green);border-radius:12px;padding:.5rem .9rem;margin:0 0 .6rem}
+.lv-game summary{font-weight:800;cursor:pointer}
+.lv-game ol{margin:.3rem 0 .3rem 1.2rem;padding:0}
+.lv-game p{margin:.3rem 0}

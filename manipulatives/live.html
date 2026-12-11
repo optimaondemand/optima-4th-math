@@ -45,6 +45,22 @@ body{min-height:100vh}
 .lv-tile{background:#fff;border:3px solid transparent;border-radius:16px;box-shadow:var(--shadow);padding:.45rem .5rem .55rem;cursor:pointer;text-align:left;font:inherit;color:inherit;display:flex;flex-direction:column;gap:.35rem}
 .lv-tile:hover,.lv-tile:focus-visible{border-color:var(--violet);outline:none}
 .lv-tile.help{border-color:var(--yellow);background:var(--yellow-l)}
+.lv-tile .pic.act{display:block;aspect-ratio:auto;height:180px;overflow:hidden;background:#fff;border:1px solid var(--line);text-align:left}
+.lv-tile .pic.pz{zoom:.45;height:400px}
+.lv-facts{padding:.5rem .6rem;display:flex;flex-direction:column;gap:.25rem}
+.lv-fnow{font-weight:800;color:var(--mute);font-size:.85rem}
+.lv-fcur{font-family:'Nunito',sans-serif;font-weight:800;font-size:1.9rem;color:var(--navy)}
+.lv-fsub{font-weight:700;font-size:.85rem}
+.lv-fdone{font-weight:800;font-size:1.1rem;color:var(--green)}
+.lv-fdots{display:flex;flex-wrap:wrap;gap:3px;margin-top:.2rem}
+.lv-fdots i{width:10px;height:10px;border-radius:50%;background:var(--green)}
+.lv-fdots i.no{background:#D2453B}
+.lv-facts.big .lv-fcur{font-size:3rem}
+.lv-facts.big .lv-fdots i{width:14px;height:14px}
+.lv-ftable{border-collapse:collapse;width:100%;max-width:520px;font-weight:700}
+.lv-ftable td,.lv-ftable th{padding:.25rem .5rem;border-bottom:1px solid var(--line);text-align:left}
+.lv-ftable tr.no td{color:#B3261E}
+.lv-actbig{border:2px solid var(--line);border-radius:12px;height:64vh;overflow:auto;padding:.6rem;background:#fff}
 .lv-tile.check{border-color:var(--green);background:var(--green-l)}
 .lv-tbar{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center}
 .lv-tbar .sp{flex:1}
@@ -92,6 +108,8 @@ body.lv-anon .lv-tile .nm .who::before{content:attr(data-n);visibility:visible}
 <script src="vendor/qrcode.js"></script>
 <script src="data.js"></script>
 <script src="core.js"></script>
+<script src="games.js"></script>
+<script src="puzzles.js"></script>
 <script src="live-config.js"></script>
 <script src="live.js"></script>
 <script>
@@ -117,6 +135,7 @@ body.lv-anon .lv-tile .nm .who::before{content:attr(data-n);visibility:visible}
       if (!link && pick && pick.value) { var it = OAOM.saved.list().filter(function (x) { return x.id === pick.value; })[0];
         if (it && isTool(it.t)) return { t: it.t, s: it.s ? (typeof it.s === 'string' ? it.s : OAOM.enc(it.s)) : null, name: it.name }; }
       if (!link) return { err: pick ? 'Pick one of your setups, or paste a link.' : 'Paste the link from your tool’s Share box first.' };
+      var ac = actLink(link); if (ac) return ac;
       var m = link.match(/[?&]t=([a-z0-9]+)/i), l = link.match(/[?&]lesson=([0-9.]+)/), s = link.match(/#s=([^&]+)/);
       if (l && OAOM_DATA.lessonById(l[1])) return { lesson: l[1] };
       if (m && isTool(m[1])) return { t: m[1], s: s ? s[1] : null };
@@ -128,15 +147,40 @@ body.lv-anon .lv-tile .nm .who::before{content:attr(data-n);visibility:visible}
       var L = OAOM_DATA.lessonById(les); if (L && L.tools.length) return { lesson: les };
       return { err: 'No tools are tagged for lesson ' + les + '. Check the number (like 4.06.02).' };
     }
+    if (mode === 'act') {
+      var v = $('[data-f="act"]', root).value, al = ($('[data-f="actlink"]', root).value || '').trim();
+      if (v === 'facts') { if (!al) return { err: 'Open Fact Check, set it up, tap Share, and paste the student link here.' }; var fc = actLink(al); return fc && fc.kind === 'facts' ? fc : { err: 'That isn’t a Fact Check link. Copy the student link from Fact Check’s Share box.' }; }
+      if (v.indexOf('game:') === 0) return gameChoice(v.slice(5));
+      if (v.indexOf('puzzle:') === 0) return { kind: 'puzzle', p: v.slice(7) };
+      return { err: 'Pick an activity.' };
+    }
     return { t: $('[data-f="tool"]', root).value, s: null };
   }
-  function choiceName(c) { return c.lesson ? 'Tools for lesson ' + c.lesson : c.name ? c.name + ' (' + OAOM.meta(c.t).name + ')' : OAOM.meta(c.t).name + (c.s ? ' (your setup)' : ''); }
+  /* activities: Fact Check, a puzzle, or a game (a game opens its first tool with its rules on top) */
+  function gameChoice(id) { var g = OAOM_GAMES.get(id); if (!g) return { err: 'That game wasn’t found.' }; var t0 = g.tools[0], st = g.setup && g.setup[t0]; return { t: t0, s: st ? OAOM.enc(st) : null, game: id }; }
+  function actLink(link) {
+    var u; try { u = new URL(link, location.href); } catch (e) { return null; }
+    var f = u.pathname.split('/').pop(), q = u.searchParams;
+    if (f === 'fluency.html' && q.get('q')) { var ok = null; try { ok = OAOM.dec(q.get('q')); } catch (e) {} return ok && typeof ok === 'object' ? { kind: 'facts', q: q.get('q') } : null; }
+    if (f === 'puzzle.html' && (q.get('p') || q.get('pack')) && OAOM_PUZZLES.get(q.get('p') || q.get('pack').split(',')[0])) return { kind: 'puzzle', p: q.get('p') || q.get('pack').split(',')[0] };
+    if (f === 'games.html' && q.get('g') && OAOM_GAMES.get(q.get('g'))) return gameChoice(q.get('g'));
+    return null;
+  }
+  function actOptions() {
+    return '<option value="facts">Fact Check (paste its link below)</option>' +
+      '<optgroup label="Games">' + OAOM_GAMES.list.map(function (g) { return '<option value="game:' + esc(g.id) + '">' + esc(g.title) + '</option>'; }).join('') + '</optgroup>' +
+      '<optgroup label="Puzzles">' + OAOM_PUZZLES.list.map(function (p) { return '<option value="puzzle:' + esc(p.id) + '">' + esc(p.title) + '</option>'; }).join('') + '</optgroup>';
+  }
+  function choiceName(c) { if (c.kind === 'facts') return 'Fact Check'; if (c.kind === 'puzzle') { var pz = OAOM_PUZZLES.get(c.p); return 'Puzzle: ' + (pz ? pz.title : c.p); } if (c.game) { var gm = OAOM_GAMES.get(c.game); return 'Game: ' + (gm ? gm.title : c.game); } return c.lesson ? 'Tools for lesson ' + c.lesson : c.name ? c.name + ' (' + OAOM.meta(c.t).name + ')' : OAOM.meta(c.t).name + (c.s ? ' (your setup)' : ''); }
   function chooser(sel) {
     return '<div class="lv-pick" data-mode="tool"><p class="lv-q">What should students open? <span>Pick one.</span></p>' +
-      '<div class="om-seg" role="group" aria-label="What students open"><button type="button" data-mode="tool" aria-pressed="true">One tool</button><button type="button" data-mode="lesson" aria-pressed="false">A lesson’s tools</button><button type="button" data-mode="link" aria-pressed="false">A setup I made</button></div>' +
+      '<div class="om-seg" role="group" aria-label="What students open"><button type="button" data-mode="tool" aria-pressed="true">One tool</button><button type="button" data-mode="lesson" aria-pressed="false">A lesson’s tools</button><button type="button" data-mode="link" aria-pressed="false">A setup I made</button><button type="button" data-mode="act" aria-pressed="false">An activity</button></div>' +
       '<label class="lv-field" data-show="tool">Tool<select data-f="tool">' + toolOptions(sel || 'discs') + '</select></label>' +
       '<label class="lv-field" data-show="lesson" hidden>Lesson number<input data-f="lesson" placeholder="Like 4.06.02" autocomplete="off"><span class="om-hint">Students get every tool tagged for that lesson, as tabs.</span></label>' +
-      setupField() + '</div>';
+      setupField() +
+      '<div class="lv-field" data-show="act" hidden><label for="lv-act">Activity</label><select id="lv-act" data-f="act">' + actOptions() + '</select>' +
+      '<p class="lv-or" style="margin:.5rem 0 .1rem">Fact Check link</p><input data-f="actlink" placeholder="Paste the student link from Fact Check’s Share box" autocomplete="off">' +
+      '<span class="om-hint">For Fact Check: <a href="fluency.html" target="_blank" rel="noopener">open Fact Check ↗</a>, pick the facts, tap Share and copy the student link. Games open their first tool with the rules on top.</span></div></div>';
   }
   /* "A setup I made": the 10 newest from My setups (saved in this browser), and a paste box for any other link */
   function setupField() {
@@ -248,7 +292,48 @@ body.lv-anon .lv-tile .nm .who::before{content:attr(data-n);visibility:visible}
     var ctl = {}, work = {}, marks = {}, chats = {}, bchat = null, tseen = {}, pics = {}, outs = {}, drawn = {}, bigUid = null, order = [], tframe = null, tReady = false, lastShow = '';
     /* the teacher's marks for a student count only on the tool they have now */
     function markFor(u) { var m = marks[u], x = work[u]; return m && ctl.push && m.n === ctl.push.n && x && m.t === x.t ? m : null; }
+    /* ----- activities (Fact Check, puzzles): the tile is drawn from what the student sends, not from a tool ----- */
+    function isAct(x) { return x && typeof x.t === 'string' && x.t.charAt(0) === '@'; }
+    function actData(x) { try { return JSON.parse(x.s || '{}') || {}; } catch (e) { return {}; } }
+    function toolLabel(x) { return x.t === '@facts' ? 'Fact Check' : x.t === '@puzzle' ? 'Puzzle' : OAOM.meta(x.t).name; }
+    function factsHTML(d, big) {
+      var log = d.log || [], right = log.filter(function (r) { return r[4]; }).length;
+      var dots = '<div class="lv-fdots" aria-hidden="true">' + log.map(function (r) { return '<i class="' + (r[4] ? 'ok' : 'no') + '"></i>'; }).join('') + '</div>';
+      var head = d.done ? '<div class="lv-fdone">Done! ' + right + ' of ' + log.length + ' right · ' + (d.fast || 0) + ' fast</div>'
+        : log.length || d.cur ? '<div class="lv-fnow">Fact ' + Math.min(log.length + 1, d.n || 1) + ' of ' + (d.n || '?') + '</div><div class="lv-fcur">' + esc(d.cur || '…') + '</div><div class="lv-fsub">' + right + ' right · ' + (log.length - right) + ' to practice · ' + (d.fast || 0) + ' fast</div>'
+        : '<div class="lv-fnow">Ready to start</div><div class="lv-fsub">' + esc(d.L || '') + '</div>';
+      if (!big) return '<div class="lv-facts">' + head + dots + '</div>';
+      var rows = log.slice().reverse().map(function (r) { return '<tr class="' + (r[4] ? 'ok' : 'no') + '"><td>' + esc(r[0] + ' ' + r[1] + ' ' + r[2]) + '</td><td>' + esc(String(r[3])) + '</td><td>' + (r[4] ? '✓' : '✗') + '</td><td>' + (Math.round(r[5] / 100) / 10) + ' s</td></tr>'; }).join('');
+      return '<div class="lv-facts big">' + head + dots + '<p class="om-hint" style="margin:.4rem 0">' + esc(d.L || '') + '</p>' +
+        (d.r && d.r.pr && d.r.pr.length ? '<p><b>Facts to practice:</b> ' + d.r.pr.map(esc).join(', ') + '</p>' : '') +
+        (rows ? '<table class="lv-ftable"><thead><tr><th>Fact</th><th>Answer</th><th></th><th>Time</th></tr></thead><tbody>' + rows + '</tbody></table>' : '') + '</div>';
+    }
+    /* a puzzle arrives as the student's own HTML: strip anything that could run, then show it in a shadow root with the puzzle styles */
+    var pzCSS = null;
+    function loadPzCSS(done) { if (pzCSS !== null) { done(); return; } fetch('puzzle.html').then(function (r) { return r.text(); }).then(function (h) { var m = h.match(/<style>([\s\S]*?)<\/style>/g) || []; pzCSS = m.map(function (x) { return x.replace(/<\/?style>/g, ''); }).join('\n'); done(); }).catch(function () { pzCSS = ''; done(); }); }
+    function cleanHTML(html) {
+      var d = new DOMParser().parseFromString('<div>' + String(html || '') + '</div>', 'text/html'), root = d.body.firstChild;
+      [].forEach.call(root.querySelectorAll('script,iframe,object,embed,link,style,meta,base,form,svg foreignObject'), function (n) { n.remove(); });
+      [].forEach.call(root.querySelectorAll('*'), function (n) {
+        [].slice.call(n.attributes).forEach(function (a) { if (/^on/i.test(a.name) || /^(href|src|srcset|xlink:href|action|formaction|poster)$/i.test(a.name) || (a.name === 'style' && /url\(|expression/i.test(a.value))) n.removeAttribute(a.name); });
+        if (/^(INPUT|SELECT|TEXTAREA|BUTTON)$/.test(n.tagName)) n.setAttribute('disabled', '');
+      });
+      return root.innerHTML;
+    }
+    function puzzleInto(el, d) {
+      loadPzCSS(function () {
+        var sh = el.shadowRoot || el.attachShadow({ mode: 'open' });
+        sh.innerHTML = '<link rel="stylesheet" href="lib.css"><style>' + pzCSS + ':host{display:block}.pz{box-shadow:none;margin:0}.pz-hints,.pz-btns,.om-row{display:none!important}</style>' + cleanHTML(d.html);
+      });
+    }
+    function fillActs(scope) {
+      [].forEach.call(scope.querySelectorAll('[data-act]'), function (el) {
+        var x = work[el.dataset.act]; if (!x) return; var d = actData(x), big = el.classList.contains('big');
+        if (x.t === '@facts') el.innerHTML = factsHTML(d, big); else puzzleInto(el, d);
+      });
+    }
     function tile(u) {
+      var x0 = work[u]; if (isAct(x0)) return;
       var x = work[u]; if (!x || !x.t) return; var m = markFor(u), sig = x.t + '|' + x.s + '|' + JSON.stringify(m || 0);
       if (drawn[u] === sig) return; drawn[u] = sig;
       draw(u, x.t, x.s, 520, function (d) { pics[u] = d.url; outs[u] = d.readout || ''; var tl = document.querySelector('[data-u="' + u + '"]'); if (tl && tl.querySelector('img')) { tl.querySelector('img').src = d.url; tl.querySelector('.ro').innerHTML = outs[u]; } else paint(); }, u === bigUid, m);
@@ -263,7 +348,7 @@ body.lv-anon .lv-tile .nm .who::before{content:attr(data-n);visibility:visible}
       '<div class="lv-head"><div><div class="lv-how">Join at <b>' + esc(joinURL.replace(/^https?:\/\//, '')) + '</b></div><div class="lv-code" aria-label="Class code ' + k.split('').join(' ') + '">' + k + '</div></div>' +
       '<div class="om-row" style="margin:0"><button class="om-btn small" id="b-qr">Show QR code</button><button class="om-btn small" id="b-copy">Copy join link</button></div><span style="flex:1"></span><div class="lv-count" id="cnt" role="status">0 students</div></div>' +
       '<div class="lv-tools"><span class="lv-now" id="now"></span><span class="sp"></span>' +
-      '<button class="om-btn small" id="b-send">Send a new tool</button>' +
+      '<button class="om-btn small" id="b-send">Send something new</button>' +
       '<button class="om-btn small" id="b-eyes" aria-pressed="false">👀 Eyes on me</button>' +
       '<button class="om-btn small" id="b-anon" aria-pressed="false" title="Hide names before you project a student’s work">Hide names</button>' +
       '<button class="om-btn small" id="b-size" aria-pressed="false">Smaller tiles</button>' +
@@ -284,7 +369,7 @@ body.lv-anon .lv-tile .nm .who::before{content:attr(data-n);visibility:visible}
       })) return;
     };
     $('#b-send').onclick = function () {
-      openBig('<div class="lv-bigtop"><h2>Send a new tool to everyone</h2><span class="sp"></span><button class="om-btn small" data-x>Cancel</button></div><div id="sendf" style="overflow:auto">' + chooser(ctl.push && ctl.push.t) + '<p class="lv-err" id="snerr" role="alert"></p><div class="om-row"><button class="om-btn primary" id="sendgo">Send to every student</button></div><p class="om-hint">Students’ screens switch to the new tool right away.</p></div>');
+      openBig('<div class="lv-bigtop"><h2>Send something new to everyone</h2><span class="sp"></span><button class="om-btn small" data-x>Cancel</button></div><div id="sendf" style="overflow:auto">' + chooser(ctl.push && ctl.push.t) + '<p class="lv-err" id="snerr" role="alert"></p><div class="om-row"><button class="om-btn primary" id="sendgo">Send to every student</button></div><p class="om-hint">Students’ screens switch right away.</p></div>');
       $('#sendgo').onclick = function () {
         var c = readChoice($('#sendf')); if (c.err) { $('#snerr').textContent = c.err; return; }
         be.update('live/' + k + '/ctl', { push: Object.assign({ n: ((ctl.push && ctl.push.n) || 0) + 1 }, c) }); closeBig(); OAOM.toast('Sent: ' + choiceName(c));
@@ -305,6 +390,7 @@ body.lv-anon .lv-tile .nm .who::before{content:attr(data-n);visibility:visible}
         tile(u);
       });
       paint(); showFrame();
+      var ab = document.querySelector('.lv-actbig'); if (ab && bigUid) fillActs(ab);
     });
     be.on('live/' + k + '/chat', function (m) {
       chats = m || {};
@@ -339,11 +425,13 @@ body.lv-anon .lv-tile .nm .who::before{content:attr(data-n);visibility:visible}
       if (!order.length) { g.innerHTML = '<div class="lv-empty" style="grid-column:1/-1"><p style="font-size:1.2rem"><b>Waiting for students…</b></p><p>Put the code on the board. Students go to <b>' + esc(joinURL.replace(/^https?:\/\//, '')) + '</b> and type it with their first name.</p></div>'; return; }
       var foc = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.u : null;
       g.innerHTML = order.map(function (u, i) {
-        var x = work[u], h = kind(u), other = ctl.push && !ctl.push.lesson && x.t !== ctl.push.t;
+        var x = work[u], h = kind(u), other = ctl.push && !ctl.push.lesson && !ctl.push.kind && x.t !== ctl.push.t;
         return '<button type="button" class="lv-tile' + (h ? ' ' + h : '') + (on(x) ? '' : ' off') + '" data-u="' + u + '" aria-label="' + esc(x.name) + (h === 'help' ? ', asking for help' : h === 'check' ? ', asking you to check their work' : '') + (on(x) ? '' : ', not connected') + '. Open their screen.">' +
-          '<span class="nm"><span class="lv-dotg" aria-hidden="true"></span><span class="who" data-n="Student ' + (i + 1) + '">' + esc(x.name) + '</span>' + (h === 'help' ? ' ✋' : h === 'check' ? ' ✅' : '') + (unread(u) ? ' <span class="lv-badge" title="New messages">💬 ' + unread(u) + '</span>' : '') + '<span class="tag">' + (on(x) ? (other || (ctl.push && ctl.push.lesson) ? esc(OAOM.meta(x.t).name) : '') : 'left') + '</span></span>' +
-          '<span class="pic">' + (pics[u] ? '<img alt="" src="' + pics[u] + '">' : '<span class="wait">Loading…</span>') + '</span><span class="ro om-num">' + (outs[u] || '') + '</span></button>';
+          '<span class="nm"><span class="lv-dotg" aria-hidden="true"></span><span class="who" data-n="Student ' + (i + 1) + '">' + esc(x.name) + '</span>' + (h === 'help' ? ' ✋' : h === 'check' ? ' ✅' : '') + (unread(u) ? ' <span class="lv-badge" title="New messages">💬 ' + unread(u) + '</span>' : '') + '<span class="tag">' + (on(x) ? (other || (ctl.push && ctl.push.lesson) ? esc(toolLabel(x)) : '') : 'left') + '</span></span>' +
+          (isAct(x) ? '<span class="pic act' + (x.t === '@puzzle' ? ' pz' : '') + '" data-act="' + u + '"></span><span class="ro"></span></button>' :
+          '<span class="pic">' + (pics[u] ? '<img alt="" src="' + pics[u] + '">' : '<span class="wait">Loading…</span>') + '</span><span class="ro om-num">' + (outs[u] || '') + '</span></button>');
       }).join('');
+      fillActs(g);
       [].forEach.call(g.querySelectorAll('.lv-tile'), function (b) { b.onclick = function () { showBig(b.dataset.u); }; });
       if (foc) { var f = g.querySelector('[data-u="' + foc + '"]'); if (f) f.focus(); }
       if (bigUid) paintBigTop();
@@ -351,7 +439,19 @@ body.lv-anon .lv-tile .nm .who::before{content:attr(data-n);visibility:visible}
 
     /* one student's screen, big and live. The teacher can move pieces (that student's tool changes too),
        or draw, type notes and add stickers on a teacher layer the student sees but can't erase. */
+    function chatAside(x) { return '<aside class="lv-bigchat" aria-label="Private chat with ' + esc(x.name) + '"><h3>Private chat</h3><div id="bchat"></div></aside>'; }
+    function startChat(u, x) {
+      bchat = OAOLive.chatBox($('#bchat'), { me: 't', them: x.name, voice: true, send: function (m) { be.set('live/' + k + '/chat/' + u + '/' + OAOLive.msgId(), m).catch(function () { OAOM.toast('That message didn’t send. Check your internet.'); }); } });
+      bchat.render(chats[u]); seenNow(u); paint();
+    }
+    /* an activity, big: Fact Check shows every fact they answered; a puzzle shows their puzzle as they fill it in */
+    function showActBig(u) {
+      bigUid = u; var x = work[u]; tframe = null; tReady = false;
+      openBig('<div class="lv-bigtop" id="bigtop"></div><div class="lv-bigbody"><div class="lv-actbig"><div class="big" data-act="' + u + '"></div></div>' + chatAside(x) + '</div>', function () { bigUid = null; bchat = null; });
+      startChat(u, x); fillActs($('.lv-actbig')); paintBigTop();
+    }
     function showBig(u) {
+      if (isAct(work[u])) { showActBig(u); return; }
       bigUid = u; var x = work[u]; if (!x) return; tReady = false; lastShow = '';
       openBig('<div class="lv-bigtop" id="bigtop"></div>' +
         '<div class="lv-tbar" role="toolbar" aria-label="Help this student"><span class="lv-tlbl">Help this student:</span>' +
@@ -359,9 +459,8 @@ body.lv-anon .lv-tile .nm .who::before{content:attr(data-n);visibility:visible}
         '<span class="lv-stk">' + ['⭐', '👍', '✔️', '💯', '❓', '👀'].map(function (e2) { return '<button class="om-btn small" data-m="st:' + e2 + '" aria-pressed="false" aria-label="Add a ' + e2 + ' sticker">' + e2 + '</button>'; }).join('') + '</span>' +
         '<span class="sp"></span><button class="om-btn small" id="tclr">Clear my marks</button></div>' +
         '<p class="lv-thint" id="thint">Move their pieces right here. They see every move.</p>' +
-        '<div class="lv-bigbody"><iframe class="lv-bigframe" id="tframe" title="' + esc(x.name) + '’s tool"></iframe><aside class="lv-bigchat" aria-label="Private chat with ' + esc(x.name) + '"><h3>Private chat</h3><div id="bchat"></div></aside></div>', function () { bigUid = null; tframe = null; tReady = false; bchat = null; });
-      bchat = OAOLive.chatBox($('#bchat'), { me: 't', them: x.name, voice: true, send: function (m) { be.set('live/' + k + '/chat/' + u + '/' + OAOLive.msgId(), m).catch(function () { OAOM.toast('That message didn’t send. Check your internet.'); }); } });
-      bchat.render(chats[u]); seenNow(u); paint();
+        '<div class="lv-bigbody"><iframe class="lv-bigframe" id="tframe" title="' + esc(x.name) + '’s tool"></iframe>' + chatAside(x) + '</div>', function () { bigUid = null; tframe = null; tReady = false; bchat = null; });
+      startChat(u, x);
       tframe = $('#tframe');
       tframe.src = 'tool.html?t=' + encodeURIComponent(x.t) + '&embed=1&plain=1&st=1&lvteach=1';
       var hints = { off: 'Move their pieces right here. They see every move.', pen: 'Draw on their work in red. They can see it but can’t erase it.', type: 'Click their work where the note should go, then type. Click your note again to change it.', st: 'Click their work to put the sticker there.' };
@@ -376,7 +475,7 @@ body.lv-anon .lv-tile .nm .who::before{content:attr(data-n);visibility:visible}
     function paintBigTop() {
       var t = $('#bigtop'), x = work[bigUid]; if (!t || !x) return;
       var i = order.indexOf(bigUid), anon = document.body.classList.contains('lv-anon'), h = kind(bigUid);
-      t.innerHTML = '<h2>' + (anon ? 'Student ' + (i + 1) : esc(x.name)) + '</h2><span class="om-hint" style="margin:0">' + esc(OAOM.meta(x.t).name) + (on(x) ? ' · live' : ' · left the session') + '</span><span class="sp"></span>' +
+      t.innerHTML = '<h2>' + (anon ? 'Student ' + (i + 1) : esc(x.name)) + '</h2><span class="om-hint" style="margin:0">' + esc(toolLabel(x)) + (on(x) ? ' · live' : ' · left the session') + '</span><span class="sp"></span>' +
         (h ? '<button class="om-btn small primary" id="bh">' + (h === 'check' ? '✔ Checked' : '✔ Helped') + '</button>' : '') +
         '<button class="om-btn small" id="bp" ' + (i <= 0 ? 'disabled' : '') + '>← Back</button><button class="om-btn small" id="bn" ' + (i >= order.length - 1 ? 'disabled' : '') + '>Next →</button><button class="om-btn small" data-x>Close</button>';
       t.querySelector('[data-x]').onclick = closeBig;
