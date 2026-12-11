@@ -41,6 +41,9 @@
   font:inherit;font-weight:700;font-size:1rem;color:var(--mute);cursor:pointer;text-decoration:none;border-radius:8px 8px 0 0;white-space:nowrap}
 .nav-item:hover{color:var(--navy);background:rgba(107,70,193,.06)}
 .nav-item[aria-current="page"],.nav-item.is-active{color:var(--navy);font-weight:800;border-bottom-color:var(--violet)}
+.nav-live{color:var(--green);font-weight:800;text-decoration:none}
+.nav-live:hover{color:var(--green);background:var(--green-l)}
+.nav-livedot{width:9px;height:9px;border-radius:50%;background:var(--green);flex:none}
 .nav-item .chev{width:12px;height:12px;flex:none;transition:transform .15s}
 .nav-item[aria-expanded="true"] .chev{transform:rotate(180deg)}
 .nav-item:focus-visible,.nav-menu-list a:focus-visible,.nav-menu-list button:focus-visible,.lib-filters button:focus-visible{outline:3px solid var(--navy);outline-offset:2px;box-shadow:0 0 0 6px var(--yellow)}
@@ -301,6 +304,7 @@ select.fsel{border:2px solid var(--line);border-radius:999px;padding:.3em .8em;m
     <li><button type="button" class="nav-item" data-v="tools">All tools</button></li>
     <li><button type="button" class="nav-item" data-v="lessons">By lesson</button></li>
     <li><button type="button" class="nav-item" data-v="mine">My setups</button></li>
+    <li><a class="nav-item nav-live" href="live.html" title="Students join with a code. You see every screen at once."><span class="nav-livedot" aria-hidden="true"></span>Live session</a></li>
     <li><button type="button" class="nav-item" data-v="vr3d">3D for VR</button></li>
     <li class="nav-menu"><button type="button" class="nav-item nav-trigger" id="nav-act" aria-expanded="false" aria-controls="nav-act-list"><span class="lbl">Activities</span><svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <ul class="nav-menu-list" id="nav-act-list" hidden aria-label="Activities">
@@ -308,7 +312,6 @@ select.fsel{border:2px solid var(--line);border-radius:999px;padding:.3em .8em;m
         <li><button type="button" data-v="games"><svg class="tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Games</button></li>
         <li><button type="button" data-v="puzzles"><svg class="tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Puzzles</button></li>
         <li><button type="button" data-v="facts"><svg class="tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Fact check</button></li>
-        <li><a href="live.html"><svg class="tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Live session (see every screen)</a></li>
       </ul></li>
     <li class="nav-menu"><button type="button" class="nav-item nav-trigger" id="nav-res" aria-expanded="false" aria-controls="nav-res-list"><span class="lbl">Resources</span><svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <ul class="nav-menu-list" id="nav-res-list" hidden aria-label="Resources">
