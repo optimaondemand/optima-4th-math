@@ -928,6 +928,92 @@ var OAOM_VR3D_STORIES = [
   }
  },
  {
+  "id": "market-street",
+  "title": "Market Street",
+  "feel": "Modern",
+  "grades": [
+   3
+  ],
+  "unit": "Chapter 11: Measurement",
+  "lessons": "3.11.01, 3.11.02, 3.11.03, 3.11.05, 3.11.06",
+  "what": "An immersive world: students stand on a busy market street and walk from booth to booth, watching ribbon, a hose, lemonade and apples get measured, and a wagon roll the town map to the park. Story, a stop for each lesson with answers, the whole world and 5 booths.",
+  "scene": "market-street-scene.glb",
+  "pieces": [
+   {
+    "name": "Booth 1: Ribbons and Fabric (3.11.01)",
+    "size": "3 m booth",
+    "file": "booth-1-ribbon-booth.glb"
+   },
+   {
+    "name": "Booth 2: Garden Shop (3.11.02)",
+    "size": "3 m booth and 3 m tape",
+    "file": "booth-2-garden-shop.glb"
+   },
+   {
+    "name": "Stop 3: Town Map on the street (3.11.03)",
+    "size": "15 × 3 m map",
+    "file": "booth-3-town-map.glb"
+   },
+   {
+    "name": "Booth 4: Fresh Lemonade (3.11.05)",
+    "size": "3 m booth",
+    "file": "booth-4-lemonade-booth.glb"
+   },
+   {
+    "name": "Booth 5: Apples (3.11.06)",
+    "size": "3 m booth",
+    "file": "booth-5-apple-booth.glb"
+   }
+  ],
+  "lessonOrders": {
+   "3.11.01": {
+    "card": "How much ribbon did the customer buy? Say it in meters and centimeters, then in centimeters only.",
+    "ans": "1 m 45 cm, which is 145 cm. 100 cm + 45 cm = 145 cm",
+    "ask": "Would 154 cm be the same? Why not?",
+    "files": [
+     "booth-1-ribbon-booth.glb"
+    ],
+    "setup": "Best: load the whole Market Street world (market-street-scene.glb) and walk to the Ribbons and Fabric booth. Or upload just this booth. It plays for about 7 seconds, then holds on the answer."
+   },
+   "3.11.02": {
+    "card": "The hose was 3 meters long. A 70 cm piece is cut off. How long is the hose now?",
+    "ans": "2 m 30 cm. 3 m = 2 m 100 cm, and 100 cm − 70 cm = 30 cm",
+    "ask": "How many whole meters are left? How do you know?",
+    "files": [
+     "booth-2-garden-shop.glb"
+    ],
+    "setup": "Best: load the whole Market Street world (market-street-scene.glb) and walk to the Garden Shop. Or upload just this booth. It plays for about 7 seconds, then holds on the answer."
+   },
+   "3.11.03": {
+    "card": "Each tile on the street map stands for 100 m. How far does the wagon go from the market to the park?",
+    "ans": "12 tiles of 100 m: 1,200 m, which is 1 km 200 m. 10 tiles make 1 km.",
+    "ask": "Walk the map yourself. How far is it there and back?",
+    "files": [
+     "booth-3-town-map.glb"
+    ],
+    "setup": "Best: load the whole Market Street world (market-street-scene.glb) and walk to the town map near the entrance arch. Or upload just this booth. It plays for about 7 seconds, then holds on the answer."
+   },
+   "3.11.05": {
+    "card": "How much lemonade was poured? Say it in liters and milliliters, then in milliliters only.",
+    "ans": "1 L 600 mL, which is 1,600 mL. Each mark is 100 mL.",
+    "ask": "How much more would fill the second jug?",
+    "files": [
+     "booth-4-lemonade-booth.glb"
+    ],
+    "setup": "Best: load the whole Market Street world (market-street-scene.glb) and walk to the Fresh Lemonade booth. Or upload just this booth. It plays for about 7 seconds, then holds on the answer."
+   },
+   "3.11.06": {
+    "card": "How heavy are the apples? Say it in kilograms and grams, then in grams only.",
+    "ans": "2 kg 300 g, which is 2,300 g. Each small mark is 100 g.",
+    "ask": "How heavy would the apples be with one more kilogram?",
+    "files": [
+     "booth-5-apple-booth.glb"
+    ],
+    "setup": "Best: load the whole Market Street world (market-street-scene.glb) and walk to the Apples booth. Or upload just this booth. It plays for about 7 seconds, then holds on the answer."
+   }
+  }
+ },
+ {
   "id": "roman-road-museum",
   "title": "The Roman Road Museum",
   "feel": "Classical",
