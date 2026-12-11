@@ -28,7 +28,7 @@ var OAOLive = (function () {
     /* each student's work is its own localStorage key, so tabs writing at the same moment never undo each other */
     var PRE = 'oaolive|', bc = 'BroadcastChannel' in window ? new BroadcastChannel('oaolive') : null, subs = [];
     var uid = sessionStorage.getItem('oaolive.uid'); if (!uid) { uid = 'p' + Math.random().toString(36).slice(2, 10); sessionStorage.setItem('oaolive.uid', uid); }
-    function depth(ks) { return ks[2] === 'work' ? 4 : 3; }
+    function depth(ks) { return ks[2] === 'work' ? 4 : ks[2] === 'chat' ? 5 : 3; } /* one key per student's work and per chat message */
     function keys() { var o = []; for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (k && k.indexOf(PRE) === 0) o.push(k); } return o; }
     function read(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
     function at(path) {
@@ -176,6 +176,60 @@ var OAOLive = (function () {
     return { bind: bind, set: setMode, get current() { return mode; } };
   }
 
+  /* ---------- private chat between the teacher and one student ----------
+     live/<code>/chat/<uid>/<id> = {by: 's' | 't', t: text, a: voice note (teacher only, a data: URL), at}
+     chatBox(el, o): o.me = 's' or 't', o.send(msg), o.voice = true for the teacher's 🎙 button, o.them = the other person's name */
+  function msgId() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+  function chatBox(el, o) {
+    var E = OAOM.esc, rec = null, chunks = [], timer = null, started = 0, pending = null;
+    el.classList.add('lv-chat');
+    el.innerHTML = '<div class="lv-msgs" role="log" aria-live="polite" aria-label="Messages"></div>' +
+      '<div class="lv-voice" hidden></div>' +
+      '<form class="lv-compose"><textarea rows="2" maxlength="500" aria-label="Type a message" placeholder="' + (o.me === 's' ? 'Type a message to your teacher' : 'Type a private message') + '"></textarea>' +
+      '<div class="lv-crow">' + (o.voice ? '<button type="button" class="om-btn small lv-rec">🎙 <span class="lbl">Voice note</span></button>' : '') + '<span style="flex:1"></span><button type="submit" class="om-btn small primary">Send</button></div></form>';
+    var list = el.querySelector('.lv-msgs'), ta = el.querySelector('textarea'), form = el.querySelector('form'), vb = el.querySelector('.lv-voice'), recB = el.querySelector('.lv-rec');
+    form.onsubmit = function (e) { e.preventDefault(); var x = ta.value.trim(); if (!x) return; o.send({ by: o.me, t: x.slice(0, 500), at: Date.now() }); ta.value = ''; ta.focus(); };
+    ta.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); form.requestSubmit ? form.requestSubmit() : form.onsubmit(e); } });
+    function secs() { return Math.floor((Date.now() - started) / 1000); }
+    function stopRec() { if (rec && rec.state !== 'inactive') rec.stop(); clearInterval(timer); }
+    if (recB) recB.onclick = function () {
+      if (rec && rec.state === 'recording') { stopRec(); return; }
+      if (!navigator.mediaDevices || !window.MediaRecorder) { OAOM.toast('Voice notes don’t work in this browser. Try Chrome.'); return; }
+      navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
+        var type = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4'].filter(function (m) { return MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m); })[0];
+        rec = new MediaRecorder(stream, type ? { mimeType: type, audioBitsPerSecond: 24000 } : { audioBitsPerSecond: 24000 }); chunks = [];
+        rec.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); };
+        rec.onstop = function () {
+          stream.getTracks().forEach(function (tr) { tr.stop(); });
+          recB.classList.remove('on'); recB.querySelector('.lbl').textContent = 'Voice note';
+          var blob = new Blob(chunks, { type: rec.mimeType || 'audio/webm' }), fr = new FileReader();
+          fr.onload = function () { pending = fr.result; vb.hidden = false;
+            vb.innerHTML = '<span class="lv-vlbl">Your voice note</span><audio controls src="' + pending + '"></audio><div class="lv-crow"><button type="button" class="om-btn small" data-vx>Delete</button><span style="flex:1"></span><button type="button" class="om-btn small primary" data-vs>Send voice note</button></div>';
+            vb.querySelector('[data-vx]').onclick = function () { pending = null; vb.hidden = true; vb.innerHTML = ''; };
+            vb.querySelector('[data-vs]').onclick = function () { if (pending) o.send({ by: o.me, a: pending, at: Date.now() }); pending = null; vb.hidden = true; vb.innerHTML = ''; };
+          };
+          fr.readAsDataURL(blob);
+        };
+        rec.start(); started = Date.now(); recB.classList.add('on'); recB.querySelector('.lbl').textContent = 'Stop (0:00)';
+        timer = setInterval(function () { var s = secs(); recB.querySelector('.lbl').textContent = 'Stop (0:' + (s < 10 ? '0' : '') + s + ')'; if (s >= 30) stopRec(); }, 250);
+      }).catch(function () { OAOM.toast('Allow the microphone to record a voice note.'); });
+    };
+    return {
+      render: function (msgs) {
+        var arr = Object.keys(msgs || {}).map(function (k) { return msgs[k]; }).filter(function (m) { return m && (m.t || m.a); }).sort(function (a, b) { return a.at - b.at; });
+        var atEnd = list.scrollHeight - list.scrollTop - list.clientHeight < 40;
+        list.innerHTML = arr.length ? arr.map(function (m) {
+          var mine = m.by === o.me, who = mine ? 'You' : (m.by === 't' ? 'Teacher' : E(o.them || 'Student'));
+          return '<div class="lv-msg ' + (mine ? 'mine' : 'theirs') + (m.by === 't' ? ' t' : '') + '"><span class="lv-who">' + who + '</span>' +
+            (m.a ? '<span class="lv-vlbl">🔊 Voice note</span><audio controls preload="metadata" src="' + E(m.a) + '"></audio>' : '<span class="lv-txt">' + E(m.t) + '</span>') + '</div>';
+        }).join('') : '<p class="lv-none">' + (o.me === 's' ? 'Only your teacher can see this chat.' : 'Only you and this student can see this chat.') + '</p>';
+        if (atEnd || arr.length && arr[arr.length - 1].by === o.me) list.scrollTop = list.scrollHeight;
+        return arr;
+      },
+      focus: function () { list.scrollTop = list.scrollHeight; ta.focus(); }
+    };
+  }
+
   /* ---------- student side: runs inside tool.html when the URL has &live=CODE ---------- */
   function student() {
     var c = cleanCode(params.get('live')); if (!c || !window.OAOM) return;
@@ -184,12 +238,21 @@ var OAOLive = (function () {
     var be = backend(), ln = +params.get('ln') || 0, path, sendT = 0, lastSent = '', help = 0, hk = 'help', mark = null, lastFix = null, uidMe = null;
     document.body.classList.add('live-on');
     var bar = OAOM.el('div', { class: 'lv-bar om-noprint', role: 'status' }, '<span class="lv-dot" aria-hidden="true"></span><span><b>Live with your teacher</b> · ' + OAOM.esc(me.name) + '</span><span class="lv-sp"></span>' +
-      '<button type="button" class="om-btn small" id="lv-help" aria-pressed="false">✋ <span class="lbl">I need help</span></button><button type="button" class="om-btn small" id="lv-check" aria-pressed="false">✅ <span class="lbl">Check my work</span></button>');
+      '<button type="button" class="om-btn small" id="lv-help" aria-pressed="false">✋ <span class="lbl">I need help</span></button><button type="button" class="om-btn small" id="lv-check" aria-pressed="false">✅ <span class="lbl">Check my work</span></button><button type="button" class="om-btn small" id="lv-chatb" aria-expanded="false" aria-controls="lv-drawer">💬 <span class="lbl">Chat</span><span class="lv-badge" hidden></span></button>');
     var top = document.querySelector('.om-top'); top.parentNode.insertBefore(bar, top.nextSibling);
     var cover = OAOM.el('div', { class: 'lv-cover', hidden: '' }); document.body.appendChild(cover);
     var app = document.getElementById('app');
-    function shut(html) { cover.innerHTML = '<div class="lv-card" role="alertdialog" aria-modal="true">' + html + '</div>'; cover.hidden = false; app.inert = true; bar.inert = true; }
-    function open() { cover.hidden = true; app.inert = false; bar.inert = false; }
+    /* private chat with the teacher: a drawer at the bottom right */
+    var drawer = OAOM.el('section', { class: 'lv-drawer om-noprint', id: 'lv-drawer', hidden: '', 'aria-label': 'Chat with your teacher' }, '<div class="lv-dhead"><b>Chat with your teacher</b><button type="button" class="om-btn small" data-dx aria-label="Close the chat">✕</button></div><div class="lv-dbody"></div>');
+    document.body.appendChild(drawer);
+    var chatB = bar.querySelector('#lv-chatb'), badge = chatB.querySelector('.lv-badge'), seen = +sessionStorage.getItem('oaolive.seen.' + c) || 0, lastMsgs = null, chatPath = null;
+    var cbox = chatBox(drawer.querySelector('.lv-dbody'), { me: 's', them: 'Teacher', send: function (m) { if (chatPath) be.set(chatPath + '/' + msgId(), m).catch(function () { OAOM.toast('That message didn’t send. Check your internet.'); }); } });
+    function chatOpen(on) { drawer.hidden = !on; chatB.setAttribute('aria-expanded', on ? 'true' : 'false'); if (on) { markSeen(); cbox.focus(); } else chatB.focus(); }
+    function markSeen() { seen = Date.now(); try { sessionStorage.setItem('oaolive.seen.' + c, seen); } catch (e) {} badge.hidden = true; }
+    chatB.onclick = function () { chatOpen(drawer.hidden); };
+    drawer.querySelector('[data-dx]').onclick = function () { chatOpen(false); };
+    function shut(html) { cover.innerHTML = '<div class="lv-card" role="alertdialog" aria-modal="true">' + html + '</div>'; cover.hidden = false; app.inert = true; bar.inert = true; drawer.inert = true; }
+    function open() { cover.hidden = true; app.inert = false; bar.inert = false; drawer.inert = false; }
     /* Type button next to the pen: tap it, then tap the tool to put a note there. Tap your own note to change it; empty removes it. */
     var tb = document.querySelector('.om-toolbar'), penB = document.getElementById('om-pen');
     var typeB = OAOM.el('button', { type: 'button', class: 'om-btn small', id: 'lv-type', 'aria-pressed': 'false', title: 'Type a note on your work' }, '🔤 <span class="lbl">Type</span>');
@@ -232,6 +295,14 @@ var OAOLive = (function () {
         if (ctl.pause) shut('<div class="lv-eyes" aria-hidden="true">👀</div><h2>Eyes on your teacher</h2><p>Your work is saved. It will come back in a moment.</p>');
         else if (!cover.hidden) open();
         if (help && ctl.cleared && ctl.cleared[uid] >= help) { help = 0; paintHelp(); send(true); }
+      });
+      /* private chat */
+      chatPath = 'live/' + c + '/chat/' + uid;
+      be.on(chatPath, function (msgs) {
+        var arr = cbox.render(msgs), news = arr.filter(function (m) { return m.by === 't' && m.at > seen; });
+        if (!drawer.hidden) markSeen();
+        else if (news.length) { badge.hidden = false; badge.textContent = news.length; if (lastMsgs !== null && arr.length > lastMsgs) OAOM.toast(news[news.length - 1].a ? 'Your teacher sent you a voice note.' : 'Your teacher sent you a message.'); }
+        lastMsgs = arr.length;
       });
       /* the teacher's marks: shown on top, never part of the student's own work */
       be.on('live/' + c + '/mark/' + uid, function (m) {
@@ -314,5 +385,5 @@ var OAOLive = (function () {
     else if (params.get('live')) student();
   }
 
-  return { backend: backend, code: code, cleanCode: cleanCode, pushURL: pushURL, auto: auto };
+  return { backend: backend, code: code, cleanCode: cleanCode, pushURL: pushURL, auto: auto, chatBox: chatBox, msgId: msgId };
 })();

@@ -4,7 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>Live session · OAO Math Tools</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="lib.css">
+<link rel="stylesheet" href="live.css">
 <style>
 body{min-height:100vh}
 .lv-wrap{max-width:1180px;margin:0 auto;padding:1rem}
@@ -49,7 +51,12 @@ body{min-height:100vh}
 .lv-tlbl{font-weight:800;margin-right:.2rem}
 .lv-stk{display:inline-flex;gap:.2rem;flex-wrap:wrap}
 .lv-thint{margin:0;color:var(--mute);font-weight:600;font-size:.92rem;min-height:2.6em}
-.lv-bigframe{width:100%;height:68vh;border:2px solid var(--line);border-radius:12px;background:#fff}
+.lv-bigframe{width:100%;height:64vh;border:2px solid var(--line);border-radius:12px;background:#fff}
+.lv-bigbody{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:.6rem;min-height:0}
+.lv-bigchat{border:2px solid var(--line);border-radius:12px;display:flex;flex-direction:column;min-height:0;height:64vh}
+.lv-bigchat h3{margin:.5rem .7rem 0;font-size:1.05rem}
+#bchat{flex:1;min-height:0;display:flex}
+@media (max-width:900px){.lv-bigbody{grid-template-columns:1fr}.lv-bigchat{height:320px}}
 .lv-tile.off{opacity:.5}
 .lv-tile .nm{display:flex;align-items:center;gap:.35rem;font-weight:800}
 .lv-tile .nm .tag{margin-left:auto;font-size:.78rem;font-weight:700;color:var(--mute)}
@@ -67,7 +74,7 @@ body.lv-anon .lv-tile .nm .who::before{content:attr(data-n);visibility:visible}
 /* big view */
 .lv-big{position:fixed;inset:0;background:rgba(14,28,66,.75);z-index:50;display:flex;align-items:center;justify-content:center;padding:1rem}
 .lv-big[hidden]{display:none}
-.lv-bigcard{background:#fff;border-radius:18px;max-width:1100px;width:100%;max-height:96vh;display:flex;flex-direction:column;padding:.9rem 1rem;gap:.6rem}
+.lv-bigcard{background:#fff;border-radius:18px;max-width:1280px;width:100%;max-height:96vh;display:flex;flex-direction:column;padding:.9rem 1rem;gap:.6rem}
 .lv-bigtop{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
 .lv-bigtop h2{margin:0;font-size:1.4rem}
 .lv-bigtop .sp{flex:1}
@@ -238,7 +245,7 @@ body.lv-anon .lv-tile .nm .who::before{content:attr(data-n);visibility:visible}
 
   function session(k) {
     renderer();
-    var ctl = {}, work = {}, marks = {}, pics = {}, outs = {}, drawn = {}, bigUid = null, order = [], tframe = null, tReady = false, lastShow = '';
+    var ctl = {}, work = {}, marks = {}, chats = {}, bchat = null, tseen = {}, pics = {}, outs = {}, drawn = {}, bigUid = null, order = [], tframe = null, tReady = false, lastShow = '';
     /* the teacher's marks for a student count only on the tool they have now */
     function markFor(u) { var m = marks[u], x = work[u]; return m && ctl.push && m.n === ctl.push.n && x && m.t === x.t ? m : null; }
     function tile(u) {
@@ -247,6 +254,10 @@ body.lv-anon .lv-tile .nm .who::before{content:attr(data-n);visibility:visible}
       draw(u, x.t, x.s, 520, function (d) { pics[u] = d.url; outs[u] = d.readout || ''; var tl = document.querySelector('[data-u="' + u + '"]'); if (tl && tl.querySelector('img')) { tl.querySelector('img').src = d.url; tl.querySelector('.ro').innerHTML = outs[u]; } else paint(); }, u === bigUid, m);
     }
     function clean(o) { return JSON.parse(JSON.stringify(o || {})); }
+    try { tseen = JSON.parse(localStorage.getItem('oaolive.tseen.' + k) || '{}'); } catch (e) { tseen = {}; }
+    /* new private messages from a student since the teacher last opened them */
+    function unread(u) { var m = chats[u] || {}; return Object.keys(m).filter(function (id) { return m[id] && m[id].by === 's' && m[id].at > (tseen[u] || 0); }).length; }
+    function seenNow(u) { tseen[u] = Date.now(); try { localStorage.setItem('oaolive.tseen.' + k, JSON.stringify(tseen)); } catch (e) {} }
     var url = joinURL + '=' + k;
     view.innerHTML = practiceNote +
       '<div class="lv-head"><div><div class="lv-how">Join at <b>' + esc(joinURL.replace(/^https?:\/\//, '')) + '</b></div><div class="lv-code" aria-label="Class code ' + k.split('').join(' ') + '">' + k + '</div></div>' +
@@ -295,6 +306,11 @@ body.lv-anon .lv-tile .nm .who::before{content:attr(data-n);visibility:visible}
       });
       paint(); showFrame();
     });
+    be.on('live/' + k + '/chat', function (m) {
+      chats = m || {};
+      if (bigUid && bchat) { bchat.render(chats[bigUid]); seenNow(bigUid); }
+      paint();
+    });
     be.on('live/' + k + '/mark', function (m) { marks = m || {}; Object.keys(work).forEach(tile); showFrame(); });
     /* the big view's tool frame talks back: moved pieces go to that student, marks go on their teacher layer */
     window.addEventListener('message', function (e) {
@@ -316,7 +332,7 @@ body.lv-anon .lv-tile .nm .who::before{content:attr(data-n);visibility:visible}
     function paint() {
       var g = $('#grid'); if (!g) return;
       order = Object.keys(work).filter(function (u) { return work[u] && work[u].name; }).sort(function (a, b) {
-        return (asking(b) - asking(a)) || (on(work[b]) - on(work[a])) || String(work[a].name).localeCompare(work[b].name);
+        return ((asking(b) || unread(b) > 0) - (asking(a) || unread(a) > 0)) || (on(work[b]) - on(work[a])) || String(work[a].name).localeCompare(work[b].name);
       });
       var live = order.filter(function (u) { return on(work[u]); }).length;
       $('#cnt').textContent = live + (live === 1 ? ' student' : ' students') + (order.length > live ? ' (' + (order.length - live) + ' left)' : '');
@@ -325,7 +341,7 @@ body.lv-anon .lv-tile .nm .who::before{content:attr(data-n);visibility:visible}
       g.innerHTML = order.map(function (u, i) {
         var x = work[u], h = kind(u), other = ctl.push && !ctl.push.lesson && x.t !== ctl.push.t;
         return '<button type="button" class="lv-tile' + (h ? ' ' + h : '') + (on(x) ? '' : ' off') + '" data-u="' + u + '" aria-label="' + esc(x.name) + (h === 'help' ? ', asking for help' : h === 'check' ? ', asking you to check their work' : '') + (on(x) ? '' : ', not connected') + '. Open their screen.">' +
-          '<span class="nm"><span class="lv-dotg" aria-hidden="true"></span><span class="who" data-n="Student ' + (i + 1) + '">' + esc(x.name) + '</span>' + (h === 'help' ? ' ✋' : h === 'check' ? ' ✅' : '') + '<span class="tag">' + (on(x) ? (other || (ctl.push && ctl.push.lesson) ? esc(OAOM.meta(x.t).name) : '') : 'left') + '</span></span>' +
+          '<span class="nm"><span class="lv-dotg" aria-hidden="true"></span><span class="who" data-n="Student ' + (i + 1) + '">' + esc(x.name) + '</span>' + (h === 'help' ? ' ✋' : h === 'check' ? ' ✅' : '') + (unread(u) ? ' <span class="lv-badge" title="New messages">💬 ' + unread(u) + '</span>' : '') + '<span class="tag">' + (on(x) ? (other || (ctl.push && ctl.push.lesson) ? esc(OAOM.meta(x.t).name) : '') : 'left') + '</span></span>' +
           '<span class="pic">' + (pics[u] ? '<img alt="" src="' + pics[u] + '">' : '<span class="wait">Loading…</span>') + '</span><span class="ro om-num">' + (outs[u] || '') + '</span></button>';
       }).join('');
       [].forEach.call(g.querySelectorAll('.lv-tile'), function (b) { b.onclick = function () { showBig(b.dataset.u); }; });
@@ -343,7 +359,9 @@ body.lv-anon .lv-tile .nm .who::before{content:attr(data-n);visibility:visible}
         '<span class="lv-stk">' + ['⭐', '👍', '✔️', '💯', '❓', '👀'].map(function (e2) { return '<button class="om-btn small" data-m="st:' + e2 + '" aria-pressed="false" aria-label="Add a ' + e2 + ' sticker">' + e2 + '</button>'; }).join('') + '</span>' +
         '<span class="sp"></span><button class="om-btn small" id="tclr">Clear my marks</button></div>' +
         '<p class="lv-thint" id="thint">Move their pieces right here. They see every move.</p>' +
-        '<iframe class="lv-bigframe" id="tframe" title="' + esc(x.name) + '’s tool"></iframe>', function () { bigUid = null; tframe = null; tReady = false; });
+        '<div class="lv-bigbody"><iframe class="lv-bigframe" id="tframe" title="' + esc(x.name) + '’s tool"></iframe><aside class="lv-bigchat" aria-label="Private chat with ' + esc(x.name) + '"><h3>Private chat</h3><div id="bchat"></div></aside></div>', function () { bigUid = null; tframe = null; tReady = false; bchat = null; });
+      bchat = OAOLive.chatBox($('#bchat'), { me: 't', them: x.name, voice: true, send: function (m) { be.set('live/' + k + '/chat/' + u + '/' + OAOLive.msgId(), m).catch(function () { OAOM.toast('That message didn’t send. Check your internet.'); }); } });
+      bchat.render(chats[u]); seenNow(u); paint();
       tframe = $('#tframe');
       tframe.src = 'tool.html?t=' + encodeURIComponent(x.t) + '&embed=1&plain=1&st=1&lvteach=1';
       var hints = { off: 'Move their pieces right here. They see every move.', pen: 'Draw on their work in red. They can see it but can’t erase it.', type: 'Click their work where the note should go, then type. Click your note again to change it.', st: 'Click their work to put the sticker there.' };

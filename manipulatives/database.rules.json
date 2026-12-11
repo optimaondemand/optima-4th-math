@@ -60,6 +60,31 @@
             ".write": "auth != null && root.child('live').child($code).child('owner').val() === auth.uid",
             ".validate": "newData.child('s').isString() && newData.child('s').val().length <= 60000 && newData.child('t').isString()"
           }
+        },
+        "chat": {
+          ".read": "auth != null && root.child('live').child($code).child('owner').val() === auth.uid",
+          "$uid": {
+            ".read": "auth != null && (auth.uid === $uid || root.child('live').child($code).child('owner').val() === auth.uid)",
+            "$m": {
+              ".write": "auth != null && !data.exists() && root.child('live').child($code).child('ctl/open').val() === true && ((auth.uid === $uid && newData.child('by').val() === 's') || (root.child('live').child($code).child('owner').val() === auth.uid && newData.child('by').val() === 't'))",
+              ".validate": "newData.hasChildren(['by', 'at']) && (newData.hasChild('t') || newData.hasChild('a'))",
+              "by": {
+                ".validate": "newData.val() === 's' || newData.val() === 't'"
+              },
+              "t": {
+                ".validate": "newData.isString() && newData.val().length <= 500"
+              },
+              "a": {
+                ".validate": "newData.parent().child('by').val() === 't' && newData.isString() && newData.val().length <= 600000 && newData.val().beginsWith('data:audio/')"
+              },
+              "at": {
+                ".validate": "newData.isNumber()"
+              },
+              "$other": {
+                ".validate": false
+              }
+            }
+          }
         }
       }
     }
