@@ -1,0 +1,97 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Farmers Market · VR story kit · OAO Math</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Lora:wght@700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:'Nunito',system-ui,sans-serif;color:#0E1C42;background:#F5F6FA;line-height:1.5;font-size:17px}
+.wrap{max-width:900px;margin:0 auto;padding:0 1.1rem 3rem}
+header.top{background:#0E1C42;color:#fff;padding:1rem 0 1.4rem}
+header.top .wrap{padding-bottom:0}
+.crumb{font-size:.85rem;opacity:.85}.crumb a{color:#fff}
+h1{font-family:'Lora',Georgia,serif;font-size:2.1rem;margin:.4rem 0 .2rem;line-height:1.15}
+.pitch{font-size:1.1rem;margin:.2rem 0 0;max-width:62ch;opacity:.95}
+.hero{width:100%;border-radius:16px;display:block;margin:1.2rem 0 .6rem;background:#DDDDE0;aspect-ratio:16/10;object-fit:cover}
+.btns{display:flex;flex-wrap:wrap;gap:.6rem;margin:.6rem 0 1.2rem}
+.btn{display:inline-flex;align-items:center;gap:.4em;border:2px solid #C9D0E0;background:#fff;color:#0E1C42;border-radius:999px;padding:.45em 1em;font-weight:800;text-decoration:none;min-height:42px}
+.btn.primary{background:#6B46C1;border-color:#6B46C1;color:#fff}
+.btn:focus-visible{outline:3px solid #F2B705;outline-offset:2px}
+section{background:#fff;border-radius:16px;box-shadow:0 2px 10px rgba(14,28,66,.07);padding:1.1rem 1.3rem;margin:0 0 1rem}
+h2{font-family:'Lora',Georgia,serif;font-size:1.35rem;margin:.1rem 0 .6rem;color:#0E1C42}
+h3{font-size:1.05rem;margin:1rem 0 .3rem}
+.glance{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:.6rem .9rem;margin:0;padding:0;list-style:none}
+.glance li{background:#F1EDFB;border-radius:10px;padding:.5rem .7rem;font-size:.95rem}
+.glance b{display:block;font-size:.75rem;letter-spacing:.04em;text-transform:uppercase;color:#6B46C1}
+.story{font-size:1.12rem;background:#FFF9EC;border-left:6px solid #F2B705}
+.story p{margin:.5rem 0}
+.note{font-size:.88rem;color:#5B6478}
+ol.steps li,ul.tidy li{margin:.3rem 0}
+.order{border:2px solid #E3E7F1;border-radius:12px;padding:.8rem 1rem;margin:.7rem 0;break-inside:avoid}
+.order .tag{display:inline-block;font-size:.75rem;font-weight:800;border-radius:999px;padding:.1em .6em;background:#E5F5EC;color:#23915A;margin-right:.4rem}
+.order .card{font-size:1.08rem;font-weight:800;margin:.35rem 0 .45rem}
+.order dl{display:grid;grid-template-columns:8.5rem 1fr;gap:.25rem .8rem;margin:0;font-size:.95rem}
+.order dt{font-weight:800;color:#5B6478}.order dd{margin:0}
+table.kit{width:100%;border-collapse:collapse;font-size:.92rem}
+table.kit th,table.kit td{text-align:left;padding:.35rem .5rem;border-top:1px solid #E3E7F1;vertical-align:top}
+table.kit th{font-size:.78rem;text-transform:uppercase;letter-spacing:.04em;color:#5B6478}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media (max-width:640px){.two{grid-template-columns:1fr}.order dl{grid-template-columns:1fr}.order dt{margin-top:.3rem}h1{font-size:1.7rem}}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-size:.82em;line-height:1.05;margin:0 .1em}
+.fr span:first-child{border-bottom:2px solid currentColor;padding:0 .15em}
+.fr span:last-child{padding:0 .15em}
+.src{font-size:.85rem;color:#5B6478}.src a{color:#5B6478}
+@media print{body{background:#fff;font-size:12pt}header.top{background:#fff;color:#0E1C42;border-bottom:3px solid #0E1C42}.crumb,.btns{display:none}
+section{box-shadow:none;border:1px solid #E3E7F1}h2{break-after:avoid}.hero{max-height:300px}}
+</style></head><body>
+
+<header class="top"><div class="wrap"><div class="crumb"><a href="../../../index.html">Math Manipulatives Library</a> › 3D for VR › Story kits</div>
+<h1>The Farmers Market</h1><p class="pitch">Saturday at the farmers market. At each stall something gets measured while students watch: ribbon, a garden hose, the walk to the park, lemonade and apples.</p></div></header>
+<main class="wrap">
+<img class="hero" src="hero.jpg" alt="A grassy market with striped awnings. A ribbon stall, a garden hose on a measuring tape, a map table with a little cart, a lemonade stand with two jugs and an apple scale.">
+<div class="btns"><a class="btn primary" href="#setup">⬇ Files for today's lesson</a><a class="btn" href="farmers-market.zip" download>⬇ Whole kit (.zip)</a><a class="btn" href="farmers-market-scene.glb" download>⬇ Ready-made scene (.glb)</a><a class="btn" href="#" onclick="window.print();return false">🖨 Print this guide</a></div>
+<section><h2>At a glance</h2><ul class="glance">
+<li><b>Grade</b>Grade 3</li>
+<li><b>Chapter</b>Chapter 11: Measurement (modern option)</li>
+<li><b>Lessons</b>3.11.01, 3.11.02, 3.11.03, 3.11.05, 3.11.06</li>
+<li><b>Standards</b>MA.3.M.1.1 (3.11.01, 3.11.03, 3.11.05, 3.11.06), MA.3.M.1.2 (3.11.02, 3.11.06)</li>
+<li><b>Time</b>5 to 10 minutes per station</li>
+<li><b>Grouping</b>Whole class or pairs: watch together, then tell a partner what you saw</li>
+<li><b>Feel</b>Modern, a sunny Saturday market</li>
+</ul></section>
+<section class="story"><h2>The story (read it aloud)</h2><p>It's Saturday, and the farmers market is busy. Every stall sells by measure: ribbon by the centimeter, hose by the meter, lemonade by the milliliter and apples by the gram.</p><p>Walk from stall to stall. At each one, watch what happens, and read the marks when it stops.</p><p>Then tell your partner exactly how much, two ways.</p><p class="note">About one minute. Read it before students put on their headsets, or play it in the room.</p></section>
+<section><h2>Why this fits</h2><p>Chapter 11 measures length, distance, liquid volume and weight, and changes between big and small units. Each stall shows one fact happening: ribbon unrolls along a meter stick and a ruler, a piece is cut from a 3 m hose, a cart rolls past 100 m tiles to the park, lemonade fills a liter jug and part of another, and apples turn a scale's needle. The Roman Road Museum kit covers the same lessons with different numbers. Lessons 3.11.04 and 3.11.07 are left out to keep the walk to five stations.</p></section>
+<section id="setup"><h2>Set up the room</h2><ol class="steps">
+<li><b>Pick today's lesson</b> in the table below and download just its files. Each lesson needs only 1 pieces.</li>
+<li><b>Upload</b> them to My Files at xr.optimaed.com, then bring them into your Arthur room.</li>
+<li><b>Let it play.</b> Each station runs for about 7 seconds, then holds still on the scene that shows the answer. If the motion doesn't play in Arthur, the final scene still shows everything students need.</li>
+<li><b>Write the question</b> for today's station on a sticky note or the room&#8217;s whiteboard in Arthur. The questions are below.</li></ol>
+<table class="kit lessons"><thead><tr><th>Lesson</th><th>Set up</th><th>Files</th></tr></thead><tbody>
+<tr><td><b>3.11.01</b><br><a href="lessons/farmers-market-3.11.01.zip" download>⬇ 1 file (.zip)</a></td><td>Upload the station file and place it in the room. It plays for about 7 seconds, then holds on the final scene.</td><td>Station 1: Ribbon Stall (3.11.01)</td></tr>
+<tr><td><b>3.11.02</b><br><a href="lessons/farmers-market-3.11.02.zip" download>⬇ 1 file (.zip)</a></td><td>Upload the station file and place it in the room. It plays for about 7 seconds, then holds on the final scene.</td><td>Station 2: Garden Hose (3.11.02)</td></tr>
+<tr><td><b>3.11.03</b><br><a href="lessons/farmers-market-3.11.03.zip" download>⬇ 1 file (.zip)</a></td><td>Upload the station file and place it in the room. It plays for about 7 seconds, then holds on the final scene.</td><td>Station 3: To the Park (3.11.03)</td></tr>
+<tr><td><b>3.11.05</b><br><a href="lessons/farmers-market-3.11.05.zip" download>⬇ 1 file (.zip)</a></td><td>Upload the station file and place it in the room. It plays for about 7 seconds, then holds on the final scene.</td><td>Station 4: Lemonade (3.11.05)</td></tr>
+<tr><td><b>3.11.06</b><br><a href="lessons/farmers-market-3.11.06.zip" download>⬇ 1 file (.zip)</a></td><td>Upload the station file and place it in the room. It plays for about 7 seconds, then holds on the final scene.</td><td>Station 5: Apple Scale (3.11.06)</td></tr>
+</tbody></table>
+<p class="note"><b>Want the whole walk?</b> The full kit has every station plus a walk-through scene with the whole market with all five stalls along the path, all playing at once. Animations have not been tested in Arthur yet. The meter stick is 100 cm and the ruler 50 cm. The tape on the ground is three meter sticks. The jugs hold 1 L with a mark every 100 mL. The scale's dial goes to 5 kg with a mark every 100 g. Each path tile on the map stands for 100 m.</p></section>
+<section><h2>The stations</h2><p>One per lesson. Students watch, then answer. None of these numbers come from the lesson's Independent Practice.</p>
+<div class="order"><span class="tag">3.11.01</span><b>Meters and centimeters</b>
+<div class="card">“How much ribbon did the customer buy? Say it in meters and centimeters, then in centimeters only.”</div><dl><dt>Watch</dt><dd>Red ribbon unrolls along a meter stick and keeps going onto the ruler, stopping at 45 cm.</dd><dt>Answer</dt><dd>1 m 45 cm, which is 145 cm. 100 cm + 45 cm = 145 cm</dd><dt>Notice</dt><dd>"It goes past the meter stick by 45 cm."</dd><dt>Then ask</dt><dd>Would 154 cm be the same? Why not?</dd></dl></div>
+<div class="order"><span class="tag">3.11.02</span><b>Subtracting from meters</b>
+<div class="card">“The hose was 3 meters long. A 70 cm piece is cut off. How long is the hose now?”</div><dl><dt>Watch</dt><dd>A hose lies on a 3 m tape. A piece lifts off the end and is set aside.</dd><dt>Answer</dt><dd>2 m 30 cm. 3 m = 2 m 100 cm, and 100 cm − 70 cm = 30 cm</dd><dt>Notice</dt><dd>"I broke one of the meters into 100 cm."</dd><dt>Then ask</dt><dd>How many whole meters are left? How do you know?</dd></dl></div>
+<div class="order"><span class="tag">3.11.03</span><b>Kilometers</b>
+<div class="card">“Each tile on the map stands for 100 m. How far does the cart go to reach the park?”</div><dl><dt>Watch</dt><dd>A little cart rolls from the market past the path tiles. A flag marked 1 km stands after the tenth tile. The cart stops at the park.</dd><dt>Answer</dt><dd>12 tiles of 100 m: 1,200 m, which is 1 km 200 m. 10 tiles make 1 km.</dd><dt>Notice</dt><dd>"Ten tiles make 1 kilometer, then 2 more is 200 m."</dd><dt>Then ask</dt><dd>How far is it there and back?</dd></dl></div>
+<div class="order"><span class="tag">3.11.05</span><b>Liters and milliliters</b>
+<div class="card">“How much lemonade was poured? Say it in liters and milliliters, then in milliliters only.”</div><dl><dt>Watch</dt><dd>Lemonade fills the first jug to the 1 L mark, then fills the second jug up to the sixth mark.</dd><dt>Answer</dt><dd>1 L 600 mL, which is 1,600 mL. Each mark is 100 mL.</dd><dt>Notice</dt><dd>"One full liter, then six marks of 100 mL."</dd><dt>Then ask</dt><dd>How much more would fill the second jug?</dd></dl></div>
+<div class="order"><span class="tag">3.11.06</span><b>Kilograms and grams</b>
+<div class="card">“How heavy are the apples? Say it in kilograms and grams, then in grams only.”</div><dl><dt>Watch</dt><dd>Apples drop into the scale's bowl one at a time, and the needle turns. It stops 3 small marks past 2 kg.</dd><dt>Answer</dt><dd>2 kg 300 g, which is 2,300 g. Each small mark is 100 g.</dd><dt>Notice</dt><dd>"Two big numbers, then three small marks."</dd><dt>Then ask</dt><dd>How heavy would the apples be with one more kilogram?</dd></dl></div>
+</section>
+<section class="two"><div><h2>Questions to ask</h2><ul class="tidy"><li>What did you see happen? Tell it in order.</li><li>What is each small mark worth?</li><li>Say the measure two ways.</li><li>Is the answer more or less than 1 of the big unit?</li></ul></div><div><h2>Mix-ups to watch for</h2><ul class="tidy"><li>Writing 1 m 45 cm as 1,045 cm.</li><li>Taking 70 cm from 3 m and getting 3 m 30 cm.</li><li>Reading each small mark on the scale as 1 g.</li><li>Forgetting that 1 km is 1,000 m, not 100 m.</li></ul></div></section>
+<section class="two"><div><h2>Make it easier</h2><ul class="tidy"><li>Pause the class after each stall and read the marks together.</li><li>Start with the ribbon and the lemonade.</li><li>Use the Ruler or Beaker tool in the library first.</li></ul></div><div><h2>Make it harder</h2><ul class="tidy"><li>How much ribbon would 3 customers buy if each wanted the same?</li><li>The hose piece and the rope piece: which is longer?</li><li>How many grams more make 3 kg?</li></ul></div></section>
+<section><h2>What students turn in</h2><p>Same as the weekly VR page: students take a photo or a 30-second video in the headset and upload it to the Canvas assignment.</p><ul class="tidy"><li><b>Photo:</b> the stall at its final scene, with the student pointing to the marks that show the answer.</li><li><b>30-second video:</b> the student reads the question, shows the station and says the answer in a full sentence: "The customer bought 1 meter 45 centimeters of ribbon, because it went past the meter stick by 45…"</li><li><b>No headset?</b> Use the Ruler or Beaker tool in the Math Tools Library and turn in a picture.</li></ul></section>
+<section><h2>What's in the kit</h2><table class="kit"><thead><tr><th>Piece</th><th>Size in VR</th><th>File</th></tr></thead><tbody>
+<tr><td>Station 1: Ribbon Stall (3.11.01)</td><td>200 × 60 cm stall</td><td><a href="pieces/station-1-ribbon-stall.glb" download><code>station-1-ribbon-stall.glb</code></a></td></tr>
+<tr><td>Station 2: Garden Hose (3.11.02)</td><td>3 m tape on the ground</td><td><a href="pieces/station-2-garden-hose.glb" download><code>station-2-garden-hose.glb</code></a></td></tr>
+<tr><td>Station 3: To the Park (3.11.03)</td><td>280 × 80 cm table</td><td><a href="pieces/station-3-to-the-park.glb" download><code>station-3-to-the-park.glb</code></a></td></tr>
+<tr><td>Station 4: Lemonade (3.11.05)</td><td>200 × 60 cm stall</td><td><a href="pieces/station-4-lemonade.glb" download><code>station-4-lemonade.glb</code></a></td></tr>
+<tr><td>Station 5: Apple Scale (3.11.06)</td><td>200 × 60 cm stall</td><td><a href="pieces/station-5-apple-scale.glb" download><code>station-5-apple-scale.glb</code></a></td></tr>
+</tbody></table><p class="note">.glb files work in Arthur and most other VR and 3D apps. Pieces are VR size: big enough to grab in a headset.</p></section>
+<p class="note">OAO Math · Grade 3 · Chapter 11 (modern) · VR story kit. Made to match the Math Manipulatives Library.</p></main></body></html>

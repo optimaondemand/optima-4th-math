@@ -1,0 +1,98 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Roman Road Museum · VR story kit · OAO Math</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Lora:wght@700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:'Nunito',system-ui,sans-serif;color:#0E1C42;background:#F5F6FA;line-height:1.5;font-size:17px}
+.wrap{max-width:900px;margin:0 auto;padding:0 1.1rem 3rem}
+header.top{background:#0E1C42;color:#fff;padding:1rem 0 1.4rem}
+header.top .wrap{padding-bottom:0}
+.crumb{font-size:.85rem;opacity:.85}.crumb a{color:#fff}
+h1{font-family:'Lora',Georgia,serif;font-size:2.1rem;margin:.4rem 0 .2rem;line-height:1.15}
+.pitch{font-size:1.1rem;margin:.2rem 0 0;max-width:62ch;opacity:.95}
+.hero{width:100%;border-radius:16px;display:block;margin:1.2rem 0 .6rem;background:#DDDDE0;aspect-ratio:16/10;object-fit:cover}
+.btns{display:flex;flex-wrap:wrap;gap:.6rem;margin:.6rem 0 1.2rem}
+.btn{display:inline-flex;align-items:center;gap:.4em;border:2px solid #C9D0E0;background:#fff;color:#0E1C42;border-radius:999px;padding:.45em 1em;font-weight:800;text-decoration:none;min-height:42px}
+.btn.primary{background:#6B46C1;border-color:#6B46C1;color:#fff}
+.btn:focus-visible{outline:3px solid #F2B705;outline-offset:2px}
+section{background:#fff;border-radius:16px;box-shadow:0 2px 10px rgba(14,28,66,.07);padding:1.1rem 1.3rem;margin:0 0 1rem}
+h2{font-family:'Lora',Georgia,serif;font-size:1.35rem;margin:.1rem 0 .6rem;color:#0E1C42}
+h3{font-size:1.05rem;margin:1rem 0 .3rem}
+.glance{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:.6rem .9rem;margin:0;padding:0;list-style:none}
+.glance li{background:#F1EDFB;border-radius:10px;padding:.5rem .7rem;font-size:.95rem}
+.glance b{display:block;font-size:.75rem;letter-spacing:.04em;text-transform:uppercase;color:#6B46C1}
+.story{font-size:1.12rem;background:#FFF9EC;border-left:6px solid #F2B705}
+.story p{margin:.5rem 0}
+.note{font-size:.88rem;color:#5B6478}
+ol.steps li,ul.tidy li{margin:.3rem 0}
+.order{border:2px solid #E3E7F1;border-radius:12px;padding:.8rem 1rem;margin:.7rem 0;break-inside:avoid}
+.order .tag{display:inline-block;font-size:.75rem;font-weight:800;border-radius:999px;padding:.1em .6em;background:#E5F5EC;color:#23915A;margin-right:.4rem}
+.order .card{font-size:1.08rem;font-weight:800;margin:.35rem 0 .45rem}
+.order dl{display:grid;grid-template-columns:8.5rem 1fr;gap:.25rem .8rem;margin:0;font-size:.95rem}
+.order dt{font-weight:800;color:#5B6478}.order dd{margin:0}
+table.kit{width:100%;border-collapse:collapse;font-size:.92rem}
+table.kit th,table.kit td{text-align:left;padding:.35rem .5rem;border-top:1px solid #E3E7F1;vertical-align:top}
+table.kit th{font-size:.78rem;text-transform:uppercase;letter-spacing:.04em;color:#5B6478}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media (max-width:640px){.two{grid-template-columns:1fr}.order dl{grid-template-columns:1fr}.order dt{margin-top:.3rem}h1{font-size:1.7rem}}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-size:.82em;line-height:1.05;margin:0 .1em}
+.fr span:first-child{border-bottom:2px solid currentColor;padding:0 .15em}
+.fr span:last-child{padding:0 .15em}
+.src{font-size:.85rem;color:#5B6478}.src a{color:#5B6478}
+@media print{body{background:#fff;font-size:12pt}header.top{background:#fff;color:#0E1C42;border-bottom:3px solid #0E1C42}.crumb,.btns{display:none}
+section{box-shadow:none;border:1px solid #E3E7F1}h2{break-after:avoid}.hero{max-height:300px}}
+</style></head><body>
+
+<header class="top"><div class="wrap"><div class="crumb"><a href="../../../index.html">Math Manipulatives Library</a> › 3D for VR › Story kits</div>
+<h1>The Roman Road Museum</h1><p class="pitch">A museum hall full of Roman things. At each station something gets measured while students watch: a javelin, a ship's rope, a road, a jar of water and a sack of grain.</p></div></header>
+<main class="wrap">
+<img class="hero" src="hero.jpg" alt="A long museum hall with a red wall and white columns. Five stations stand in a row: a javelin on a wall rack, a rope on a stone plinth, a road model, a clay jar beside two glass jugs, and a balance with a grain sack.">
+<div class="btns"><a class="btn primary" href="#setup">⬇ Files for today's lesson</a><a class="btn" href="roman-road-museum.zip" download>⬇ Whole kit (.zip)</a><a class="btn" href="roman-road-museum-scene.glb" download>⬇ Ready-made scene (.glb)</a><a class="btn" href="#" onclick="window.print();return false">🖨 Print this guide</a></div>
+<section><h2>At a glance</h2><ul class="glance">
+<li><b>Grade</b>Grade 3</li>
+<li><b>Chapter</b>Chapter 11: Measurement (classical option)</li>
+<li><b>Lessons</b>3.11.01, 3.11.02, 3.11.03, 3.11.05, 3.11.06</li>
+<li><b>Standards</b>MA.3.M.1.1 (3.11.01, 3.11.03, 3.11.05, 3.11.06), MA.3.M.1.2 (3.11.02, 3.11.06)</li>
+<li><b>Time</b>5 to 10 minutes per station</li>
+<li><b>Grouping</b>Whole class or pairs: watch together, then tell a partner what you saw</li>
+<li><b>Feel</b>Classical, a quiet museum hall with Roman things to measure</li>
+</ul></section>
+<section class="story"><h2>The story (read it aloud)</h2><p>Welcome to the Roman Road Museum. The Romans built roads all over their world, and they measured everything: how long, how far, how much and how heavy.</p><p>The museum keepers have set modern meter sticks, measuring jugs and weights beside the old Roman things, so visitors can measure them the way we do today.</p><p>Walk from station to station. At each one, watch closely. Something happens, then it stops. Tell your partner exactly what you saw.</p><p class="note">About one minute. Read it before students put on their headsets, or play it in the room.</p></section>
+<section><h2>Why this fits</h2><p>Chapter 11 measures length, distance, liquid volume and weight, and changes between big and small units: 1 m = 100 cm, 1 km = 1,000 m, 1 L = 1,000 mL, 1 kg = 1,000 g. Each station shows one of those facts happening: a meter stick and a ruler line up under a javelin, a piece is cut from a 2 m rope, 100 m road sections add up to a kilometer, water fills a liter jug and spills into a second, and weights balance a sack of grain. Students watch, then say the measure two ways. Lessons 3.11.04 and 3.11.07 are left out to keep the walk to five stations.</p></section>
+<section id="setup"><h2>Set up the room</h2><ol class="steps">
+<li><b>Pick today's lesson</b> in the table below and download just its files. Each lesson needs only 1 pieces.</li>
+<li><b>Upload</b> them to My Files at xr.optimaed.com, then bring them into your Arthur room.</li>
+<li><b>Let it play.</b> Each station runs for about 7 seconds, then holds still on the scene that shows the answer. If the motion doesn't play in Arthur, the final scene still shows everything students need.</li>
+<li><b>Write the question</b> for today's station on a sticky note or the room&#8217;s whiteboard in Arthur. The questions are below.</li></ol>
+<table class="kit lessons"><thead><tr><th>Lesson</th><th>Set up</th><th>Files</th></tr></thead><tbody>
+<tr><td><b>3.11.01</b><br><a href="lessons/roman-road-museum-3.11.01.zip" download>⬇ 1 file (.zip)</a></td><td>Upload the station file and place it in the room. It plays for about 7 seconds, then holds on the final scene.</td><td>Station 1: The Javelin (3.11.01)</td></tr>
+<tr><td><b>3.11.02</b><br><a href="lessons/roman-road-museum-3.11.02.zip" download>⬇ 1 file (.zip)</a></td><td>Upload the station file and place it in the room. It plays for about 7 seconds, then holds on the final scene.</td><td>Station 2: The Ship's Rope (3.11.02)</td></tr>
+<tr><td><b>3.11.03</b><br><a href="lessons/roman-road-museum-3.11.03.zip" download>⬇ 1 file (.zip)</a></td><td>Upload the station file and place it in the room. It plays for about 7 seconds, then holds on the final scene.</td><td>Station 3: The Road Model (3.11.03)</td></tr>
+<tr><td><b>3.11.05</b><br><a href="lessons/roman-road-museum-3.11.05.zip" download>⬇ 1 file (.zip)</a></td><td>Upload the station file and place it in the room. It plays for about 7 seconds, then holds on the final scene.</td><td>Station 4: The Amphora (3.11.05)</td></tr>
+<tr><td><b>3.11.06</b><br><a href="lessons/roman-road-museum-3.11.06.zip" download>⬇ 1 file (.zip)</a></td><td>Upload the station file and place it in the room. It plays for about 7 seconds, then holds on the final scene.</td><td>Station 5: The Grain Weigh (3.11.06)</td></tr>
+</tbody></table>
+<p class="note"><b>Want the whole walk?</b> The full kit has every station plus a walk-through scene with the whole museum hall with all five stations in a row, all playing at once. Animations have not been tested in Arthur yet. Everything is life size or close to it. The meter stick is 100 cm, the ruler 60 cm, and the jugs hold 1 L with a mark every 100 mL. The road model is made of 13 stone sections, each standing for 100 m.</p></section>
+<section><h2>The stations</h2><p>One per lesson. Students watch, then answer. None of these numbers come from the lesson's Independent Practice.</p>
+<div class="order"><span class="tag">3.11.01</span><b>Meters and centimeters</b>
+<div class="card">“How long is the javelin? Say it in meters and centimeters, then in centimeters only.”</div><dl><dt>Watch</dt><dd>A meter stick drops under the javelin, then a ruler lines up after it, reaching the javelin's tip at 60 cm.</dd><dt>Answer</dt><dd>1 m 60 cm, which is 160 cm. 100 cm + 60 cm = 160 cm</dd><dt>Notice</dt><dd>"The meter stick is 100 cm, and the ruler adds 60 more."</dd><dt>Then ask</dt><dd>Why does the museum use a meter stick and a ruler, not just a ruler?</dd></dl></div>
+<div class="order"><span class="tag">3.11.02</span><b>Subtracting from meters</b>
+<div class="card">“The rope was 2 meters long. A 35 cm piece is cut off. How long is the rope now?”</div><dl><dt>Watch</dt><dd>A rope lies over two meter sticks. A piece lifts off the end and is set beside it.</dd><dt>Answer</dt><dd>1 m 65 cm. 2 m = 1 m 100 cm, and 100 cm − 35 cm = 65 cm</dd><dt>Notice</dt><dd>"I broke one meter into 100 cm."</dd><dt>Then ask</dt><dd>Why can't you take 35 cm away from 2 m without breaking a meter first?</dd></dl></div>
+<div class="order"><span class="tag">3.11.03</span><b>Kilometers</b>
+<div class="card">“Each stone section of the road model stands for 100 m. How far is it to the milestone? How long is the whole road?”</div><dl><dt>Watch</dt><dd>Stone sections appear one at a time. After the tenth one, a milestone marked 1 km rises.</dd><dt>Answer</dt><dd>10 sections of 100 m make 1,000 m = 1 km. The road has 13 sections: 1 km 300 m, which is 1,300 m.</dd><dt>Notice</dt><dd>"Ten hundreds make one thousand."</dd><dt>Then ask</dt><dd>How many more sections would make 2 km?</dd></dl></div>
+<div class="order"><span class="tag">3.11.05</span><b>Liters and milliliters</b>
+<div class="card">“How much water came out of the amphora? Say it in liters and milliliters, then in milliliters only.”</div><dl><dt>Watch</dt><dd>Water fills the first jug all the way to 1 L, then fills the second jug up to the fourth mark.</dd><dt>Answer</dt><dd>1 L 400 mL, which is 1,400 mL. Each mark is 100 mL, and 1 L = 1,000 mL.</dd><dt>Notice</dt><dd>"Each mark is 100 mL, so four marks is 400 mL."</dd><dt>Then ask</dt><dd>How many marks make 1 liter?</dd></dl></div>
+<div class="order"><span class="tag">3.11.06</span><b>Kilograms and grams</b>
+<div class="card">“The balance is level. How heavy is the sack of grain?”</div><dl><dt>Watch</dt><dd>The sack makes the balance tip. A 1 kg weight, a 500 g weight and a 200 g weight drop onto the other pan, and the beam levels out.</dd><dt>Answer</dt><dd>1 kg 700 g, which is 1,700 g. 1,000 g + 500 g + 200 g = 1,700 g</dd><dt>Notice</dt><dd>"When the beam is level, both sides weigh the same."</dd><dt>Then ask</dt><dd>Which weight made the biggest change? Why?</dd></dl></div>
+</section>
+<section class="two"><div><h2>Questions to ask</h2><ul class="tidy"><li>What did you see happen? Tell it in order.</li><li>Which unit is bigger? How many of the small unit make one big unit?</li><li>Say the measure two ways.</li><li>How could you check it?</li></ul></div><div><h2>Mix-ups to watch for</h2><ul class="tidy"><li>Writing 1 m 60 cm as 1,060 cm or 16 cm.</li><li>Taking 35 cm from 2 m and getting 1 m 35 cm.</li><li>Counting mL marks as 10 mL each.</li><li>Adding the weights as 1 + 500 + 200.</li></ul></div></section>
+<section class="two"><div><h2>Make it easier</h2><ul class="tidy"><li>Pause after each station and point to the marks together.</li><li>Start with meters and centimeters only.</li><li>Use the Ruler or Beaker tool in the library first.</li></ul></div><div><h2>Make it harder</h2><ul class="tidy"><li>Which is longer: the javelin or the rope that is left? By how much?</li><li>How much more water would fill both jugs?</li><li>What would balance a sack twice as heavy?</li></ul></div></section>
+<section><h2>What students turn in</h2><p>Same as the weekly VR page: students take a photo or a 30-second video in the headset and upload it to the Canvas assignment.</p><ul class="tidy"><li><b>Photo:</b> the station at its final scene, with the student pointing to what shows the answer.</li><li><b>30-second video:</b> the student reads the question, shows the station and says the answer in a full sentence: "The javelin is 1 meter 60 centimeters, because the meter stick is 100 centimeters and the ruler adds 60…"</li><li><b>No headset?</b> Use the Ruler or Beaker tool in the Math Tools Library and turn in a picture.</li></ul></section>
+<section><h2>What's in the kit</h2><table class="kit"><thead><tr><th>Piece</th><th>Size in VR</th><th>File</th></tr></thead><tbody>
+<tr><td>Station 1: The Javelin (3.11.01)</td><td>220 × 40 cm case</td><td><a href="pieces/station-1-javelin.glb" download><code>station-1-javelin.glb</code></a></td></tr>
+<tr><td>Station 2: The Ship's Rope (3.11.02)</td><td>240 × 50 cm plinth</td><td><a href="pieces/station-2-ships-rope.glb" download><code>station-2-ships-rope.glb</code></a></td></tr>
+<tr><td>Station 3: The Road Model (3.11.03)</td><td>280 × 70 cm table</td><td><a href="pieces/station-3-road-model.glb" download><code>station-3-road-model.glb</code></a></td></tr>
+<tr><td>Station 4: The Amphora (3.11.05)</td><td>200 × 60 cm table</td><td><a href="pieces/station-4-amphora.glb" download><code>station-4-amphora.glb</code></a></td></tr>
+<tr><td>Station 5: The Grain Weigh (3.11.06)</td><td>200 × 60 cm table</td><td><a href="pieces/station-5-grain-weigh.glb" download><code>station-5-grain-weigh.glb</code></a></td></tr>
+</tbody></table><p class="note">.glb files work in Arthur and most other VR and 3D apps. Pieces are VR size: big enough to grab in a headset.</p></section>
+<section><h2>The history</h2><p>The Romans built more than 80,000 km of stone roads and set milestones along them. They measured in Roman feet and Roman miles, not meters. The museum and its keepers are made up for this kit, and they set modern meter sticks, jugs and weights beside the Roman things so visitors can measure them our way.</p></section>
+<p class="note">OAO Math · Grade 3 · Chapter 11 (classical) · VR story kit. Made to match the Math Manipulatives Library.</p></main></body></html>

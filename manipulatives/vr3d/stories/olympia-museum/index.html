@@ -1,0 +1,98 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Olympia Stadium Museum · VR story kit · OAO Math</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Lora:wght@700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:'Nunito',system-ui,sans-serif;color:#0E1C42;background:#F5F6FA;line-height:1.5;font-size:17px}
+.wrap{max-width:900px;margin:0 auto;padding:0 1.1rem 3rem}
+header.top{background:#0E1C42;color:#fff;padding:1rem 0 1.4rem}
+header.top .wrap{padding-bottom:0}
+.crumb{font-size:.85rem;opacity:.85}.crumb a{color:#fff}
+h1{font-family:'Lora',Georgia,serif;font-size:2.1rem;margin:.4rem 0 .2rem;line-height:1.15}
+.pitch{font-size:1.1rem;margin:.2rem 0 0;max-width:62ch;opacity:.95}
+.hero{width:100%;border-radius:16px;display:block;margin:1.2rem 0 .6rem;background:#DDDDE0;aspect-ratio:16/10;object-fit:cover}
+.btns{display:flex;flex-wrap:wrap;gap:.6rem;margin:.6rem 0 1.2rem}
+.btn{display:inline-flex;align-items:center;gap:.4em;border:2px solid #C9D0E0;background:#fff;color:#0E1C42;border-radius:999px;padding:.45em 1em;font-weight:800;text-decoration:none;min-height:42px}
+.btn.primary{background:#6B46C1;border-color:#6B46C1;color:#fff}
+.btn:focus-visible{outline:3px solid #F2B705;outline-offset:2px}
+section{background:#fff;border-radius:16px;box-shadow:0 2px 10px rgba(14,28,66,.07);padding:1.1rem 1.3rem;margin:0 0 1rem}
+h2{font-family:'Lora',Georgia,serif;font-size:1.35rem;margin:.1rem 0 .6rem;color:#0E1C42}
+h3{font-size:1.05rem;margin:1rem 0 .3rem}
+.glance{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:.6rem .9rem;margin:0;padding:0;list-style:none}
+.glance li{background:#F1EDFB;border-radius:10px;padding:.5rem .7rem;font-size:.95rem}
+.glance b{display:block;font-size:.75rem;letter-spacing:.04em;text-transform:uppercase;color:#6B46C1}
+.story{font-size:1.12rem;background:#FFF9EC;border-left:6px solid #F2B705}
+.story p{margin:.5rem 0}
+.note{font-size:.88rem;color:#5B6478}
+ol.steps li,ul.tidy li{margin:.3rem 0}
+.order{border:2px solid #E3E7F1;border-radius:12px;padding:.8rem 1rem;margin:.7rem 0;break-inside:avoid}
+.order .tag{display:inline-block;font-size:.75rem;font-weight:800;border-radius:999px;padding:.1em .6em;background:#E5F5EC;color:#23915A;margin-right:.4rem}
+.order .card{font-size:1.08rem;font-weight:800;margin:.35rem 0 .45rem}
+.order dl{display:grid;grid-template-columns:8.5rem 1fr;gap:.25rem .8rem;margin:0;font-size:.95rem}
+.order dt{font-weight:800;color:#5B6478}.order dd{margin:0}
+table.kit{width:100%;border-collapse:collapse;font-size:.92rem}
+table.kit th,table.kit td{text-align:left;padding:.35rem .5rem;border-top:1px solid #E3E7F1;vertical-align:top}
+table.kit th{font-size:.78rem;text-transform:uppercase;letter-spacing:.04em;color:#5B6478}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media (max-width:640px){.two{grid-template-columns:1fr}.order dl{grid-template-columns:1fr}.order dt{margin-top:.3rem}h1{font-size:1.7rem}}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-size:.82em;line-height:1.05;margin:0 .1em}
+.fr span:first-child{border-bottom:2px solid currentColor;padding:0 .15em}
+.fr span:last-child{padding:0 .15em}
+.src{font-size:.85rem;color:#5B6478}.src a{color:#5B6478}
+@media print{body{background:#fff;font-size:12pt}header.top{background:#fff;color:#0E1C42;border-bottom:3px solid #0E1C42}.crumb,.btns{display:none}
+section{box-shadow:none;border:1px solid #E3E7F1}h2{break-after:avoid}.hero{max-height:300px}}
+</style></head><body>
+
+<header class="top"><div class="wrap"><div class="crumb"><a href="../../../index.html">Math Manipulatives Library</a> › 3D for VR › Story kits</div>
+<h1>The Olympia Stadium Museum</h1><p class="pitch">A museum about the ancient Olympic Games. Students watch water jars level out, coins stack up, long jumps land on a line plot, torches rise on a floor grid and a water clock draw a straight line.</p></div></header>
+<main class="wrap">
+<img class="hero" src="hero.jpg" alt="A sand-colored museum hall with columns. Glass jars of water on a stone bench, stacks of bronze coins, a long-jump sand pit, a stone floor grid with torches, and a water clock beside a graph on the wall.">
+<div class="btns"><a class="btn primary" href="#setup">⬇ Files for today's lesson</a><a class="btn" href="olympia-museum.zip" download>⬇ Whole kit (.zip)</a><a class="btn" href="olympia-museum-scene.glb" download>⬇ Ready-made scene (.glb)</a><a class="btn" href="#" onclick="window.print();return false">🖨 Print this guide</a></div>
+<section><h2>At a glance</h2><ul class="glance">
+<li><b>Grade</b>Grade 5</li>
+<li><b>Unit</b>Unit 12: Data and Graphs (classical option)</li>
+<li><b>Lessons</b>5.12.01 to 5.12.05</li>
+<li><b>Standards</b>MA.5.DP.1.2 (5.12.01 to 5.12.03), MA.5.DP.1.1 (5.12.03), MA.5.GR.4.1 and MA.5.GR.4.2 (5.12.04 to 5.12.05), MA.5.AR.3.2 (5.12.05)</li>
+<li><b>Time</b>5 to 10 minutes per station</li>
+<li><b>Grouping</b>Whole class or pairs: watch together, then explain to a partner</li>
+<li><b>Feel</b>Classical, a museum hall about the ancient Olympic Games</li>
+</ul></section>
+<section class="story"><h2>The story (read it aloud)</h2><p>Welcome to the Olympia Stadium Museum. Long ago, athletes came to Olympia in Greece to run, jump and throw at the Olympic Games.</p><p>This museum shows the Games with numbers: how much water the athletes shared, how far they jumped, where the torches stood, and how a water clock kept time.</p><p>Walk from station to station. Watch each one until it stops, then explain what the numbers tell you.</p><p class="note">About one minute. Read it before students put on their headsets, or play it in the room.</p></section>
+<section><h2>Why this fits</h2><p>Unit 12 is about data and graphs. Each station shows an idea taking shape: water jars pour into each other until they are level (the average is the equal share), a stack of coins grows to match an average, long jumps land and stack up into a line plot, torches rise at ordered pairs on a floor grid, and a water clock drips at a steady rate while points and a straight line appear on a graph. The stations match the lessons' own models: leveling for the average, stacks of X marks for line plots and an address for each point.</p></section>
+<section id="setup"><h2>Set up the room</h2><ol class="steps">
+<li><b>Pick today's lesson</b> in the table below and download just its files. Each lesson needs only 1 pieces.</li>
+<li><b>Upload</b> them to My Files at xr.optimaed.com, then bring them into your Arthur room.</li>
+<li><b>Let it play.</b> Each station runs for about 7 seconds, then holds still on the scene that shows the answer. If the motion doesn't play in Arthur, the final scene still shows everything students need.</li>
+<li><b>Write the question</b> for today's station on a sticky note or the room&#8217;s whiteboard in Arthur. The questions are below.</li></ol>
+<table class="kit lessons"><thead><tr><th>Lesson</th><th>Set up</th><th>Files</th></tr></thead><tbody>
+<tr><td><b>5.12.01</b><br><a href="lessons/olympia-museum-5.12.01.zip" download>⬇ 1 file (.zip)</a></td><td>Upload the station file and place it in the room. It plays for about 7 seconds, then holds on the final scene.</td><td>Station 1: The Water Jars (5.12.01)</td></tr>
+<tr><td><b>5.12.02</b><br><a href="lessons/olympia-museum-5.12.02.zip" download>⬇ 1 file (.zip)</a></td><td>Upload the station file and place it in the room. It plays for about 7 seconds, then holds on the final scene.</td><td>Station 2: The Coin Stacks (5.12.02)</td></tr>
+<tr><td><b>5.12.03</b><br><a href="lessons/olympia-museum-5.12.03.zip" download>⬇ 1 file (.zip)</a></td><td>Upload the station file and place it in the room. It plays for about 7 seconds, then holds on the final scene.</td><td>Station 3: The Long Jump (5.12.03)</td></tr>
+<tr><td><b>5.12.04</b><br><a href="lessons/olympia-museum-5.12.04.zip" download>⬇ 1 file (.zip)</a></td><td>Upload the station file and place it in the room. It plays for about 7 seconds, then holds on the final scene.</td><td>Station 4: The Floor Grid (5.12.04)</td></tr>
+<tr><td><b>5.12.05</b><br><a href="lessons/olympia-museum-5.12.05.zip" download>⬇ 1 file (.zip)</a></td><td>Upload the station file and place it in the room. It plays for about 7 seconds, then holds on the final scene.</td><td>Station 5: The Water Clock (5.12.05)</td></tr>
+</tbody></table>
+<p class="note"><b>Want the whole walk?</b> The full kit has every station plus a walk-through scene with the whole museum hall with all five stations, all playing at once. Animations have not been tested in Arthur yet. The water jars hold 10 L, with a mark for each liter. The coin stacks are 2.5 cm a coin. The floor grid is 8 by 8, 18 cm a square. The wall graph has minutes across and liters up, with a line every 4 L.</p></section>
+<section><h2>The stations</h2><p>One per lesson. Students watch, then answer. None of these numbers come from the lesson's Independent Practice.</p>
+<div class="order"><span class="tag">5.12.01</span><b>Average</b>
+<div class="card">“Five athletes' jars held 6, 9, 4, 8 and 3 liters. When the water is shared equally, how much is in each jar?”</div><dl><dt>Watch</dt><dd>The water levels move until all five jars are the same. Then a gold cord appears at that level.</dd><dt>Answer</dt><dd>6 L in each jar. 6 + 9 + 4 + 8 + 3 = 30, and 30 ÷ 5 = 6</dd><dt>Notice</dt><dd>"The full jars gave water to the low ones until they were level."</dd><dt>Then ask</dt><dd>Did any water get added or taken away?</dd></dl></div>
+<div class="order"><span class="tag">5.12.02</span><b>Finding the total from the average</b>
+<div class="card">“Four stacks of coins have an average of 7 coins. Three stacks have 8, 5 and 9. How many coins are in the fourth stack?”</div><dl><dt>Watch</dt><dd>A red cord shows the average of 7 coins. Then the fourth stack builds up, coin by coin.</dd><dt>Answer</dt><dd>6 coins. 7 × 4 = 28 in all, 8 + 5 + 9 = 22, and 28 − 22 = 6</dd><dt>Notice</dt><dd>"The total is the average times the number of stacks."</dd><dt>Then ask</dt><dd>Why is the fourth stack below the cord?</dd></dl></div>
+<div class="order"><span class="tag">5.12.03</span><b>Line plots</b>
+<div class="card">“Seven long jumps land in the sand. Each one puts a pebble on the line plot. How many jumps were there? Which distance came up most? What is the range?”</div><dl><dt>Watch</dt><dd>Each jump leaves a mark in the sand, and a pebble drops onto the board above its distance: 6 <span class="fr"><span>1</span><span>4</span></span>, 6 <span class="fr"><span>1</span><span>2</span></span>, 6 <span class="fr"><span>1</span><span>2</span></span>, 6 <span class="fr"><span>3</span><span>4</span></span>, 6 <span class="fr"><span>1</span><span>2</span></span>, 7 and 6 <span class="fr"><span>3</span><span>4</span></span> meters.</dd><dt>Answer</dt><dd>7 jumps. The mode is 6 <span class="fr"><span>1</span><span>2</span></span> m (3 pebbles). The range is 7 − 6 <span class="fr"><span>1</span><span>4</span></span> = <span class="fr"><span>3</span><span>4</span></span> m.</dd><dt>Notice</dt><dd>"The tallest stack is the mode."</dd><dt>Then ask</dt><dd>What does the empty spot at 6 m tell you?</dd></dl></div>
+<div class="order"><span class="tag">5.12.04</span><b>Coordinate graphs</b>
+<div class="card">“Torches rise at three points on the floor grid. What is each point's address? How far apart are the two torches in the top row?”</div><dl><dt>Watch</dt><dd>A torch rises at (2, 6), then one at (6, 2), then one at (6, 6). A rope stretches between (2, 6) and (6, 6).</dd><dt>Answer</dt><dd>(2, 6), (6, 2) and (6, 6). (2, 6) and (6, 2) use the same numbers but are different points. The rope is 6 − 2 = 4 units long.</dd><dt>Notice</dt><dd>"Go across first, then up."</dd><dt>Then ask</dt><dd>Why are (2, 6) and (6, 2) in different places?</dd></dl></div>
+<div class="order"><span class="tag">5.12.05</span><b>Straight line graphs</b>
+<div class="card">“The water clock fills the lower jar at a steady rate. Points appear on the graph each minute. How much water is in the jar after 5 minutes?”</div><dl><dt>Watch</dt><dd>Water drips from the top jar to the bottom jar. Points appear at (1, 4), (2, 8), (3, 12) and (4, 16), then a straight line runs through them, and a gold point lights up at 5 minutes.</dd><dt>Answer</dt><dd>4 L each minute, so 20 L after 5 minutes. The gold point is (5, 20).</dd><dt>Notice</dt><dd>"Every minute across, the line goes up 4."</dd><dt>Then ask</dt><dd>How much water after 6 minutes? Where is that on the line?</dd></dl></div>
+</section>
+<section class="two"><div><h2>Questions to ask</h2><ul class="tidy"><li>What changed, and what stayed the same?</li><li>What does each mark or line stand for?</li><li>How could you check your answer another way?</li><li>Where would the next point go?</li></ul></div><div><h2>Mix-ups to watch for</h2><ul class="tidy"><li>Adding the values and forgetting to divide.</li><li>Taking the average as the middle value.</li><li>Reading (2, 6) as up 2, across 6.</li><li>Counting the marks on a line plot, not the pebbles.</li></ul></div></section>
+<section class="two"><div><h2>Make it easier</h2><ul class="tidy"><li>Pause after each change and describe it together.</li><li>Start with the water jars and the floor grid.</li><li>Use the Link Cubes, Number Line or Geoboard tool in the library first.</li></ul></div><div><h2>Make it harder</h2><ul class="tidy"><li>A sixth athlete brings a jar of 12 L. What is the new average?</li><li>Add an eighth jump of 7 m. Does the mode change?</li><li>When will the lower jar hold 30 L?</li></ul></div></section>
+<section><h2>What students turn in</h2><p>Same as the weekly VR page: students take a photo or a 30-second video in the headset and upload it to the Canvas assignment.</p><ul class="tidy"><li><b>Photo:</b> the station at its final scene, with the student pointing to what shows the answer.</li><li><b>30-second video:</b> the student reads the question, shows the station and says the answer in a full sentence: "The average is 6 liters, because the water leveled out to 6 in every jar…"</li><li><b>No headset?</b> Use the Link Cubes, Number Line or Geoboard tool in the Math Tools Library and turn in a picture.</li></ul></section>
+<section><h2>What's in the kit</h2><table class="kit"><thead><tr><th>Piece</th><th>Size in VR</th><th>File</th></tr></thead><tbody>
+<tr><td>Station 1: The Water Jars (5.12.01)</td><td>250 × 50 cm bench</td><td><a href="pieces/station-1-water-jars.glb" download><code>station-1-water-jars.glb</code></a></td></tr>
+<tr><td>Station 2: The Coin Stacks (5.12.02)</td><td>220 × 60 cm table</td><td><a href="pieces/station-2-coin-stacks.glb" download><code>station-2-coin-stacks.glb</code></a></td></tr>
+<tr><td>Station 3: The Long Jump (5.12.03)</td><td>260 × 90 cm sand pit</td><td><a href="pieces/station-3-long-jump.glb" download><code>station-3-long-jump.glb</code></a></td></tr>
+<tr><td>Station 4: The Floor Grid (5.12.04)</td><td>8 × 8 floor grid</td><td><a href="pieces/station-4-floor-grid.glb" download><code>station-4-floor-grid.glb</code></a></td></tr>
+<tr><td>Station 5: The Water Clock (5.12.05)</td><td>water clock and wall graph</td><td><a href="pieces/station-5-water-clock.glb" download><code>station-5-water-clock.glb</code></a></td></tr>
+</tbody></table><p class="note">.glb files work in Arthur and most other VR and 3D apps. Pieces are VR size: big enough to grab in a headset.</p></section>
+<section><h2>The history</h2><p>The Olympic Games were held at Olympia in Greece for more than 1,000 years, from 776 BC. The long jump was part of the pentathlon, and Greek courts timed speeches with water clocks. The museum is made up for this kit, and its jars are clear copies so you can see the water.</p></section>
+<p class="note">OAO Math · Grade 5 · Unit 12 (classical) · VR story kit. Made to match the Math Manipulatives Library.</p></main></body></html>

@@ -1,0 +1,98 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Castle Banquet Hall · VR story kit · OAO Math</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Lora:wght@700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:'Nunito',system-ui,sans-serif;color:#0E1C42;background:#F5F6FA;line-height:1.5;font-size:17px}
+.wrap{max-width:900px;margin:0 auto;padding:0 1.1rem 3rem}
+header.top{background:#0E1C42;color:#fff;padding:1rem 0 1.4rem}
+header.top .wrap{padding-bottom:0}
+.crumb{font-size:.85rem;opacity:.85}.crumb a{color:#fff}
+h1{font-family:'Lora',Georgia,serif;font-size:2.1rem;margin:.4rem 0 .2rem;line-height:1.15}
+.pitch{font-size:1.1rem;margin:.2rem 0 0;max-width:62ch;opacity:.95}
+.hero{width:100%;border-radius:16px;display:block;margin:1.2rem 0 .6rem;background:#DDDDE0;aspect-ratio:16/10;object-fit:cover}
+.btns{display:flex;flex-wrap:wrap;gap:.6rem;margin:.6rem 0 1.2rem}
+.btn{display:inline-flex;align-items:center;gap:.4em;border:2px solid #C9D0E0;background:#fff;color:#0E1C42;border-radius:999px;padding:.45em 1em;font-weight:800;text-decoration:none;min-height:42px}
+.btn.primary{background:#6B46C1;border-color:#6B46C1;color:#fff}
+.btn:focus-visible{outline:3px solid #F2B705;outline-offset:2px}
+section{background:#fff;border-radius:16px;box-shadow:0 2px 10px rgba(14,28,66,.07);padding:1.1rem 1.3rem;margin:0 0 1rem}
+h2{font-family:'Lora',Georgia,serif;font-size:1.35rem;margin:.1rem 0 .6rem;color:#0E1C42}
+h3{font-size:1.05rem;margin:1rem 0 .3rem}
+.glance{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:.6rem .9rem;margin:0;padding:0;list-style:none}
+.glance li{background:#F1EDFB;border-radius:10px;padding:.5rem .7rem;font-size:.95rem}
+.glance b{display:block;font-size:.75rem;letter-spacing:.04em;text-transform:uppercase;color:#6B46C1}
+.story{font-size:1.12rem;background:#FFF9EC;border-left:6px solid #F2B705}
+.story p{margin:.5rem 0}
+.note{font-size:.88rem;color:#5B6478}
+ol.steps li,ul.tidy li{margin:.3rem 0}
+.order{border:2px solid #E3E7F1;border-radius:12px;padding:.8rem 1rem;margin:.7rem 0;break-inside:avoid}
+.order .tag{display:inline-block;font-size:.75rem;font-weight:800;border-radius:999px;padding:.1em .6em;background:#E5F5EC;color:#23915A;margin-right:.4rem}
+.order .card{font-size:1.08rem;font-weight:800;margin:.35rem 0 .45rem}
+.order dl{display:grid;grid-template-columns:8.5rem 1fr;gap:.25rem .8rem;margin:0;font-size:.95rem}
+.order dt{font-weight:800;color:#5B6478}.order dd{margin:0}
+table.kit{width:100%;border-collapse:collapse;font-size:.92rem}
+table.kit th,table.kit td{text-align:left;padding:.35rem .5rem;border-top:1px solid #E3E7F1;vertical-align:top}
+table.kit th{font-size:.78rem;text-transform:uppercase;letter-spacing:.04em;color:#5B6478}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media (max-width:640px){.two{grid-template-columns:1fr}.order dl{grid-template-columns:1fr}.order dt{margin-top:.3rem}h1{font-size:1.7rem}}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-size:.82em;line-height:1.05;margin:0 .1em}
+.fr span:first-child{border-bottom:2px solid currentColor;padding:0 .15em}
+.fr span:last-child{padding:0 .15em}
+.src{font-size:.85rem;color:#5B6478}.src a{color:#5B6478}
+@media print{body{background:#fff;font-size:12pt}header.top{background:#fff;color:#0E1C42;border-bottom:3px solid #0E1C42}.crumb,.btns{display:none}
+section{box-shadow:none;border:1px solid #E3E7F1}h2{break-after:avoid}.hero{max-height:300px}}
+</style></head><body>
+
+<header class="top"><div class="wrap"><div class="crumb"><a href="../../../index.html">Math Manipulatives Library</a> › 3D for VR › Story kits</div>
+<h1>The Castle Banquet Hall</h1><p class="pitch">The castle is getting ready for a feast. Students watch the servants set out bread, pies, banners, candles and cider, and see equal groups and fractions of a set happen.</p></div></header>
+<main class="wrap">
+<img class="hero" src="hero.jpg" alt="A stone hall. Long tables hold plates of bread, pie dishes with cherry pie wedges, rows of candles, and silver goblets, and a wall of red and blue banners stands nearby.">
+<div class="btns"><a class="btn primary" href="#setup">⬇ Files for today's lesson</a><a class="btn" href="castle-banquet.zip" download>⬇ Whole kit (.zip)</a><a class="btn" href="castle-banquet-scene.glb" download>⬇ Ready-made scene (.glb)</a><a class="btn" href="#" onclick="window.print();return false">🖨 Print this guide</a></div>
+<section><h2>At a glance</h2><ul class="glance">
+<li><b>Grade</b>Grade 4</li>
+<li><b>Unit</b>Unit 8: Multiplying a Fraction and a Whole Number (classical option)</li>
+<li><b>Lessons</b>4.08.01, 4.08.02, 4.08.04, 4.08.05, 4.08.07</li>
+<li><b>Standards</b>MA.4.FR.2.4 (all five stations), MA.4.AR.1.3 (4.08.07)</li>
+<li><b>Time</b>5 to 10 minutes per station</li>
+<li><b>Grouping</b>Whole class or pairs: watch together, then tell a partner what you saw</li>
+<li><b>Feel</b>Classical, a stone castle hall getting ready for a feast</li>
+</ul></section>
+<section class="story"><h2>The story (read it aloud)</h2><p>Tonight the lord of the castle holds a feast, and the hall is buzzing. Servants carry bread, pies and cider. Pages hang the banners and light the candles.</p><p>The steward checks everything with a sharp eye. "Equal shares for every table," he says. "And count carefully!"</p><p>Walk through the hall. At each station, watch what the servants do, then tell exactly how much.</p><p class="note">About one minute. Read it before students put on their headsets, or play it in the room.</p></section>
+<section><h2>Why this fits</h2><p>Unit 8 multiplies a fraction and a whole number. Each station shows it happening with real things: a third of a loaf on each of 4 plates (4 × <span class="fr"><span>1</span><span>3</span></span>), three fifths of a pie on each of 4 dishes (4 × <span class="fr"><span>3</span><span>5</span></span>), 6 blue banners out of 16 (a fraction of a set), 3 of 4 equal groups of candles lit (<span class="fr"><span>3</span><span>4</span></span> of 20), and 5 of 8 columns of goblets filled (<span class="fr"><span>5</span><span>8</span></span> of 32). After the groups are made, the pieces gather into wholes so students can see the improper fraction turn into a mixed number. Lessons 4.08.03, 4.08.06 and 4.08.08 are left out to keep the walk to five stations.</p></section>
+<section id="setup"><h2>Set up the room</h2><ol class="steps">
+<li><b>Pick today's lesson</b> in the table below and download just its files. Each lesson needs only 1 pieces.</li>
+<li><b>Upload</b> them to My Files at xr.optimaed.com, then bring them into your Arthur room.</li>
+<li><b>Let it play.</b> Each station runs for about 7 seconds, then holds still on the scene that shows the answer. If the motion doesn't play in Arthur, the final scene still shows everything students need.</li>
+<li><b>Write the question</b> for today's station on a sticky note or the room&#8217;s whiteboard in Arthur. The questions are below.</li></ol>
+<table class="kit lessons"><thead><tr><th>Lesson</th><th>Set up</th><th>Files</th></tr></thead><tbody>
+<tr><td><b>4.08.01</b><br><a href="lessons/castle-banquet-4.08.01.zip" download>⬇ 1 file (.zip)</a></td><td>Upload the station file and place it in the room. It plays for about 7 seconds, then holds on the final scene.</td><td>Station 1: Bread for the Knights (4.08.01)</td></tr>
+<tr><td><b>4.08.02</b><br><a href="lessons/castle-banquet-4.08.02.zip" download>⬇ 1 file (.zip)</a></td><td>Upload the station file and place it in the room. It plays for about 7 seconds, then holds on the final scene.</td><td>Station 2: Pies for Four Tables (4.08.02)</td></tr>
+<tr><td><b>4.08.04</b><br><a href="lessons/castle-banquet-4.08.04.zip" download>⬇ 1 file (.zip)</a></td><td>Upload the station file and place it in the room. It plays for about 7 seconds, then holds on the final scene.</td><td>Station 3: The Banners (4.08.04)</td></tr>
+<tr><td><b>4.08.05</b><br><a href="lessons/castle-banquet-4.08.05.zip" download>⬇ 1 file (.zip)</a></td><td>Upload the station file and place it in the room. It plays for about 7 seconds, then holds on the final scene.</td><td>Station 4: The Candles (4.08.05)</td></tr>
+<tr><td><b>4.08.07</b><br><a href="lessons/castle-banquet-4.08.07.zip" download>⬇ 1 file (.zip)</a></td><td>Upload the station file and place it in the room. It plays for about 7 seconds, then holds on the final scene.</td><td>Station 5: Cider Goblets (4.08.07)</td></tr>
+</tbody></table>
+<p class="note"><b>Want the whole walk?</b> The full kit has every station plus a walk-through scene with the whole hall with all five stations, all playing at once. Animations have not been tested in Arthur yet. The tables are long feast tables. Pies are 30 cm across, like the fraction circles in the library, and cut in fifths. A loaf is 30 cm long, and each third is 10 cm.</p></section>
+<section><h2>The stations</h2><p>One per lesson. Students watch, then answer. None of these numbers come from the lesson's Independent Practice.</p>
+<div class="order"><span class="tag">4.08.01</span><b>Unit fraction times a whole number</b>
+<div class="card">“Each of the 4 knights gets <span class="fr"><span>1</span><span>3</span></span> of a loaf. How much bread is that in all?”</div><dl><dt>Watch</dt><dd>A third of a loaf lands on each of 4 plates. Then the thirds move onto the bread boards: 3 thirds fill one board, and 1 third sits on the next.</dd><dt>Answer</dt><dd><span class="fr"><span>4</span><span>3</span></span> loaves, which is 1 <span class="fr"><span>1</span><span>3</span></span>. 4 × <span class="fr"><span>1</span><span>3</span></span> = <span class="fr"><span>4</span><span>3</span></span> = 1 <span class="fr"><span>1</span><span>3</span></span></dd><dt>Notice</dt><dd>"Three thirds make a whole loaf, and one third is left over."</dd><dt>Then ask</dt><dd>How many knights could get a third from 2 loaves?</dd></dl></div>
+<div class="order"><span class="tag">4.08.02</span><b>Fraction times a whole number</b>
+<div class="card">“Each of 4 tables gets <span class="fr"><span>3</span><span>5</span></span> of a pie. How much pie is that in all?”</div><dl><dt>Watch</dt><dd>Three fifth-wedges appear in each of 4 dishes. Then all the wedges move to the back: 5 fill one dish, 5 fill the next, and 2 are left.</dd><dt>Answer</dt><dd><span class="fr"><span>12</span><span>5</span></span> pies, which is 2 <span class="fr"><span>2</span><span>5</span></span>. 4 × <span class="fr"><span>3</span><span>5</span></span> = <span class="fr"><span>12</span><span>5</span></span> = 2 <span class="fr"><span>2</span><span>5</span></span></dd><dt>Notice</dt><dd>"5 fifths make a whole pie, two times, and 2 fifths are left."</dd><dt>Then ask</dt><dd>Why does the denominator stay 5?</dd></dl></div>
+<div class="order"><span class="tag">4.08.04</span><b>Fraction of a set</b>
+<div class="card">“16 banners hang on the wall. What fraction of them are blue?”</div><dl><dt>Watch</dt><dd>Sixteen banners unroll one at a time. Some are blue and the rest are red.</dd><dt>Answer</dt><dd><span class="fr"><span>6</span><span>16</span></span> are blue, which is <span class="fr"><span>3</span><span>8</span></span> in simplest form.</dd><dt>Notice</dt><dd>"6 out of 16 are blue."</dd><dt>Then ask</dt><dd>What fraction are red? Do the two fractions make a whole?</dd></dl></div>
+<div class="order"><span class="tag">4.08.05</span><b>Fraction of a whole number</b>
+<div class="card">“The steward lights <span class="fr"><span>3</span><span>4</span></span> of the 20 candles. How many candles are lit?”</div><dl><dt>Watch</dt><dd>Twenty candles stand in 4 equal groups of 5. The flames come on, one group at a time, until 3 groups are lit.</dd><dt>Answer</dt><dd>15 candles. 20 ÷ 4 = 5 in each group, and 3 × 5 = 15</dd><dt>Notice</dt><dd>"Four groups of 5, and 3 groups are lit."</dd><dt>Then ask</dt><dd>How many candles are still dark? What fraction is that?</dd></dl></div>
+<div class="order"><span class="tag">4.08.07</span><b>Word problems</b>
+<div class="card">“There are 32 goblets. The servants fill <span class="fr"><span>5</span><span>8</span></span> of them with cider. How many are filled? How many are still empty?”</div><dl><dt>Watch</dt><dd>Thirty-two goblets stand in 8 columns of 4. Cider rises in the goblets, one column at a time, until 5 columns are full.</dd><dt>Answer</dt><dd>20 filled and 12 empty. 32 ÷ 8 = 4 in each column, 5 × 4 = 20, and 32 − 20 = 12</dd><dt>Notice</dt><dd>"8 equal columns, and 5 of them are full."</dd><dt>Then ask</dt><dd>How would a bar model show this?</dd></dl></div>
+</section>
+<section class="two"><div><h2>Questions to ask</h2><ul class="tidy"><li>How many equal groups do you see? How many are in each?</li><li>What fraction does each group show?</li><li>Can you make a whole out of the pieces?</li><li>Say it as a multiplication.</li></ul></div><div><h2>Mix-ups to watch for</h2><ul class="tidy"><li>Multiplying the denominator too: 4 × <span class="fr"><span>1</span><span>3</span></span> = <span class="fr"><span>4</span><span>12</span></span>.</li><li>Counting the groups and forgetting the pieces in each.</li><li>Writing <span class="fr"><span>6</span><span>16</span></span> and forgetting to simplify.</li><li>Finding <span class="fr"><span>1</span><span>8</span></span> of 32 and stopping there.</li></ul></div></section>
+<section class="two"><div><h2>Make it easier</h2><ul class="tidy"><li>Watch one station at a time and count aloud together.</li><li>Start with the bread and the candles.</li><li>Use the Fraction Bars or Counters tool in the library first.</li></ul></div><div><h2>Make it harder</h2><ul class="tidy"><li>How much pie for 7 tables?</li><li>What fraction of the goblets would 24 filled be?</li><li>Make up a feast problem for a partner.</li></ul></div></section>
+<section><h2>What students turn in</h2><p>Same as the weekly VR page: students take a photo or a 30-second video in the headset and upload it to the Canvas assignment.</p><ul class="tidy"><li><b>Photo:</b> the station at its final scene, with the student pointing to the groups that show the answer.</li><li><b>30-second video:</b> the student reads the question, shows the station and says the answer in a full sentence: "The knights get 1 <span class="fr"><span>1</span><span>3</span></span> loaves, because 3 thirds made one loaf and 1 third was left…"</li><li><b>No headset?</b> Use the Fraction Bars or Counters tool in the Math Tools Library and turn in a picture.</li></ul></section>
+<section><h2>What's in the kit</h2><table class="kit"><thead><tr><th>Piece</th><th>Size in VR</th><th>File</th></tr></thead><tbody>
+<tr><td>Station 1: Bread for the Knights (4.08.01)</td><td>240 × 70 cm table</td><td><a href="pieces/station-1-bread.glb" download><code>station-1-bread.glb</code></a></td></tr>
+<tr><td>Station 2: Pies for Four Tables (4.08.02)</td><td>260 × 80 cm table</td><td><a href="pieces/station-2-pies.glb" download><code>station-2-pies.glb</code></a></td></tr>
+<tr><td>Station 3: The Banners (4.08.04)</td><td>260 cm wall</td><td><a href="pieces/station-3-banners.glb" download><code>station-3-banners.glb</code></a></td></tr>
+<tr><td>Station 4: The Candles (4.08.05)</td><td>260 × 70 cm table</td><td><a href="pieces/station-4-candles.glb" download><code>station-4-candles.glb</code></a></td></tr>
+<tr><td>Station 5: Cider Goblets (4.08.07)</td><td>260 × 90 cm table</td><td><a href="pieces/station-5-cider-goblets.glb" download><code>station-5-cider-goblets.glb</code></a></td></tr>
+</tbody></table><p class="note">.glb files work in Arthur and most other VR and 3D apps. Pieces are VR size: big enough to grab in a headset.</p></section>
+<section><h2>The history</h2><p>Castles held great feasts in the Middle Ages, with long tables, candles and banners in the lord's colors. This castle, its steward and this feast are made up for this kit.</p></section>
+<p class="note">OAO Math · Grade 4 · Unit 8 (classical) · VR story kit. Made to match the Math Manipulatives Library.</p></main></body></html>

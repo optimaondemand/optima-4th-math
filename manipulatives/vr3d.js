@@ -928,6 +928,178 @@ var OAOM_VR3D_STORIES = [
   }
  },
  {
+  "id": "roman-road-museum",
+  "title": "The Roman Road Museum",
+  "feel": "Classical",
+  "grades": [
+   3
+  ],
+  "unit": "Chapter 11: Measurement",
+  "lessons": "3.11.01, 3.11.02, 3.11.03, 3.11.05, 3.11.06",
+  "what": "A walk-through museum: at each station students watch a Roman object get measured in m and cm, km and m, L and mL, or kg and g, then say what they saw. Story, a station for each lesson with answers, and 5 animated stations.",
+  "scene": "roman-road-museum-scene.glb",
+  "pieces": [
+   {
+    "name": "Station 1: The Javelin (3.11.01)",
+    "size": "220 × 40 cm case",
+    "file": "station-1-javelin.glb"
+   },
+   {
+    "name": "Station 2: The Ship's Rope (3.11.02)",
+    "size": "240 × 50 cm plinth",
+    "file": "station-2-ships-rope.glb"
+   },
+   {
+    "name": "Station 3: The Road Model (3.11.03)",
+    "size": "280 × 70 cm table",
+    "file": "station-3-road-model.glb"
+   },
+   {
+    "name": "Station 4: The Amphora (3.11.05)",
+    "size": "200 × 60 cm table",
+    "file": "station-4-amphora.glb"
+   },
+   {
+    "name": "Station 5: The Grain Weigh (3.11.06)",
+    "size": "200 × 60 cm table",
+    "file": "station-5-grain-weigh.glb"
+   }
+  ],
+  "lessonOrders": {
+   "3.11.01": {
+    "card": "How long is the javelin? Say it in meters and centimeters, then in centimeters only.",
+    "ans": "1 m 60 cm, which is 160 cm. 100 cm + 60 cm = 160 cm",
+    "ask": "Why does the museum use a meter stick and a ruler, not just a ruler?",
+    "files": [
+     "station-1-javelin.glb"
+    ],
+    "setup": "Upload the station file and place it in the room. It plays for about 7 seconds, then holds on the final scene."
+   },
+   "3.11.02": {
+    "card": "The rope was 2 meters long. A 35 cm piece is cut off. How long is the rope now?",
+    "ans": "1 m 65 cm. 2 m = 1 m 100 cm, and 100 cm − 35 cm = 65 cm",
+    "ask": "Why can't you take 35 cm away from 2 m without breaking a meter first?",
+    "files": [
+     "station-2-ships-rope.glb"
+    ],
+    "setup": "Upload the station file and place it in the room. It plays for about 7 seconds, then holds on the final scene."
+   },
+   "3.11.03": {
+    "card": "Each stone section of the road model stands for 100 m. How far is it to the milestone? How long is the whole road?",
+    "ans": "10 sections of 100 m make 1,000 m = 1 km. The road has 13 sections: 1 km 300 m, which is 1,300 m.",
+    "ask": "How many more sections would make 2 km?",
+    "files": [
+     "station-3-road-model.glb"
+    ],
+    "setup": "Upload the station file and place it in the room. It plays for about 7 seconds, then holds on the final scene."
+   },
+   "3.11.05": {
+    "card": "How much water came out of the amphora? Say it in liters and milliliters, then in milliliters only.",
+    "ans": "1 L 400 mL, which is 1,400 mL. Each mark is 100 mL, and 1 L = 1,000 mL.",
+    "ask": "How many marks make 1 liter?",
+    "files": [
+     "station-4-amphora.glb"
+    ],
+    "setup": "Upload the station file and place it in the room. It plays for about 7 seconds, then holds on the final scene."
+   },
+   "3.11.06": {
+    "card": "The balance is level. How heavy is the sack of grain?",
+    "ans": "1 kg 700 g, which is 1,700 g. 1,000 g + 500 g + 200 g = 1,700 g",
+    "ask": "Which weight made the biggest change? Why?",
+    "files": [
+     "station-5-grain-weigh.glb"
+    ],
+    "setup": "Upload the station file and place it in the room. It plays for about 7 seconds, then holds on the final scene."
+   }
+  }
+ },
+ {
+  "id": "farmers-market",
+  "title": "The Farmers Market",
+  "feel": "Modern",
+  "grades": [
+   3
+  ],
+  "unit": "Chapter 11: Measurement",
+  "lessons": "3.11.01, 3.11.02, 3.11.03, 3.11.05, 3.11.06",
+  "what": "A walk-through market: at each stall students watch something get measured in m and cm, km and m, L and mL, or kg and g, then say what they saw. Story, a station for each lesson with answers, and 5 animated stations.",
+  "scene": "farmers-market-scene.glb",
+  "pieces": [
+   {
+    "name": "Station 1: Ribbon Stall (3.11.01)",
+    "size": "200 × 60 cm stall",
+    "file": "station-1-ribbon-stall.glb"
+   },
+   {
+    "name": "Station 2: Garden Hose (3.11.02)",
+    "size": "3 m tape on the ground",
+    "file": "station-2-garden-hose.glb"
+   },
+   {
+    "name": "Station 3: To the Park (3.11.03)",
+    "size": "280 × 80 cm table",
+    "file": "station-3-to-the-park.glb"
+   },
+   {
+    "name": "Station 4: Lemonade (3.11.05)",
+    "size": "200 × 60 cm stall",
+    "file": "station-4-lemonade.glb"
+   },
+   {
+    "name": "Station 5: Apple Scale (3.11.06)",
+    "size": "200 × 60 cm stall",
+    "file": "station-5-apple-scale.glb"
+   }
+  ],
+  "lessonOrders": {
+   "3.11.01": {
+    "card": "How much ribbon did the customer buy? Say it in meters and centimeters, then in centimeters only.",
+    "ans": "1 m 45 cm, which is 145 cm. 100 cm + 45 cm = 145 cm",
+    "ask": "Would 154 cm be the same? Why not?",
+    "files": [
+     "station-1-ribbon-stall.glb"
+    ],
+    "setup": "Upload the station file and place it in the room. It plays for about 7 seconds, then holds on the final scene."
+   },
+   "3.11.02": {
+    "card": "The hose was 3 meters long. A 70 cm piece is cut off. How long is the hose now?",
+    "ans": "2 m 30 cm. 3 m = 2 m 100 cm, and 100 cm − 70 cm = 30 cm",
+    "ask": "How many whole meters are left? How do you know?",
+    "files": [
+     "station-2-garden-hose.glb"
+    ],
+    "setup": "Upload the station file and place it in the room. It plays for about 7 seconds, then holds on the final scene."
+   },
+   "3.11.03": {
+    "card": "Each tile on the map stands for 100 m. How far does the cart go to reach the park?",
+    "ans": "12 tiles of 100 m: 1,200 m, which is 1 km 200 m. 10 tiles make 1 km.",
+    "ask": "How far is it there and back?",
+    "files": [
+     "station-3-to-the-park.glb"
+    ],
+    "setup": "Upload the station file and place it in the room. It plays for about 7 seconds, then holds on the final scene."
+   },
+   "3.11.05": {
+    "card": "How much lemonade was poured? Say it in liters and milliliters, then in milliliters only.",
+    "ans": "1 L 600 mL, which is 1,600 mL. Each mark is 100 mL.",
+    "ask": "How much more would fill the second jug?",
+    "files": [
+     "station-4-lemonade.glb"
+    ],
+    "setup": "Upload the station file and place it in the room. It plays for about 7 seconds, then holds on the final scene."
+   },
+   "3.11.06": {
+    "card": "How heavy are the apples? Say it in kilograms and grams, then in grams only.",
+    "ans": "2 kg 300 g, which is 2,300 g. Each small mark is 100 g.",
+    "ask": "How heavy would the apples be with one more kilogram?",
+    "files": [
+     "station-5-apple-scale.glb"
+    ],
+    "setup": "Upload the station file and place it in the room. It plays for about 7 seconds, then holds on the final scene."
+   }
+  }
+ },
+ {
   "id": "ahmes-bread",
   "title": "Ahmes's Bread",
   "feel": "Classical",
@@ -1518,6 +1690,178 @@ var OAOM_VR3D_STORIES = [
   }
  },
  {
+  "id": "castle-banquet",
+  "title": "The Castle Banquet Hall",
+  "feel": "Classical",
+  "grades": [
+   4
+  ],
+  "unit": "Unit 8: Multiplying a Fraction and a Whole Number",
+  "lessons": "4.08.01, 4.08.02, 4.08.04, 4.08.05, 4.08.07",
+  "what": "A walk-through castle hall: at each station students watch equal groups of fractions come together, or a fraction of a set get chosen, then say what they saw. Story, a station for each lesson with answers, and 5 animated stations.",
+  "scene": "castle-banquet-scene.glb",
+  "pieces": [
+   {
+    "name": "Station 1: Bread for the Knights (4.08.01)",
+    "size": "240 × 70 cm table",
+    "file": "station-1-bread.glb"
+   },
+   {
+    "name": "Station 2: Pies for Four Tables (4.08.02)",
+    "size": "260 × 80 cm table",
+    "file": "station-2-pies.glb"
+   },
+   {
+    "name": "Station 3: The Banners (4.08.04)",
+    "size": "260 cm wall",
+    "file": "station-3-banners.glb"
+   },
+   {
+    "name": "Station 4: The Candles (4.08.05)",
+    "size": "260 × 70 cm table",
+    "file": "station-4-candles.glb"
+   },
+   {
+    "name": "Station 5: Cider Goblets (4.08.07)",
+    "size": "260 × 90 cm table",
+    "file": "station-5-cider-goblets.glb"
+   }
+  ],
+  "lessonOrders": {
+   "4.08.01": {
+    "card": "Each of the 4 knights gets 1/3 of a loaf. How much bread is that in all?",
+    "ans": "4/3 loaves, which is 1 1/3. 4 × 1/3 = 4/3 = 1 1/3",
+    "ask": "How many knights could get a third from 2 loaves?",
+    "files": [
+     "station-1-bread.glb"
+    ],
+    "setup": "Upload the station file and place it in the room. It plays for about 7 seconds, then holds on the final scene."
+   },
+   "4.08.02": {
+    "card": "Each of 4 tables gets 3/5 of a pie. How much pie is that in all?",
+    "ans": "12/5 pies, which is 2 2/5. 4 × 3/5 = 12/5 = 2 2/5",
+    "ask": "Why does the denominator stay 5?",
+    "files": [
+     "station-2-pies.glb"
+    ],
+    "setup": "Upload the station file and place it in the room. It plays for about 7 seconds, then holds on the final scene."
+   },
+   "4.08.04": {
+    "card": "16 banners hang on the wall. What fraction of them are blue?",
+    "ans": "6/16 are blue, which is 3/8 in simplest form.",
+    "ask": "What fraction are red? Do the two fractions make a whole?",
+    "files": [
+     "station-3-banners.glb"
+    ],
+    "setup": "Upload the station file and place it in the room. It plays for about 7 seconds, then holds on the final scene."
+   },
+   "4.08.05": {
+    "card": "The steward lights 3/4 of the 20 candles. How many candles are lit?",
+    "ans": "15 candles. 20 ÷ 4 = 5 in each group, and 3 × 5 = 15",
+    "ask": "How many candles are still dark? What fraction is that?",
+    "files": [
+     "station-4-candles.glb"
+    ],
+    "setup": "Upload the station file and place it in the room. It plays for about 7 seconds, then holds on the final scene."
+   },
+   "4.08.07": {
+    "card": "There are 32 goblets. The servants fill 5/8 of them with cider. How many are filled? How many are still empty?",
+    "ans": "20 filled and 12 empty. 32 ÷ 8 = 4 in each column, 5 × 4 = 20, and 32 − 20 = 12",
+    "ask": "How would a bar model show this?",
+    "files": [
+     "station-5-cider-goblets.glb"
+    ],
+    "setup": "Upload the station file and place it in the room. It plays for about 7 seconds, then holds on the final scene."
+   }
+  }
+ },
+ {
+  "id": "bakery-kitchen",
+  "title": "The Bakery Kitchen",
+  "feel": "Modern",
+  "grades": [
+   4
+  ],
+  "unit": "Unit 8: Multiplying a Fraction and a Whole Number",
+  "lessons": "4.08.01, 4.08.02, 4.08.04, 4.08.05, 4.08.07",
+  "what": "A walk-through bakery kitchen: at each station students watch equal amounts get poured or a fraction of a tray get finished, then say what they saw. Story, a station for each lesson with answers, and 5 animated stations.",
+  "scene": "bakery-kitchen-scene.glb",
+  "pieces": [
+   {
+    "name": "Station 1: Sugar (4.08.01)",
+    "size": "220 × 65 cm counter",
+    "file": "station-1-sugar.glb"
+   },
+   {
+    "name": "Station 2: Milk (4.08.02)",
+    "size": "220 × 65 cm counter",
+    "file": "station-2-milk.glb"
+   },
+   {
+    "name": "Station 3: Cupcakes (4.08.04)",
+    "size": "220 × 65 cm counter",
+    "file": "station-3-cupcakes.glb"
+   },
+   {
+    "name": "Station 4: Cookies (4.08.05)",
+    "size": "220 × 65 cm counter",
+    "file": "station-4-cookies.glb"
+   },
+   {
+    "name": "Station 5: Muffins (4.08.07)",
+    "size": "240 × 65 cm counter",
+    "file": "station-5-muffins.glb"
+   }
+  ],
+  "lessonOrders": {
+   "4.08.01": {
+    "card": "The baker pours 5 scoops of 1/4 cup of sugar. How much sugar is in the measuring cup?",
+    "ans": "5/4 cups, which is 1 1/4 cups. 5 × 1/4 = 5/4 = 1 1/4",
+    "ask": "How many scoops would make 2 cups?",
+    "files": [
+     "station-1-sugar.glb"
+    ],
+    "setup": "Upload the station file and place it in the room. It plays for about 7 seconds, then holds on the final scene."
+   },
+   "4.08.02": {
+    "card": "Five glasses each hold 3/4 cup of milk. They all go into the jug. How much milk is in the jug?",
+    "ans": "15/4 cups, which is 3 3/4 cups. 5 × 3/4 = 15/4 = 3 3/4",
+    "ask": "Is the answer more or less than 5 cups? Why does that make sense?",
+    "files": [
+     "station-2-milk.glb"
+    ],
+    "setup": "Upload the station file and place it in the room. It plays for about 7 seconds, then holds on the final scene."
+   },
+   "4.08.04": {
+    "card": "The tray has 15 cupcakes. What fraction of them get sprinkles?",
+    "ans": "10/15 have sprinkles, which is 2/3. 2 of 3 equal rows.",
+    "ask": "What fraction have no sprinkles?",
+    "files": [
+     "station-3-cupcakes.glb"
+    ],
+    "setup": "Upload the station file and place it in the room. It plays for about 7 seconds, then holds on the final scene."
+   },
+   "4.08.05": {
+    "card": "The baker ices 3/5 of the 20 cookies. How many cookies get icing?",
+    "ans": "12 cookies. 20 ÷ 5 = 4 in each row, and 3 × 4 = 12",
+    "ask": "How many cookies are plain? What fraction is that?",
+    "files": [
+     "station-4-cookies.glb"
+    ],
+    "setup": "Upload the station file and place it in the room. It plays for about 7 seconds, then holds on the final scene."
+   },
+   "4.08.07": {
+    "card": "The rack holds 36 muffins. By noon, 3/4 of them are sold. How many are sold? How many are left?",
+    "ans": "27 sold and 9 left. 36 ÷ 4 = 9 in each row, 3 × 9 = 27, and 36 − 27 = 9",
+    "ask": "How would a bar model show the muffins?",
+    "files": [
+     "station-5-muffins.glb"
+    ],
+    "setup": "Upload the station file and place it in the room. It plays for about 7 seconds, then holds on the final scene."
+   }
+  }
+ },
+ {
   "id": "mosaic-floor",
   "title": "The Mosaic Floor",
   "feel": "Classical",
@@ -1782,6 +2126,178 @@ var OAOM_VR3D_STORIES = [
      "kite-obtuse-scalene.glb"
     ],
     "setup": "The blanket and 2 green sails."
+   }
+  }
+ },
+ {
+  "id": "olympia-museum",
+  "title": "The Olympia Stadium Museum",
+  "feel": "Classical",
+  "grades": [
+   5
+  ],
+  "unit": "Unit 12: Data and Graphs",
+  "lessons": "5.12.01, 5.12.02, 5.12.03, 5.12.04, 5.12.05",
+  "what": "A walk-through museum: at each station students watch data take shape (an average leveling out, a line plot stacking up, points on a grid, a straight-line graph), then explain what they saw. Story, a station for each lesson with answers, and 5 animated stations.",
+  "scene": "olympia-museum-scene.glb",
+  "pieces": [
+   {
+    "name": "Station 1: The Water Jars (5.12.01)",
+    "size": "250 × 50 cm bench",
+    "file": "station-1-water-jars.glb"
+   },
+   {
+    "name": "Station 2: The Coin Stacks (5.12.02)",
+    "size": "220 × 60 cm table",
+    "file": "station-2-coin-stacks.glb"
+   },
+   {
+    "name": "Station 3: The Long Jump (5.12.03)",
+    "size": "260 × 90 cm sand pit",
+    "file": "station-3-long-jump.glb"
+   },
+   {
+    "name": "Station 4: The Floor Grid (5.12.04)",
+    "size": "8 × 8 floor grid",
+    "file": "station-4-floor-grid.glb"
+   },
+   {
+    "name": "Station 5: The Water Clock (5.12.05)",
+    "size": "water clock and wall graph",
+    "file": "station-5-water-clock.glb"
+   }
+  ],
+  "lessonOrders": {
+   "5.12.01": {
+    "card": "Five athletes' jars held 6, 9, 4, 8 and 3 liters. When the water is shared equally, how much is in each jar?",
+    "ans": "6 L in each jar. 6 + 9 + 4 + 8 + 3 = 30, and 30 ÷ 5 = 6",
+    "ask": "Did any water get added or taken away?",
+    "files": [
+     "station-1-water-jars.glb"
+    ],
+    "setup": "Upload the station file and place it in the room. It plays for about 7 seconds, then holds on the final scene."
+   },
+   "5.12.02": {
+    "card": "Four stacks of coins have an average of 7 coins. Three stacks have 8, 5 and 9. How many coins are in the fourth stack?",
+    "ans": "6 coins. 7 × 4 = 28 in all, 8 + 5 + 9 = 22, and 28 − 22 = 6",
+    "ask": "Why is the fourth stack below the cord?",
+    "files": [
+     "station-2-coin-stacks.glb"
+    ],
+    "setup": "Upload the station file and place it in the room. It plays for about 7 seconds, then holds on the final scene."
+   },
+   "5.12.03": {
+    "card": "Seven long jumps land in the sand. Each one puts a pebble on the line plot. How many jumps were there? Which distance came up most? What is the range?",
+    "ans": "7 jumps. The mode is 6 1/2 m (3 pebbles). The range is 7 − 6 1/4 = 3/4 m.",
+    "ask": "What does the empty spot at 6 m tell you?",
+    "files": [
+     "station-3-long-jump.glb"
+    ],
+    "setup": "Upload the station file and place it in the room. It plays for about 7 seconds, then holds on the final scene."
+   },
+   "5.12.04": {
+    "card": "Torches rise at three points on the floor grid. What is each point's address? How far apart are the two torches in the top row?",
+    "ans": "(2, 6), (6, 2) and (6, 6). (2, 6) and (6, 2) use the same numbers but are different points. The rope is 6 − 2 = 4 units long.",
+    "ask": "Why are (2, 6) and (6, 2) in different places?",
+    "files": [
+     "station-4-floor-grid.glb"
+    ],
+    "setup": "Upload the station file and place it in the room. It plays for about 7 seconds, then holds on the final scene."
+   },
+   "5.12.05": {
+    "card": "The water clock fills the lower jar at a steady rate. Points appear on the graph each minute. How much water is in the jar after 5 minutes?",
+    "ans": "4 L each minute, so 20 L after 5 minutes. The gold point is (5, 20).",
+    "ask": "How much water after 6 minutes? Where is that on the line?",
+    "files": [
+     "station-5-water-clock.glb"
+    ],
+    "setup": "Upload the station file and place it in the room. It plays for about 7 seconds, then holds on the final scene."
+   }
+  }
+ },
+ {
+  "id": "weather-station",
+  "title": "The Weather Station",
+  "feel": "Modern",
+  "grades": [
+   5
+  ],
+  "unit": "Unit 12: Data and Graphs",
+  "lessons": "5.12.01, 5.12.02, 5.12.03, 5.12.04, 5.12.05",
+  "what": "A walk-through weather station: at each station students watch weather data take shape (an average leveling out, a line plot stacking up, points on a grid, a straight-line graph), then explain what they saw. Story, a station for each lesson with answers, and 5 animated stations.",
+  "scene": "weather-station-scene.glb",
+  "pieces": [
+   {
+    "name": "Station 1: Rain Gauges (5.12.01)",
+    "size": "240 × 50 cm bench",
+    "file": "station-1-rain-gauges.glb"
+   },
+   {
+    "name": "Station 2: The Missing Day (5.12.02)",
+    "size": "200 × 50 cm bench",
+    "file": "station-2-missing-day.glb"
+   },
+   {
+    "name": "Station 3: Rain Line Plot (5.12.03)",
+    "size": "210 cm board",
+    "file": "station-3-rain-line-plot.glb"
+   },
+   {
+    "name": "Station 4: Balloon Launch (5.12.04)",
+    "size": "8 × 8 floor grid",
+    "file": "station-4-balloon-launch.glb"
+   },
+   {
+    "name": "Station 5: The Rain Tank (5.12.05)",
+    "size": "tank and wall graph",
+    "file": "station-5-rain-tank.glb"
+   }
+  ],
+  "lessonOrders": {
+   "5.12.01": {
+    "card": "The gauges caught 2, 5, 3, 6 and 4 cm of rain on Monday to Friday. If the rain were shared equally, how much would each day get?",
+    "ans": "4 cm a day. 2 + 5 + 3 + 6 + 4 = 20, and 20 ÷ 5 = 4",
+    "ask": "Which days were above the average?",
+    "files": [
+     "station-1-rain-gauges.glb"
+    ],
+    "setup": "Upload the station file and place it in the room. It plays for about 7 seconds, then holds on the final scene."
+   },
+   "5.12.02": {
+    "card": "The average rain for 4 days was 6 cm. Monday to Wednesday had 8, 4 and 7 cm. How much rain fell on Thursday?",
+    "ans": "5 cm. 6 × 4 = 24 in all, 8 + 4 + 7 = 19, and 24 − 19 = 5",
+    "ask": "Why is Thursday below the line but the average is still 6?",
+    "files": [
+     "station-2-missing-day.glb"
+    ],
+    "setup": "Upload the station file and place it in the room. It plays for about 7 seconds, then holds on the final scene."
+   },
+   "5.12.03": {
+    "card": "Raindrops show how much rain fell each day for 8 days. How many days had 1/2 inch? What is the range?",
+    "ans": "4 days had 1/2 inch, the mode. 8 days in all. The range is 1 − 1/4 = 3/4 inch.",
+    "ask": "How much rain fell in all 8 days?",
+    "files": [
+     "station-3-rain-line-plot.glb"
+    ],
+    "setup": "Upload the station file and place it in the room. It plays for about 7 seconds, then holds on the final scene."
+   },
+   "5.12.04": {
+    "card": "Three weather balloons launch from the grid. What is each one's address? How far apart are the red and yellow balloons?",
+    "ans": "(4, 1), (1, 4) and (4, 5). (4, 1) and (1, 4) are different points. The tape is 5 − 1 = 4 units long.",
+    "ask": "Why does the order of the numbers matter?",
+    "files": [
+     "station-4-balloon-launch.glb"
+    ],
+    "setup": "Upload the station file and place it in the room. It plays for about 7 seconds, then holds on the final scene."
+   },
+   "5.12.05": {
+    "card": "The rain tank fills at a steady rate. Points appear on the graph each hour. How much water is in the tank after 6 hours?",
+    "ans": "5 L each hour, so 30 L after 6 hours. The gold point is (6, 30).",
+    "ask": "How long until the tank holds 20 L?",
+    "files": [
+     "station-5-rain-tank.glb"
+    ],
+    "setup": "Upload the station file and place it in the room. It plays for about 7 seconds, then holds on the final scene."
    }
   }
  }

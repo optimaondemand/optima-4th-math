@@ -1,0 +1,97 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Weather Station · VR story kit · OAO Math</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Lora:wght@700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:'Nunito',system-ui,sans-serif;color:#0E1C42;background:#F5F6FA;line-height:1.5;font-size:17px}
+.wrap{max-width:900px;margin:0 auto;padding:0 1.1rem 3rem}
+header.top{background:#0E1C42;color:#fff;padding:1rem 0 1.4rem}
+header.top .wrap{padding-bottom:0}
+.crumb{font-size:.85rem;opacity:.85}.crumb a{color:#fff}
+h1{font-family:'Lora',Georgia,serif;font-size:2.1rem;margin:.4rem 0 .2rem;line-height:1.15}
+.pitch{font-size:1.1rem;margin:.2rem 0 0;max-width:62ch;opacity:.95}
+.hero{width:100%;border-radius:16px;display:block;margin:1.2rem 0 .6rem;background:#DDDDE0;aspect-ratio:16/10;object-fit:cover}
+.btns{display:flex;flex-wrap:wrap;gap:.6rem;margin:.6rem 0 1.2rem}
+.btn{display:inline-flex;align-items:center;gap:.4em;border:2px solid #C9D0E0;background:#fff;color:#0E1C42;border-radius:999px;padding:.45em 1em;font-weight:800;text-decoration:none;min-height:42px}
+.btn.primary{background:#6B46C1;border-color:#6B46C1;color:#fff}
+.btn:focus-visible{outline:3px solid #F2B705;outline-offset:2px}
+section{background:#fff;border-radius:16px;box-shadow:0 2px 10px rgba(14,28,66,.07);padding:1.1rem 1.3rem;margin:0 0 1rem}
+h2{font-family:'Lora',Georgia,serif;font-size:1.35rem;margin:.1rem 0 .6rem;color:#0E1C42}
+h3{font-size:1.05rem;margin:1rem 0 .3rem}
+.glance{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:.6rem .9rem;margin:0;padding:0;list-style:none}
+.glance li{background:#F1EDFB;border-radius:10px;padding:.5rem .7rem;font-size:.95rem}
+.glance b{display:block;font-size:.75rem;letter-spacing:.04em;text-transform:uppercase;color:#6B46C1}
+.story{font-size:1.12rem;background:#FFF9EC;border-left:6px solid #F2B705}
+.story p{margin:.5rem 0}
+.note{font-size:.88rem;color:#5B6478}
+ol.steps li,ul.tidy li{margin:.3rem 0}
+.order{border:2px solid #E3E7F1;border-radius:12px;padding:.8rem 1rem;margin:.7rem 0;break-inside:avoid}
+.order .tag{display:inline-block;font-size:.75rem;font-weight:800;border-radius:999px;padding:.1em .6em;background:#E5F5EC;color:#23915A;margin-right:.4rem}
+.order .card{font-size:1.08rem;font-weight:800;margin:.35rem 0 .45rem}
+.order dl{display:grid;grid-template-columns:8.5rem 1fr;gap:.25rem .8rem;margin:0;font-size:.95rem}
+.order dt{font-weight:800;color:#5B6478}.order dd{margin:0}
+table.kit{width:100%;border-collapse:collapse;font-size:.92rem}
+table.kit th,table.kit td{text-align:left;padding:.35rem .5rem;border-top:1px solid #E3E7F1;vertical-align:top}
+table.kit th{font-size:.78rem;text-transform:uppercase;letter-spacing:.04em;color:#5B6478}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media (max-width:640px){.two{grid-template-columns:1fr}.order dl{grid-template-columns:1fr}.order dt{margin-top:.3rem}h1{font-size:1.7rem}}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-size:.82em;line-height:1.05;margin:0 .1em}
+.fr span:first-child{border-bottom:2px solid currentColor;padding:0 .15em}
+.fr span:last-child{padding:0 .15em}
+.src{font-size:.85rem;color:#5B6478}.src a{color:#5B6478}
+@media print{body{background:#fff;font-size:12pt}header.top{background:#fff;color:#0E1C42;border-bottom:3px solid #0E1C42}.crumb,.btns{display:none}
+section{box-shadow:none;border:1px solid #E3E7F1}h2{break-after:avoid}.hero{max-height:300px}}
+</style></head><body>
+
+<header class="top"><div class="wrap"><div class="crumb"><a href="../../../index.html">Math Manipulatives Library</a> › 3D for VR › Story kits</div>
+<h1>The Weather Station</h1><p class="pitch">The school weather station. Students watch rain gauges level out, a missing day fill in, raindrops stack into a line plot, balloons launch from a grid and a rain tank draw a straight line.</p></div></header>
+<main class="wrap">
+<img class="hero" src="hero.jpg" alt="A grassy field with a white fence. Rain gauges on benches, a board with raindrops stacked on a line plot, a floor grid with three balloons, and a rain tank beside a graph.">
+<div class="btns"><a class="btn primary" href="#setup">⬇ Files for today's lesson</a><a class="btn" href="weather-station.zip" download>⬇ Whole kit (.zip)</a><a class="btn" href="weather-station-scene.glb" download>⬇ Ready-made scene (.glb)</a><a class="btn" href="#" onclick="window.print();return false">🖨 Print this guide</a></div>
+<section><h2>At a glance</h2><ul class="glance">
+<li><b>Grade</b>Grade 5</li>
+<li><b>Unit</b>Unit 12: Data and Graphs (modern option)</li>
+<li><b>Lessons</b>5.12.01 to 5.12.05</li>
+<li><b>Standards</b>MA.5.DP.1.2 (5.12.01 to 5.12.03), MA.5.DP.1.1 (5.12.03), MA.5.GR.4.1 and MA.5.GR.4.2 (5.12.04 to 5.12.05), MA.5.AR.3.2 (5.12.05)</li>
+<li><b>Time</b>5 to 10 minutes per station</li>
+<li><b>Grouping</b>Whole class or pairs: watch together, then explain to a partner</li>
+<li><b>Feel</b>Modern, a school weather station on a grassy field</li>
+</ul></section>
+<section class="story"><h2>The story (read it aloud)</h2><p>Ms. Rivera's class runs the school weather station. Every day they measure the rain, and on Fridays they launch weather balloons.</p><p>This week they're turning their numbers into pictures: equal shares, line plots and graphs.</p><p>Walk from station to station. Watch each one until it stops, then explain what the weather data tells you.</p><p class="note">About one minute. Read it before students put on their headsets, or play it in the room.</p></section>
+<section><h2>Why this fits</h2><p>Unit 12 is about data and graphs. Each station shows an idea taking shape: five rain gauges level out to their average, a missing day fills in to match an average, raindrops stack into a line plot in fourths of an inch, balloons inflate at ordered pairs on a grid, and a rain tank fills at a steady rate while points and a straight line appear on a graph. The Olympia Stadium Museum kit covers the same lessons with different numbers.</p></section>
+<section id="setup"><h2>Set up the room</h2><ol class="steps">
+<li><b>Pick today's lesson</b> in the table below and download just its files. Each lesson needs only 1 pieces.</li>
+<li><b>Upload</b> them to My Files at xr.optimaed.com, then bring them into your Arthur room.</li>
+<li><b>Let it play.</b> Each station runs for about 7 seconds, then holds still on the scene that shows the answer. If the motion doesn't play in Arthur, the final scene still shows everything students need.</li>
+<li><b>Write the question</b> for today's station on a sticky note or the room&#8217;s whiteboard in Arthur. The questions are below.</li></ol>
+<table class="kit lessons"><thead><tr><th>Lesson</th><th>Set up</th><th>Files</th></tr></thead><tbody>
+<tr><td><b>5.12.01</b><br><a href="lessons/weather-station-5.12.01.zip" download>⬇ 1 file (.zip)</a></td><td>Upload the station file and place it in the room. It plays for about 7 seconds, then holds on the final scene.</td><td>Station 1: Rain Gauges (5.12.01)</td></tr>
+<tr><td><b>5.12.02</b><br><a href="lessons/weather-station-5.12.02.zip" download>⬇ 1 file (.zip)</a></td><td>Upload the station file and place it in the room. It plays for about 7 seconds, then holds on the final scene.</td><td>Station 2: The Missing Day (5.12.02)</td></tr>
+<tr><td><b>5.12.03</b><br><a href="lessons/weather-station-5.12.03.zip" download>⬇ 1 file (.zip)</a></td><td>Upload the station file and place it in the room. It plays for about 7 seconds, then holds on the final scene.</td><td>Station 3: Rain Line Plot (5.12.03)</td></tr>
+<tr><td><b>5.12.04</b><br><a href="lessons/weather-station-5.12.04.zip" download>⬇ 1 file (.zip)</a></td><td>Upload the station file and place it in the room. It plays for about 7 seconds, then holds on the final scene.</td><td>Station 4: Balloon Launch (5.12.04)</td></tr>
+<tr><td><b>5.12.05</b><br><a href="lessons/weather-station-5.12.05.zip" download>⬇ 1 file (.zip)</a></td><td>Upload the station file and place it in the room. It plays for about 7 seconds, then holds on the final scene.</td><td>Station 5: The Rain Tank (5.12.05)</td></tr>
+</tbody></table>
+<p class="note"><b>Want the whole walk?</b> The full kit has every station plus a walk-through scene with the whole field with all five stations, all playing at once. Animations have not been tested in Arthur yet. The rain gauges have a mark for each centimeter. The line plot board runs from 0 to 1 inch in fourths. The floor grid is 8 by 8, 18 cm a square. The rain tank has a mark every 5 L up to 30 L, and the wall graph has hours across and liters up.</p></section>
+<section><h2>The stations</h2><p>One per lesson. Students watch, then answer. None of these numbers come from the lesson's Independent Practice.</p>
+<div class="order"><span class="tag">5.12.01</span><b>Average</b>
+<div class="card">“The gauges caught 2, 5, 3, 6 and 4 cm of rain on Monday to Friday. If the rain were shared equally, how much would each day get?”</div><dl><dt>Watch</dt><dd>The water in the five gauges moves until all are level. Then a red line appears at that level.</dd><dt>Answer</dt><dd>4 cm a day. 2 + 5 + 3 + 6 + 4 = 20, and 20 ÷ 5 = 4</dd><dt>Notice</dt><dd>"The high gauges gave to the low ones until they matched."</dd><dt>Then ask</dt><dd>Which days were above the average?</dd></dl></div>
+<div class="order"><span class="tag">5.12.02</span><b>Finding the total from the average</b>
+<div class="card">“The average rain for 4 days was 6 cm. Monday to Wednesday had 8, 4 and 7 cm. How much rain fell on Thursday?”</div><dl><dt>Watch</dt><dd>A red line shows the average of 6 cm. Then Thursday's gauge fills up.</dd><dt>Answer</dt><dd>5 cm. 6 × 4 = 24 in all, 8 + 4 + 7 = 19, and 24 − 19 = 5</dd><dt>Notice</dt><dd>"The total is the average times the number of days."</dd><dt>Then ask</dt><dd>Why is Thursday below the line but the average is still 6?</dd></dl></div>
+<div class="order"><span class="tag">5.12.03</span><b>Line plots</b>
+<div class="card">“Raindrops show how much rain fell each day for 8 days. How many days had <span class="fr"><span>1</span><span>2</span></span> inch? What is the range?”</div><dl><dt>Watch</dt><dd>Raindrops fall one at a time and stack above <span class="fr"><span>1</span><span>4</span></span>, <span class="fr"><span>1</span><span>2</span></span>, <span class="fr"><span>3</span><span>4</span></span> and 1 inch on the board.</dd><dt>Answer</dt><dd>4 days had <span class="fr"><span>1</span><span>2</span></span> inch, the mode. 8 days in all. The range is 1 − <span class="fr"><span>1</span><span>4</span></span> = <span class="fr"><span>3</span><span>4</span></span> inch.</dd><dt>Notice</dt><dd>"The tallest stack is the mode."</dd><dt>Then ask</dt><dd>How much rain fell in all 8 days?</dd></dl></div>
+<div class="order"><span class="tag">5.12.04</span><b>Coordinate graphs</b>
+<div class="card">“Three weather balloons launch from the grid. What is each one's address? How far apart are the red and yellow balloons?”</div><dl><dt>Watch</dt><dd>Balloons inflate at (4, 1), then (1, 4), then (4, 5). Orange tape runs between (4, 1) and (4, 5).</dd><dt>Answer</dt><dd>(4, 1), (1, 4) and (4, 5). (4, 1) and (1, 4) are different points. The tape is 5 − 1 = 4 units long.</dd><dt>Notice</dt><dd>"Across first, then up."</dd><dt>Then ask</dt><dd>Why does the order of the numbers matter?</dd></dl></div>
+<div class="order"><span class="tag">5.12.05</span><b>Straight line graphs</b>
+<div class="card">“The rain tank fills at a steady rate. Points appear on the graph each hour. How much water is in the tank after 6 hours?”</div><dl><dt>Watch</dt><dd>The tank fills. Points appear at (1, 5), (2, 10), (3, 15) and (4, 20), then a straight line runs through them, and a gold point lights up at 6 hours.</dd><dt>Answer</dt><dd>5 L each hour, so 30 L after 6 hours. The gold point is (6, 30).</dd><dt>Notice</dt><dd>"Every hour across, the line goes up 5."</dd><dt>Then ask</dt><dd>How long until the tank holds 20 L?</dd></dl></div>
+</section>
+<section class="two"><div><h2>Questions to ask</h2><ul class="tidy"><li>What changed, and what stayed the same?</li><li>What does each mark or line stand for?</li><li>How could you check your answer another way?</li><li>Where would the next point go?</li></ul></div><div><h2>Mix-ups to watch for</h2><ul class="tidy"><li>Adding the values and forgetting to divide.</li><li>Thinking the missing day must equal the average.</li><li>Reading (4, 1) as up 4, across 1.</li><li>Reading the range as the biggest value.</li></ul></div></section>
+<section class="two"><div><h2>Make it easier</h2><ul class="tidy"><li>Pause after each change and describe it together.</li><li>Start with the rain gauges and the balloons.</li><li>Use the Link Cubes, Number Line or Geoboard tool in the library first.</li></ul></div><div><h2>Make it harder</h2><ul class="tidy"><li>A sixth day has 10 cm of rain. What is the new average?</li><li>Add a day with <span class="fr"><span>1</span><span>4</span></span> inch. Does the mode change?</li><li>When will the tank hold 45 L?</li></ul></div></section>
+<section><h2>What students turn in</h2><p>Same as the weekly VR page: students take a photo or a 30-second video in the headset and upload it to the Canvas assignment.</p><ul class="tidy"><li><b>Photo:</b> the station at its final scene, with the student pointing to what shows the answer.</li><li><b>30-second video:</b> the student reads the question, shows the station and says the answer in a full sentence: "The average is 4 centimeters, because the gauges leveled out to 4…"</li><li><b>No headset?</b> Use the Link Cubes, Number Line or Geoboard tool in the Math Tools Library and turn in a picture.</li></ul></section>
+<section><h2>What's in the kit</h2><table class="kit"><thead><tr><th>Piece</th><th>Size in VR</th><th>File</th></tr></thead><tbody>
+<tr><td>Station 1: Rain Gauges (5.12.01)</td><td>240 × 50 cm bench</td><td><a href="pieces/station-1-rain-gauges.glb" download><code>station-1-rain-gauges.glb</code></a></td></tr>
+<tr><td>Station 2: The Missing Day (5.12.02)</td><td>200 × 50 cm bench</td><td><a href="pieces/station-2-missing-day.glb" download><code>station-2-missing-day.glb</code></a></td></tr>
+<tr><td>Station 3: Rain Line Plot (5.12.03)</td><td>210 cm board</td><td><a href="pieces/station-3-rain-line-plot.glb" download><code>station-3-rain-line-plot.glb</code></a></td></tr>
+<tr><td>Station 4: Balloon Launch (5.12.04)</td><td>8 × 8 floor grid</td><td><a href="pieces/station-4-balloon-launch.glb" download><code>station-4-balloon-launch.glb</code></a></td></tr>
+<tr><td>Station 5: The Rain Tank (5.12.05)</td><td>tank and wall graph</td><td><a href="pieces/station-5-rain-tank.glb" download><code>station-5-rain-tank.glb</code></a></td></tr>
+</tbody></table><p class="note">.glb files work in Arthur and most other VR and 3D apps. Pieces are VR size: big enough to grab in a headset.</p></section>
+<p class="note">OAO Math · Grade 5 · Unit 12 (modern) · VR story kit. Made to match the Math Manipulatives Library.</p></main></body></html>

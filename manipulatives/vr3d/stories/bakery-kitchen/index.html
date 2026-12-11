@@ -1,0 +1,97 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Bakery Kitchen · VR story kit · OAO Math</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Lora:wght@700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:'Nunito',system-ui,sans-serif;color:#0E1C42;background:#F5F6FA;line-height:1.5;font-size:17px}
+.wrap{max-width:900px;margin:0 auto;padding:0 1.1rem 3rem}
+header.top{background:#0E1C42;color:#fff;padding:1rem 0 1.4rem}
+header.top .wrap{padding-bottom:0}
+.crumb{font-size:.85rem;opacity:.85}.crumb a{color:#fff}
+h1{font-family:'Lora',Georgia,serif;font-size:2.1rem;margin:.4rem 0 .2rem;line-height:1.15}
+.pitch{font-size:1.1rem;margin:.2rem 0 0;max-width:62ch;opacity:.95}
+.hero{width:100%;border-radius:16px;display:block;margin:1.2rem 0 .6rem;background:#DDDDE0;aspect-ratio:16/10;object-fit:cover}
+.btns{display:flex;flex-wrap:wrap;gap:.6rem;margin:.6rem 0 1.2rem}
+.btn{display:inline-flex;align-items:center;gap:.4em;border:2px solid #C9D0E0;background:#fff;color:#0E1C42;border-radius:999px;padding:.45em 1em;font-weight:800;text-decoration:none;min-height:42px}
+.btn.primary{background:#6B46C1;border-color:#6B46C1;color:#fff}
+.btn:focus-visible{outline:3px solid #F2B705;outline-offset:2px}
+section{background:#fff;border-radius:16px;box-shadow:0 2px 10px rgba(14,28,66,.07);padding:1.1rem 1.3rem;margin:0 0 1rem}
+h2{font-family:'Lora',Georgia,serif;font-size:1.35rem;margin:.1rem 0 .6rem;color:#0E1C42}
+h3{font-size:1.05rem;margin:1rem 0 .3rem}
+.glance{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:.6rem .9rem;margin:0;padding:0;list-style:none}
+.glance li{background:#F1EDFB;border-radius:10px;padding:.5rem .7rem;font-size:.95rem}
+.glance b{display:block;font-size:.75rem;letter-spacing:.04em;text-transform:uppercase;color:#6B46C1}
+.story{font-size:1.12rem;background:#FFF9EC;border-left:6px solid #F2B705}
+.story p{margin:.5rem 0}
+.note{font-size:.88rem;color:#5B6478}
+ol.steps li,ul.tidy li{margin:.3rem 0}
+.order{border:2px solid #E3E7F1;border-radius:12px;padding:.8rem 1rem;margin:.7rem 0;break-inside:avoid}
+.order .tag{display:inline-block;font-size:.75rem;font-weight:800;border-radius:999px;padding:.1em .6em;background:#E5F5EC;color:#23915A;margin-right:.4rem}
+.order .card{font-size:1.08rem;font-weight:800;margin:.35rem 0 .45rem}
+.order dl{display:grid;grid-template-columns:8.5rem 1fr;gap:.25rem .8rem;margin:0;font-size:.95rem}
+.order dt{font-weight:800;color:#5B6478}.order dd{margin:0}
+table.kit{width:100%;border-collapse:collapse;font-size:.92rem}
+table.kit th,table.kit td{text-align:left;padding:.35rem .5rem;border-top:1px solid #E3E7F1;vertical-align:top}
+table.kit th{font-size:.78rem;text-transform:uppercase;letter-spacing:.04em;color:#5B6478}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media (max-width:640px){.two{grid-template-columns:1fr}.order dl{grid-template-columns:1fr}.order dt{margin-top:.3rem}h1{font-size:1.7rem}}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-size:.82em;line-height:1.05;margin:0 .1em}
+.fr span:first-child{border-bottom:2px solid currentColor;padding:0 .15em}
+.fr span:last-child{padding:0 .15em}
+.src{font-size:.85rem;color:#5B6478}.src a{color:#5B6478}
+@media print{body{background:#fff;font-size:12pt}header.top{background:#fff;color:#0E1C42;border-bottom:3px solid #0E1C42}.crumb,.btns{display:none}
+section{box-shadow:none;border:1px solid #E3E7F1}h2{break-after:avoid}.hero{max-height:300px}}
+</style></head><body>
+
+<header class="top"><div class="wrap"><div class="crumb"><a href="../../../index.html">Math Manipulatives Library</a> › 3D for VR › Story kits</div>
+<h1>The Bakery Kitchen</h1><p class="pitch">Early morning in a bakery kitchen. Students watch sugar and milk get measured, then see cupcakes, cookies and muffins get finished and sold.</p></div></header>
+<main class="wrap">
+<img class="hero" src="hero.jpg" alt="A white bakery kitchen with gray counters. Measuring cups of sugar and milk, a tray of cupcakes, a baking sheet of cookies, and a rack of muffins beside a pink bakery box.">
+<div class="btns"><a class="btn primary" href="#setup">⬇ Files for today's lesson</a><a class="btn" href="bakery-kitchen.zip" download>⬇ Whole kit (.zip)</a><a class="btn" href="bakery-kitchen-scene.glb" download>⬇ Ready-made scene (.glb)</a><a class="btn" href="#" onclick="window.print();return false">🖨 Print this guide</a></div>
+<section><h2>At a glance</h2><ul class="glance">
+<li><b>Grade</b>Grade 4</li>
+<li><b>Unit</b>Unit 8: Multiplying a Fraction and a Whole Number (modern option)</li>
+<li><b>Lessons</b>4.08.01, 4.08.02, 4.08.04, 4.08.05, 4.08.07</li>
+<li><b>Standards</b>MA.4.FR.2.4 (all five stations), MA.4.AR.1.3 (4.08.07)</li>
+<li><b>Time</b>5 to 10 minutes per station</li>
+<li><b>Grouping</b>Whole class or pairs: watch together, then tell a partner what you saw</li>
+<li><b>Feel</b>Modern, a busy bakery kitchen early in the morning</li>
+</ul></section>
+<section class="story"><h2>The story (read it aloud)</h2><p>It's 5 o'clock in the morning at the Rise and Shine Bakery, and the ovens are already warm.</p><p>The baker measures with little cups and big jugs, and she bakes everything in neat rows on trays. When the doors open, the muffins go fast.</p><p>Walk through the kitchen. At each station, watch what happens, then tell exactly how much.</p><p class="note">About one minute. Read it before students put on their headsets, or play it in the room.</p></section>
+<section><h2>Why this fits</h2><p>Unit 8 multiplies a fraction and a whole number. In the kitchen it happens as pouring and finishing: five <span class="fr"><span>1</span><span>4</span></span>-cup scoops of sugar fill a measuring cup (5 × <span class="fr"><span>1</span><span>4</span></span>), five glasses of <span class="fr"><span>3</span><span>4</span></span> cup of milk fill a jug (5 × <span class="fr"><span>3</span><span>4</span></span>), 10 of 15 cupcakes get sprinkles (a fraction of a set), 3 of 5 rows of cookies get iced (<span class="fr"><span>3</span><span>5</span></span> of 20), and 3 of 4 rows of muffins are sold (<span class="fr"><span>3</span><span>4</span></span> of 36). The measuring cups show the improper fraction becoming a mixed number on their marks. The Castle Banquet Hall kit covers the same lessons with different numbers. Lessons 4.08.03, 4.08.06 and 4.08.08 are left out to keep the walk to five stations.</p></section>
+<section id="setup"><h2>Set up the room</h2><ol class="steps">
+<li><b>Pick today's lesson</b> in the table below and download just its files. Each lesson needs only 1 pieces.</li>
+<li><b>Upload</b> them to My Files at xr.optimaed.com, then bring them into your Arthur room.</li>
+<li><b>Let it play.</b> Each station runs for about 7 seconds, then holds still on the scene that shows the answer. If the motion doesn't play in Arthur, the final scene still shows everything students need.</li>
+<li><b>Write the question</b> for today's station on a sticky note or the room&#8217;s whiteboard in Arthur. The questions are below.</li></ol>
+<table class="kit lessons"><thead><tr><th>Lesson</th><th>Set up</th><th>Files</th></tr></thead><tbody>
+<tr><td><b>4.08.01</b><br><a href="lessons/bakery-kitchen-4.08.01.zip" download>⬇ 1 file (.zip)</a></td><td>Upload the station file and place it in the room. It plays for about 7 seconds, then holds on the final scene.</td><td>Station 1: Sugar (4.08.01)</td></tr>
+<tr><td><b>4.08.02</b><br><a href="lessons/bakery-kitchen-4.08.02.zip" download>⬇ 1 file (.zip)</a></td><td>Upload the station file and place it in the room. It plays for about 7 seconds, then holds on the final scene.</td><td>Station 2: Milk (4.08.02)</td></tr>
+<tr><td><b>4.08.04</b><br><a href="lessons/bakery-kitchen-4.08.04.zip" download>⬇ 1 file (.zip)</a></td><td>Upload the station file and place it in the room. It plays for about 7 seconds, then holds on the final scene.</td><td>Station 3: Cupcakes (4.08.04)</td></tr>
+<tr><td><b>4.08.05</b><br><a href="lessons/bakery-kitchen-4.08.05.zip" download>⬇ 1 file (.zip)</a></td><td>Upload the station file and place it in the room. It plays for about 7 seconds, then holds on the final scene.</td><td>Station 4: Cookies (4.08.05)</td></tr>
+<tr><td><b>4.08.07</b><br><a href="lessons/bakery-kitchen-4.08.07.zip" download>⬇ 1 file (.zip)</a></td><td>Upload the station file and place it in the room. It plays for about 7 seconds, then holds on the final scene.</td><td>Station 5: Muffins (4.08.07)</td></tr>
+</tbody></table>
+<p class="note"><b>Want the whole walk?</b> The full kit has every station plus a walk-through scene with the whole kitchen with all five stations, all playing at once. Animations have not been tested in Arthur yet. The measuring cup has a mark every <span class="fr"><span>1</span><span>4</span></span> cup up to 2 cups. The milk jug has a mark every <span class="fr"><span>1</span><span>4</span></span> cup up to 4 cups. Cupcakes, cookies and muffins sit in neat rows so the equal groups are easy to see.</p></section>
+<section><h2>The stations</h2><p>One per lesson. Students watch, then answer. None of these numbers come from the lesson's Independent Practice.</p>
+<div class="order"><span class="tag">4.08.01</span><b>Unit fraction times a whole number</b>
+<div class="card">“The baker pours 5 scoops of <span class="fr"><span>1</span><span>4</span></span> cup of sugar. How much sugar is in the measuring cup?”</div><dl><dt>Watch</dt><dd>Five little <span class="fr"><span>1</span><span>4</span></span>-cup scoops tip into the measuring cup, one at a time. The sugar climbs one mark with each scoop.</dd><dt>Answer</dt><dd><span class="fr"><span>5</span><span>4</span></span> cups, which is 1 <span class="fr"><span>1</span><span>4</span></span> cups. 5 × <span class="fr"><span>1</span><span>4</span></span> = <span class="fr"><span>5</span><span>4</span></span> = 1 <span class="fr"><span>1</span><span>4</span></span></dd><dt>Notice</dt><dd>"Four scoops made 1 cup, and one more is a quarter."</dd><dt>Then ask</dt><dd>How many scoops would make 2 cups?</dd></dl></div>
+<div class="order"><span class="tag">4.08.02</span><b>Fraction times a whole number</b>
+<div class="card">“Five glasses each hold <span class="fr"><span>3</span><span>4</span></span> cup of milk. They all go into the jug. How much milk is in the jug?”</div><dl><dt>Watch</dt><dd>Each glass empties into the big jug, one at a time. The milk climbs 3 marks each time.</dd><dt>Answer</dt><dd><span class="fr"><span>15</span><span>4</span></span> cups, which is 3 <span class="fr"><span>3</span><span>4</span></span> cups. 5 × <span class="fr"><span>3</span><span>4</span></span> = <span class="fr"><span>15</span><span>4</span></span> = 3 <span class="fr"><span>3</span><span>4</span></span></dd><dt>Notice</dt><dd>"Each glass adds 3 quarter marks."</dd><dt>Then ask</dt><dd>Is the answer more or less than 5 cups? Why does that make sense?</dd></dl></div>
+<div class="order"><span class="tag">4.08.04</span><b>Fraction of a set</b>
+<div class="card">“The tray has 15 cupcakes. What fraction of them get sprinkles?”</div><dl><dt>Watch</dt><dd>Sprinkles appear on the cupcakes one at a time, row by row. Two of the three rows get them.</dd><dt>Answer</dt><dd><span class="fr"><span>10</span><span>15</span></span> have sprinkles, which is <span class="fr"><span>2</span><span>3</span></span>. 2 of 3 equal rows.</dd><dt>Notice</dt><dd>"10 out of 15, and that's 2 rows out of 3."</dd><dt>Then ask</dt><dd>What fraction have no sprinkles?</dd></dl></div>
+<div class="order"><span class="tag">4.08.05</span><b>Fraction of a whole number</b>
+<div class="card">“The baker ices <span class="fr"><span>3</span><span>5</span></span> of the 20 cookies. How many cookies get icing?”</div><dl><dt>Watch</dt><dd>Twenty cookies sit in 5 rows of 4. Icing appears on them row by row until 3 rows are iced.</dd><dt>Answer</dt><dd>12 cookies. 20 ÷ 5 = 4 in each row, and 3 × 4 = 12</dd><dt>Notice</dt><dd>"Five rows of 4, and 3 rows are iced."</dd><dt>Then ask</dt><dd>How many cookies are plain? What fraction is that?</dd></dl></div>
+<div class="order"><span class="tag">4.08.07</span><b>Word problems</b>
+<div class="card">“The rack holds 36 muffins. By noon, <span class="fr"><span>3</span><span>4</span></span> of them are sold. How many are sold? How many are left?”</div><dl><dt>Watch</dt><dd>Thirty-six muffins sit in 4 rows of 9. Row by row, the muffins lift off the rack and go into the bakery box until only one row is left.</dd><dt>Answer</dt><dd>27 sold and 9 left. 36 ÷ 4 = 9 in each row, 3 × 9 = 27, and 36 − 27 = 9</dd><dt>Notice</dt><dd>"Four rows of 9, and 3 rows went in the box."</dd><dt>Then ask</dt><dd>How would a bar model show the muffins?</dd></dl></div>
+</section>
+<section class="two"><div><h2>Questions to ask</h2><ul class="tidy"><li>How many equal groups do you see? How many are in each?</li><li>What does each mark on the cup stand for?</li><li>Is the answer more or less than 1 whole cup?</li><li>Say it as a multiplication.</li></ul></div><div><h2>Mix-ups to watch for</h2><ul class="tidy"><li>Multiplying the denominator too: 5 × <span class="fr"><span>1</span><span>4</span></span> = <span class="fr"><span>5</span><span>20</span></span>.</li><li>Reading <span class="fr"><span>15</span><span>4</span></span> cups as 15 cups.</li><li>Counting cupcakes with sprinkles and writing <span class="fr"><span>10</span><span>5</span></span>.</li><li>Finding <span class="fr"><span>1</span><span>5</span></span> of 20 and stopping there.</li></ul></div></section>
+<section class="two"><div><h2>Make it easier</h2><ul class="tidy"><li>Count the marks aloud as the cup fills.</li><li>Start with the cupcakes and the cookies.</li><li>Use the Fraction Bars or Counters tool in the library first.</li></ul></div><div><h2>Make it harder</h2><ul class="tidy"><li>How much sugar would 9 scoops make?</li><li>How many muffins would <span class="fr"><span>5</span><span>6</span></span> of 36 be?</li><li>Make up a bakery problem for a partner.</li></ul></div></section>
+<section><h2>What students turn in</h2><p>Same as the weekly VR page: students take a photo or a 30-second video in the headset and upload it to the Canvas assignment.</p><ul class="tidy"><li><b>Photo:</b> the station at its final scene, with the student pointing to the marks or rows that show the answer.</li><li><b>30-second video:</b> the student reads the question, shows the station and says the answer in a full sentence: "The cup has 1 <span class="fr"><span>1</span><span>4</span></span> cups of sugar, because 4 scoops made 1 cup and one more is a quarter…"</li><li><b>No headset?</b> Use the Fraction Bars or Counters tool in the Math Tools Library and turn in a picture.</li></ul></section>
+<section><h2>What's in the kit</h2><table class="kit"><thead><tr><th>Piece</th><th>Size in VR</th><th>File</th></tr></thead><tbody>
+<tr><td>Station 1: Sugar (4.08.01)</td><td>220 × 65 cm counter</td><td><a href="pieces/station-1-sugar.glb" download><code>station-1-sugar.glb</code></a></td></tr>
+<tr><td>Station 2: Milk (4.08.02)</td><td>220 × 65 cm counter</td><td><a href="pieces/station-2-milk.glb" download><code>station-2-milk.glb</code></a></td></tr>
+<tr><td>Station 3: Cupcakes (4.08.04)</td><td>220 × 65 cm counter</td><td><a href="pieces/station-3-cupcakes.glb" download><code>station-3-cupcakes.glb</code></a></td></tr>
+<tr><td>Station 4: Cookies (4.08.05)</td><td>220 × 65 cm counter</td><td><a href="pieces/station-4-cookies.glb" download><code>station-4-cookies.glb</code></a></td></tr>
+<tr><td>Station 5: Muffins (4.08.07)</td><td>240 × 65 cm counter</td><td><a href="pieces/station-5-muffins.glb" download><code>station-5-muffins.glb</code></a></td></tr>
+</tbody></table><p class="note">.glb files work in Arthur and most other VR and 3D apps. Pieces are VR size: big enough to grab in a headset.</p></section>
+<p class="note">OAO Math · Grade 4 · Unit 8 (modern) · VR story kit. Made to match the Math Manipulatives Library.</p></main></body></html>
