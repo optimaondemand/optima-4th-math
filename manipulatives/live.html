@@ -17,6 +17,7 @@ body{min-height:100vh}
 .lv-q span{font-weight:600;color:var(--mute)}
 .lv-field[hidden]{display:none}
 .lv-field .om-hint{font-weight:600;margin:0}
+.lv-or{color:var(--mute);font-weight:700}
 .lv-warn{background:var(--yellow-l);border-left:5px solid var(--yellow);border-radius:10px;padding:.6rem .8rem;margin:.6rem 0}
 .lv-err{color:var(--red,#D2453B);font-weight:700;min-height:1.3em;margin:.3rem 0}
 /* join */
@@ -92,15 +93,19 @@ body.lv-anon .lv-tile .nm .who::before{content:attr(data-n);visibility:visible}
     return Object.keys(groups).map(function (g) { return '<optgroup label="' + esc(g) + '">' + groups[g].map(function (t) { return '<option value="' + t.id + '"' + (t.id === sel ? ' selected' : '') + '>' + esc(t.name) + '</option>'; }).join('') + '</optgroup>'; }).join('');
   }
   /* what to send: a tool, a lesson's tools, or a pasted tool/setup link */
+  /* the tool scripts don't load on this page, so check tool ids against the catalog */
+  function isTool(id) { return OAOM_DATA.tools.some(function (x) { return x.id === id; }); }
   /* the start and Send screens: pick ONE of three ways (tabs), and only that box shows */
   function readChoice(root) {
     var box = $('.lv-pick', root), mode = box ? box.dataset.mode : 'tool';
     if (mode === 'link') {
-      var link = ($('[data-f="link"]', root).value || '').trim();
-      if (!link) return { err: 'Paste the link from your tool’s Share box first.' };
+      var link = ($('[data-f="link"]', root).value || '').trim(), pick = $('[data-f="saved"]', root);
+      if (!link && pick && pick.value) { var it = OAOM.saved.list().filter(function (x) { return x.id === pick.value; })[0];
+        if (it && isTool(it.t)) return { t: it.t, s: it.s ? (typeof it.s === 'string' ? it.s : OAOM.enc(it.s)) : null, name: it.name }; }
+      if (!link) return { err: pick ? 'Pick one of your setups, or paste a link.' : 'Paste the link from your tool’s Share box first.' };
       var m = link.match(/[?&]t=([a-z0-9]+)/i), l = link.match(/[?&]lesson=([0-9.]+)/), s = link.match(/#s=([^&]+)/);
       if (l && OAOM_DATA.lessonById(l[1])) return { lesson: l[1] };
-      if (m && OAOM.tools[m[1]]) return { t: m[1], s: s ? s[1] : null };
+      if (m && isTool(m[1])) return { t: m[1], s: s ? s[1] : null };
       return { err: 'That isn’t a link to one tool. Open the tool, set it up, tap Share, and copy the student link.' };
     }
     if (mode === 'lesson') {
@@ -111,13 +116,22 @@ body.lv-anon .lv-tile .nm .who::before{content:attr(data-n);visibility:visible}
     }
     return { t: $('[data-f="tool"]', root).value, s: null };
   }
-  function choiceName(c) { return c.lesson ? 'Tools for lesson ' + c.lesson : OAOM.meta(c.t).name + (c.s ? ' (your setup)' : ''); }
+  function choiceName(c) { return c.lesson ? 'Tools for lesson ' + c.lesson : c.name ? c.name + ' (' + OAOM.meta(c.t).name + ')' : OAOM.meta(c.t).name + (c.s ? ' (your setup)' : ''); }
   function chooser(sel) {
     return '<div class="lv-pick" data-mode="tool"><p class="lv-q">What should students open? <span>Pick one.</span></p>' +
       '<div class="om-seg" role="group" aria-label="What students open"><button type="button" data-mode="tool" aria-pressed="true">One tool</button><button type="button" data-mode="lesson" aria-pressed="false">A lesson’s tools</button><button type="button" data-mode="link" aria-pressed="false">A setup I made</button></div>' +
       '<label class="lv-field" data-show="tool">Tool<select data-f="tool">' + toolOptions(sel || 'discs') + '</select></label>' +
       '<label class="lv-field" data-show="lesson" hidden>Lesson number<input data-f="lesson" placeholder="Like 4.06.02" autocomplete="off"><span class="om-hint">Students get every tool tagged for that lesson, as tabs.</span></label>' +
-      '<label class="lv-field" data-show="link" hidden>Link from the tool’s Share box<input data-f="link" placeholder="Paste the student link" autocomplete="off"><span class="om-hint">Open a tool, set it up the way you want, tap Share and copy the student link.</span></label></div>';
+      setupField() + '</div>';
+  }
+  /* "A setup I made": the 10 newest from My setups (saved in this browser), and a paste box for any other link */
+  function setupField() {
+    var list = OAOM.saved.list().filter(function (x) { return x && isTool(x.t); }).slice(0, 10);
+    var paste = '<input data-f="link" placeholder="Paste a student link from a tool’s Share box" autocomplete="off">';
+    if (!list.length) return '<div class="lv-field" data-show="link" hidden><span>A setup I made</span><p class="om-hint">You have no saved setups in this browser yet. To save one: open a tool, set it up, then tap <b>More ▾ → Save setup</b>. Or paste a tool link here:</p>' + paste + '</div>';
+    return '<div class="lv-field" data-show="link" hidden><label for="lv-saved">My setups <span class="om-hint" style="display:inline">(newest first)</span></label><select id="lv-saved" data-f="saved">' +
+      list.map(function (x) { return '<option value="' + esc(x.id) + '">' + esc(x.name || OAOM.meta(x.t).name) + ' · ' + esc(OAOM.meta(x.t).name) + '</option>'; }).join('') + '</select>' +
+      '<p class="lv-or" style="margin:.5rem 0 .1rem">or paste a link</p>' + paste + '</div>';
   }
   document.addEventListener('click', function (e) {
     var b = e.target.closest('.lv-pick [data-mode]'); if (!b || b.classList.contains('lv-pick')) return;
