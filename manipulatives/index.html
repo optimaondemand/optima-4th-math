@@ -100,6 +100,38 @@ details.ways .ways-grid{margin-top:1rem}
 .nt-show .pair>div{border:4px solid var(--navy);border-radius:20px;min-height:36vh;display:flex;align-items:center;justify-content:center;padding:1rem}
 .nt-show .pair svg{max-height:40vh;max-width:100%}
 .lib-body{max-width:1180px;margin:0 auto;padding:0 1rem 3rem}
+/* two ways in, from the hero */
+.lib-hero{padding:1.2rem 1rem 1.5rem}
+.hero-go{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.9rem}
+.hero-btn{display:inline-flex;align-items:center;gap:.5rem;border:2px solid rgba(255,255,255,.5);background:transparent;color:#fff;border-radius:999px;padding:.55em 1.2em;font:inherit;font-weight:800;font-size:1.05rem;cursor:pointer;min-height:48px}
+.hero-btn:hover{border-color:var(--yellow);color:var(--yellow)}
+.hero-btn[aria-current="true"]{background:var(--yellow);border-color:var(--yellow);color:var(--navy)}
+.hero-btn:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.vsearch{max-width:1180px;margin:.9rem auto 0;padding:0 1rem}
+.vsearch[hidden]{display:none}
+.vsearch .lookup{margin:0;box-shadow:var(--shadow);max-width:none}
+/* topic shortcuts */
+.topics{display:flex;flex-wrap:wrap;gap:.35rem;margin:0 0 1rem}
+.topics button{border:2px solid var(--line);background:#fff;border-radius:999px;padding:.25em .85em;font:inherit;font-weight:700;font-size:.92rem;cursor:pointer;min-height:38px}
+.topics button:hover{border-color:var(--violet);color:var(--violet)}
+.topics button[aria-pressed="true"]{background:var(--violet);border-color:var(--violet);color:#fff}
+/* tool cards: a picture of the tool, its name, one line, Open tool */
+.cards .card{padding:0;overflow:hidden;gap:0}
+.card .pv{background:var(--violet-l);display:flex;align-items:center;justify-content:center;height:112px}
+.card[data-src="model"] .pv{background:var(--green-l)}
+.card .pv svg{width:92px;height:92px}
+.card .bd{padding:.8rem 1rem 1rem;display:flex;flex-direction:column;gap:.45rem;flex:1}
+.card .bd .om-row{margin-top:auto}
+.card .gr{font-size:.8rem;font-weight:700;color:var(--mute)}
+.card .sec{border-top:1px solid var(--line);padding-top:.4rem;margin-top:.2rem}
+.card .sec>summary{color:var(--mute)}
+.card .sec .kitl{margin:.35rem 0}
+.empty-acts{display:flex;flex-wrap:wrap;gap:.5rem;margin:.4rem 0 1rem}
+/* lesson view: the best tool first, VR kits below the math tools */
+.lres .lead{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:0 0 .9rem}
+.lres .lead .om-btn.primary{min-height:46px;font-size:1.02rem;padding:.3em 1.1em}
+.lres .lsec{font-family:'Nunito',sans-serif;font-size:.85rem;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);margin:1.1rem 0 .5rem}
+.lres .lidea{background:var(--yellow-l);border-radius:10px;padding:.45rem .7rem;font-size:.92rem;margin:0 0 .8rem}
 .pills{display:flex;gap:.35rem;flex-wrap:wrap;align-items:center;margin:.2rem 0 1rem}
 .pills b{margin-right:.3rem;color:var(--mute);font-size:.9rem}
 .pills button{border:2px solid var(--line);background:#fff;border-radius:999px;padding:.25em .8em;font-weight:700;cursor:pointer;min-height:36px}
@@ -291,12 +323,8 @@ select.fsel{border:2px solid var(--line);border-radius:999px;padding:.3em .8em;m
   <svg class="deco" viewBox="0 0 300 200" aria-hidden="true"><circle cx="60" cy="60" r="40" fill="#7C4DFF"/><circle cx="150" cy="60" r="40" fill="#2F6FDE"/><circle cx="240" cy="60" r="40" fill="#23915A"/><rect x="20" y="130" width="260" height="30" fill="#F2B705"/><path d="M20 130v30M85 130v30M150 130v30M215 130v30" stroke="#0E1C42" stroke-width="4"/></svg>
   <div class="lib-wrap">
     <h1>Math Manipulatives Library</h1>
-    <p>Hand students a manipulative, any time, for any problem. These are open, on-screen versions of every tool in the Dimensions Math kits from Pre-K to Grade 5, plus the bar models, number bonds and number lines from the books. Share a link, put one on a Canvas page, or project it.</p>
-    <div class="lookup" role="search">
-      <label for="q">Which tools fit a lesson?</label>
-      <input id="q" list="lessonlist" placeholder="Lesson number (4.06.02) or topic (rounding)" autocomplete="off">
-      <datalist id="lessonlist"></datalist>
-    </div>
+    <p>On-screen versions of the Dimensions Math kit tools, Pre-K to Grade 5. Open one, set up a problem, and share it with students.</p>
+    <div class="hero-go"><button type="button" class="hero-btn" data-go="lessons"><span aria-hidden="true">📘</span> Find tools for a lesson</button><button type="button" class="hero-btn" data-go="tools"><span aria-hidden="true">🧮</span> Browse all tools</button></div>
   </div>
 </header>
 
@@ -322,6 +350,7 @@ select.fsel{border:2px solid var(--line);border-radius:999px;padding:.3em .8em;m
       </ul></li>
   </ul>
 </nav>
+<div class="vsearch" id="lsearch" hidden><div class="lookup" role="search"><label for="q">Find tools for a lesson</label><input id="q" type="search" list="lessonlist" placeholder="Lesson number or topic, like 4.06.02 or comparing fractions" autocomplete="off"><datalist id="lessonlist"></datalist></div></div>
 <div class="lib-filters" id="libfilters" hidden><div class="fgrp" id="fgrp" role="group" aria-label="Grade"></div><p class="fcount" id="fcount" role="status" aria-live="polite"></p></div>
 <main class="lib-body" id="view"></main>
 
@@ -332,7 +361,7 @@ select.fsel{border:2px solid var(--line);border-radius:999px;padding:.3em .8em;m
       <h3><span class="n">1</span>Hand out a blank tool</h3>
       <p>Give students the manipulative itself, ready for any problem: the lesson, the workbook, homework or just exploring.</p>
       <ol><li>Open any tool below.</li><li>Tap <b>Share</b> right away, without changing anything.</li><li>Send the student link, show the QR code, or paste the embed code into a Canvas page.</li></ol>
-      <p class="om-hint" style="margin:0">Want just the tool with no directions? Untick <b>Include the how-to directions</b> in the Share box.</p>
+      <p class="om-hint" style="margin:0">Want just the tool with no directions? Untick <b>Show built-in tool help</b> in the Share box. Your own instructions still show.</p>
       <div class="om-row"><a class="om-btn small green" id="ex-blank" target="_blank" rel="noopener">See a blank disc mat ↗</a></div>
     </article>
     <article class="way setup">
@@ -393,8 +422,13 @@ select.fsel{border:2px solid var(--line);border-radius:999px;padding:.3em .8em;m
   var toolById = {}; D.tools.forEach(function (t) { toolById[t.id] = t; });
   var view = document.getElementById('view');
   function store(k, v) { try { if (v === undefined) return localStorage.getItem('oaom.' + k); localStorage.setItem('oaom.' + k, v); } catch (e) { return null; } }
-  var st = { v: store('v') || 'tools', g: store('g') === 'all' ? 'all' : +(store('g') || 4), tg: store('tg') || 'all', grp: 'all', find: '', kb: store('kb') || '', pick: [], duo: false };
+  var st = { v: store('v') || 'tools', g: store('g') && store('g') !== 'all' ? +store('g') : 'all', tg: store('tg') || 'all', grp: 'all', find: '', kb: store('kb') || '', pick: [], duo: false };
   if (!/^(all|-1|[0-5])$/.test(st.tg)) st.tg = 'all';
+  if (!/^[3-5]$/.test(String(st.g))) st.g = 'all';
+  /* a link from a course: index.html?grade=4 opens with Grade 4 picked (lessons and tools); &view=lessons or &view=tools picks the view */
+  var UP = new URLSearchParams(location.search), UG = UP.get('grade');
+  if (UG && /^(-1|[0-5])$/.test(UG)) { st.tg = UG; if (+UG >= 3) st.g = +UG; }
+  if (/^(lessons|tools|mine|live)$/.test(UP.get('view') || '')) st.v = UP.get('view');
 
   /* Official Dimensions Math classroom kit contents (singaporemath.com, Grades 3–5) mapped to tools */
   var KIT = {
@@ -414,25 +448,31 @@ select.fsel{border:2px solid var(--line);border-radius:999px;padding:.3em .8em;m
   function toolLink(t) { return OAOM.toolURL(t.t, t.p ? Object.assign({}, t.p) : null); }
   function openBtn(href, label, cls) { return '<a class="om-btn small ' + (cls || '') + '" href="' + esc(href) + '" target="_blank" rel="noopener">' + label + '</a>'; }
 
+  /* one lesson: the best tool first, the other math tools next to it, and VR story kits in their own section below */
   function lessonCard(l) {
+    var t0 = l.tools[0], m0 = toolById[t0.t];
     var h = '<article class="lres"><h2>Lesson ' + l.id + ': ' + esc(l.title) + '</h2><p class="meta">Grade ' + l.g + ' · Unit ' + (+l.unit.slice(2)) + ': ' + esc(l.unitName) + ' · <a href="' + esc(l.url) + '" target="_blank" rel="noopener">Open the lesson ↗</a></p>' +
-      '<div class="om-row" style="margin:0 0 .8rem">' + openBtn(OAOM.lessonURL(l.id), 'Open these ' + l.tools.length + ' tools as tabs', 'primary') + '<button class="om-btn small" data-lshare="' + l.id + '">Share with students</button>' + openBtn(OAOM.lessonURL(l.id, '&board=1'), 'Big screen') + '</div><div class="ltools">';
+      '<div class="lead">' + openBtn(toolLink(t0), 'Open ' + esc(m0.name), 'primary') + (l.tools.length > 1 ? openBtn(OAOM.lessonURL(l.id), 'Open all ' + l.tools.length + ' tools') : '') + '<button class="om-btn small" data-lshare="' + l.id + '">Share with students</button></div>' +
+      (t0.idea ? '<p class="lidea"><b>Idea for ' + esc(m0.name) + ':</b> ' + fracTxt(t0.idea) + (t0.tip ? ' <span style="color:var(--mute)">' + fracTxt(t0.tip) + '</span>' : '') + '</p>' : '') +
+      '<h3 class="lsec">Math tools for this lesson</h3><div class="ltools">';
     l.tools.forEach(function (t, i) {
       var m = toolById[t.t];
       h += '<div class="ltool' + (i === 0 ? ' main' : '') + '"><div class="hd">' + I[t.t] + '<span>' + esc(m.name) + '<br><small class="role">' + (i === 0 ? 'Best fit' : 'Also fits') + '</small></span></div>' +
         '<div class="try">' + esc(m.what) + '</div>' +
-        (t.idea ? '<div class="tip"><b>Idea for this lesson:</b> ' + esc(t.idea) + '</div>' : '') +
-        (t.tip ? '<div class="tip"><b>Teacher tip:</b> ' + esc(t.tip) + '</div>' : '') +
-        '<div class="om-row">' + openBtn(toolLink(t), 'Open') + '<button class="om-btn small" data-tshare="' + l.id + '|' + i + '">Share</button></div></div>';
+        (i > 0 && t.idea ? '<div class="tip"><b>Idea for this lesson:</b> ' + fracTxt(t.idea) + '</div>' : '') +
+        (i > 0 && t.tip ? '<div class="tip"><b>Teacher tip:</b> ' + fracTxt(t.tip) + '</div>' : '') +
+        '<div class="om-row">' + openBtn(toolLink(t), 'Open', i === 0 ? 'primary' : '') + '<button class="om-btn small" data-tshare="' + l.id + '|' + i + '">Share</button><a class="om-btn small" href="' + esc(OAOM.toolURL(t.t, t.p ? Object.assign({}, t.p) : null, '&board=1')) + '" target="_blank" rel="noopener">Projector</a></div></div>';
     });
     h += '</div>';
-    storiesFor(l.id).forEach(function (k) {
+    var ks = storiesFor(l.id);
+    if (ks.length) h += '<h3 class="lsec">VR story kits for this lesson</h3>';
+    ks.forEach(function (k) {
       var od = k.lessonOrders[l.id];
-      h += '<div class="lstory"><img src="' + storyBase(k) + 'thumb.jpg" alt="" loading="lazy"><div><div class="lst-t">🥽 VR story kit for this lesson: <b>' + esc(k.title) + '</b> <span class="badge model">' + esc(k.feel) + '</span></div>' +
+      h += '<div class="lstory"><img src="' + storyBase(k) + 'thumb.jpg" alt="" loading="lazy"><div><div class="lst-t">🥽 <b>' + esc(k.title) + '</b> <span class="badge model">' + esc(k.feel) + '</span></div>' +
         '<p class="lst-card">“' + fracTxt(od.card) + '”</p><p class="lst-meta"><b>Answer:</b> ' + fracTxt(od.ans) + (od.ask ? ' · <b>Then ask:</b> ' + fracTxt(od.ask) : '') + '</p>' +
         (od.setup ? '<p class="lst-meta"><b>Set up:</b> ' + fracTxt(od.setup) + '</p>' : '') +
-        '<div class="om-row">' + (od.files ? '<a class="om-btn small primary" href="' + storyBase(k) + 'lessons/' + k.id + '-' + l.id + '.zip" download title="' + esc(od.files.join(', ')) + '">⬇ This lesson\'s files (' + od.files.length + ')</a>' : '') +
-        '<a class="om-btn small' + (od.files ? '' : ' primary') + '" href="' + storyBase(k) + 'index.html" target="_blank" rel="noopener">Read the teaching guide ↗</a><a class="om-btn small" href="' + storyBase(k) + k.id + '.zip" download>Whole kit (.zip)</a></div></div></div>';
+        '<div class="om-row">' + (od.files ? '<a class="om-btn small" href="' + storyBase(k) + 'lessons/' + k.id + '-' + l.id + '.zip" download title="' + esc(od.files.join(', ')) + '">⬇ This lesson\'s files (' + od.files.length + ')</a>' : '') +
+        '<a class="om-btn small" href="' + storyBase(k) + 'index.html" target="_blank" rel="noopener">Read the teaching guide ↗</a><a class="om-btn small" href="' + storyBase(k) + k.id + '.zip" download>Whole kit (.zip)</a></div></div></div>';
     });
     return h + '</article>';
   }
@@ -510,12 +550,13 @@ select.fsel{border:2px solid var(--line);border-radius:999px;padding:.3em .8em;m
       count(res.length, 'lesson', 'lessons');
       if (all.length === 1) h += lessonCard(all[0]);
       else if (res.length) { h += '<p class="empty">' + (shown.length < res.length ? 'Showing ' + shown.length + ' of ' + res.length + ' ' : res.length + ' ') + gl + 'lesson' + (res.length === 1 ? '' : 's') + ' match “' + esc(st.find) + '”' + (sg !== 'all' && res.length < all.length ? ' (' + (all.length - res.length) + ' more in other grades)' : '') + ':</p>'; shown.forEach(function (l) { h += lessonCard(l); }); if (shown.length < res.length) h += '<p><button class="om-btn" id="findmore">Show ' + Math.min(12, res.length - shown.length) + ' more</button></p>'; }
-      else if (all.length) h += '<p class="empty">No ' + gl + 'lessons match “' + esc(st.find) + '”. ' + all.length + ' match in other grades: pick All grades above.</p>';
-      else h += '<p class="empty">No lesson matches “' + esc(st.find) + '”. Try a number like 3.09.02.</p>';
-      h += '<p><button class="om-btn small" id="clearfind">Show all lessons</button></p>';
+      else if (all.length) h += '<p class="empty">No ' + gl + 'lessons match “' + esc(st.find) + '”. ' + all.length + ' match in other grades.</p>';
+      else h += '<p class="empty">No lesson matches “' + esc(st.find) + '”. Try a lesson number like 4.06.02, or a topic like fractions.</p>';
+      h += '<div class="empty-acts"><button class="om-btn small' + (res.length ? '' : ' primary') + '" id="clearfind">Clear search</button>' + (!res.length && all.length && sg !== 'all' ? '<button class="om-btn small primary" id="allgr">Search all grades</button>' : '') + '</div>';
       view.innerHTML = h; bindShare();
       var fm = document.getElementById('findmore'); if (fm) fm.onclick = function () { var n = st.more; st.more += 12; render(); var cardsNow = view.querySelectorAll('article.lres'); if (cardsNow[n]) { var hh = cardsNow[n].querySelector('h2'); hh.setAttribute('tabindex', '-1'); hh.focus(); } };
-      document.getElementById('clearfind').onclick = function () { st.find = ''; document.getElementById('q').value = ''; render(); }; return;
+      document.getElementById('clearfind').onclick = function () { st.find = ''; var qq = document.getElementById('q'); qq.value = ''; render(); qq.focus(); };
+      var ag = document.getElementById('allgr'); if (ag) ag.onclick = function () { st.g = 'all'; store('g', 'all'); render(); }; return;
     }
     lessonFilters();
     var inG = D.lessons.filter(function (l) { return st.g === 'all' || l.g === st.g; });
@@ -540,36 +581,60 @@ select.fsel{border:2px solid var(--line);border-radius:999px;padding:.3em .8em;m
     bindShare();
   }
 
+  /* topic shortcuts: one tap narrows the cards to a strand */
+  var TOPICS = [['all', 'All topics'], ['Fractions & Decimals', 'Fractions & Decimals'], ['Geometry', 'Geometry'], ['Place Value', 'Place Value'], ['Operations', 'Operations'], ['Models', 'Bar models & number lines'], ['Measurement', 'Measurement'], ['Counting & Early Number', 'Early number']];
   function renderTools() {
     filters(GRADES_ALL, st.tg, function (v) { st.tg = v; store('tg', st.tg); cards(); fgrp.querySelectorAll('[data-f]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.f === v); }); });
-    var h = '<div class="pills" role="group" aria-label="Find a tool">' +
-      '<input class="search" id="tsearch" type="search" placeholder="Search tools (fractions, angles…)" aria-label="Search tools" value="' + esc(st.ts || '') + '"><button class="om-btn small" id="duobtn" aria-expanded="' + st.duo + '" style="border-color:var(--green)">⧉ Side by side</button></div><div id="duopick"></div><div id="cardsout"></div>';
+    var tps = TOPICS.filter(function (t) { return t[0] === 'all' || D.groups.indexOf(t[0]) > -1; });
+    var h = '<div class="pills" role="search">' +
+      '<input class="search" id="tsearch" type="search" placeholder="Search tools, like fraction tiles or angles" aria-label="Search tools" value="' + esc(st.ts || '') + '"><button class="om-btn small" id="duobtn" aria-expanded="' + st.duo + '" style="border-color:var(--green)">⧉ Side by side</button></div>' +
+      '<div class="topics" role="group" aria-label="Topics">' + tps.map(function (t) { return '<button type="button" data-tp="' + esc(t[0]) + '" aria-pressed="' + (st.grp === t[0]) + '">' + esc(t[1]) + '</button>'; }).join('') + '</div><div id="duopick"></div><div id="cardsout"></div>';
     view.innerHTML = h;
     document.getElementById('duobtn').onclick = function () { st.duo = !st.duo; this.setAttribute('aria-expanded', st.duo); duoPicker(); };
+    view.querySelectorAll('[data-tp]').forEach(function (b) { b.onclick = function () { st.grp = b.dataset.tp; view.querySelectorAll('[data-tp]').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); cards(); }; });
     duoPicker();
     var si = document.getElementById('tsearch'); si.oninput = function () { st.ts = si.value; cards(); };
     cards();
   }
+  function toolMatch(q) {
+    var qf = q.replace(/[\s-]/g, ''), hit = {}; conceptsFor(q).forEach(function (c) { c.t.forEach(function (id) { hit[id] = 1; }); });
+    return function (t) { if (!q || hit[t.id]) return true; var tx = (t.name + ' ' + t.what + ' ' + t.kit + ' ' + t.g).toLowerCase(); return (' ' + tx.replace(/[^a-z0-9×÷]+/g, ' ')).indexOf(' ' + q.replace(/[^a-z0-9×÷]+/g, ' ')) > -1 || (q.length >= 6 && tx.replace(/[\s-]/g, '').indexOf(qf) > -1); };
+  }
   function cards() {
-    var q = norm(st.ts), qf = q.replace(/[\s-]/g, ''), hit = {}; conceptsFor(q).forEach(function (c) { c.t.forEach(function (id) { hit[id] = 1; }); });
-    var match = function (t) { if (!q || hit[t.id]) return true; var tx = (t.name + ' ' + t.what + ' ' + t.kit + ' ' + t.g).toLowerCase(); return (' ' + tx.replace(/[^a-z0-9×÷]+/g, ' ')).indexOf(' ' + q.replace(/[^a-z0-9×÷]+/g, ' ')) > -1 || (q.length >= 6 && tx.replace(/[\s-]/g, '').indexOf(qf) > -1); }, out = '';
+    var q = norm(st.ts), match = toolMatch(q), out = '';
+    var inGrade = function (t) { return st.tg === 'all' || t.grades.indexOf(+st.tg) > -1; }, inTopic = function (t) { return st.grp === 'all' || t.g === st.grp; };
     D.groups.forEach(function (gname) {
-      var list = D.tools.filter(function (t) { return t.g === gname && (st.tg === 'all' || t.grades.indexOf(+st.tg) > -1) && match(t); });
+      var list = D.tools.filter(function (t) { return t.g === gname && inGrade(t) && inTopic(t) && match(t); });
       if (!list.length) return;
       out += '<section class="group"><h2>' + esc(gname) + '</h2><div class="cards">';
       list.forEach(function (t) {
         var used = D.lessons.filter(function (l) { return (st.tg === 'all' || l.g === +st.tg) && l.tools.some(function (x) { return x.t === t.id; }); });
-        out += '<article class="card" data-src="' + t.src + '"><div class="hd">' + I[t.id] + '<div><h3>' + esc(t.name) + '</h3><div class="badges">' + runs(t.grades).map(function (r) { return '<span class="badge' + (isEarly(t) ? ' early' : '') + '">' + r + '</span>'; }).join('') + '<span class="badge ' + (t.src === 'kit' ? 'kit">Kit tool' : 'model">Book model') + '</span></div></div></div>' +
-          '<p class="what">' + esc(t.what) + '</p><p class="kitl"><b>Hands-on:</b> ' + esc(t.kit) + '<br><b>At home:</b> ' + esc(t.home) + '</p>' +
-          '<details><summary>Student directions</summary><ol style="margin:.3rem 0 0 1.1rem;padding:0">' + t.how.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol></details>' +
+        out += '<article class="card" data-src="' + t.src + '"><div class="pv" aria-hidden="true">' + I[t.id] + '</div><div class="bd">' +
+          '<h3>' + esc(t.name) + '</h3><div class="gr">' + runs(t.grades).join(', ') + ' · ' + (t.src === 'kit' ? 'Kit tool' : 'Book model') + '</div>' +
+          '<p class="what">' + esc(t.what) + '</p>' +
+          '<div class="om-row">' + openBtn(OAOM.toolURL(t.id), 'Open tool', 'primary') + '<button class="om-btn small" data-share="' + t.id + '">Share</button></div>' +
+          '<details class="sec"><summary>More: kit, at home, projector' + (vrSetFor(t.id) ? ', 3D' : '') + '</summary>' +
+          '<p class="kitl"><b>Hands-on kit:</b> ' + esc(t.kit) + '<br><b>At home:</b> ' + esc(t.home) + '</p>' +
+          '<div class="om-row" style="margin:.3rem 0">' + openBtn(OAOM.toolURL(t.id, null, '&board=1'), 'Projector mode') + vrBtn(t.id) + '</div>' +
+          '<details><summary>Student directions</summary><ol style="margin:.3rem 0 0 1.1rem;padding:0">' + t.how.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol></details>' +
           (isEarly(t) ? '<p class="early-note">Suggested for ' + runs(t.grades).join(', ') + '. No OAO lessons are tagged yet.</p>' :
           used.length ? '<details><summary>Fits ' + used.length + ' lesson' + (used.length === 1 ? '' : 's') + '</summary><div class="ll">' + used.map(function (l) { var tt = l.tools.filter(function (x) { return x.t === t.id; })[0]; return '<a href="' + esc(toolLink(tt)) + '" target="_blank" rel="noopener"><b>' + l.id + '</b> ' + esc(l.title) + '</a>'; }).join('') + '</div></details>' : '') +
-          '<div class="om-row">' + openBtn(OAOM.toolURL(t.id), 'Open', 'primary') + openBtn(OAOM.toolURL(t.id, null, '&board=1'), 'Big screen') + '<button class="om-btn small" data-share="' + t.id + '">Share</button>' + vrBtn(t.id) + '</div></article>';
+          '</details></div></article>';
       });
       out += '</div></section>';
     });
-    var co = document.getElementById('cardsout'); co.innerHTML = out || '<p class="empty">No tools match.</p>'; count(co.querySelectorAll('article.card').length, 'tool', 'tools');
+    var co = document.getElementById('cardsout');
+    if (!out) {
+      var others = D.tools.filter(function (t) { return match(t) && inTopic(t); }).length, anyTopic = D.tools.filter(function (t) { return match(t) && inGrade(t); }).length;
+      out = '<p class="empty">No tools match' + (q ? ' “' + esc(st.ts.trim()) + '”' : '') + (st.tg !== 'all' ? ' in ' + esc(GRADES_ALL.filter(function (g) { return g[0] === st.tg; })[0][1]) : '') + (st.grp !== 'all' ? ' under ' + esc(st.grp) : '') + '.' +
+        (st.tg !== 'all' && others ? ' ' + others + ' match in other grades.' : '') + '</p><div class="empty-acts">' +
+        (q ? '<button class="om-btn small primary" data-clr>Clear search</button>' : '') + (st.tg !== 'all' && others ? '<button class="om-btn small" data-allg>Search all grades</button>' : '') + (st.grp !== 'all' && anyTopic ? '<button class="om-btn small" data-allt>Show all topics</button>' : '') + '</div>';
+    }
+    co.innerHTML = out; count(co.querySelectorAll('article.card').length, 'tool', 'tools');
     co.querySelectorAll('[data-share]').forEach(function (b) { b.onclick = function () { OAOM.share(OAOM.toolShare(b.dataset.share, null)); }; });
+    var c1 = co.querySelector('[data-clr]'); if (c1) c1.onclick = function () { st.ts = ''; var si = document.getElementById('tsearch'); si.value = ''; cards(); si.focus(); };
+    var c2 = co.querySelector('[data-allg]'); if (c2) c2.onclick = function () { st.tg = 'all'; store('tg', 'all'); fgrp.querySelectorAll('[data-f]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.f === 'all'); }); cards(); };
+    var c3 = co.querySelector('[data-allt]'); if (c3) c3.onclick = function () { st.grp = 'all'; view.querySelectorAll('[data-tp]').forEach(function (x) { x.setAttribute('aria-pressed', x.dataset.tp === 'all'); }); cards(); };
   }
 
   /* ---------- side by side picker ---------- */
@@ -608,8 +673,9 @@ select.fsel{border:2px solid var(--line);border-radius:999px;padding:.3em .8em;m
     list.forEach(function (x) {
       var m = OAOM.meta(x.t), on = st.pick.indexOf(x.id) > -1;
       h += '<div class="srow"><input type="checkbox" data-pick="' + x.id + '"' + (on ? ' checked' : '') + ' aria-label="Pick ' + esc(x.name) + ' for a problem set">' + I[x.t] +
-        '<div><input class="nm" data-ren="' + x.id + '" value="' + esc(x.name) + '" aria-label="Name"><div class="sub">' + esc(m.name) + ' · saved ' + fmtDate(x.at) + '</div></div>' +
-        '<div class="acts">' + openBtn(OAOM.toolURL(x.t, x.s), 'Open') + '<button class="om-btn small" data-sshare="' + x.id + '">Share</button><button class="om-btn small" data-del="' + x.id + '">Delete</button></div></div>';
+        '<div><input class="nm" data-ren="' + x.id + '" value="' + esc(x.name) + '" aria-label="Name"><div class="sub">' + esc(m.name) + ' · saved ' + fmtDate(x.at) + (x.edited ? ' · edited ' + fmtDate(x.edited) : '') + '</div>' +
+        (x.s && x.s._task ? '<div class="sub" style="color:var(--ink)"><b>Task:</b> ' + fracTxt(x.s._task.length > 120 ? x.s._task.slice(0, 117) + '…' : x.s._task) + '</div>' : '<div class="sub">No student instructions</div>') + '</div>' +
+        '<div class="acts">' + openBtn(OAOM.toolURL(x.t, x.s, '&sid=' + x.id), 'Open or edit') + '<button class="om-btn small" data-sshare="' + x.id + '">Share</button><button class="om-btn small" data-del="' + x.id + '">Delete</button></div></div>';
     });
     h += '</div><aside class="setpanel"><h2>Make a problem set</h2>';
     if (st.pick.length < 2) h += '<p style="margin:0">Tick 2 to 8 setups. Students get one link and work through them in order with a <b>Next</b> button.</p><p class="om-hint">Picked so far: ' + st.pick.length + '</p>';
@@ -727,8 +793,8 @@ select.fsel{border:2px solid var(--line);border-radius:999px;padding:.3em .8em;m
   }
 
   function bindShare() {
-    view.querySelectorAll('[data-lshare]').forEach(function (b) { b.onclick = function () { OAOM.share(OAOM.lessonShare(b.dataset.lshare)); }; });
-    view.querySelectorAll('[data-tshare]').forEach(function (b) { b.onclick = function () { var p = b.dataset.tshare.split('|'), l = D.lessonById(p[0]), t = l.tools[+p[1]]; OAOM.share(OAOM.toolShare(t.t, t.p)); }; });
+    view.querySelectorAll('[data-lshare]').forEach(function (b) { b.onclick = function () { OAOM.share(OAOM.lessonShare(b.dataset.lshare, 0)); }; }); /* leads with the lesson's best tool; the box can switch to all its tools as tabs */
+    view.querySelectorAll('[data-tshare]').forEach(function (b) { b.onclick = function () { var p = b.dataset.tshare.split('|'); OAOM.share(OAOM.lessonShare(p[0], +p[1])); }; });
   }
 
 
@@ -942,6 +1008,8 @@ select.fsel{border:2px solid var(--line);border-radius:999px;padding:.3em .8em;m
   function render() {
     paintNav(); noFilters();
     if (!{ lessons: 1, tools: 1, kit: 1, guide: 1, mine: 1, talks: 1, puzzles: 1, facts: 1, games: 1, vr3d: 1 }[st.v]) st.v = 'tools';
+    document.getElementById('lsearch').hidden = st.v !== 'lessons';
+    document.querySelectorAll('[data-go]').forEach(function (b) { b.setAttribute('aria-current', b.dataset.go === st.v ? 'true' : 'false'); });
     ({ lessons: renderLessons, tools: renderTools, kit: renderKit, guide: renderGuide, mine: renderMine, talks: renderTalks, puzzles: renderPuzzles, facts: renderFacts, games: renderGames, vr3d: renderVR })[st.v]();
   }
   function goTab(v) { st.v = v; store('v', v); st.find = ''; render(); document.querySelector('.lib-nav').scrollIntoView({ behavior: 'smooth' }); }
@@ -950,6 +1018,8 @@ select.fsel{border:2px solid var(--line);border-radius:999px;padding:.3em .8em;m
   document.getElementById('go-duo').onclick = function () { st.duo = true; goTab('tools'); };
   /* coming back from a tool tab after saving a setup: refresh My setups */
   window.addEventListener('focus', function () { if (st.v === 'mine') renderMine(); });
+  /* the hero's two ways in */
+  document.querySelectorAll('[data-go]').forEach(function (b) { b.onclick = function () { goTab(b.dataset.go); var f = document.getElementById(b.dataset.go === 'lessons' ? 'q' : 'tsearch'); if (f) setTimeout(function () { f.focus({ preventScroll: true }); }, 50); }; });
   var q = document.getElementById('q'), qt;
   q.addEventListener('input', function () { clearTimeout(qt); qt = setTimeout(function () { st.find = q.value.trim(); st.v = 'lessons'; render(); }, 250); });
   /* deep link: index.html#4.06.02 */

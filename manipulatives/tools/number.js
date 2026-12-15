@@ -724,6 +724,9 @@
         return { v: x, w: neg ? '−' : 0, n: N, d: D, neg: neg };
       }
       function decPlaces(k) { var step = Math.abs(S.b - S.a) / k, dp = 0; while (dp < 3 && !isInt(step * Math.pow(10, dp))) dp++; return dp; }
+      /* what a screen reader hears for a mark: its value, like "Mark ¾" or "Mark 2 ⅓" (not "mark 3 of 4") */
+      var VUL = { '1/2': '½', '1/3': '⅓', '2/3': '⅔', '1/4': '¼', '3/4': '¾', '1/5': '⅕', '2/5': '⅖', '3/5': '⅗', '4/5': '⅘', '1/6': '⅙', '5/6': '⅚', '1/8': '⅛', '3/8': '⅜', '5/8': '⅝', '7/8': '⅞', '1/10': '⅒' };
+      function spoken(q) { if (!q.n) return String(q.w).replace('−', 'negative '); var f = VUL[q.n + '/' + q.d] || (q.n + '/' + q.d); return (q.w === '−' ? 'negative ' : q.w ? String(q.w).replace('−', 'negative ') + ' ' : '') + f; }
       function html(q) { if (!q.n) return q.w; return (q.w ? '<span class="mixed">' + q.w + O.frac(q.n, q.d) + '</span>' : O.frac(q.n, q.d)); }
       function hopSize(i, j, k) {
         var steps = Math.abs(j - i), a = S.a, b = S.b, size = (b - a) * steps / k;
@@ -755,7 +758,7 @@
             var on = S.dots.indexOf(L + ':' + i) > -1, sel = pend && pend[0] === L && pend[1] === i;
             if (sel) O.s('circle', { cx: x, cy: y, r: 13, fill: 'none', stroke: YEL, 'stroke-width': 4 }, v);
             var hit = O.s('rect', { x: x - Math.min(18, (X1 - X0) / k / 2), y: y - 26, width: Math.min(36, (X1 - X0) / k), height: 52, fill: 'transparent' }, v);
-            O.tap(hit, function () { tapTick(L, i); }, 'Mark ' + i + ' of ' + k, 'm' + L + '-' + i);
+            O.tap(hit, function () { tapTick(L, i); }, 'Mark ' + spoken(q) + (S.two ? (L ? ' on the bottom line' : ' on the top line') : '') + (on ? ', has a dot' : ''), 'm' + L + '-' + i);
             if (S.hop) hit.addEventListener('pointerdown', function (e0) { /* draw a hop by dragging from mark to mark */
               if (e0.button > 0) return; e0.preventDefault();
               var id = e0.pointerId, moved = false, prev = null;

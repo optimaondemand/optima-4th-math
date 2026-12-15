@@ -153,7 +153,7 @@ window.OAOM_DATA = (function () {
     counters: ['Array: drag across counters to flip them from red to yellow.', 'Drag the scissors between two columns to split the array.', 'Share: drag counters from the pile into the groups.', 'Make the groups equal. What is left over?'],
     hundred: ['Tap a number, or drag across numbers, to color them.', 'In Set up, choose a number to skip-count by. Those numbers light up.', 'Pick a second number to see where both colors land.', 'Look for a pattern. Say what you notice.'],
     dice: ['Pick dice, number cards or fact cards.', 'Tap Roll, or tap Next card.', 'For a number game, tap a box to place each digit.', 'Say your number or answer before you check.'],
-    fbars: ['The top bar is 1 whole.', 'Drag fraction tiles from the tray onto the bar. They line up end to end.', 'Drag a tile off the bar to take it away.', 'Do your tiles fill the whole? Read the sum below the bar.'],
+    fbars: ['The top bar is 1 whole.', 'Drag fraction tiles from the tray onto the bar, or tap a tile (or press Enter on it) to add it. They line up end to end.', 'With more than one row, pick a row first. New tiles go on that row.', 'Drag a tile off the bar, or tap it, to take it away. Undo takes back your last step.', 'Do your tiles fill the whole? Read the sum below the bar.'],
     fcircles: ['Each circle is 1 whole cut into equal slices.', 'Drag a slice from the tray into a circle, or drag across slices to shade them.', 'Fill a whole circle before you start the next one.', 'Read your amount as a fraction and as a mixed number.'],
     decgrid: ['One whole grid is 1.', 'Drag across squares to shade them.', 'A column of 10 small squares is 1 tenth.', 'Read your shaded amount as a decimal and as a fraction.'],
     money: ['Drag coins and bills from the tray onto the mat.', 'Drag money off the mat to take it away.', 'Count from the biggest bill or coin to the smallest.', 'Making change? Count up from the price, and drag the change into the box.'],
@@ -459,7 +459,7 @@ window.OAOM_DATA = (function () {
       T('numberline', { a: 0, b: 3, parts: 12, mode: 'mixed', lab: 'ends' }, 'Put a dot on 2 and 1 fourth.') ],
       L: {
         '4.06.01': [T('fbars', { d: [3, 6, 12], lab: 1 }, 'Shade 2 thirds. How many sixths? How many twelfths?')],
-        '4.06.02': [T('fbars', { d: [3, 4, 6, 8, 12], lab: 1 }, 'Order 3 fourths, 2 thirds and 5 sixths from least to greatest.', 'Line up the right edges with the guide.')],
+        '4.06.02': [T('fbars', { d: [3, 4, 6], nb: 3, bm: 'build', lab: 1 }, 'Build 3/4, 2/3 and 5/6 on separate rows. Put the fractions in order from least to greatest. Explain how you know.', 'Three rows under the same whole. Drag the yellow guide to line up the right edges.')],
         '4.06.03': [T('fbars', { d: [4], w: 3, lab: 1, sh: { 4: [0, 1, 2, 3, 4] } }, 'Read the shaded tiles two ways: as fourths, and as wholes and fourths.')],
         '4.06.06': [T('fcircles', { c: 3, n: 4 }, 'Share 3 circles among 4 people. How much does each get?', '3 ÷ 4 = three fourths.')]
       } },
@@ -733,7 +733,7 @@ window.OAOM_DATA = (function () {
     discs: ['hi', 'lo', 'cap'], pvcards: [], blocks: [], bond: ['parts', 'dir'], bar: [],
     numberline: ['a', 'b', 'parts', 'mode', 'lab', 'two', 'parts2', 'simp'], counters: ['mode', 'r', 'c', 'n', 'g'],
     hundred: ['mode', 'start', 'fac'], dice: ['mode', 'k', 'sides', 'op', 'lo', 'hi'],
-    fbars: ['d', 'w', 'lab', 'bm'], fcircles: ['c', 'n', 'per', 'ns', 'lab'], decgrid: ['m', 'c', 'pct'], money: [],
+    fbars: ['d', 'w', 'lab', 'bm', 'nb'], fcircles: ['c', 'n', 'per', 'ns', 'lab'], decgrid: ['m', 'c', 'pct'], money: [],
     ruler: ['u', 'q'], scale: ['m', 'u', 'mx', 'tk'], beaker: ['u', 'mx', 'tk', 'c'], clock: ['sn', 'dg', 'el', 'tmr'],
     trademat: ['u'], barstrip: ['mode', 'unit', 'whole', 'wl', 'piece', 'pl', 'p2', 'p2l'],
     tiles: ['cols', 'rows', 'unit', 'edge'], geoboard: ['n', 'mode', 'mirror'], whiteboard: ['bg'], tangram: ['pz'],
@@ -825,7 +825,7 @@ window.OAOM_DATA = (function () {
       var r = rnd(2, 9), c = rnd(3, 10); return { set: { mode: 'array', r: r, c: c, flip: [], split: 0 }, g: ['Split this array into two smaller arrays. What two facts do you see?', ''] }; },
     hundred: function (S) { if (S.mode === 'times') { var f = rnd(2, 9); return { set: { mode: 'times', hl: {}, fv: 0 }, g: ['Color the whole ' + f + 's row. What pattern do you see?', ''] }; }
       var n = rnd(2, 9); return { set: { mode: 'hundred', start: S.start || 1, sk1: 0, sk2: 0, hl: {} }, g: ['Color every number you say when you count by ' + n + 's.', ''] }; },
-    fbars: function (S) { var ds = (S.d && S.d.length ? S.d : [2, 3, 4, 6, 8]).filter(function (x) { return x > 1 && ORD[x]; }), dd = pick(ds.length ? ds : [2, 3, 4]), n = rnd(1, dd - 1); return { set: { bm: 'build', bt: [] }, g: ['Show ' + fw(n, dd) + ' with tiles.', fv(n, dd)] }; },
+    fbars: function (S) { var ds = (S.d && S.d.length ? S.d : [2, 3, 4, 6, 8]).filter(function (x) { return x > 1 && ORD[x]; }), dd = pick(ds.length ? ds : [2, 3, 4]), n = rnd(1, dd - 1); return { set: { bm: 'build', bt: [], nb: 1 }, g: ['Show ' + fw(n, dd) + ' with tiles.', fv(n, dd)] }; },
     fcircles: function (S) { var dd = S.per ? (S.ns && S.ns[0]) || 4 : S.n || 4, c = S.c || 1, n = rnd(1, Math.min(dd * c, dd * 3) - 1); return { set: { sh: [[], [], [], []] }, g: ['Shade ' + fw(n, dd) + '.', fv(n, dd)] }; },
     decgrid: function (S) { if (S.m === 't') { var t = rnd(1, 9); return { set: { sh: ['', '', ''] }, g: ['Shade 0.' + t + '.', '0.' + t] }; } var h = rnd(1, 99), v = String(+(h / 100).toFixed(2)); return { set: { m: 'h', sh: ['', '', ''] }, g: ['Shade ' + v + '.', v] }; },
     money: function (S) { if (S.mode === 'change') { var pr = rnd(105, 895), pd = Math.ceil(pr / 100) * 100; if (Math.random() < .4) pd += 100; return { set: { mode: 'change', it: [], pr: pr / 100, pd: pd / 100 }, g: ['The price is $' + (pr / 100).toFixed(2) + '. You paid $' + (pd / 100).toFixed(2) + '. Make the change.', String(pd - pr)] }; }

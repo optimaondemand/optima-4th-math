@@ -27,6 +27,23 @@ var OAOM = (function () {
   /* n/d as mixed number html (whole + fraction), stacked */
   function mixed(n, d) { if (d === 0) return '—'; var w = Math.floor(n / d), r = n - w * d; if (r === 0) return '' + w; if (w === 0) return frac(r, d); return '<span class="mixed">' + w + frac(r, d) + '</span>'; }
   function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  /* teacher instructions -> student html: escaped, line breaks kept, and every fraction (3/4, ¾, 2 1/3) written numerator over denominator */
+  var VULGAR = { '½': [1, 2], '⅓': [1, 3], '⅔': [2, 3], '¼': [1, 4], '¾': [3, 4], '⅕': [1, 5], '⅖': [2, 5], '⅗': [3, 5], '⅘': [4, 5], '⅙': [1, 6], '⅚': [5, 6], '⅐': [1, 7], '⅛': [1, 8], '⅜': [3, 8], '⅝': [5, 8], '⅞': [7, 8], '⅑': [1, 9], '⅒': [1, 10] };
+  function taskHTML(t) {
+    var h = esc(String(t || '').trim());
+    h = h.replace(/(\d+)\s*([½⅓⅔¼¾⅕⅖⅗⅘⅙⅚⅐⅛⅜⅝⅞⅑⅒])/g, function (m, w, v) { return '<span class="mixed">' + w + frac(VULGAR[v][0], VULGAR[v][1]) + '</span>'; });
+    h = h.replace(/[½⅓⅔¼¾⅕⅖⅗⅘⅙⅚⅐⅛⅜⅝⅞⅑⅒]/g, function (v) { return frac(VULGAR[v][0], VULGAR[v][1]); });
+    h = h.replace(/(^|[^\d\/.])(\d+) (\d+)\/(\d+)(?![\d\/])/g, function (m, pre, w, n, d) { return pre + '<span class="mixed">' + w + frac(n, d) + '</span>'; });
+    h = h.replace(/(^|[^\d\/.])(\d+)\/(\d+)(?![\d\/])/g, function (m, pre, n, d) { return pre + frac(n, d); });
+    return h.replace(/\n/g, '<br>');
+  }
+  /* the same text for Read to me: "3/4" and "¾" are read as "3 fourths" */
+  var ORDW = { 2: 'half', 3: 'third', 4: 'fourth', 5: 'fifth', 6: 'sixth', 7: 'seventh', 8: 'eighth', 9: 'ninth', 10: 'tenth', 11: 'eleventh', 12: 'twelfth', 16: 'sixteenth', 100: 'hundredth' };
+  function fracWords(n, d) { n = +n; d = +d; var w = ORDW[d]; if (!w) return n + ' over ' + d; if (d === 2 && n !== 1) w = 'halve'; return n + ' ' + w + (n === 1 ? '' : 's'); }
+  function taskSpeech(t) {
+    return String(t || '').replace(/[½⅓⅔¼¾⅕⅖⅗⅘⅙⅚⅐⅛⅜⅝⅞⅑⅒]/g, function (v) { return ' ' + fracWords(VULGAR[v][0], VULGAR[v][1]); })
+      .replace(/(\d+)\/(\d+)/g, function (m, n, d) { return fracWords(n, d); });
+  }
   /* keyboard + click for svg shapes. key (optional) is a stable id (data-k) so focus comes back to the same piece after a redraw.
      Taps are ignored for a moment after a drag ends (dragDone), so the click that follows a drop doesn't also fire. */
   var dragUntil = 0;
@@ -261,6 +278,9 @@ var OAOM = (function () {
     list: function () { try { return JSON.parse(localStorage.getItem('oaom.saved') || '[]'); } catch (e) { return []; } },
     put: function (arr) { try { localStorage.setItem('oaom.saved', JSON.stringify(arr)); return true; } catch (e) { return false; } },
     add: function (name, t, s) { var a = saved.list(); var it = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), name: name, t: t, s: s, at: new Date().toISOString() }; a.unshift(it); return saved.put(a) ? it : null; },
+    /* edit one setup in place (name, starting model, instructions); links shared before keep their own copy */
+    update: function (id, ch) { var hit = null, a = saved.list().map(function (x) { if (x.id === id) { Object.assign(x, ch, { edited: new Date().toISOString() }); hit = x; } return x; }); return hit && saved.put(a) ? hit : null; },
+    get: function (id) { return saved.list().filter(function (x) { return x.id === id; })[0] || null; },
     remove: function (id) { saved.put(saved.list().filter(function (x) { return x.id !== id; })); },
     rename: function (id, name) { saved.put(saved.list().map(function (x) { if (x.id === id) x.name = name; return x; })); }
   };
@@ -281,7 +301,7 @@ var OAOM = (function () {
     var svgs = [].slice.call(stage.querySelectorAll('svg')).filter(function (v) { var r = v.getBoundingClientRect(); return r.width > 30 && r.height > 20 && v.parentNode.closest('svg') === null && (v.id !== 'om-ink' || (cur && cur.S._ink && cur.S._ink.length)); });
     svgs.sort(function (a, b) { return (a.id === 'om-ink') - (b.id === 'om-ink'); });
     var title = (cur ? meta(cur.id).name : 'Math tool');
-    var readout = !opts.totals || document.body.classList.contains('hide-nums') || !$('#om-readout') ? '' : ([].map.call($('#om-readout').children, function (x) { return x.textContent.trim(); }).filter(Boolean).join('    ') || $('#om-readout').textContent.trim());
+    var readout = !opts.totals || document.body.classList.contains('hide-nums') || !$('#om-readout') || $('#om-readout .om-said') ? '' : /* a covered total (Reveal after reasoning) stays out of the picture */ ([].map.call($('#om-readout').children, function (x) { return x.textContent.trim(); }).filter(Boolean).join('    ') || $('#om-readout').textContent.trim());
     var sc = 2, pad = 24, parts = [], minX = 1e9, minY = 1e9, maxX = 0, maxY = 0;
     svgs.forEach(function (v) { var r = v.getBoundingClientRect(), x = r.left - sr.left, y = r.top - sr.top;
       if (v.id === 'om-ink') { parts.push({ v: v, x: x, y: y, w: r.width, h: r.height, ink: true }); return; }
@@ -329,76 +349,128 @@ var OAOM = (function () {
     modal.querySelector('[data-k="copy"]').onclick = function () { if (!canvas) return; if (window.ClipboardItem && navigator.clipboard && navigator.clipboard.write) canvas.toBlob(function (b) { navigator.clipboard.write([new ClipboardItem({ 'image/png': b })]).then(function () { toast('Picture copied. Paste it into your slide.'); }, function () { toast('Copying didn’t work here. Use Download PNG.'); }); }); else toast('Use Download PNG in this browser.'); };
     render();
   }
+  /* ---------- Turn in my work (students): a compact drawer with a picture of the model and the ways to send it ----------
+     The teacher picks the format in Save setup or Share (S._sub): 'file' = Canvas file upload, 'url' = Website URL, none = either. */
   function turnIn() {
     if (!cur) return;
     ensureModal();
-    var link = addSt(toolURL(cur.id, cur.S));
-    modal.innerHTML = '<div class="om-dialog" role="dialog" aria-modal="true" aria-labelledby="om-ti-t"><h2 id="om-ti-t">' + (document.body.classList.contains('student') ? 'Turn in my work' : 'Save this work') + '</h2>' +
-      '<p class="sub">Send your teacher a picture of your work, or a link that opens it just the way it is now. Paste it where your teacher asked: a Canvas assignment, a discussion, or the chat.</p>' +
-      '<div class="om-tipic"><p class="om-hint">Making your picture…</p></div>' +
-      '<div class="om-row"><button class="om-btn small primary" data-k="copyimg">Copy picture</button><button class="om-btn small" data-k="dl">Download picture</button><button class="om-btn small primary" data-k="copylink">Copy link to my work</button></div>' +
-      '<p class="om-hint">Tip: in a Canvas assignment, choose <b>File Upload</b> for the picture, or <b>Website URL</b> for the link.</p>' +
-      '<div class="om-row" style="justify-content:flex-end"><button class="om-btn small" data-x>Close</button></div></div>';
-    openModal(); modal.querySelector('[data-x]').onclick = closeShare;
-    modal.querySelector('[data-k="copylink"]').onclick = function () { copy(link, 'Link to your work copied'); };
+    var link = addSt(toolURL(cur.id, cur.S)), sub = cur.S._sub, isStu = document.body.classList.contains('student');
+    var name = meta(cur.id).name.replace(/[^a-z0-9]+/gi, '-').toLowerCase() + '-my-work.png';
+    var dlB = '<button class="om-btn ' + (sub === 'url' ? 'small' : 'primary') + '" data-k="dl">⬇ Download picture</button>';
+    var lkB = '<button class="om-btn ' + (sub === 'file' ? 'small' : 'primary') + '" data-k="copylink">🔗 Copy link to my work</button>';
+    var steps = sub === 'file' ? '<p class="om-ev-do"><b>Upload this picture to your Canvas assignment.</b> In the assignment, choose <b>File Upload</b>, then pick the picture you downloaded.</p>'
+      : sub === 'url' ? '<p class="om-ev-do"><b>Paste this link in your Canvas assignment.</b> In the assignment, choose <b>Website URL</b>, then paste.</p>'
+      : '<p class="om-ev-do">Send your teacher a <b>picture</b> (Canvas: <b>File Upload</b>) or a <b>link</b> that opens your work just as it is now (Canvas: <b>Website URL</b>).</p>';
+    var main = sub === 'file' ? dlB : sub === 'url' ? lkB : dlB + lkB, rest = sub === 'file' ? lkB : sub === 'url' ? dlB : '';
+    modal.innerHTML = '<div class="om-dialog om-ev" role="dialog" aria-modal="true" aria-labelledby="om-ti-t"><div class="om-ev-hd"><h2 id="om-ti-t">' + (isStu ? 'Turn in my work' : 'Save this work') + '</h2><button class="om-btn small" data-x aria-label="Close">✕</button></div>' +
+      '<div class="om-ev-grid"><div class="om-tipic"><p class="om-hint">Making your picture…</p></div><div>' + steps +
+      '<div class="om-row om-ev-main">' + main + '</div>' +
+      '<div class="om-row om-ev-rest">' + rest + '<button class="om-btn small" data-k="copyimg">Copy picture</button></div>' +
+      '<p class="om-hint om-ev-alt" hidden>Picture didn’t download? <a href="#" data-k="open" target="_blank" rel="noopener">Open it in a new tab</a>, then save it.</p></div></div></div>';
+    modal.classList.add('drawer');
+    openModal('[data-k="' + (sub === 'url' ? 'copylink' : 'dl') + '"]'); modal.querySelector('[data-x]').onclick = closeShare;
+    modal.querySelector('[data-k="copylink"]').onclick = function () { copy(link, sub === 'url' ? 'Link copied. Paste it in Website URL.' : 'Link to your work copied'); };
+    var dl = modal.querySelector('[data-k="dl"]'), cp = modal.querySelector('[data-k="copyimg"]'); dl.disabled = cp.disabled = true;
     workPicture(function (cv) {
+      if (modal.hidden) return;
       var box = modal.querySelector('.om-tipic'); box.innerHTML = ''; var im = new Image(); im.src = cv.toDataURL('image/png'); im.alt = 'Picture of my work'; box.appendChild(im);
-      var name = meta(cur.id).name.replace(/[^a-z0-9]+/gi, '-').toLowerCase() + '-my-work.png';
-      modal.querySelector('[data-k="dl"]').onclick = function () { var a = el('a', { href: im.src, download: name }); document.body.appendChild(a); a.click(); a.remove(); };
-      modal.querySelector('[data-k="copyimg"]').onclick = function () {
+      dl.disabled = cp.disabled = false;
+      dl.onclick = function () {
+        var a = el('a', { href: im.src, download: name }); document.body.appendChild(a); a.click(); a.remove();
+        toast(sub === 'file' ? 'Downloaded. Now upload it to your Canvas assignment.' : 'Picture downloaded');
+        cv.toBlob(function (b) { var alt = modal.querySelector('.om-ev-alt'); if (!alt || !b) return; alt.hidden = false; alt.querySelector('a').href = URL.createObjectURL(b); });
+      };
+      cp.onclick = function () {
         if (window.ClipboardItem && navigator.clipboard && navigator.clipboard.write) cv.toBlob(function (b) { navigator.clipboard.write([new ClipboardItem({ 'image/png': b })]).then(function () { toast('Picture copied. Paste it with Ctrl+V.'); }, function () { toast('Copying didn’t work here. Use Download picture.'); }); });
         else toast('Copying pictures doesn’t work in this browser. Use Download picture.');
       };
     }, { clean: true });
   }
 
-  function share(o, focusSel) { /* o = {title, url, boardUrl, embedUrl} */
-    ensureModal();
-    /* every link a teacher shares is a student link: it opens without the way back to the library */
-    o = Object.assign({}, o, { url: addSt(o.url) });
-    var orig = o; if (o.plain) { o = Object.assign({}, o, { url: withParam(o.url, 'plain', '1'), dir: null, note: 'A plain tool: no directions, ready for students to explore.' }); }
-    var embedUrl = o.embedUrl || withParam(o.url, 'embed', '1');
-    var boardUrl = o.boardUrl || withParam(o.url, 'board', '1');
-    var iframe = '<iframe src="' + embedUrl + '" title="' + esc(o.title) + '" width="100%" height="680" style="border:0;max-width:100%" allow="fullscreen; clipboard-write" allowfullscreen></iframe>';
-    var isEs = hasParam(o.url, 'lang', 'es'), d = isEs && o.dirEs ? o.dirEs : o.dir;
-    var dirs = d ? directions(Object.assign({}, d, { es: isEs })) : '';
-    var embed = dirs + iframe;
-    modal.innerHTML = '<div class="om-dialog" role="dialog" aria-modal="true" aria-labelledby="om-sh-t">' +
-      '<h2 id="om-sh-t">Share: ' + esc(o.title) + '</h2><p class="sub">' + (o.note || 'The link opens the tool set up exactly the way it looks right now.') + '</p>' +
-      '<div class="om-row" style="margin:0 0 .5rem;gap:.3rem 1rem"><label class="om-check" style="margin:0"><input type="checkbox" id="om-incdir"' + (orig.plain ? '' : ' checked') + '> Include the how-to directions</label>' +
-      (o.hasState ? '<label class="om-check" style="margin:0" title="The total stays hidden until the student taps “I said it”"><input type="checkbox" id="om-sayfirst"' + (o.sayFirst ? ' checked' : '') + '> Students say it before they see the total</label>' : '') +
-      (o.hasEs ? '<label class="om-check" style="margin:0"><input type="checkbox" id="om-es"' + (isEs ? ' checked' : '') + '> Directions in Spanish</label>' : '') + '</div>' +
-      '<div class="om-sharegrid"><div>' +
-      '<div class="om-label">Student link</div><div class="om-copy"><input readonly value="' + esc(o.url) + '" aria-label="Student link"><button class="om-btn small primary" data-c="0">Copy</button></div>' +
-      '<div class="om-label">Big-screen link (for live class)</div><div class="om-copy"><input readonly value="' + esc(boardUrl) + '" aria-label="Big-screen link"><button class="om-btn small" data-c="1">Copy</button></div>' +
-      '<div class="om-label">Canvas embed code (student directions + tool)</div><div class="om-copy"><textarea rows="4" readonly aria-label="Canvas embed code">' + esc(embed) + '</textarea><button class="om-btn small" data-c="2">Copy</button></div>' +
-      '<p class="om-hint">In Canvas: Edit the page → open the HTML editor (&lt;/&gt;) → paste. The directions show above the tool.</p>' +
-      (dirs ? '<details class="om-dirprev"><summary class="om-label">See the student directions</summary>' + dirs + '<div class="om-row"><button class="om-btn small" data-c="3">Copy directions only</button></div></details>' : '') +
-      '</div><div class="om-qr"><div class="om-label">QR code</div><div class="qrbox"></div><button class="om-btn small" data-dl>Download QR</button></div></div>' +
-      '<div class="om-row" style="justify-content:flex-end"><a class="om-btn small" target="_blank" rel="noopener" href="' + esc(o.url) + '">Open in new tab ↗</a><button class="om-btn small" data-x>Close</button></div></div>';
-    var vals = [o.url, boardUrl, embed, dirs];
-    modal.querySelector('#om-incdir').onchange = function () { share(Object.assign({}, orig, { plain: !this.checked }), '#om-incdir'); };
-    var sf = modal.querySelector('#om-sayfirst'); if (sf) sf.onchange = function () { var u = addSt(orig.rebuild(this.checked)); share(Object.assign({}, orig, { sayFirst: this.checked, url: withParam(u, 'lang', hasParam(orig.url, 'lang', 'es') ? 'es' : null) }), '#om-sayfirst'); };
-    var esb = modal.querySelector('#om-es'); if (esb) esb.onchange = function () { share(Object.assign({}, orig, { url: withParam(orig.url, 'lang', this.checked ? 'es' : null) }), '#om-es'); };
-    modal.querySelectorAll('[data-c]').forEach(function (b) { b.addEventListener('click', function () { copy(vals[+b.dataset.c], ['Student link copied', 'Big-screen link copied', 'Embed code copied', 'Directions copied'][+b.dataset.c]); }); });
-    modal.querySelector('[data-x]').addEventListener('click', closeShare);
-    var box = modal.querySelector('.qrbox'), dlb = modal.querySelector('[data-dl]'), dataUrl = '', qrFor = o.url;
-    dlb.disabled = true;
+  /* the options a teacher sets for students, kept in the tool state so they travel with the link (and stay frozen in a link already sent):
+     _task = Your task text, _say = 1 students reveal the total after they say it, _sub = 'file' | 'url' turn-in format */
+  function studentOpts(S, root) {
+    var task = (S && S._task) || '', say = S && S._say ? 1 : 0, sub = (S && S._sub) || '';
+    return '<label class="om-field om-taskfield"><span>Student instructions <span class="om-opt">(optional)</span></span><textarea id="om-taskin" rows="3" maxlength="600" placeholder="Like: Build 3/4, 2/3 and 5/6 on separate rows. Put them in order from least to greatest. Explain how you know.">' + esc(task) + '</textarea>' +
+      '<span class="om-hint" style="margin:0">Students see this as <b>Your task</b>, right above the tool. Type fractions like 3/4; students see them stacked.</span></label>' +
+      (root && root.suggest ? '<p class="om-hint" style="margin:-.3rem 0 .6rem">Lesson idea: “' + esc(root.suggest) + '” <button type="button" class="om-btn small" data-sug>Use it</button></p>' : '') +
+      '<div class="om-field"><span>Totals</span><div class="om-seg" role="group" aria-label="Totals"><button type="button" data-say="0" aria-pressed="' + !say + '">Show right away</button><button type="button" data-say="1" aria-pressed="' + !!say + '">Reveal after reasoning</button></div>' +
+      '<span class="om-hint" style="margin:0" data-sayhint>' + (say ? 'The total stays covered until the student taps <b>I said it</b>.' : 'Students see the total as they build.') + '</span></div>' +
+      '<div class="om-field"><span>Students turn in work as</span><div class="om-seg" role="group" aria-label="Turn-in format"><button type="button" data-sub="" aria-pressed="' + !sub + '">Either</button><button type="button" data-sub="file" aria-pressed="' + (sub === 'file') + '">Canvas file upload</button><button type="button" data-sub="url" aria-pressed="' + (sub === 'url') + '">Website URL</button></div></div>';
+  }
+  /* wire the fields made by studentOpts; S is changed in place, then onChange() */
+  function wireStudentOpts(box, S, onChange, suggest) {
+    var ta = box.querySelector('#om-taskin'), t;
+    function setTask(v) { v = String(v || '').replace(/\r/g, ''); if (v.trim()) S._task = v; else delete S._task; }
+    ta.addEventListener('input', function () { setTask(ta.value); clearTimeout(t); t = setTimeout(onChange, 350); });
+    var sg = box.querySelector('[data-sug]'); if (sg) sg.onclick = function () { ta.value = suggest; setTask(suggest); onChange(); ta.focus(); };
+    [].forEach.call(box.querySelectorAll('[data-say]'), function (b) { b.onclick = function () { if (b.dataset.say === '1') S._say = 1; else delete S._say;
+      [].forEach.call(box.querySelectorAll('[data-say]'), function (x) { x.setAttribute('aria-pressed', x === b); });
+      box.querySelector('[data-sayhint]').innerHTML = S._say ? 'The total stays covered until the student taps <b>I said it</b>.' : 'Students see the total as they build.'; onChange(); }; });
+    [].forEach.call(box.querySelectorAll('[data-sub]'), function (b) { b.onclick = function () { if (b.dataset.sub) S._sub = b.dataset.sub; else delete S._sub;
+      [].forEach.call(box.querySelectorAll('[data-sub]'), function (x) { x.setAttribute('aria-pressed', x === b); }); onChange(); }; });
+  }
+
+  /* Share. o = {title, url, note, dir, dirEs, plain}  — any page
+     A tool share adds {id, state}: the link is rebuilt from the state, so the teacher can add instructions and options right here.
+     A lesson share adds {choices: [{label, o}]}: all the lesson's tools as tabs, or one tool on its own. */
+  function share(o, focusSel) {
+    ensureModal(); modal.classList.remove('drawer');
+    var S = o.id ? clone(o.state || {}) : null, plain = !!o.plain, es = !!o.es, prevOn = false;
+    function urls() {
+      var u = o.id ? toolURL(o.id, Object.keys(S).length ? S : null, es ? '&lang=es' : '') : o.url;
+      u = addSt(u); if (plain) u = withParam(u, 'plain', '1');
+      var d = plain ? null : (es && o.dirEs ? o.dirEs : o.dir), dirs = d ? directions(Object.assign({}, d, { es: es })) : '';
+      var em = o.embedUrl || withParam(u, 'embed', '1');
+      return { url: u, board: o.boardUrl || withParam(u, 'board', '1'), embedUrl: em, dirs: dirs,
+        embed: dirs + '<iframe src="' + em + '" title="' + esc(o.title) + '" width="100%" height="680" style="border:0;max-width:100%" allow="fullscreen; clipboard-write" allowfullscreen></iframe>' };
+    }
+    var choiceSel = o.choices ? '<label class="om-field om-choice"><span>What students open</span><select id="om-shpick">' + o.choices.map(function (c, i) { return '<option value="' + i + '"' + (c.sel ? ' selected' : '') + '>' + esc(c.label) + '</option>'; }).join('') + '</select></label>' : '';
+    modal.innerHTML = '<div class="om-dialog om-share" role="dialog" aria-modal="true" aria-labelledby="om-sh-t">' +
+      '<div class="om-ev-hd"><h2 id="om-sh-t">Share: ' + esc(o.title) + '</h2><button class="om-btn small" data-x aria-label="Close">✕</button></div>' +
+      '<p class="sub">' + esc(o.note || 'The link opens the tool set up exactly the way it looks right now.') + '</p>' + choiceSel +
+      '<div class="om-shmain"><button class="om-btn primary om-big" data-c="url">🔗 Copy student link</button><button class="om-btn om-big" data-prev aria-expanded="false">👁 Preview as student</button></div>' +
+      '<div class="om-prev" hidden><div class="om-prevbar"><span>Student view</span><a class="om-btn small" data-open target="_blank" rel="noopener">Open in a new tab ↗</a></div><iframe title="Student preview" loading="lazy"></iframe></div>' +
+      (o.id ? '<details class="om-shopts"' + (S._task || S._say || S._sub ? ' open' : '') + '><summary>Instructions and options for students</summary>' + studentOpts(S, o) + '</details>' : '') +
+      '<div class="om-row" style="margin:.4rem 0 .2rem;gap:.3rem 1rem"><label class="om-check" style="margin:0"><input type="checkbox" id="om-incdir"' + (plain ? '' : ' checked') + '> Show built-in tool help</label>' +
+      (o.hasEs ? '<label class="om-check" style="margin:0"><input type="checkbox" id="om-es"' + (es ? ' checked' : '') + '> Tool help in Spanish</label>' : '') + '</div>' +
+      '<p class="om-hint" style="margin:0 0 .6rem">Tool help is the built-in “How to use this tool” steps. ' + (o.id ? 'Your instructions always show.' : '') + '</p>' +
+      '<details class="om-moreshare"><summary>Canvas embed, projector link and QR code</summary><div class="om-sharegrid"><div>' +
+      '<div class="om-label">Student link</div><div class="om-copy"><input readonly data-v="url" aria-label="Student link"><button class="om-btn small" data-c="url">Copy</button></div>' +
+      '<div class="om-label">Canvas embed code</div><div class="om-copy"><textarea rows="3" readonly data-v="embed" aria-label="Canvas embed code"></textarea><button class="om-btn small" data-c="embed">Copy</button></div>' +
+      '<p class="om-hint">In Canvas: Edit the page → open the HTML editor (&lt;/&gt;) → paste. Students see the same task and starting model as the link.</p>' +
+      '<div class="om-label">Projector link (for live class)</div><div class="om-copy"><input readonly data-v="board" aria-label="Projector link"><button class="om-btn small" data-c="board">Copy</button></div>' +
+      '</div><div class="om-qr"><div class="om-label">QR code</div><div class="qrbox"></div><button class="om-btn small" data-dl>Download QR</button></div></div></details></div>';
+    var cur2 = urls(), box = modal.querySelector('.qrbox'), dlb = modal.querySelector('[data-dl]'), dataUrl = '', qrFor = '', qrT;
+    var pv = modal.querySelector('.om-prev'), pvb = modal.querySelector('[data-prev]'), pvf = pv.querySelector('iframe'), pvT, pvN = 0;
+    function paint() {
+      cur2 = urls();
+      [].forEach.call(modal.querySelectorAll('[data-v]'), function (x) { x.value = cur2[x.dataset.v]; });
+      modal.querySelector('[data-open]').href = cur2.url;
+      if (prevOn) { clearTimeout(pvT); pvT = setTimeout(function () { pvf.src = withParam(cur2.embedUrl, 'pv', ++pvN); }, 150); }
+      clearTimeout(qrT); qrT = setTimeout(drawQR, 120);
+    }
     function drawQR() {
-      if (!modal.contains(box) || qrFor !== o.url) return; /* the box was rebuilt while the QR script loaded */
-      if (typeof qrcode !== 'function') { box.innerHTML = '<p class="om-hint">The QR code could not load. Check the connection, or use the student link.</p>'; return; }
+      if (!modal.contains(box) || qrFor === cur2.url) return; qrFor = cur2.url; dlb.disabled = true;
+      if (typeof qrcode !== 'function') { box.innerHTML = '<p class="om-hint">Making the QR code…</p>'; loadQR(function () { qrFor = ''; if (typeof qrcode === 'function') drawQR(); else box.innerHTML = '<p class="om-hint">The QR code could not load. Use the student link.</p>'; }); return; }
       var q;
-      try { q = qrcode(0, 'M'); q.addData(o.url); q.make(); }
-      catch (e) { box.innerHTML = '<p class="om-hint">' + (o.url.length > 2000 ? 'This link is too long for a QR code. Use the student link instead.' : 'The QR code could not be made. Use the student link instead.') + '</p>'; return; }
+      try { q = qrcode(0, 'M'); q.addData(cur2.url); q.make(); }
+      catch (e) { box.innerHTML = '<p class="om-hint">' + (cur2.url.length > 2000 ? 'This link is too long for a QR code. Use the student link instead.' : 'The QR code could not be made. Use the student link instead.') + '</p>'; return; }
       var n = q.getModuleCount(), sc = Math.max(2, Math.floor(340 / (n + 8))), c = document.createElement('canvas'); c.width = c.height = (n + 8) * sc; var g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.fillStyle = '#0E1C42';
       for (var r = 0; r < n; r++) for (var k = 0; k < n; k++) if (q.isDark(r, k)) g.fillRect((k + 4) * sc, (r + 4) * sc, sc, sc);
       c.setAttribute('role', 'img'); c.setAttribute('aria-label', 'QR code for the student link');
       box.innerHTML = ''; box.appendChild(c); dataUrl = c.toDataURL('image/png'); dlb.disabled = false;
     }
-    if (typeof qrcode === 'function') drawQR();
-    else { box.innerHTML = '<p class="om-hint">Making the QR code…</p>'; loadQR(drawQR); }
-    modal.querySelector('[data-dl]').addEventListener('click', function () { if (!dataUrl) return; var a = el('a', { href: dataUrl, download: (o.title || 'math-tool').replace(/[^a-z0-9]+/gi, '-').toLowerCase() + '-qr.png' }); document.body.appendChild(a); a.click(); a.remove(); });
-    openModal(focusSel);
+    [].forEach.call(modal.querySelectorAll('[data-c]'), function (b) { b.addEventListener('click', function () { copy(cur2[b.dataset.c], { url: 'Student link copied', embed: 'Embed code copied', board: 'Projector link copied' }[b.dataset.c]); }); });
+    pvb.onclick = function () { prevOn = !prevOn; pv.hidden = !prevOn; pvb.setAttribute('aria-expanded', prevOn); modal.querySelector('.om-dialog').classList.toggle('wide', prevOn); if (prevOn) pvf.src = withParam(cur2.embedUrl, 'pv', ++pvN); };
+    modal.querySelector('#om-incdir').onchange = function () { plain = !this.checked; paint(); };
+    var esb = modal.querySelector('#om-es'); if (esb) esb.onchange = function () { es = this.checked; paint(); };
+    if (o.id) wireStudentOpts(modal.querySelector('.om-shopts'), S, paint, o.suggest);
+    var pick = modal.querySelector('#om-shpick'); if (pick) pick.onchange = function () { var c = o.choices[+pick.value]; share(Object.assign({}, c.o, { choices: o.choices.map(function (x, i) { return Object.assign({}, x, { sel: i === +pick.value }); }), plain: plain }), '#om-shpick'); };
+    modal.querySelector('[data-x]').addEventListener('click', closeShare);
+    dlb.addEventListener('click', function () { if (!dataUrl) return; var a = el('a', { href: dataUrl, download: (o.title || 'math-tool').replace(/[^a-z0-9]+/gi, '-').toLowerCase() + '-qr.png' }); document.body.appendChild(a); a.click(); a.remove(); });
+    paint();
+    openModal(focusSel || '[data-c="url"]');
   }
   /* the QR maker loads itself the first time a Share box needs it, on any page (side by side and problem sets included) */
   var qrWait = null;
@@ -412,7 +484,7 @@ var OAOM = (function () {
   }
   function closeShare() {
     if (!modal || modal.hidden) return;
-    modal.hidden = true;
+    modal.hidden = true; modal.classList.remove('drawer');
     [].forEach.call(document.querySelectorAll('[data-om-inert]'), function (c) { c.removeAttribute('inert'); c.removeAttribute('data-om-inert'); });
     if (modalOpener && document.contains(modalOpener)) { try { modalOpener.focus(); } catch (e) {} } modalOpener = null;
   }
@@ -424,6 +496,7 @@ var OAOM = (function () {
   /* ---------- runner ---------- */
   var params = new URLSearchParams(location.search);
   var cur = null; /* {id, def, S, initial} */
+  var supplied = false; /* the link carried a starting model (a setup), so Start over reads "Back to the starting model" */
   var saveT;
   function register(id, def) { tools[id] = def; }
 
@@ -431,7 +504,8 @@ var OAOM = (function () {
   var hist = { id: null, past: [], future: [], last: null };
   function histReset(id, S) { hist = { id: id, past: [], future: [], last: JSON.stringify(S) }; paintHist(); }
   function histCommit() { if (!cur) return; var now = JSON.stringify(cur.S); if (now === hist.last) return; hist.past.push(hist.last); if (hist.past.length > 60) hist.past.shift(); hist.future = []; hist.last = now; paintHist(); }
-  function paintHist() { var u = $('#om-undo'), r = $('#om-redo'); if (u) u.disabled = !hist.past.length; if (r) r.disabled = !hist.future.length; }
+  /* aria-disabled, not disabled: a disabled button leaves the Tab order, so a keyboard user who just added a piece could skip right past Undo */
+  function paintHist() { [['#om-undo', hist.past], ['#om-redo', hist.future]].forEach(function (p) { var b = $(p[0]); if (b) { b.setAttribute('aria-disabled', p[1].length ? 'false' : 'true'); b.classList.toggle('off', !p[1].length); } }); }
   function undo() { if (!cur || !hist.past.length) return; hist.future.push(hist.last); var s = hist.past.pop(); hist.last = s; mount(cur.id, JSON.parse(s), true); saveNow(); }
   function redo() { if (!cur || !hist.future.length) return; hist.past.push(hist.last); var s = hist.future.pop(); hist.last = s; mount(cur.id, JSON.parse(s), true); saveNow(); }
   /* live session (live.js) listens here: called after every saved change and every mount */
@@ -457,6 +531,9 @@ var OAOM = (function () {
     if (!keepHist) histReset(id, S);
     document.title = m.name + ' · OAO Math Tools';
     $('#om-title').textContent = m.name;
+    paintTask();
+    var rs = $('#om-reset'); if (rs) { var rl = supplied ? 'Back to the starting model' : 'Start over'; rs.setAttribute('aria-label', rl); rs.title = rl; rs.querySelector('.lbl').textContent = rl; }
+    if (!keepHist && S._task && !mount.did) { var hw0 = $('#om-how'); if (hw0) hw0.open = false; } mount.did = 1;
     var v3 = $('#om-3d'), set3 = (window.OAOM_VR3D || []).filter(function (x) { return x.tool === id; })[0];
     if (v3) { v3.hidden = !set3; if (set3) { v3.href = 'vr3d/zips/' + set3.id + '.zip'; v3.setAttribute('aria-label', 'Download ' + set3.name + ' in 3D for VR'); } }
     var hl = $('#om-howlist'); if (hl) hl.innerHTML = howFor(m).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('');
@@ -496,10 +573,11 @@ var OAOM = (function () {
       teacherOnly: function (n) { var f = n && n.closest ? (n.closest('.om-field, .om-check') || n) : n; if (f) f.classList.add('om-teach'); return n; },
       /* report(o): the tool's current answer(s) as strings, e.g. {v:'2407'}; checked against the goal S._g */
       report: function (o) { cur.rep = o || {}; goalCheck(); },
-      changed: function () { clearTimeout(saveT); saveT = setTimeout(function () { histCommit(); saveNow(); }, 250); },
+      changed: function (now) { clearTimeout(saveT); if (now) { histCommit(); saveNow(); return; } saveT = setTimeout(function () { histCommit(); saveNow(); }, 250); },
       onRedraw: function (f) { redrawFn = f; },
       /* redraw keeps keyboard focus on the same piece (by data-k, else by label) even though the tool rebuilds its svg */
-      redraw: function () { var f = focusKey(stage); redrawFn(); refocus(stage, f); api.changed(); },
+      /* a tap, a key or a drop is one step: Undo is ready the moment it lands. soft (typing in a box) waits for a pause instead */
+      redraw: function (soft) { var f = focusKey(stage); redrawFn(); refocus(stage, f); api.changed(soft !== true); },
       /* quick(presets): one-tap setups shown at the top of Set up. presets = [[label, {state keys}], ...] */
       quick: function (presets, label) {
         var box = el('div', { class: 'om-quick' }, '<h3>' + (label || 'Quick setup') + '</h3>'); var g = el('div', { class: 'om-seg' });
@@ -518,7 +596,7 @@ var OAOM = (function () {
       },
       text: function (label, key, after, ph) {
         var f = el('label', { class: 'om-field' }, '<span>' + label + '</span>'); var i = el('input', { type: 'text', value: S[key] == null ? '' : S[key], placeholder: ph || '' });
-        i.addEventListener('input', function () { S[key] = i.value; if (after) after(i.value); api.redraw(); }); f.appendChild(i); into.appendChild(f); return i;
+        i.addEventListener('input', function () { S[key] = i.value; if (after) after(i.value); api.redraw(true); }); f.appendChild(i); into.appendChild(f); return i;
       },
       select: function (label, key, opts, after) {
         var f = el('label', { class: 'om-field' }, '<span>' + label + '</span>'); var i = el('select');
@@ -552,13 +630,15 @@ var OAOM = (function () {
       if (tips) side.appendChild(el('details', { class: 'om-qs om-teachtips', open: '' }, '<summary>Teacher tips (not shown to students)</summary>' + tips));
     }
     inkMount();
-    var sb = $('#om-surprise'); if (sb) sb.hidden = !(window.OAOM_DATA && OAOM_DATA.surprise && OAOM_DATA.surprise[id]);
+    var hasSur = !!(window.OAOM_DATA && OAOM_DATA.surprise && OAOM_DATA.surprise[id]), assigned = isStu && (supplied || !!S._task);
+    var sb = $('#om-surprise'); if (sb) sb.hidden = !hasSur || assigned;
+    if (hasSur && assigned) { var sb2 = el('button', { type: 'button', class: 'om-btn small' }, '🎲 Surprise me'); sb2.onclick = surprise; var qk = side.querySelector('.om-quick'); side.insertBefore(el('div', { class: 'om-row', style: 'margin:0 0 .6rem' }), qk ? qk.nextSibling : side.firstChild).appendChild(sb2); }
     $('#om-main').classList.toggle('nosetup', !side.children.length);
-    /* with a goal, the setup panel starts folded so students build by hand instead of typing the answer in */
-    var aside = side.parentNode, h2 = aside.querySelector('h2');
-    aside.classList.toggle('folded', !!S._g);
-    h2.innerHTML = S._g ? '<button type="button" class="om-fold" aria-expanded="false">Set up (for teachers) ▸</button>' : 'Set up';
-    var fb = h2.querySelector('button'); if (fb) fb.onclick = function () { var open = aside.classList.toggle('folded') === false; fb.setAttribute('aria-expanded', open); fb.textContent = 'Set up (for teachers) ' + (open ? '▾' : '▸'); };
+    /* with a goal, or on a setup a teacher assigned, the panel starts folded so students build by hand first */
+    var aside = side.parentNode, h2 = aside.querySelector('h2'), fold = !!S._g || assigned, flab = isStu ? 'Tool options' : S._g ? 'Set up (for teachers)' : 'Set up';
+    aside.classList.toggle('folded', fold); $('#om-main').classList.toggle('optfold', fold && isStu);
+    h2.innerHTML = fold ? '<button type="button" class="om-fold" aria-expanded="false">' + flab + ' ▸</button>' : flab;
+    var fb = h2.querySelector('button'); if (fb) fb.onclick = function () { var open = aside.classList.toggle('folded') === false; fb.setAttribute('aria-expanded', open); fb.textContent = flab + ' ' + (open ? '▾' : '▸'); };
     $('#om-printhead').innerHTML = '<span><b>' + esc(m.name) + '</b>' + '' + '</span><span>Name: ______________________ &nbsp; Date: __________</span>';
 
     tell();
@@ -635,16 +715,38 @@ var OAOM = (function () {
   }
   function readAloud() { var m = meta(cur.id); speak([m.name + '.', whatFor(m)].concat(howFor(m)).join(' ')); }
   /* ---------- Save setup (teacher) ---------- */
+  /* ---------- Save setup (teacher): name, Student instructions, totals and turn-in format, with a live student preview ----------
+     Opened from My setups (&sid=…), it can save the changes to that setup or save a new one. A link already shared keeps the
+     version it was sent with, because the whole setup lives in that link. */
   function saveSetup() {
     ensureModal();
-    var m = meta(cur.id);
-    modal.innerHTML = '<div class="om-dialog" role="dialog" aria-modal="true" aria-labelledby="om-sv-t"><h2 id="om-sv-t">Save this setup</h2><p class="sub">It goes in <b>My setups</b> in the library, on this computer and browser. Open it, share it, or put it in a problem set later.</p>' +
-      '<label class="om-field"><span>Name</span><input type="text" id="om-svname" value="' + esc(m.name + ' ' + new Date().toLocaleDateString()) + '"></label>' +
-      '<div class="om-row" style="justify-content:flex-end"><button class="om-btn small" data-x>Cancel</button><button class="om-btn small primary" data-ok>Save</button></div></div>';
+    var m = meta(cur.id), sid = params.get('sid'), old = sid ? saved.list().filter(function (x) { return x.id === sid; })[0] : null;
+    var S = clone(cur.S); delete S._g;
+    modal.innerHTML = '<div class="om-dialog wide" role="dialog" aria-modal="true" aria-labelledby="om-sv-t"><div class="om-ev-hd"><h2 id="om-sv-t">' + (old ? 'Edit this setup' : 'Save this setup') + '</h2><button class="om-btn small" data-x aria-label="Close">✕</button></div>' +
+      '<p class="sub">It goes in <b>My setups</b> in the library, on this computer and browser. The starting model is the tool just as it looks now.</p>' +
+      '<div class="om-svgrid"><div class="om-svform"><label class="om-field"><span>Name</span><input type="text" id="om-svname" value="' + esc(old ? old.name : m.name + ' ' + new Date().toLocaleDateString()) + '"></label>' + studentOpts(S) + '</div>' +
+      '<div class="om-prev"><div class="om-prevbar"><span>What students see</span><a class="om-btn small" data-open target="_blank" rel="noopener">Preview as student ↗</a></div><iframe title="Student preview"></iframe></div></div>' +
+      '<div class="om-row" style="justify-content:flex-end"><button class="om-btn small" data-x2>Cancel</button>' + (old ? '<button class="om-btn small" data-new>Save as a new setup</button><button class="om-btn small primary" data-ok>Save changes</button>' : '<button class="om-btn small primary" data-ok>Save</button>') + '</div></div>';
     openModal('#om-svname'); var inp = $('#om-svname'); inp.select();
-    modal.querySelector('[data-x]').onclick = closeShare;
-    function go() { var st = clone(cur.S); delete st._g; var it = saved.add(inp.value.trim() || m.name, cur.id, st); closeShare(); toast(it ? 'Saved to My setups' : 'Could not save in this browser.'); }
-    modal.querySelector('[data-ok]').onclick = go; inp.onkeydown = function (e) { if (e.key === 'Enter') go(); };
+    var fr = modal.querySelector('iframe'), op = modal.querySelector('[data-open]'), pvN = 0;
+    function prev() { var u = addSt(toolURL(cur.id, S)); op.href = u; fr.src = withParam(withParam(u, 'embed', '1'), 'pv', ++pvN); } /* pv: a new query so the frame reloads (a #hash change alone would not) */
+    wireStudentOpts(modal, S, prev); prev();
+    modal.querySelector('[data-x]').onclick = closeShare; modal.querySelector('[data-x2]').onclick = closeShare;
+    function go(asNew) {
+      var nm = inp.value.trim() || m.name, it;
+      if (old && !asNew) it = saved.update(old.id, { name: nm, s: clone(S) }); else it = saved.add(nm, cur.id, clone(S));
+      /* the page now shows the task too, and Start over keeps it */
+      ['_task', '_say', '_sub'].forEach(function (k) { if (S[k] !== undefined) { cur.S[k] = S[k]; cur.initial[k] = S[k]; } else { delete cur.S[k]; delete cur.initial[k]; } });
+      if (it && it.id !== sid) { params.set('sid', it.id); history.replaceState(null, '', '?' + params.toString() + '#s=' + enc(cur.S)); } else saveNow();
+      paintTask(); closeShare(); toast(it ? (old && !asNew ? 'Setup updated. Links you already sent keep the old version.' : 'Saved to My setups') : 'Could not save in this browser.');
+    }
+    modal.querySelector('[data-ok]').onclick = function () { go(false); }; var nb = modal.querySelector('[data-new]'); if (nb) nb.onclick = function () { go(true); };
+    inp.onkeydown = function (e) { if (e.key === 'Enter') go(false); };
+  }
+  /* Your task: the teacher's instructions, right above the workspace. Hidden when there are none (older setups, blank tools). */
+  function paintTask() {
+    var box = $('#om-task'); if (!box || !cur) return;
+    var t = String(cur.S._task || '').trim(); box.hidden = !t; $('#om-tasktx').innerHTML = t ? taskHTML(t) : '';
   }
 
   function boot() {
@@ -658,7 +760,7 @@ var OAOM = (function () {
       '<header class="om-top">' + (isStudent ? '' : '<a class="back om-noprint" href="index.html" ' + (isEmbed ? 'target="_blank"' : '') + '>← ' + (isEmbed ? 'All tools' : 'Library') + '</a>') + '<h1 id="om-title">Math Tool</h1><div class="om-actions">' +
       '<button class="om-btn small" id="om-nums" aria-pressed="false" aria-label="Hide totals" title="Hide or show the totals"><span class="lbl">Hide totals</span><span aria-hidden="true">👁</span></button>' +
       '<button class="om-btn small" id="om-reset" aria-label="Start over" title="Start over"><span aria-hidden="true">↺</span><span class="lbl">Start over</span></button>' +
-      '<button class="om-btn small om-sidetoggle" id="om-setbtn" aria-pressed="false" aria-label="Set up"><span class="lbl">Set up</span><span aria-hidden="true">⚙</span></button>' +
+      '<button class="om-btn small om-sidetoggle" id="om-setbtn" aria-pressed="false" aria-label="' + (isStudent ? 'Tool options' : 'Set up') + '"><span class="lbl">' + (isStudent ? 'Tool options' : 'Set up') + '</span><span aria-hidden="true">⚙</span></button>' +
       (isBoard ? '<button class="om-btn small" id="om-dark" aria-pressed="false" aria-label="Dark mode"><span class="lbl">Dark</span><span aria-hidden="true">◐</span></button>' : '') +
       (isBoard || isEmbed ? '<button class="om-btn small" id="om-full" aria-label="Full screen"><span class="lbl">Full screen</span><span aria-hidden="true">⛶</span></button>' : '') +
       (isBoard ? '' : '<details class="om-menu om-noprint"><summary class="om-btn small" aria-label="More">More ▾</summary><div class="om-menuitems">' +
@@ -668,14 +770,17 @@ var OAOM = (function () {
       (isBoard ? '<button class="om-btn small" id="om-print" aria-label="Print" title="Print"><span class="lbl">Print</span><span aria-hidden="true">🖨</span></button>' + (isStudent ? '' : '<button class="om-btn small" id="om-pic" aria-label="Download a picture"><span class="lbl">Picture</span><span aria-hidden="true">🖼</span></button><button class="om-btn small" id="om-save" aria-label="Save this setup"><span class="lbl">Save setup</span><span aria-hidden="true">💾</span></button>') : '') +
       (isStudent ? '<button class="om-btn small primary" id="om-turnin" aria-label="Turn in my work"><span class="lbl">Turn in my work</span><span aria-hidden="true">📤</span></button>' : '<button class="om-btn small primary" id="om-share" aria-label="Share"><span class="lbl">Share</span><span aria-hidden="true">🔗</span></button>') + '</div></header>' +
       '<nav class="om-tabs" id="om-tabs" role="tablist" hidden></nav><p class="om-lessonnote" id="om-lnote" hidden></p>' +
-      '<main class="om-main" id="om-main"><section class="om-stagecard"><div class="om-printhead" id="om-printhead"></div><details class="om-how" id="om-how"' + (isEmbed ? '' : ' open') + '><summary>How to use this tool</summary><button type="button" class="om-btn small om-read" id="om-read">🔊 Read to me</button><ol id="om-howlist"></ol><div class="om-howlinks" id="om-howlinks"></div></details><details class="om-learn" id="om-learn" hidden><summary><span class="om-learn-ic" aria-hidden="true">▶</span> Learn to use this tool <span class="om-learn-len">1-minute video</span></summary><video id="om-learnv" controls preload="metadata" playsinline></video></details>' +
-      '<div class="om-toolbar om-noprint" role="toolbar" aria-label="Tool actions"><button type="button" class="om-btn small" id="om-undo" aria-label="Undo" title="Undo (Ctrl+Z)" disabled>↶ <span class="lbl">Undo</span></button><button type="button" class="om-btn small" id="om-redo" aria-label="Redo" title="Redo (Ctrl+Y)" disabled>↷ <span class="lbl">Redo</span></button>' +
+      '<main class="om-main" id="om-main"><section class="om-stagecard"><div class="om-printhead" id="om-printhead"></div><details class="om-how" id="om-how"' + (isEmbed || isStudent ? '' : ' open') + '><summary>How to use this tool</summary><button type="button" class="om-btn small om-read" id="om-read">🔊 Read to me</button><ol id="om-howlist"></ol><div class="om-howlinks" id="om-howlinks"></div></details><details class="om-learn" id="om-learn" hidden><summary><span class="om-learn-ic" aria-hidden="true">▶</span> Learn to use this tool <span class="om-learn-len">1-minute video</span></summary><video id="om-learnv" controls preload="metadata" playsinline></video></details>' +
+      '<section class="om-task" id="om-task" aria-labelledby="om-task-h" hidden><div class="om-task-hd"><h2 id="om-task-h">Your task</h2><button type="button" class="om-speak om-noprint" id="om-taskread" aria-label="Read my task to me" title="Read to me">🔊</button></div><div class="om-task-tx" id="om-tasktx"></div></section>' +
+      '<p class="om-say" id="om-say" aria-live="polite"></p>' +
+      '<div class="om-toolbar om-noprint" role="toolbar" aria-label="Tool actions"><button type="button" class="om-btn small" id="om-undo" aria-label="Undo" title="Undo (Ctrl+Z)" aria-disabled="true">↶ <span class="lbl">Undo</span></button><button type="button" class="om-btn small" id="om-redo" aria-label="Redo" title="Redo (Ctrl+Y)" aria-disabled="true">↷ <span class="lbl">Redo</span></button>' +
       '<button type="button" class="om-btn small" id="om-pen" aria-pressed="false">✏️ <span class="lbl">Pen</span></button><span class="om-penbar" id="om-penbar" hidden><button type="button" class="om-sw" data-c="#0E1C42" style="background:#0E1C42" aria-label="Navy pen"></button><button type="button" class="om-sw" data-c="#D2453B" style="background:#D2453B" aria-label="Red pen"></button><button type="button" class="om-sw" data-c="#23915A" style="background:#23915A" aria-label="Green pen"></button><button type="button" class="om-btn small" id="om-penclear">Clear ink</button></span>' +
       '<button type="button" class="om-btn small" id="om-surprise" hidden>🎲 <span class="lbl">Surprise me</span></button>' +
-      (isStudent ? '' : '<span class="om-flashgrp"><button type="button" class="om-btn small" id="om-flash" title="Show the tool for a few seconds, then hide it">⚡ <span class="lbl">Flash it</span></button><select id="om-flashs" aria-label="Seconds to show"><option value="2">2 s</option><option value="3" selected>3 s</option><option value="5">5 s</option><option value="10">10 s</option></select></span>') + '</div><p class="om-say" id="om-say" aria-live="polite"></p><div class="om-goal" id="om-goal" hidden></div><div class="om-stage" id="om-stage"></div><div class="om-readout om-num" id="om-readout" aria-live="polite"></div></section>' +
-      '<aside class="om-side"><h2>Set up</h2><div id="om-setup"></div></aside></main>';
+      (isStudent ? '' : '<span class="om-flashgrp"><button type="button" class="om-btn small" id="om-flash" title="Show the tool for a few seconds, then hide it">⚡ <span class="lbl">Flash it</span></button><select id="om-flashs" aria-label="Seconds to show"><option value="2">2 s</option><option value="3" selected>3 s</option><option value="5">5 s</option><option value="10">10 s</option></select></span>') + '</div><div class="om-goal" id="om-goal" hidden></div><div class="om-stage" id="om-stage"></div><div class="om-readout om-num" id="om-readout" aria-live="polite"></div></section>' +
+      '<aside class="om-side"><h2>' + (isStudent ? 'Tool options' : 'Set up') + '</h2><div id="om-setup"></div></aside></main>';
 
-    $('#om-reset').onclick = function () { if (!cur) return; mount(cur.id, clone(cur.initial)); if (!lid) history.replaceState(null, '', '#s=' + enc(cur.initial)); else if (cur.lessonStates) cur.lessonStates[cur.tab] = clone(cur.S); };
+    $('#om-taskread').onclick = function () { if (cur && cur.S._task) speak(taskSpeech(cur.S._task)); };
+    $('#om-reset').onclick = function () { if (!cur) return; mount(cur.id, clone(cur.initial), true); histCommit(); saveNow(); toast(supplied ? 'Back to the starting model' : 'Started over'); if (!lid) history.replaceState(null, '', '#s=' + enc(cur.initial)); else if (cur.lessonStates) cur.lessonStates[cur.tab] = clone(cur.S); };
     $('#om-nums').onclick = function () { if (!cur) return; cur.S._r = cur.S._r === 0 ? 1 : 0; document.body.classList.toggle('hide-nums', cur.S._r === 0); this.setAttribute('aria-pressed', cur.S._r === 0 ? 'true' : 'false'); goalBar(); goalCheck(); if (!lid) history.replaceState(null, '', '#s=' + enc(cur.S)); };
     $('#om-print').onclick = function () { window.print(); };
     $('#om-setbtn').onclick = function () { var on = document.body.classList.toggle('show-setup'); this.setAttribute('aria-pressed', on); };
@@ -699,14 +804,14 @@ var OAOM = (function () {
       else if ((e.ctrlKey || e.metaKey) && (e.key.toLowerCase() === 'y' || (e.key.toLowerCase() === 'z' && e.shiftKey))) { e.preventDefault(); redo(); } });
     if ($('#om-share')) $('#om-share').onclick = function () {
       if (!cur) return;
-      if (lid) { share(lessonShare(lid)); return; }
+      if (lid) { share(lessonShare(lid, null)); return; }
       var mm = meta(cur.id); share(Object.assign(toolShare(cur.id, cur.S), { plain: document.body.classList.contains('plain') }));
     };
 
     if (lid) {
       var L = lesson(lid);
       if (!L || !L.tools.length) { $('#om-stage').innerHTML = '<p>No tools are tagged for lesson ' + esc(lid) + ' yet. <a href="index.html">Go to the library</a>.</p>'; return; }
-      var tabs = $('#om-tabs'); tabs.hidden = false; var note = $('#om-lnote'); note.hidden = false;
+      var tabs = $('#om-tabs'); tabs.hidden = L.tools.length < 2; var note = $('#om-lnote'); note.hidden = L.tools.length < 2;
       var states = {};
       function show(i) {
         var tt = L.tools[i];
@@ -714,27 +819,31 @@ var OAOM = (function () {
         mount(tt.t, states[i] || clone(tt.p || {}));
         cur.lessonId = lid; cur.lessonStates = states; cur.tab = i; cur.initial = clone(tt.p ? Object.assign(clone(tools[tt.t] ? tools[tt.t].defaults : {}), tt.p) : cur.initial);
         note.innerHTML = '<b>' + esc(meta(tt.t).name) + ':</b> ' + esc(meta(tt.t).what || '');
-        $('#om-title').textContent = 'Math Tools';
+        if (L.tools.length > 1) $('#om-title').textContent = 'Math Tools';
       }
       L.tools.forEach(function (tt, i) { var b = el('button', { type: 'button', role: 'tab' }, esc(meta(tt.t).name)); b.onclick = function () { if (cur) states[cur.tab] = clone(cur.S); show(i); }; tabs.appendChild(b); });
       show(0);
       return;
     }
-    mount(id, readHash());
+    var h0 = readHash(); supplied = !!h0;
+    mount(id, h0);
     if (isStudent && cur && cur.S._r === 0) { var nb = $('#om-nums'); if (nb) nb.hidden = true; } /* the teacher hid the totals: students use Check my answer instead of a toggle */
   }
-  function lessonShare(lid) {
+  /* a lesson's share box: all its tools as tabs, or any one of them on its own (a one-tool link opens straight to that tool) */
+  function lessonShare(lid, pick) {
     var L = lesson(lid); if (!L) return null;
     var names = L.tools.map(function (t) { return meta(t.t).name; });
-    return { title: 'Math tools for Lesson ' + lid, url: lessonURL(lid), note: 'One link opens the tools that fit this lesson (' + names.join(', ') + ') as tabs. They are open tools, ready for any problem.',
+    var all = { title: 'Math tools for Lesson ' + lid, url: lessonURL(lid), note: 'One link opens the tools that fit this lesson (' + names.join(', ') + ') as tabs. Use tabs when switching between models is part of the work.',
       dir: { title: 'Math tools', intro: 'Use these tools on any problem while you work. Tap a tab at the top to switch tools. Each tool has a “How to use this tool” box.', tries: L.tools.map(function (t) { return [meta(t.t).name, meta(t.t).what]; }) } };
+    var choices = (L.tools.length > 1 ? [{ label: 'All ' + L.tools.length + ' tools, as tabs', o: all }] : []).concat(L.tools.map(function (t) { return { label: 'Just ' + meta(t.t).name, o: toolShare(t.t, t.p, { suggest: t.idea || '', note: 'One tool, opened straight to ' + meta(t.t).name + ' for Lesson ' + lid + '.' }) }; }));
+    var k = pick == null ? 0 : pick + (L.tools.length > 1 ? 1 : 0); k = Math.min(k, choices.length - 1); choices[k].sel = true;
+    return Object.assign({}, choices[k].o, { choices: choices });
   }
-  function toolShare(id, state) {
-    var mm = meta(id), es = window.OAOM_DATA && OAOM_DATA.howEs && OAOM_DATA.howEs[id], lang = params.get('lang') === 'es';
-    function build(sayFirst) { var S2 = state ? clone(state) : {}; if (sayFirst) S2._say = 1; else delete S2._say; return toolURL(id, Object.keys(S2).length ? S2 : null, lang ? '&lang=es' : ''); }
-    return { title: mm.name, url: build(!!(state && state._say)), hasState: true, sayFirst: !!(state && state._say), rebuild: build, hasEs: !!es,
+  function toolShare(id, state, extra) {
+    var mm = meta(id), es = window.OAOM_DATA && OAOM_DATA.howEs && OAOM_DATA.howEs[id];
+    return Object.assign({ title: mm.name, id: id, state: state ? clone(state) : {}, hasEs: !!es, es: params.get('lang') === 'es',
       dir: { title: 'Math tool: ' + mm.name, intro: mm.what, steps: mm.how },
-      dirEs: es ? { title: 'Herramienta de matemáticas: ' + mm.name, intro: (OAOM_DATA.whatEs && OAOM_DATA.whatEs[id]) || mm.what, steps: es } : null };
+      dirEs: es ? { title: 'Herramienta de matemáticas: ' + mm.name, intro: (OAOM_DATA.whatEs && OAOM_DATA.whatEs[id]) || mm.what, steps: es } : null }, extra || {});
   }
   function currentURL(extra) { if (params.get('st') === '1') extra = (extra || '') + '&st=1'; if (params.get('lesson')) return lessonURL(params.get('lesson'), extra); return toolURL(cur.id, cur.S, extra); }
 

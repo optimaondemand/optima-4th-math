@@ -18,6 +18,8 @@ body{min-height:100vh}
 .lv-q{font-weight:800;margin:.6rem 0 .4rem}
 .lv-q span{font-weight:600;color:var(--mute)}
 .lv-field[hidden]{display:none}
+.lv-field textarea{font:inherit;font-weight:600;padding:.5em .7em;border:2px solid var(--line);border-radius:12px;max-width:560px;resize:vertical}
+.lv-field textarea:focus{outline:none;border-color:var(--violet)}
 .lv-field .om-hint{font-weight:600;margin:0}
 .lv-or{color:var(--mute);font-weight:700}
 .lv-warn{background:var(--yellow-l);border-left:5px solid var(--yellow);border-radius:10px;padding:.6rem .8rem;margin:.6rem 0}
@@ -128,7 +130,18 @@ body.lv-anon .lv-tile .nm .who::before{content:attr(data-n);visibility:visible}
   /* the tool scripts don't load on this page, so check tool ids against the catalog */
   function isTool(id) { return OAOM_DATA.tools.some(function (x) { return x.id === id; }); }
   /* the start and Send screens: pick ONE of three ways (tabs), and only that box shows */
-  function readChoice(root) {
+  /* the Student instructions box: what it holds goes out with this launch only (the saved setup is not changed).
+     Empty box = no task, so the next send clears the old one on every student screen. Tools and setups only (not lessons or activities). */
+  function withTask(c, root) {
+    if (c.err || c.lesson || c.kind) return c;
+    var ta = $('[data-f="task"]', root), txt = ta ? ta.value.replace(/\r/g, '').trim() : '';
+    var S = c.s ? (typeof c.s === 'string' ? OAOM.dec(c.s) : c.s) || {} : {};
+    if (txt) S._task = txt; else delete S._task;
+    return Object.assign({}, c, { s: Object.keys(S).length ? OAOM.enc(S) : null, task: txt ? 1 : 0 });
+  }
+  function taskOf(it) { var S = it && it.s ? (typeof it.s === 'string' ? OAOM.dec(it.s) : it.s) : null; return (S && S._task) || ''; }
+  function readChoice(root) { return withTask(readChoice0(root), root); }
+  function readChoice0(root) {
     var box = $('.lv-pick', root), mode = box ? box.dataset.mode : 'tool';
     if (mode === 'link') {
       var link = ($('[data-f="link"]', root).value || '').trim(), pick = $('[data-f="saved"]', root);
@@ -171,7 +184,8 @@ body.lv-anon .lv-tile .nm .who::before{content:attr(data-n);visibility:visible}
       '<optgroup label="Games">' + OAOM_GAMES.list.map(function (g) { return '<option value="game:' + esc(g.id) + '">' + esc(g.title) + '</option>'; }).join('') + '</optgroup>' +
       '<optgroup label="Puzzles">' + OAOM_PUZZLES.list.map(function (p) { return '<option value="puzzle:' + esc(p.id) + '">' + esc(p.title) + '</option>'; }).join('') + '</optgroup>';
   }
-  function choiceName(c) { if (c.kind === 'facts') return 'Fact Check'; if (c.kind === 'puzzle') { var pz = OAOM_PUZZLES.get(c.p); return 'Puzzle: ' + (pz ? pz.title : c.p); } if (c.game) { var gm = OAOM_GAMES.get(c.game); return 'Game: ' + (gm ? gm.title : c.game); } return c.lesson ? 'Tools for lesson ' + c.lesson : c.name ? c.name + ' (' + OAOM.meta(c.t).name + ')' : OAOM.meta(c.t).name + (c.s ? ' (your setup)' : ''); }
+  function choiceName0(c) { if (c.kind === 'facts') return 'Fact Check'; if (c.kind === 'puzzle') { var pz = OAOM_PUZZLES.get(c.p); return 'Puzzle: ' + (pz ? pz.title : c.p); } if (c.game) { var gm = OAOM_GAMES.get(c.game); return 'Game: ' + (gm ? gm.title : c.game); } return c.lesson ? 'Tools for lesson ' + c.lesson : c.name ? c.name + ' (' + OAOM.meta(c.t).name + ')' : OAOM.meta(c.t).name + (c.s ? ' (your setup)' : ''); }
+  function choiceName(c) { return choiceName0(c) + (c.task ? ' + task' : ''); }
   function chooser(sel) {
     return '<div class="lv-pick" data-mode="tool"><p class="lv-q">What should students open? <span>Pick one.</span></p>' +
       '<div class="om-seg" role="group" aria-label="What students open"><button type="button" data-mode="tool" aria-pressed="true">One tool</button><button type="button" data-mode="lesson" aria-pressed="false">A lesson’s tools</button><button type="button" data-mode="link" aria-pressed="false">A setup I made</button><button type="button" data-mode="act" aria-pressed="false">An activity</button></div>' +
@@ -180,7 +194,9 @@ body.lv-anon .lv-tile .nm .who::before{content:attr(data-n);visibility:visible}
       setupField() +
       '<div class="lv-field" data-show="act" hidden><label for="lv-act">Activity</label><select id="lv-act" data-f="act">' + actOptions() + '</select>' +
       '<p class="lv-or" style="margin:.5rem 0 .1rem">Fact Check link</p><input data-f="actlink" placeholder="Paste the student link from Fact Check’s Share box" autocomplete="off">' +
-      '<span class="om-hint">For Fact Check: <a href="fluency.html" target="_blank" rel="noopener">open Fact Check ↗</a>, pick the facts, tap Share and copy the student link. Games open their first tool with the rules on top.</span></div></div>';
+      '<span class="om-hint">For Fact Check: <a href="fluency.html" target="_blank" rel="noopener">open Fact Check ↗</a>, pick the facts, tap Share and copy the student link. Games open their first tool with the rules on top.</span></div>' +
+      '<label class="lv-field lv-taskf" data-showtask>Student instructions <span class="om-hint" style="display:inline">(optional)</span><textarea data-f="task" rows="3" maxlength="600" placeholder="Students see this as Your task, right above the tool."></textarea>' +
+      '<span class="om-hint">Picking a saved setup loads its instructions here. Edit them for this launch. Students get the model and this prompt together; sending something with no instructions clears the old task.</span></label></div>';
   }
   /* "A setup I made": the 10 newest from My setups (saved in this browser), and a paste box for any other link */
   function setupField() {
@@ -191,11 +207,22 @@ body.lv-anon .lv-tile .nm .who::before{content:attr(data-n);visibility:visible}
       list.map(function (x) { return '<option value="' + esc(x.id) + '">' + esc(x.name || OAOM.meta(x.t).name) + ' · ' + esc(OAOM.meta(x.t).name) + '</option>'; }).join('') + '</select>' +
       '<p class="lv-or" style="margin:.5rem 0 .1rem">or paste a link</p>' + paste + '</div>';
   }
+  /* selecting a saved setup (or pasting a setup link) loads its instructions into the launch view */
+  function loadTask(box) {
+    var ta = box.querySelector('[data-f="task"]'), pick = box.querySelector('[data-f="saved"]'), link = box.querySelector('[data-f="link"]'); if (!ta) return;
+    var lk = link && link.value.trim(), m = lk && lk.match(/#s=([^&]+)/);
+    if (lk) { ta.value = m ? taskOf({ s: m[1] }) : ''; return; }
+    if (pick && pick.value) ta.value = taskOf(OAOM.saved.get(pick.value));
+  }
+  document.addEventListener('change', function (e) { if (e.target.matches('.lv-pick [data-f="saved"]')) loadTask(e.target.closest('.lv-pick')); });
+  document.addEventListener('input', function (e) { if (e.target.matches('.lv-pick [data-f="link"]')) loadTask(e.target.closest('.lv-pick')); });
   document.addEventListener('click', function (e) {
     var b = e.target.closest('.lv-pick [data-mode]'); if (!b || b.classList.contains('lv-pick')) return;
     var box = b.closest('.lv-pick'), mode = b.dataset.mode; box.dataset.mode = mode;
     [].forEach.call(box.querySelectorAll('.om-seg [data-mode]'), function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
     [].forEach.call(box.querySelectorAll('[data-show]'), function (f) { f.hidden = f.dataset.show !== mode; });
+    var tf = box.querySelector('[data-showtask]'); if (tf) tf.hidden = mode === 'lesson' || mode === 'act';
+    if (mode === 'link') loadTask(box);
     var err = box.parentNode.querySelector('.lv-err'); if (err) err.textContent = '';
     var inp = box.querySelector('[data-show="' + mode + '"] input, [data-show="' + mode + '"] select'); if (inp) inp.focus();
   });

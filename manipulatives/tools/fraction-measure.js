@@ -60,17 +60,18 @@
   function sing(d) { return d === 2 ? 'half' : DNAME[d].toLowerCase().replace(/s$/, ''); }
 
   /* ═════════ FRACTION TILES ═════════ */
+  var fbAct = { r: 0 };
   O.register('fbars', {
     /* bm (build | wall) is not in the defaults on purpose: mount() picks it for a link that does not carry one */
     defaults: { d: [2, 3, 4, 6, 8, 12], w: 1, lab: 1, sh: {}, gd: 1, gx: 0.5, bt: [] },
     mount: function (api) {
-      var S = api.S; if (!S.bt) S.bt = [];
+      var S = api.S; if (!S.bt) S.bt = []; if (!S.nb) S.nb = 1;
       /* an older link with no mode: shaded wall tiles mean the wall, otherwise build */
       if (S.bm !== 'build' && S.bm !== 'wall') S.bm = Object.keys(S.sh || {}).some(function (k) { return S.sh[k] && S.sh[k].length; }) ? 'wall' : 'build';
       var SH = { sh: {}, bt: [] };
       api.quick([['Halves to eighths', Object.assign({ d: [2, 4, 8] }, SH)], ['Thirds and sixths', Object.assign({ d: [3, 6, 12] }, SH)], ['Tenths', Object.assign({ d: [2, 5, 10] }, SH)], ['All rows', Object.assign({ d: [2, 3, 4, 5, 6, 8, 10, 12] }, SH)]]);
       api.seg('How to use the tiles', 'bm', [['build', 'Build with tiles'], ['wall', 'Shade the wall']]);
-      api.button('Clear', function () { S.sh = {}; S.bt = []; api.redraw(); }, '', api.row());
+      api.button('Clear', function () { S.sh = {}; S.bt = []; act = 0; api.redraw(); }, '', api.row());
       var moreBox = api.more();
       api.heading('Tiles to use');
       var wrap = O.el('div', { class: 'om-field' }), g = O.el('div', { class: 'om-seg', role: 'group', 'aria-label': 'Rows to show' });
@@ -82,54 +83,94 @@
       wrap.appendChild(g); moreBox.appendChild(wrap);
       api.hint('Each number is a row: 2 means halves, 3 means thirds, and so on.');
       api.seg('Wholes in each row', 'w', [[1, '1'], [2, '2'], [3, '3']], function () { Object.keys(S.sh).forEach(function (d) { S.sh[d] = S.sh[d].filter(function (i) { return i < d * S.w; }); }); });
+      api.seg('Rows to build on (compare fractions)', 'nb', [[1, '1'], [2, '2'], [3, '3'], [4, '4']], function () { act = 0; bars(); if (S.bm !== 'build') S.bm = 'build'; });
       api.check('Write the fraction on each tile', 'lab');
       api.check('Show the line-up guide', 'gd');
       api.endMore();
 
       var v = stageSvg(api, 'Fraction tiles'); v.style.width = '100%';
-      var BW = 680, LX = 10, RH = 44, GAP = 7, Y0 = 34, BL = null;
-      function sumBt() { var L = S.bt.reduce(lcm, 1), n = 0; S.bt.forEach(function (d) { n += L / d; }); return [n, L]; }
+      var BW = 680, LX = 10, RH = 44, GAP = 7, Y0 = 34, BL = null, act = fbAct.r || 0; /* the picked row survives Undo and Start over */
+      /* build bars: S.nb rows under the same whole (S.bt is a list of tiles; with more than one row it is a list of lists) */
+      function nb() { return Math.max(1, Math.min(4, S.nb || 1)); }
+      function bars() {
+        var n = nb();
+        if (n === 1) { if (Array.isArray(S.bt[0])) S.bt = S.bt[0] || []; return [S.bt]; }
+        if (!Array.isArray(S.bt[0])) S.bt = [S.bt.slice()];
+        while (S.bt.length < n) S.bt.push([]); if (S.bt.length > n) S.bt = S.bt.slice(0, n);
+        return S.bt;
+      }
+      function sumOf(list) { var L = list.reduce(lcm, 1), n = 0; list.forEach(function (d) { n += L / d; }); return [n, L]; }
+      function sumBt() { return sumOf(bars()[act] || []); }
       function tile(p, x, y, w, d, on) {
         var col = DCOL[d], t = O.s('g', {}, p);
         O.s('rect', { x: x + 1, y: y, width: w - 2, height: RH, rx: 6, fill: on ? col : '#fff', stroke: col, 'stroke-width': 2, class: on ? '' : 'paper' }, t);
         if (S.lab && w >= 30) sFrac(t, x + w / 2, y + RH / 2 - 1, 1, d, w >= 44 ? 15 : 12, on ? '#fff' : NAVY, on ? '' : 'ink');
         return t;
       }
-      function onBar(p) { return BL && p.y >= BL.by - 30 && p.y <= BL.by + RH + 30 && p.x >= LX - 20 && p.x <= LX + BW + 20; }
+      function barAt(p) { if (!BL || p.x < BL.lx - 20 || p.x > BL.lx + BW + 20) return -1; for (var k = 0; k < BL.ys.length; k++) if (p.y >= BL.ys[k] - (k ? GAP : 30) && p.y <= BL.ys[k] + RH + (k === BL.ys.length - 1 ? 30 : GAP)) return k; return -1; }
+      function onBar(p) { return barAt(p) > -1; }
+      function rowWords(list) { if (!list.length) return 'empty'; var s = sumOf(list), g = O.gcd(s[0], s[1]); return (s[0] / g) + ' ' + (s[1] / g === 1 ? 'whole' + (s[0] / g === 1 ? '' : 's') : sing(s[1] / g) + (s[0] / g === 1 ? '' : 's')); }
+      function guide(H, gx0) {
+        var gx = gx0 + S.gx * BW, gg = O.s('g', { 'data-drag': 'g', 'data-ui': 'btn' }, v);
+        O.s('line', { x1: gx, x2: gx, y1: 22, y2: H - 2, stroke: YEL, 'stroke-width': 4 }, gg);
+        O.s('rect', { x: gx - 18, y: 0, width: 36, height: 26, rx: 8, fill: YEL }, gg);
+        O.s('text', { x: gx, y: 18, 'text-anchor': 'middle', 'font-size': 15, fill: NAVY, text: '⇔' }, gg);
+        O.s('rect', { x: gx - 14, y: 22, width: 28, height: H - 24, fill: 'transparent', 'data-drag': 'g' }, gg);
+        gg.style.cursor = 'ew-resize';
+        O.keys(gg, function (k) { S.gx = O.clamp(S.gx + k / (24 * S.w), 0, 1); api.redraw(); }, 'Line-up guide', 'guide', function () { return O.fmt(S.gx * S.w, 2) + ' wholes from the left'; });
+      }
       function drawBuild() {
-        api.say('Drag tiles from the tray onto the bar under the 1. Drag a tile off the bar to take it away.');
-        var WW = BW / S.w, by = Y0 + RH + GAP + 6, ty = by + RH + 40, rowsT = [[]], x = 0;
+        var B = bars(), n = B.length, lx = n > 1 ? 58 : LX; if (act >= n) act = 0; fbAct.r = act;
+        api.say(n > 1 ? 'Pick a row, then drag or tap tiles from the tray to build on it. Drag a tile off a row to take it away.' : 'Drag tiles from the tray onto the bar under the 1. Drag a tile off the bar to take it away.');
+        var WW = BW / S.w, ys = [], y0 = Y0 + RH + GAP + 6; for (var r = 0; r < n; r++) ys.push(y0 + r * (RH + GAP + 6));
+        var ty = ys[n - 1] + RH + 40, rowsT = [[]], x = 0;
         S.d.forEach(function (d) { var w = WW / d; if (x + w > BW + 0.5 && rowsT[rowsT.length - 1].length) { rowsT.push([]); x = 0; } rowsT[rowsT.length - 1].push([d, x, w]); x += w + 10; });
         var H = ty + 22 + rowsT.length * (RH + 12) + 6;
-        reset(v, BW + 2 * LX, H, null, 'Fraction tiles: build');
-        for (var k = 0; k < S.w; k++) { var w1 = O.s('g', {}, v); O.s('rect', { x: LX + k * WW + 1, y: Y0, width: WW - 2, height: RH, rx: 6, fill: NAVY }, w1); O.s('text', { x: LX + k * WW + WW / 2, y: Y0 + RH / 2 + 7, 'text-anchor': 'middle', 'font-size': 20, fill: '#fff', text: '1' }, w1); }
-        O.s('rect', { x: LX, y: by, width: BW, height: RH, rx: 6, fill: '#F6F7FB', stroke: '#AEB6CC', 'stroke-width': 2, 'stroke-dasharray': '6 5', class: 'paper' }, v);
-        BL = { by: by, ty: ty };
-        var bx = LX;
-        S.bt.forEach(function (d, i) {
-          var w = WW / d, t = tile(v, bx, by, w, d, true);
-          function take() { S.bt.splice(i, 1); api.redraw(); }
-          O.dragTap(v, t, take, function (p) { if (onBar(p)) return false; take(); return true; }, 'Take away a ' + sing(d) + ' tile', 'bt-' + i);
-          bx += w;
+        reset(v, BW + lx + LX, H, null, 'Fraction tiles: build' + (n > 1 ? ' on ' + n + ' rows' : ''));
+        for (var k = 0; k < S.w; k++) { var w1 = O.s('g', {}, v); O.s('rect', { x: lx + k * WW + 1, y: Y0, width: WW - 2, height: RH, rx: 6, fill: NAVY }, w1); O.s('text', { x: lx + k * WW + WW / 2, y: Y0 + RH / 2 + 7, 'text-anchor': 'middle', 'font-size': 20, fill: '#fff', text: '1' }, w1); }
+        BL = { ys: ys, lx: lx, ty: ty };
+        B.forEach(function (list, r) {
+          var by = ys[r], on = n > 1 && r === act;
+          var slot = O.s('g', {}, v);
+          O.s('rect', { x: lx, y: by, width: BW, height: RH, rx: 6, fill: on ? '#FFF6D6' : '#F6F7FB', stroke: on ? YEL : '#AEB6CC', 'stroke-width': on ? 3 : 2, 'stroke-dasharray': on ? '' : '6 5', class: 'paper' }, slot);
+          if (n > 1) {
+            var lab = O.s('g', {}, v);
+            O.s('rect', { x: 4, y: by + 4, width: 46, height: RH - 8, rx: 8, fill: on ? YEL : '#fff', stroke: on ? YEL : '#AEB6CC', 'stroke-width': 2 }, lab);
+            O.s('text', { x: 27, y: by + RH / 2 + 6, 'text-anchor': 'middle', 'font-size': 15, fill: NAVY, text: 'Row ' + (r + 1) }, lab).setAttribute('font-size', 13);
+            O.tap(lab, function () { act = r; draw(); }, 'Row ' + (r + 1) + ': ' + rowWords(list) + (on ? '. Tiles go here.' : '. Pick this row.'), 'row-' + r);
+            slot.addEventListener('click', function (e) { if (e.target.closest('.om-tap')) return; act = r; draw(); });
+          }
+          var bx = lx;
+          list.forEach(function (d, i) {
+            var w = WW / d, t = tile(v, bx, by, w, d, true);
+            function take() { list.splice(i, 1); act = r; api.redraw(); }
+            O.dragTap(v, t, take, function (p) { var k = barAt(p); if (k === r) return false; list.splice(i, 1); if (k > -1) { act = k; if (!add(d, k, true)) list.splice(i, 0, d); } api.redraw(); return true; }, 'Take away a ' + sing(d) + ' tile' + (n > 1 ? ' from row ' + (r + 1) : ''), 'bt-' + r + '-' + i);
+            bx += w;
+          });
         });
+        if (S.gd && n > 1) guide(ys[n - 1] + RH + 8, lx);
         var tg = O.s('g', { 'data-ui': 'tray' }, v);
-        O.s('text', { x: LX, y: ty - 6, 'font-size': 12, fill: MUTE, class: 'ink', text: 'TRAY' }, tg);
-        rowsT.forEach(function (r, ri) { r.forEach(function (q) {
-          var t = tile(tg, LX + q[1], ty + ri * (RH + 12), q[2], q[0], false);
-          O.dragTap(v, t, function () { add(q[0]); }, function (p) { return onBar(p) ? add(q[0]) : false; }, 'Add a ' + sing(q[0]) + ' tile', 'tt-' + q[0]);
+        O.s('text', { x: lx, y: ty - 6, 'font-size': 12, fill: MUTE, class: 'ink', text: n > 1 ? 'TRAY · tiles go to row ' + (act + 1) : 'TRAY' }, tg);
+        rowsT.forEach(function (rr, ri) { rr.forEach(function (q) {
+          var t = tile(tg, lx + q[1], ty + ri * (RH + 12), q[2], q[0], false);
+          O.dragTap(v, t, function () { add(q[0], act); }, function (p) { var k = barAt(p); return k > -1 ? add(q[0], k) : false; }, 'Add a ' + sing(q[0]) + ' tile' + (n > 1 ? ' to row ' + (act + 1) : ''), 'tt-' + q[0]);
         }); });
-        var s = sumBt();
-        if (!S.bt.length) api.readout('<span>On the bar: <b>0</b></span>');
-        else {
-          var terms = []; S.bt.forEach(function (d) { terms.push(O.frac(1, d)); });
-          api.readout('<span>On the bar: <b>' + (terms.length > 1 ? terms.join(' + ') + ' = ' : '') + fracWords(s[0], s[1]) + '</b></span>' + (s[0] === s[1] * S.w ? '<span style="color:' + GRN + '">The bar is full.</span>' : ''));
+        if (n === 1) {
+          var s = sumOf(B[0]);
+          if (!B[0].length) api.readout('<span>On the bar: <b>0</b></span>');
+          else { var terms = B[0].map(function (d) { return O.frac(1, d); });
+            api.readout('<span>On the bar: <b>' + (terms.length > 1 ? terms.join(' + ') + ' = ' : '') + fracWords(s[0], s[1]) + '</b></span>' + (s[0] === s[1] * S.w ? '<span style="color:' + GRN + '">The bar is full.</span>' : '')); }
+          api.report({ v: fracStr(s[0], s[1]), rows: 'build:' + B[0].join(',') });
+        } else {
+          api.readout(B.map(function (list, r) { var s = sumOf(list); return '<span>Row ' + (r + 1) + ': <b>' + (list.length ? fracWords(s[0], s[1]) : '0') + '</b></span>'; }).join(''));
+          api.report({ v: B.map(function (list) { var s = sumOf(list); return fracStr(s[0], s[1]); }).join(';'), rows: 'build:' + B.map(function (l) { return l.join(','); }).join('|') });
         }
-        api.report({ v: fracStr(s[0], s[1]), rows: 'build:' + S.bt.join(',') });
       }
-      /* add one tile of size d to the bar; true when it fit */
-      function add(d) {
-        var s = sumBt(); if (s[0] / s[1] + 1 / d > S.w + 1e-9) { O.toast('That tile won’t fit. Try a smaller tile.'); return false; }
-        S.bt.push(d); api.redraw(); return true;
+      /* add one tile of size d to row k; true when it fit */
+      function add(d, k, quiet) {
+        var B = bars(); k = k == null ? act : k; var list = B[k], s = sumOf(list);
+        if (s[0] / s[1] + 1 / d > S.w + 1e-9) { O.toast('That tile won’t fit' + (B.length > 1 ? ' on row ' + (k + 1) : '') + '. Try a smaller tile.'); return false; }
+        list.push(d); act = k; if (!quiet) api.redraw(); return true;
       }
       function draw() {
         if (S.bm === 'build') return drawBuild();
@@ -147,15 +188,7 @@
             if (d > 1) (function (d, i) { O.tap(t, function () { var a = S.sh[d] || (S.sh[d] = []), k = a.indexOf(i); if (k > -1) a.splice(k, 1); else a.push(i); api.redraw(); }, (sh.indexOf(i) > -1 ? 'Unshade' : 'Shade') + ' tile ' + (i + 1) + ' of ' + DNAME[d].toLowerCase(), 'tile-' + d + '-' + i); })(d, i);
           }
         });
-        if (S.gd) {
-          var gx = LX + S.gx * BW, gg = O.s('g', { 'data-drag': 'g' }, v);
-          O.s('line', { x1: gx, x2: gx, y1: 22, y2: H - 2, stroke: YEL, 'stroke-width': 4 }, gg);
-          O.s('rect', { x: gx - 18, y: 0, width: 36, height: 26, rx: 8, fill: YEL }, gg);
-          O.s('text', { x: gx, y: 18, 'text-anchor': 'middle', 'font-size': 15, fill: NAVY, text: '⇔' }, gg);
-          O.s('rect', { x: gx - 14, y: 22, width: 28, height: H - 24, fill: 'transparent', 'data-drag': 'g' }, gg);
-          gg.style.cursor = 'ew-resize';
-          O.keys(gg, function (k) { S.gx = O.clamp(S.gx + k / (24 * S.w), 0, 1); api.redraw(); }, 'Line-up guide', 'guide', function () { return O.fmt(S.gx * S.w, 2) + ' wholes from the left'; });
-        }
+        if (S.gd) guide(H, LX);
         var out = [];
         S.d.forEach(function (d) { var k = (S.sh[d] || []).length; if (k) out.push('<span>' + DNAME[d] + ': <b>' + fracWords(k, d) + '</b></span>'); });
         api.readout(out.join(''));
@@ -171,9 +204,9 @@
       /* wall mode: paint across tiles, or slide the guide; a plain tap toggles the tile under the pointer */
       O.rootDrag(v, {
         down: function (p, e) {
-          if (S.bm === 'build') return null;
           var kind = dragKind(e); if (!kind) return null;
-          if (kind === 'g') return { g: 1 };
+          if (kind === 'g') return { g: 1, lx: BL && S.bm === 'build' ? BL.lx : LX };
+          if (S.bm === 'build') return null;
           var row = -1; [1].concat(S.d).forEach(function (d, r) { var y = Y0 + r * (RH + GAP); if (p.y >= y && p.y <= y + RH) row = d; });
           if (row < 2) return null;
           var i0 = tileAt(p, row); if (i0 < 0) return null;
@@ -182,7 +215,7 @@
         },
         move: function (p, c, moved) {
           if (!moved) return;
-          if (c.g) { var f = O.clamp((p.x - LX) / BW, 0, 1), best = f, bd = 1;
+          if (c.g) { var f = O.clamp((p.x - c.lx) / BW, 0, 1), best = f, bd = 1;
             S.d.concat([1]).forEach(function (d) { var n = d * S.w; for (var i = 0; i <= n; i++) { var b = i / n, dist = Math.abs(b - f) * BW; if (dist < 7 && dist < bd * BW) { best = b; bd = dist / BW; } } });
             S.gx = best; draw(); return; }
           var i = tileAt(p, c.row); if (i < 0) return;
