@@ -1,0 +1,104 @@
+{
+ "sim": {
+  "voice_id": "f4WHi2drAY1SA5MBiG0R",
+  "lines": [
+   {
+    "who": "sim",
+    "t": "Goedemorgen. A cloth merchant measured two lengths of cloth, the way I asked: in tenths and hundredths.",
+    "key": "f4f4ef5b"
+   },
+   {
+    "who": "sim",
+    "t": "Not yet. In my book I asked for every measure to be split in tens. This merchant tried it.",
+    "key": "f0e3f260"
+   },
+   {
+    "who": "sim",
+    "t": "Start at the short length. Step to the next tenth, then the next whole ell, then the rest.",
+    "key": "5cb6dbe1"
+   },
+   {
+    "who": "sim",
+    "t": "Maybe. Count it up and see.",
+    "key": "bdb96519"
+   },
+   {
+    "who": "sim",
+    "t": "Maybe. 3.31 is close to 3, and 1.76 is close to 2.",
+    "key": "39248b79"
+   },
+   {
+    "who": "sim",
+    "t": "Good. The rod will show you.",
+    "key": "fed44001"
+   },
+   {
+    "who": "sim",
+    "t": "Mia's class has the same question at Field Day, in meters.",
+    "key": "ff1d4df6"
+   },
+   {
+    "who": "sim",
+    "t": "An empty place is not empty, Joost. It holds a nought. Four and three tenths is four and thirty hundredths.",
+    "key": "aaf3449a"
+   },
+   {
+    "who": "sim",
+    "t": "Yes. And add back to check.",
+    "key": "478cf4bd"
+   },
+   {
+    "who": "sim",
+    "t": "The whole length comes back. That is how you know.",
+    "key": "48cae5ef"
+   },
+   {
+    "who": "sim",
+    "t": "Measures and money, both. Next, money.",
+    "key": "a7b1f6fa"
+   },
+   {
+    "who": "sim",
+    "t": "One ell, split into tenths.",
+    "key": "19498ce7"
+   },
+   {
+    "who": "sim",
+    "t": "Two lengths of cloth.",
+    "key": "f36d710a"
+   }
+  ],
+  "prompt": "Goedemorgen. A cloth merchant measured two lengths of cloth, the way I asked: in tenths and hundredths. <break time=\"1.5s\" /> Not yet. In my book I asked for every measure to be split in tens. This merchant tried it. <break time=\"1.5s\" /> Start at the short length. Step to the next tenth, then the next whole ell, then the rest. <break time=\"1.5s\" /> Maybe. Count it up and see. <break time=\"1.5s\" /> Maybe. 3.31 is close to 3, and 1.76 is close to 2. <break time=\"1.5s\" /> Good. The rod will show you. <break time=\"1.5s\" /> Mia's class has the same question at Field Day, in meters. <break time=\"1.5s\" /> An empty place is not empty, Joost. It holds a nought. Four and three tenths is four and thirty hundredths. <break time=\"1.5s\" /> Yes. And add back to check. <break time=\"1.5s\" /> The whole length comes back. That is how you know. <break time=\"1.5s\" /> Measures and money, both. Next, money. <break time=\"1.5s\" /> One ell, split into tenths. <break time=\"1.5s\" /> Two lengths of cloth."
+ },
+ "joost": {
+  "voice_id": "i1SCfu9gk40FOFi562G6",
+  "lines": [
+   {
+    "who": "joost",
+    "t": "An ell is a cloth measure, Master. No one cuts it into hundredths.",
+    "key": "cf7afb91"
+   },
+   {
+    "who": "joost",
+    "t": "Four and three tenths, less one and eighty-six hundredths. There are no hundredths on top, so I wrote the six down.",
+    "key": "4491c04e"
+   },
+   {
+    "who": "joost",
+    "t": "Then the hundredths are nought take away six. I must break a tenth.",
+    "key": "43bf7a5a"
+   },
+   {
+    "who": "joost",
+    "t": "Two and forty-four hundredths, and one and eighty-six hundredths. Together: four and thirty hundredths.",
+    "key": "d9e2f517"
+   },
+   {
+    "who": "joost",
+    "t": "Tenths and hundredths of an ell. Will people ever measure like this?",
+    "key": "f206be44"
+   }
+  ],
+  "prompt": "An ell is a cloth measure, Master. No one cuts it into hundredths. <break time=\"1.5s\" /> Four and three tenths, less one and eighty-six hundredths. There are no hundredths on top, so I wrote the six down. <break time=\"1.5s\" /> Then the hundredths are nought take away six. I must break a tenth. <break time=\"1.5s\" /> Two and forty-four hundredths, and one and eighty-six hundredths. Together: four and thirty hundredths. <break time=\"1.5s\" /> Tenths and hundredths of an ell. Will people ever measure like this?"
+ }
+}

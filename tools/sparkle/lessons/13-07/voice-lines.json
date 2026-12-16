@@ -1,0 +1,99 @@
+{
+ "sim": {
+  "voice_id": "f4WHi2drAY1SA5MBiG0R",
+  "lines": [
+   {
+    "who": "sim",
+    "t": "Goedemorgen. A merchant asked me to write a price the new way, in tenths and hundredths of a coin.",
+    "key": "e7e14ba3"
+   },
+   {
+    "who": "sim",
+    "t": "Count the tray. Then count it again in hundredths.",
+    "key": "cea6036b"
+   },
+   {
+    "who": "sim",
+    "t": "Maybe. Count it three ways and see.",
+    "key": "58467cba"
+   },
+   {
+    "who": "sim",
+    "t": "Maybe. Which one, and why not the others?",
+    "key": "a0014990"
+   },
+   {
+    "who": "sim",
+    "t": "Hmm. Count the tray and check.",
+    "key": "e8b66dcd"
+   },
+   {
+    "who": "sim",
+    "t": "Mia's class has the same question about a price tag.",
+    "key": "c42e8129"
+   },
+   {
+    "who": "sim",
+    "t": "Look at the tray. How many tenths are there?",
+    "key": "d55b5d3b"
+   },
+   {
+    "who": "sim",
+    "t": "Yes. Nought point five would be five tenths: ten times the price.",
+    "key": "57f311b3"
+   },
+   {
+    "who": "sim",
+    "t": "Now if only the coins were split in tens, like the book.",
+    "key": "3abb251b"
+   },
+   {
+    "who": "sim",
+    "t": "Wholes, tenths, hundredths. You can add them, take them away, and write them three ways. Goed gedaan.",
+    "key": "c34427a3"
+   },
+   {
+    "who": "sim",
+    "t": "Three wholes, seven tenths, five hundredths.",
+    "key": "bf75531a"
+   },
+   {
+    "who": "sim",
+    "t": "My own marks for the places.",
+    "key": "fd013196"
+   }
+  ],
+  "prompt": "Goedemorgen. A merchant asked me to write a price the new way, in tenths and hundredths of a coin. <break time=\"1.5s\" /> Count the tray. Then count it again in hundredths. <break time=\"1.5s\" /> Maybe. Count it three ways and see. <break time=\"1.5s\" /> Maybe. Which one, and why not the others? <break time=\"1.5s\" /> Hmm. Count the tray and check. <break time=\"1.5s\" /> Mia's class has the same question about a price tag. <break time=\"1.5s\" /> Look at the tray. How many tenths are there? <break time=\"1.5s\" /> Yes. Nought point five would be five tenths: ten times the price. <break time=\"1.5s\" /> Now if only the coins were split in tens, like the book. <break time=\"1.5s\" /> Wholes, tenths, hundredths. You can add them, take them away, and write them three ways. Goed gedaan. <break time=\"1.5s\" /> Three wholes, seven tenths, five hundredths. <break time=\"1.5s\" /> My own marks for the places."
+ },
+ "joost": {
+  "voice_id": "i1SCfu9gk40FOFi562G6",
+  "lines": [
+   {
+    "who": "joost",
+    "t": "The merchant's boy says three and seventy-five hundredths. The clerk says three hundred seventy-five hundredths. The buyer says three coins and seventy-five out of a hundred.",
+    "key": "526c686c"
+   },
+   {
+    "who": "joost",
+    "t": "A twist of paper costs five hundredths. I wrote it nought point five.",
+    "key": "8231ccf8"
+   },
+   {
+    "who": "joost",
+    "t": "None. So the tenths place needs a nought. Nought point nought five.",
+    "key": "7f26aa6f"
+   },
+   {
+    "who": "joost",
+    "t": "The account is closed, Master. Every sum in tenths and hundredths, and not one fraction to fight with.",
+    "key": "a977effc"
+   },
+   {
+    "who": "joost",
+    "t": "A whole country's money, split in tens.",
+    "key": "e4392235"
+   }
+  ],
+  "prompt": "The merchant's boy says three and seventy-five hundredths. The clerk says three hundred seventy-five hundredths. The buyer says three coins and seventy-five out of a hundred. <break time=\"1.5s\" /> A twist of paper costs five hundredths. I wrote it nought point five. <break time=\"1.5s\" /> None. So the tenths place needs a nought. Nought point nought five. <break time=\"1.5s\" /> The account is closed, Master. Every sum in tenths and hundredths, and not one fraction to fight with. <break time=\"1.5s\" /> A whole country's money, split in tens."
+ }
+}

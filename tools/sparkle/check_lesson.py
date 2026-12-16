@@ -141,7 +141,7 @@ def main(code):
     if not ips:
         out('WARN', 'no Independent Practice PDF found to compare against')
     else:
-        ip = subprocess.run(['pdftotext', '-layout', ips[0], '-'], capture_output=True, text=True).stdout
+        ip = subprocess.run(['pdftotext', '-enc', 'UTF-8', '-layout', ips[0], '-'], capture_output=True, text=True, encoding='utf8', errors='replace').stdout
         U = r'(?:mm|cm|km|kg|mL|m|g|L|ft|in|yd|mi|lb|oz|gal|qt|pt|c|h|min|s)\b'
         ip_items = set()
         for m in re.finditer(r'\d[\d,]*\s?%s(?:\s?[−\-+×÷]\s?\d[\d,]*\s?%s)?' % (U, U), ip):

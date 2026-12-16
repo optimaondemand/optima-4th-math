@@ -1,0 +1,99 @@
+{
+ "sim": {
+  "voice_id": "f4WHi2drAY1SA5MBiG0R",
+  "lines": [
+   {
+    "who": "sim",
+    "t": "Goedemorgen. A bookseller pays for one sheet of paper with a single whole coin.",
+    "key": "bc3ca2ae"
+   },
+   {
+    "who": "sim",
+    "t": "Break the whole into ten tenths. Then break one tenth into ten hundredths.",
+    "key": "558d4aef"
+   },
+   {
+    "who": "sim",
+    "t": "Maybe. Count it out and see.",
+    "key": "e7651e66"
+   },
+   {
+    "who": "sim",
+    "t": "Maybe. Half a coin is five tenths.",
+    "key": "4c71f4f7"
+   },
+   {
+    "who": "sim",
+    "t": "Good. The tray will show you.",
+    "key": "f887b05a"
+   },
+   {
+    "who": "sim",
+    "t": "Mia has the same problem at the party store, with one dollar.",
+    "key": "c1d8f716"
+   },
+   {
+    "who": "sim",
+    "t": "Count the tray. When one tenth became ten hundredths, how many tenths were left?",
+    "key": "a562307a"
+   },
+   {
+    "who": "sim",
+    "t": "So the tenths make nine, and the hundredths make ten.",
+    "key": "343685db"
+   },
+   {
+    "who": "sim",
+    "t": "The same coin. Only the pieces changed.",
+    "key": "8b6440b4"
+   },
+   {
+    "who": "sim",
+    "t": "Good. Next, we take away from any amount, not only from one.",
+    "key": "093ff5a0"
+   },
+   {
+    "who": "sim",
+    "t": "One whole coin. Nothing smaller.",
+    "key": "fbd85fc3"
+   },
+   {
+    "who": "sim",
+    "t": "A bill for three tenths and five hundredths.",
+    "key": "7b88e865"
+   }
+  ],
+  "prompt": "Goedemorgen. A bookseller pays for one sheet of paper with a single whole coin. <break time=\"1.5s\" /> Break the whole into ten tenths. Then break one tenth into ten hundredths. <break time=\"1.5s\" /> Maybe. Count it out and see. <break time=\"1.5s\" /> Maybe. Half a coin is five tenths. <break time=\"1.5s\" /> Good. The tray will show you. <break time=\"1.5s\" /> Mia has the same problem at the party store, with one dollar. <break time=\"1.5s\" /> Count the tray. When one tenth became ten hundredths, how many tenths were left? <break time=\"1.5s\" /> So the tenths make nine, and the hundredths make ten. <break time=\"1.5s\" /> The same coin. Only the pieces changed. <break time=\"1.5s\" /> Good. Next, we take away from any amount, not only from one. <break time=\"1.5s\" /> One whole coin. Nothing smaller. <break time=\"1.5s\" /> A bill for three tenths and five hundredths."
+ },
+ "joost": {
+  "voice_id": "i1SCfu9gk40FOFi562G6",
+  "lines": [
+   {
+    "who": "joost",
+    "t": "The sheet costs three tenths and five hundredths, Master. But the coin is whole. How do I give him change?",
+    "key": "8537d16e"
+   },
+   {
+    "who": "joost",
+    "t": "One coin, less four tenths and three hundredths. Ten take three is seven, ten take four is six. Change: nought point six seven.",
+    "key": "2f6229c5"
+   },
+   {
+    "who": "joost",
+    "t": "Nine. Not ten.",
+    "key": "ed47d712"
+   },
+   {
+    "who": "joost",
+    "t": "One whole is ten tenths. Or nine tenths and ten hundredths.",
+    "key": "407f43be"
+   },
+   {
+    "who": "joost",
+    "t": "And to check, I count up to one.",
+    "key": "e42e861a"
+   }
+  ],
+  "prompt": "The sheet costs three tenths and five hundredths, Master. But the coin is whole. How do I give him change? <break time=\"1.5s\" /> One coin, less four tenths and three hundredths. Ten take three is seven, ten take four is six. Change: nought point six seven. <break time=\"1.5s\" /> Nine. Not ten. <break time=\"1.5s\" /> One whole is ten tenths. Or nine tenths and ten hundredths. <break time=\"1.5s\" /> And to check, I count up to one."
+ }
+}

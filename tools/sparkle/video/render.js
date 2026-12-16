@@ -3,7 +3,7 @@ const {chromium}=require('playwright');const fs=require('fs'),path=require('path
 (async()=>{const L=process.argv[2],FPS=+(process.argv[3]||25),D=path.join(__dirname,'build',L);
   const T=JSON.parse(fs.readFileSync(path.join(D,'times.json')));const W=fs.readFileSync(path.join(__dirname,'takes',L,'words.json'),'utf8');
   fs.writeFileSync(path.join(D,'data.js'),'var WORDS='+W+';var TIMES='+JSON.stringify(T)+';');
-  let html=fs.readFileSync(path.join(__dirname,'stage.html'),'utf8').replace('<script src="engine.js"></script>','<script src="data.js"></script><script src="../../engine.js"></script>').replace('<script src="lesson.js"></script>','<script src="../../L/'+L+'.js"></script>');
+  let html=fs.readFileSync(path.join(__dirname,'stage.html'),'utf8').replace('<script src="engine.js"></script>','<script src="data.js"></script><script src="../../engine.js"></script>').replace('<script src="lesson.js"></script>','<script src="../../lessons/'+L+'.js"></script>');
   fs.writeFileSync(path.join(D,'stage.html'),html);
   const b=await chromium.launch();const p=await b.newPage({viewport:{width:1280,height:720}});const errs=[];p.on('pageerror',e=>errs.push(e.message));
   await p.goto('file://'+path.join(D,'stage.html'));await p.waitForFunction(()=>window.__ready);

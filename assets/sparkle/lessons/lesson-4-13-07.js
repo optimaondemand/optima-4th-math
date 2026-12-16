@@ -258,3 +258,5 @@ return {
 };
 })();
 window.CW_ONDONE=function(){};
+
+CW_DATA.voice={"dir": "assets/audio/lessons/13-07/", "clips": {"e7e14ba3": "sim-e7e14ba3.mp3?v=dab754c4", "cea6036b": "sim-cea6036b.mp3?v=46261add", "58467cba": "sim-58467cba.mp3?v=0a05e8eb", "a0014990": "sim-a0014990.mp3?v=f4c8dd7b", "e8b66dcd": "sim-e8b66dcd.mp3?v=d60e710a", "c42e8129": "sim-c42e8129.mp3?v=1a27c656", "d55b5d3b": "sim-d55b5d3b.mp3?v=7d8ad376", "57f311b3": "sim-57f311b3.mp3?v=75996395", "3abb251b": "sim-3abb251b.mp3?v=2108542b", "c34427a3": "sim-c34427a3.mp3?v=0a1e993f", "bf75531a": "sim-bf75531a.mp3?v=1dad8cee", "fd013196": "sim-fd013196.mp3?v=7ae18bc9", "526c686c": "joost-526c686c.mp3?v=37b588d2", "8231ccf8": "joost-8231ccf8.mp3?v=7887aed6", "7f26aa6f": "joost-7f26aa6f.mp3?v=6e9db141", "a977effc": "joost-a977effc.mp3?v=28115ac8", "e4392235": "joost-e4392235.mp3?v=76fdfe48"}};
