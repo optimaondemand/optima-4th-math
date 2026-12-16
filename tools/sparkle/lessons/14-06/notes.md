@@ -39,4 +39,7 @@ wall-cc: 1.62 ÷ 3 · 4.8 ÷ 6 · 7.2 ÷ 3
 Needs: 4.14.05 (sharing ones and tenths, long division, a 0 on top), hundredths (Unit 12), the split strategy (Unit 5).
 
 ## Audio
-Q4 (week 27): scripts only, AUDIO PENDING.
+Q4 (week 27): voiced 16 Dec 2026 (Bethany asked for the Unit 13-14 audio).
+
+- Windows: one take each, Stevin and Joost (eleven_multilingual_v2), split with voice.py; every window line has its clip.
+- Learn video: Claire narration + Stevin open/close. The narration was sent in spoken form (times, divided by, equals, decimals digit by digit); a first take sent with the symbols was read "x" and was re-recorded. Narration transcribed (eleven_scribe_v1) and compared to the script; rendered with tools/sparkle/video (assets/video/teacher/g4math-14-06-learn.mp4).

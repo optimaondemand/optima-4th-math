@@ -532,8 +532,8 @@
 @media(max-width:620px){.pp-work>div{min-width:0!important;width:100%;text-align:center}.pv-mat3{gap:5px}.pv-col3{padding:6px 3px;min-width:0}.pv-discs{grid-template-columns:repeat(3,22px);gap:3px}.pv-discs .disc{width:22px;height:22px;font-size:7px}.cm-head{font-size:9.5px}}
 
 </style>
-<link rel="stylesheet" href="assets/sparkle/pq.css?v=955dc778">
-<link rel="stylesheet" href="assets/sparkle/cw.css?v=955dc778">
+<link rel="stylesheet" href="assets/sparkle/pq.css?v=75bb93c7">
+<link rel="stylesheet" href="assets/sparkle/cw.css?v=75bb93c7">
 </head>
 <body id="pageTop">
 <div class="page-wrap">
@@ -807,7 +807,7 @@
 <div class="cw-howto" id="mk-howto"><h4>📮 How to turn in your work</h4><ol><li>Check the list at the bottom: all three bake sale jobs, both Show What You Know questions and the Prove It.</li><li>Press <b>Gather My Answers</b>, then <b>Copy All Answers</b>. (Or print it or save it as a PDF.)</li><li>Open this lesson's assignment in Canvas.</li><li>Paste your answers (or upload the PDF), then press <b>Submit</b>.</li></ol></div><div class="gathered-box"><div class="gathered-head"><div class="gathered-head-icon">📋</div><div><div class="gathered-head-label">Your Math Journal</div><div class="gathered-head-title">All Answers from Today</div></div></div><div class="gathered-body"><textarea class="gathered-output" id="gatheredOutput" readonly="">Click "Gather My Answers" to collect your work.</textarea><div class="gathered-actions"><button class="purple-btn" onclick="gatherAnswers()">📋 Gather My Answers</button><button class="green-btn" onclick="copyAnswers()">Copy All Answers</button><button class="check-btn" onclick="downloadJournal()">Download My Math Journal</button></div></div></div><div class="activity bl-slate" id="mk-next" style="margin-top:18px;border-left-color:#0E8A8C;"><div class="activity-head"><div class="activity-num" style="background:#0E8A8C;color:#fff;">🗺️</div><div><div class="activity-title">What's Next</div><div class="activity-sub">Coming up in Unit 14</div></div></div><div class="activity-body"><p>You multiplied ones and tenths, and wrote it in columns. Next, in <strong>Multiplying Decimals by a Whole Number, Part 2</strong>, each group has hundredths too: you start with the hundredths, trade into tenths, then trade into ones.</p></div></div><div class="turn-in-card"><div class="turn-in-header"><div class="turn-in-header-icon">✅</div><div><div class="turn-in-header-label">Turn-In Checklist</div><div class="turn-in-header-title">Ready to Submit?</div></div></div><div class="turn-in-body"><div class="turn-in-item" onclick="toggleCheck(this)"><span class="turn-in-check"></span><span>I finished all three bake sale jobs.</span></div><div class="turn-in-item" onclick="toggleCheck(this)"><span class="turn-in-check"></span><span>I answered both Show What You Know questions and the Prove It. (The bonus is optional.)</span></div><div class="turn-in-item" onclick="toggleCheck(this)"><span class="turn-in-check"></span><span>I estimated first, multiplied the tenths before the ones, and wrote the little number when I traded.</span></div></div></div></div></div></div><div class="footer">
 <div class="footer-main">🏫 <span>Optima Academy Online</span></div>
 <div class="footer-sub">Math · Grade 4 · 4.14.02</div>
-<div class="footer-standards">FL: MA.5.NSO.2.4 (Grade 5 preview), MA.4.FR.2.4, MTR.2.1, MTR.5.1 &middot; TX: 4.2.G</div>
+<div class="footer-standards">FL: MA.5.NSO.2.4, MA.4.FR.2.4, MTR.2.1, MTR.5.1 &middot; TX: 4.2.G</div>
 <div class="footer-copy">© 2026 Optima Academy Online</div>
 </div>
 </div>
@@ -994,7 +994,7 @@ if(document.readyState === "loading"){ document.addEventListener("DOMContentLoad
 /* ── Shared page helpers ── */
 function miniCelebrate(el){if(!el)return;var emojis=['⭐','✨','🎉','💫','🌟'];for(var i=0;i<8;i++){var s=document.createElement('span');s.textContent=emojis[Math.floor(Math.random()*emojis.length)];s.style.cssText='position:absolute;font-size:'+(16+Math.random()*14)+'px;pointer-events:none;z-index:999;animation:miniPop .7s ease-out forwards;left:'+(20+Math.random()*60)+'%;top:'+(Math.random()*40)+'%;';el.style.position='relative';el.style.overflow='visible';el.appendChild(s);setTimeout(function(x){x.remove()}.bind(null,s),800)}}
 function showPageFeedback(message,type){var panel=document.querySelector('.tab-panel.active')||document.querySelector('.page-wrap')||document.body;var box=panel.querySelector(':scope > .page-feedback');if(!box){box=document.createElement('div');box.className='page-feedback';panel.insertBefore(box,panel.firstChild);}box.className='page-feedback show '+(type||'good');box.innerHTML=message;box.scrollIntoView({behavior:'smooth',block:'nearest'});}
-function switchTab(tab){document.querySelectorAll('.tab-panel').forEach(function(p){p.classList.remove('active')});document.getElementById('tab-'+tab).classList.add('active');document.querySelectorAll('.tab-btn').forEach(function(b){b.classList.remove('active');if(b.dataset.tab===tab){b.classList.add('active');b.classList.add('visited')}});updateProgress();(document.getElementById('pageTop')||document.body).scrollIntoView({behavior:'smooth',block:'start'})}
+function switchTab(tab){document.querySelectorAll('.tab-panel').forEach(function(p){p.classList.remove('active')});document.getElementById('tab-'+tab).classList.add('active');document.querySelectorAll('.tab-btn').forEach(function(b){b.classList.remove('active');if(b.dataset.tab===tab){b.classList.add('active');b.classList.add('visited')}});updateProgress();window.scrollTo({top:0,behavior:'smooth'})}
 function updateProgress(){var tabs=['warmup','learn','assignment'];var active=[].slice.call(document.querySelectorAll('.tab-btn')).findIndex(function(b){return b.classList.contains('active')});var pct=Math.round(((active+1)/tabs.length)*100);document.getElementById('progressFill').style.width=pct+'%';document.getElementById('progressPct').textContent=pct+'%'}
 function autoSave(el,dotId){try{localStorage.setItem(LS_PREFIX+el.id,el.value)}catch(e){}var dot=document.getElementById(dotId);if(dot){dot.classList.add('saved');setTimeout(function(){dot.classList.remove('saved')},900)}}
 function restoreJournals(){document.querySelectorAll('textarea.journal-box, input.ans-box').forEach(function(t){if(t.readOnly)return;try{var v=localStorage.getItem(LS_PREFIX+t.id);if(v)t.value=v}catch(e){}})}
@@ -1195,12 +1195,12 @@ document.addEventListener('DOMContentLoaded', function() {
 </script>
 <!-- OAO math tools for this lesson (manipulatives library) -->
 <script src="manipulatives/lesson-tools.js" defer></script>
-<script src="assets/sparkle/pq-art.js?v=955dc778"></script>
-<script src="assets/sparkle/oao-kit.js?v=955dc778"></script>
-<script src="assets/sparkle/cw-art.js?v=955dc778"></script>
-<script src="assets/sparkle/cw-engine.js?v=955dc778"></script>
-<script src="assets/sparkle/cw-layer.js?v=955dc778"></script>
-<script src="assets/sparkle/cw-guide.js?v=955dc778"></script>
-<script src="assets/sparkle/lessons/lesson-4-14-02.js?v=955dc778"></script>
+<script src="assets/sparkle/pq-art.js?v=75bb93c7"></script>
+<script src="assets/sparkle/oao-kit.js?v=75bb93c7"></script>
+<script src="assets/sparkle/cw-art.js?v=75bb93c7"></script>
+<script src="assets/sparkle/cw-engine.js?v=75bb93c7"></script>
+<script src="assets/sparkle/cw-layer.js?v=75bb93c7"></script>
+<script src="assets/sparkle/cw-guide.js?v=75bb93c7"></script>
+<script src="assets/sparkle/lessons/lesson-4-14-02.js?v=75bb93c7"></script>
 <script>document.body.classList.add("cw-page");try{CW.init(CW_DATA);}catch(e){(window.PQ_FAILED=window.PQ_FAILED||[]).push("windows: "+e.message);}PQM.init();try{if(CW_DATA.guide)CWGUIDE.init(CW_DATA.guide);}catch(e){(window.PQ_FAILED=window.PQ_FAILED||[]).push("guide: "+e.message);}try{if(window.PQIntro)PQIntro.init();}catch(e){(window.PQ_FAILED=window.PQ_FAILED||[]).push("intro: "+e.message);}</script>
 </body></html>

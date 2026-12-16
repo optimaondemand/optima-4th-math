@@ -1,0 +1,109 @@
+{
+ "sim": {
+  "voice_id": "f4WHi2drAY1SA5MBiG0R",
+  "lines": [
+   {
+    "who": "sim",
+    "t": "Goedemorgen. Yesterday we shared wholes and tenths. Today there are hundredths, and leftovers twice.",
+    "key": "fc6f8457"
+   },
+   {
+    "who": "sim",
+    "t": "Then we break again. Leftover tenths become hundredths, and hundredths can be shared.",
+    "key": "0a0da249"
+   },
+   {
+    "who": "sim",
+    "t": "Maybe. Four coins of one pound is four. Four of two pounds is eight.",
+    "key": "ea162b28"
+   },
+   {
+    "who": "sim",
+    "t": "Hmm. Four coins of one pound would be only four. The bar is more.",
+    "key": "33c27c6e"
+   },
+   {
+    "who": "sim",
+    "t": "Good. Share it first, then you will see.",
+    "key": "e0d2e9c2"
+   },
+   {
+    "who": "sim",
+    "t": "The bake sale has flour to share into bags. Try it there.",
+    "key": "69308986"
+   },
+   {
+    "who": "sim",
+    "t": "Put the coins on the scale. Three coins of one pound and seven tenths make five pounds and one tenth. The bar was five and thirty-four hundredths.",
+    "key": "741a1bfc"
+   },
+   {
+    "who": "sim",
+    "t": "Two tenths are twenty hundredths. With the four, that is twenty-four. Those can be shared.",
+    "key": "f8800a37"
+   },
+   {
+    "who": "sim",
+    "t": "Never stop while something is left, Joost. Write it again.",
+    "key": "88d3132b"
+   },
+   {
+    "who": "sim",
+    "t": "In my book it is the same work. 624 hundredths shared by 4 is 156 hundredths. The mark says hundredths.",
+    "key": "26dd27aa"
+   },
+   {
+    "who": "sim",
+    "t": "A fine question. My book says the places never end: after hundredths come thousandths.",
+    "key": "da831ce4"
+   },
+   {
+    "who": "sim",
+    "t": "Tomorrow we write a nought and keep sharing.",
+    "key": "11625cec"
+   },
+   {
+    "who": "sim",
+    "t": "For the best coins, the mint weighs to the hundredth.",
+    "key": "3720b86a"
+   },
+   {
+    "who": "sim",
+    "t": "A fine bar is worth a lot, so every hundredth of it is shared.",
+    "key": "c086be18"
+   }
+  ],
+  "prompt": "Goedemorgen. Yesterday we shared wholes and tenths. Today there are hundredths, and leftovers twice. <break time=\"1.5s\" /> Then we break again. Leftover tenths become hundredths, and hundredths can be shared. <break time=\"1.5s\" /> Maybe. Four coins of one pound is four. Four of two pounds is eight. <break time=\"1.5s\" /> Hmm. Four coins of one pound would be only four. The bar is more. <break time=\"1.5s\" /> Good. Share it first, then you will see. <break time=\"1.5s\" /> The bake sale has flour to share into bags. Try it there. <break time=\"1.5s\" /> Put the coins on the scale. Three coins of one pound and seven tenths make five pounds and one tenth. The bar was five and thirty-four hundredths. <break time=\"1.5s\" /> Two tenths are twenty hundredths. With the four, that is twenty-four. Those can be shared. <break time=\"1.5s\" /> Never stop while something is left, Joost. Write it again. <break time=\"1.5s\" /> In my book it is the same work. 624 hundredths shared by 4 is 156 hundredths. The mark says hundredths. <break time=\"1.5s\" /> A fine question. My book says the places never end: after hundredths come thousandths. <break time=\"1.5s\" /> Tomorrow we write a nought and keep sharing. <break time=\"1.5s\" /> For the best coins, the mint weighs to the hundredth. <break time=\"1.5s\" /> A fine bar is worth a lot, so every hundredth of it is shared."
+ },
+ "joost": {
+  "voice_id": "i1SCfu9gk40FOFi562G6",
+  "lines": [
+   {
+    "who": "joost",
+    "t": "Master, six pounds, two tenths and four hundredths. Four coins. After the wholes, two pounds are left. After the tenths, something is left again.",
+    "key": "75ad4c46"
+   },
+   {
+    "who": "joost",
+    "t": "Five pounds, three tenths and four hundredths into three coins, Master. One pound each, then seven tenths each. Two tenths were left, too small to share. I wrote one point seven.",
+    "key": "e1cf0451"
+   },
+   {
+    "who": "joost",
+    "t": "Twenty-four hundredths are missing. The two tenths I left behind, and the four hundredths.",
+    "key": "e66a34c5"
+   },
+   {
+    "who": "joost",
+    "t": "Four equal coins, Master. Each place shared, and every leftover broken into the next.",
+    "key": "caf3d423"
+   },
+   {
+    "who": "joost",
+    "t": "Master, what if something is still left after the hundredths, and there are no more digits?",
+    "key": "e9fa8f18"
+   }
+  ],
+  "prompt": "Master, six pounds, two tenths and four hundredths. Four coins. After the wholes, two pounds are left. After the tenths, something is left again. <break time=\"1.5s\" /> Five pounds, three tenths and four hundredths into three coins, Master. One pound each, then seven tenths each. Two tenths were left, too small to share. I wrote one point seven. <break time=\"1.5s\" /> Twenty-four hundredths are missing. The two tenths I left behind, and the four hundredths. <break time=\"1.5s\" /> Four equal coins, Master. Each place shared, and every leftover broken into the next. <break time=\"1.5s\" /> Master, what if something is still left after the hundredths, and there are no more digits?"
+ }
+}

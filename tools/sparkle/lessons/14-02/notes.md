@@ -42,4 +42,7 @@ Needs: 4.14.01 (groups of tenths, trading), the split strategy (Unit 4, in Menta
 numbers (Unit 4 rounding). Columns with a carried little number are known from whole-number multiplication (Unit 4).
 
 ## Audio
-Q4 (week 26): scripts only, AUDIO PENDING.
+Q4 (week 26): voiced 16 Dec 2026 (Bethany asked for the Unit 13-14 audio).
+
+- Windows: one take each, Stevin and Joost (eleven_multilingual_v2), split with voice.py; every window line has its clip.
+- Learn video: Claire narration + Stevin open/close. The narration was sent in spoken form (times, divided by, equals, decimals digit by digit); a first take sent with the symbols was read "x" and was re-recorded. Narration transcribed (eleven_scribe_v1) and compared to the script; rendered with tools/sparkle/video (assets/video/teacher/g4math-14-02-learn.mp4).

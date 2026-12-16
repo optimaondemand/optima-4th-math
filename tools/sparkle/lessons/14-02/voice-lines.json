@@ -1,0 +1,109 @@
+{
+ "sim": {
+  "voice_id": "f4WHi2drAY1SA5MBiG0R",
+  "lines": [
+   {
+    "who": "sim",
+    "t": "Goedemorgen. Yesterday we weighed small blanks, only tenths. Today each piece has whole ones too.",
+    "key": "4dd47987"
+   },
+   {
+    "who": "sim",
+    "t": "First, a guess you can trust. Each bar is between one pound and two. So three bars are between three pounds and six.",
+    "key": "14d5c0ae"
+   },
+   {
+    "who": "sim",
+    "t": "Maybe. Eight tenths is nearly a whole. Count to be sure.",
+    "key": "dbb05dcc"
+   },
+   {
+    "who": "sim",
+    "t": "Maybe. Count the tenths, and see how many wholes they make.",
+    "key": "0df4555f"
+   },
+   {
+    "who": "sim",
+    "t": "Good. Build the groups first, then you will see.",
+    "key": "d9a8ebef"
+   },
+   {
+    "who": "sim",
+    "t": "The bake sale has three bags of apples, each the same weight. Try it there.",
+    "key": "aeccb00c"
+   },
+   {
+    "who": "sim",
+    "t": "Each bar is almost two pounds. Three of them must be almost six. Your number is barely more than three.",
+    "key": "ec5bc887"
+   },
+   {
+    "who": "sim",
+    "t": "Only one digit fits in each place. Trade the tenths first, then add the wholes you traded to the ones.",
+    "key": "503b70dc"
+   },
+   {
+    "who": "sim",
+    "t": "Strike that line, Joost, and write it again.",
+    "key": "4f5b0bf9"
+   },
+   {
+    "who": "sim",
+    "t": "In my book I do it a little differently, and it comes to the same thing. I multiply as with whole numbers: eighteen times three is fifty-four.",
+    "key": "2ac20b9d"
+   },
+   {
+    "who": "sim",
+    "t": "Then I mark the product: fifty-four tenths. You write five point four. The point sits where my mark said tenths.",
+    "key": "49635499"
+   },
+   {
+    "who": "sim",
+    "t": "Then we start with the hundredths, trade into tenths, and trade again into wholes.",
+    "key": "3ab644f6"
+   },
+   {
+    "who": "sim",
+    "t": "Each bar is weighed before it is melted and cut into coins.",
+    "key": "44d6e265"
+   },
+   {
+    "who": "sim",
+    "t": "Finished coins wait in here, counted into bags.",
+    "key": "fdc57dd5"
+   }
+  ],
+  "prompt": "Goedemorgen. Yesterday we weighed small blanks, only tenths. Today each piece has whole ones too. <break time=\"1.5s\" /> First, a guess you can trust. Each bar is between one pound and two. So three bars are between three pounds and six. <break time=\"1.5s\" /> Maybe. Eight tenths is nearly a whole. Count to be sure. <break time=\"1.5s\" /> Maybe. Count the tenths, and see how many wholes they make. <break time=\"1.5s\" /> Good. Build the groups first, then you will see. <break time=\"1.5s\" /> The bake sale has three bags of apples, each the same weight. Try it there. <break time=\"1.5s\" /> Each bar is almost two pounds. Three of them must be almost six. Your number is barely more than three. <break time=\"1.5s\" /> Only one digit fits in each place. Trade the tenths first, then add the wholes you traded to the ones. <break time=\"1.5s\" /> Strike that line, Joost, and write it again. <break time=\"1.5s\" /> In my book I do it a little differently, and it comes to the same thing. I multiply as with whole numbers: eighteen times three is fifty-four. <break time=\"1.5s\" /> Then I mark the product: fifty-four tenths. You write five point four. The point sits where my mark said tenths. <break time=\"1.5s\" /> Then we start with the hundredths, trade into tenths, and trade again into wholes. <break time=\"1.5s\" /> Each bar is weighed before it is melted and cut into coins. <break time=\"1.5s\" /> Finished coins wait in here, counted into bags."
+ },
+ "joost": {
+  "voice_id": "i1SCfu9gk40FOFi562G6",
+  "lines": [
+   {
+    "who": "joost",
+    "t": "Master, three silver bars came in. Each one weighs one pound and eight tenths. The mint-master wants all three in one number.",
+    "key": "0910b1a8"
+   },
+   {
+    "who": "joost",
+    "t": "Three more bars, Master, one pound and nine tenths each. Three times one is three, and three times nine is twenty-seven. I wrote three point two seven.",
+    "key": "187eca46"
+   },
+   {
+    "who": "joost",
+    "t": "Twenty-seven tenths. That is two whole pounds and seven tenths. I left them all in one place.",
+    "key": "0b479a35"
+   },
+   {
+    "who": "joost",
+    "t": "Every bar is in the ledger, Master. Tenths first, trade, then the wholes.",
+    "key": "0882e71f"
+   },
+   {
+    "who": "joost",
+    "t": "Tomorrow the mint-master wants the coins weighed to the hundredth.",
+    "key": "f9ec9c32"
+   }
+  ],
+  "prompt": "Master, three silver bars came in. Each one weighs one pound and eight tenths. The mint-master wants all three in one number. <break time=\"1.5s\" /> Three more bars, Master, one pound and nine tenths each. Three times one is three, and three times nine is twenty-seven. I wrote three point two seven. <break time=\"1.5s\" /> Twenty-seven tenths. That is two whole pounds and seven tenths. I left them all in one place. <break time=\"1.5s\" /> Every bar is in the ledger, Master. Tenths first, trade, then the wholes. <break time=\"1.5s\" /> Tomorrow the mint-master wants the coins weighed to the hundredth."
+ }
+}

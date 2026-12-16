@@ -1,0 +1,109 @@
+{
+ "sim": {
+  "voice_id": "f4WHi2drAY1SA5MBiG0R",
+  "lines": [
+   {
+    "who": "sim",
+    "t": "Goedemorgen. My book shows how to add and take away tenths. Now comes its second half: multiplying.",
+    "key": "1542b825"
+   },
+   {
+    "who": "sim",
+    "t": "Three groups of six tenths. Count them the way you count three groups of six coins.",
+    "key": "2fa5b039"
+   },
+   {
+    "who": "sim",
+    "t": "Maybe. Ten tenths make one whole ounce. Count them.",
+    "key": "163858cf"
+   },
+   {
+    "who": "sim",
+    "t": "Maybe. Each blank is small. Count all the tenths first.",
+    "key": "214b1595"
+   },
+   {
+    "who": "sim",
+    "t": "Good. Build the groups first, then you will see.",
+    "key": "d9a8ebef"
+   },
+   {
+    "who": "sim",
+    "t": "The bake sale has the same problem with sugar. Try it there.",
+    "key": "a9aaeaeb"
+   },
+   {
+    "who": "sim",
+    "t": "Fourteen hundredths of an ounce? That is a pinch of silver dust. Look at the trays.",
+    "key": "670c5a34"
+   },
+   {
+    "who": "sim",
+    "t": "Tenths times a whole number make tenths. Fourteen tenths is one whole and four tenths.",
+    "key": "0ad614dd"
+   },
+   {
+    "who": "sim",
+    "t": "Strike that line, Joost, and write it again.",
+    "key": "4f5b0bf9"
+   },
+   {
+    "who": "sim",
+    "t": "Good. Now the honest part. My book did not invent multiplying tenths. Merchants and astronomers worked with tenths before me.",
+    "key": "de991611"
+   },
+   {
+    "who": "sim",
+    "t": "I wrote a small circled one after a digit to mean tenths. You write a point. The idea is the same.",
+    "key": "392bd842"
+   },
+   {
+    "who": "sim",
+    "t": "Then we multiply the whole ounces too, and write it in columns.",
+    "key": "ed789a91"
+   },
+   {
+    "who": "sim",
+    "t": "Every coin is weighed here. Too light cheats the buyer. Too heavy wastes silver.",
+    "key": "e0dcab1e"
+   },
+   {
+    "who": "sim",
+    "t": "Silver comes in as bars and leaves as coins, counted into bags.",
+    "key": "469c4a7d"
+   }
+  ],
+  "prompt": "Goedemorgen. My book shows how to add and take away tenths. Now comes its second half: multiplying. <break time=\"1.5s\" /> Three groups of six tenths. Count them the way you count three groups of six coins. <break time=\"1.5s\" /> Maybe. Ten tenths make one whole ounce. Count them. <break time=\"1.5s\" /> Maybe. Each blank is small. Count all the tenths first. <break time=\"1.5s\" /> Good. Build the groups first, then you will see. <break time=\"1.5s\" /> The bake sale has the same problem with sugar. Try it there. <break time=\"1.5s\" /> Fourteen hundredths of an ounce? That is a pinch of silver dust. Look at the trays. <break time=\"1.5s\" /> Tenths times a whole number make tenths. Fourteen tenths is one whole and four tenths. <break time=\"1.5s\" /> Strike that line, Joost, and write it again. <break time=\"1.5s\" /> Good. Now the honest part. My book did not invent multiplying tenths. Merchants and astronomers worked with tenths before me. <break time=\"1.5s\" /> I wrote a small circled one after a digit to mean tenths. You write a point. The idea is the same. <break time=\"1.5s\" /> Then we multiply the whole ounces too, and write it in columns. <break time=\"1.5s\" /> Every coin is weighed here. Too light cheats the buyer. Too heavy wastes silver. <break time=\"1.5s\" /> Silver comes in as bars and leaves as coins, counted into bags."
+ },
+ "joost": {
+  "voice_id": "i1SCfu9gk40FOFi562G6",
+  "lines": [
+   {
+    "who": "joost",
+    "t": "Master, the mint-master cut three silver blanks. Each one weighs six tenths of an ounce. He wants one weight for all three.",
+    "key": "ba3ce2f6"
+   },
+   {
+    "who": "joost",
+    "t": "I wrote the next weighing in the ledger, Master. Seven blanks, two tenths of an ounce each. I wrote nought point one four.",
+    "key": "84c78607"
+   },
+   {
+    "who": "joost",
+    "t": "Seven groups of two tenths. Fourteen tenths. That is more than one whole ounce.",
+    "key": "e7f48dd2"
+   },
+   {
+    "who": "joost",
+    "t": "Every weight is in the ledger, Master. Groups of tenths, counted like groups of anything.",
+    "key": "81e5abed"
+   },
+   {
+    "who": "joost",
+    "t": "Tomorrow the bars are bigger: whole ounces and tenths together.",
+    "key": "e112d65f"
+   }
+  ],
+  "prompt": "Master, the mint-master cut three silver blanks. Each one weighs six tenths of an ounce. He wants one weight for all three. <break time=\"1.5s\" /> I wrote the next weighing in the ledger, Master. Seven blanks, two tenths of an ounce each. I wrote nought point one four. <break time=\"1.5s\" /> Seven groups of two tenths. Fourteen tenths. That is more than one whole ounce. <break time=\"1.5s\" /> Every weight is in the ledger, Master. Groups of tenths, counted like groups of anything. <break time=\"1.5s\" /> Tomorrow the bars are bigger: whole ounces and tenths together."
+ }
+}
