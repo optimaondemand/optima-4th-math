@@ -4,7 +4,7 @@ Last lesson of Unit 14. Guide: Simon Stevin; helper Joost. Beat: the last bar of
 coins, with a tenth left after the last digit; the page thread is the bake sale's very last job (Ana's 6.3 L of lemonade
 into 2 jugs: the same move). The wrap closes the unit: the four rules of De Thiende, and the honest note that decimal
 money came about two hundred years later (the United States, 1792). Standard MA.5.NSO.2.4 (Grade 5 preview) +
-MA.4.FR.2.4. Week 28 = Q4: **scripts only, AUDIO PENDING**. Dimensions 4B Ch 14 Lesson 8 (photos 18241–18243).
+MA.4.FR.2.4. Week 28 = Q4: **voiced 16 Dec 2026**. Dimensions 4B Ch 14 Lesson 8 (photos 18241–18243).
 The October page's EQ/Think was the IP's Q4 (Ana's 4.5 ÷ 2), and it used 7 ÷ 4 and 11 ÷ 4 (IP Q3/Q5): all gone.
 
 ## Tools
@@ -41,4 +41,7 @@ wall-cc: 5 ÷ 4
 Needs: 4.14.05–06 (long division, breaking every leftover), equal decimals (Unit 12: 0.6 = 0.60), halving (Mental Math).
 
 ## Audio
-Q4 (week 28): scripts only, AUDIO PENDING.
+Q4 (week 28): voiced 16 Dec 2026 (Bethany asked for the Unit 13-14 audio).
+
+- Windows: one take each, Stevin and Joost (eleven_multilingual_v2), split with voice.py; every window line has its clip.
+- Learn video: Claire narration + Stevin open/close. The narration was sent in spoken form (times, divided by, equals, decimals digit by digit, units in full). Two earlier takes were replaced: the first read "x" for times; the second read "kg" as letters ("kay-gee"), so the third spells every unit out (approved by Bethany). Transcribed (eleven_scribe_v1) and compared to the script; rendered with tools/sparkle/video (assets/video/teacher/g4math-14-07-learn.mp4).

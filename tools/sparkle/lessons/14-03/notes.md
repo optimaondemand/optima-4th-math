@@ -2,7 +2,7 @@
 
 Guide: Simon Stevin; helper Joost. Beat: three large coins weighed to the hundredth (1 ounce, 5 tenths, 8 hundredths
 each); the page thread is the bake sale (Hazel's three jars of honey, 1.58 kg each: the same move). Standard
-MA.5.NSO.2.4 (Grade 5 preview) + MA.4.FR.2.4. Week 26 = Q4: **scripts only, AUDIO PENDING**. Dimensions 4B Ch 14
+MA.5.NSO.2.4 (Grade 5 preview) + MA.4.FR.2.4. Week 26 = Q4: **voiced 16 Dec 2026**. Dimensions 4B Ch 14
 Lesson 3 (photos 18229–18231). The October page was built on IP Q2(a) 1.25 × 3 (EQ, Think, disc model): renumbered.
 
 ## Tools

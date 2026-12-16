@@ -2,7 +2,7 @@
 
 Guide: Simon Stevin; helper Joost. Beat: a small silver bar (six tenths of a pound) cut into three equal coins; the page
 thread is the bake sale packing up (Leo's 0.6 kg of nuts into 3 bags: the same move). Standard MA.5.NSO.2.4 (Grade 5
-preview) + MA.4.FR.2.4. Week 27 = Q4: **scripts only, AUDIO PENDING**. Dimensions 4B Ch 14 Lesson 5 (photos 18233–18235).
+preview) + MA.4.FR.2.4. Week 27 = Q4: **voiced 16 Dec 2026**. Dimensions 4B Ch 14 Lesson 5 (photos 18233–18235).
 
 ## Tools
 - `OAOKit.shareTray` (the Share Mat, new in 4.14.04): the amount on the mat in the Unit 12–13 pieces; drag a piece onto

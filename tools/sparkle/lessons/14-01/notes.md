@@ -4,7 +4,7 @@ First lesson of Unit 14. Guide: Simon Stevin (third unit); helper Joost. Setting
 (De Thiende was written for people like mint-masters; no record says Stevin visited — the first window says "Picture…").
 Beat: three silver blanks, each six tenths of an ounce, weighed as one amount; the page thread is the bake sale (Mia's
 three batches of lemon bars, 0.6 kg of sugar each: the same move). Standard MA.5.NSO.2.4 (Grade 5 preview) + MA.4.FR.2.4.
-Week 26 = Q4: **scripts only, AUDIO PENDING**. Dimensions 4B Ch 14 Lesson 1 (photos 18222–18224, all present).
+Week 26 = Q4: **voiced 16 Dec 2026**. Dimensions 4B Ch 14 Lesson 1 (photos 18222–18224, all present).
 
 ## Tools
 - `OAOKit.groupTray` (the Group Builder, new in 4.14): a supply of pieces (the Unit 12–13 whole rod, sky tenth, hundredth

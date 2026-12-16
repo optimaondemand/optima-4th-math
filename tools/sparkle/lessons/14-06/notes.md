@@ -2,7 +2,7 @@
 
 Guide: Simon Stevin; helper Joost. Beat: a fine bar weighed to the hundredth (6 pounds, 2 tenths, 4 hundredths) cut into
 four coins, leftovers twice; the page thread is the bake sale sharing its supplies (Mia's 6.24 kg of flour into 4 bags:
-the same move). Standard MA.5.NSO.2.4 (Grade 5 preview) + MA.4.FR.2.4. Week 27 = Q4: **scripts only, AUDIO PENDING**.
+the same move). Standard MA.5.NSO.2.4 (Grade 5 preview) + MA.4.FR.2.4. Week 27 = Q4: **voiced 16 Dec 2026**.
 Dimensions 4B Ch 14 Lesson 7 (photos 18239–18240). The October page's EQ/Think was the IP's Q4 (Kai's 5.16 ÷ 4) and it
 also used 4.5 ÷ 2, 11 ÷ 4 (4.14.07 IP) and 4 × 1.2: all gone.
 

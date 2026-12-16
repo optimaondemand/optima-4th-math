@@ -2,7 +2,7 @@
 
 Guide: Simon Stevin; helper Joost. Beat: a bar of five pounds and seven tenths cut into three equal coins: two pounds are
 left after the first share; the page thread is the bake sale's leftovers (Leo's 5.7 kg of apples into 3 bags: the same
-move). Standard MA.5.NSO.2.4 (Grade 5 preview) + MA.4.FR.2.4. Week 27 = Q4: **scripts only, AUDIO PENDING**.
+move). Standard MA.5.NSO.2.4 (Grade 5 preview) + MA.4.FR.2.4. Week 27 = Q4: **voiced 16 Dec 2026**.
 Dimensions 4B Ch 14 Lesson 6 (photos 18236–18238).
 
 ## Tools

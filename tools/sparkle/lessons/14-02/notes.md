@@ -2,7 +2,7 @@
 
 Guide: Simon Stevin; helper Joost. Beat: three silver bars of one pound and eight tenths each, weighed as one amount; the
 page thread is the bake sale (Leo's three bags of apples, 1.8 kg each: the same move). Standard MA.5.NSO.2.4 (Grade 5
-preview) + MA.4.FR.2.4. Week 26 = Q4: **scripts only, AUDIO PENDING**. Dimensions 4B Ch 14 Lesson 2 (photos 18225–18228).
+preview) + MA.4.FR.2.4. Week 26 = Q4: **voiced 16 Dec 2026**. Dimensions 4B Ch 14 Lesson 2 (photos 18225–18228).
 
 ## Tools
 - `OAOKit.groupTray` (Group Builder) for the Think, the Fix and the Prove (with an estimate ask before the product).
