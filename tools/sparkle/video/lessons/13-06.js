@@ -19,7 +19,7 @@ at(T('Ones four take away two',1),function(S,b){setVis(S,column({a:A,b:B,op:'-',
 at(T('Kai threw 2.47'),function(S,b){setVis(S,column({a:A,b:B,op:'-',strike:[2,1,0],tops:{2:'4',1:'10',0:'14'},ans:'2.47'}),b,1);clearSide(S);chip(S,b,'Kai threw farther','2.47 m','close to the estimate of 2','gold');});
 at(T('Check by adding'),function(S,b){S.title='Check It';clearSide(S);setVis(S,eq('2.47 + 2.67 = 5.14'),b);chip(S,b,'Add back','2.47 + 2.67','makes 5.14','green');});
 at(T('Or count up on a tape'),function(S,b){clearSide(S);setVis(S,eq('2.67'),b);chip(S,b,'Count up','start at 2.67','');});
-at(T('to 270'),function(S,b){setVis(S,eq('2.67 → 2.70'),b,1);chip(S,b,'+ 0.03','to 2.70','');});
+at(T('to 2.7'),function(S,b){setVis(S,eq('2.67 → 2.70'),b,1);chip(S,b,'+ 0.03','to 2.70','');});
 at(T('to three'),function(S,b){setVis(S,eq('2.67 → 2.70 → 3'),b,1);chip(S,b,'+ 0.30','to 3','');});
 at(T('to five'),function(S,b){setVis(S,eq('2.67 → 2.70 → 3 → 5'),b,1);chip(S,b,'+ 2','to 5','');});
 at(T('to 5.14'),function(S,b){setVis(S,eq('… → 5 → 5.14'),b,1);chip(S,b,'+ 0.14','to 5.14','');});

@@ -48,4 +48,4 @@ rehearsed in Mental Math), teen take-aways (warm-up facts).
 Q4 (week 25): voiced 16 Dec 2026 (Bethany asked for the Unit 13-14 audio).
 
 - Windows: one take each, Stevin and Joost (eleven_multilingual_v2), split with voice.py; every window line has its clip.
-- Learn video: Claire narration + Stevin open/close (one take each), narration transcribed (eleven_scribe_v1, through the connector) for word times, rendered with tools/sparkle/video (assets/video/teacher/g4math-13-06-learn.mp4).
+- Learn video: Claire narration + Stevin open/close. The narration was re-recorded in spoken form (decimals digit by digit, symbols in words) after the first take misread "2.70"; the new transcript was compared to the script. Narration transcribed (eleven_scribe_v1, through the connector) for word times, rendered with tools/sparkle/video (assets/video/teacher/g4math-13-06-learn.mp4).

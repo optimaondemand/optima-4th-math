@@ -3,10 +3,30 @@
 var EV=[];function at(t,fn){EV.push({t:t,fn:fn});}
 var SKY='#7FD0EE',BLUE='#1A6B8E',NAVY='#0E1C42',EDGE='#9DB7C9',RED='#C2415B',GOLD='#F2B705';
 function norm(s){return s.toLowerCase().replace(/[^a-z0-9.]/g,'').replace(/\.$/,'');}
-/* the time a phrase starts in the narration (nth time it is said), on the video clock */
-function T(phrase,n){n=n||1;var p=phrase.split(/\s+/).map(norm),W=WORDS.words.filter(function(w){return w.type==='word';});
-  for(var i=0;i+p.length<=W.length;i++){var ok=true;for(var k=0;k<p.length;k++)if(norm(W[i+k].text)!==p[k]){ok=false;break;}
-    if(ok&&--n===0)return TIMES.body+W[i].start;}
+/* the time a phrase starts in the narration (nth time it is said), on the video clock.
+   Number words and digits compare by value ("five point one four" = "5.14"), so a phrase can be written either way. */
+var UW={zero:0,oh:0,one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,eleven:11,twelve:12,thirteen:13,fourteen:14,fifteen:15,sixteen:16,seventeen:17,eighteen:18,nineteen:19},
+    TW={twenty:20,thirty:30,forty:40,fifty:50,sixty:60,seventy:70,eighty:80,ninety:90};
+function cnum(x){var f=parseFloat(x);return (/^[0-9.]+$/.test(x)&&!isNaN(f))?String(f):x;}
+function ngrp(t,i){var v,j=i;if(t[j] in TW){v=TW[t[j]];j++;if(t[j] in UW&&UW[t[j]]>0&&UW[t[j]]<10){v+=UW[t[j]];j++;}return [v,j];}
+  if(t[j] in UW)return [UW[t[j]],j+1];return null;}
+function nparse(t,i){var g=ngrp(t,i);if(!g)return null;var v=g[0],j=g[1];
+  if(t[j]==='hundred'){v*=100;j++;var k=j;if(t[k]==='and')k++;var g2=ngrp(t,k);if(g2&&g2[0]<100){v+=g2[0];j=g2[1];}}
+  if(t[j]==='point'){var k2=j+1,d='';while(k2<t.length){if(t[k2] in UW&&UW[t[k2]]<10){d+=UW[t[k2]];k2++;}else if(d===''&&((t[k2] in TW)||(t[k2] in UW))){var g3=ngrp(t,k2);d+=g3[0];k2=g3[1];break;}else break;}
+    if(d)return [v+'.'+d,k2];}
+  return [String(v),j];}
+/* items: [{w:text,t:start}] -> merged numeric tokens [{w,t}] */
+function ntok(items){var segs=[[]];items.forEach(function(it){var raw=String(it.w),parts=raw.split('-');parts.forEach(function(p,pi){var n=norm(p);if(n)segs[segs.length-1].push({w:n,t:it.t});
+    if(pi===parts.length-1&&/[.,;:?!]["')]*$/.test(raw))segs.push([]);});});
+  var out=[];segs.forEach(function(flat){var ws=flat.map(function(x){return x.w;}),i=0;
+    while(i<flat.length){var r=(ws[i] in UW||ws[i] in TW)?nparse(ws,i):null;
+      if(r){out.push({w:cnum(r[0]),t:flat[i].t});i=r[1];}else{out.push({w:cnum(ws[i]),t:flat[i].t});i++;}}});
+  return out;}
+var NT=null;
+function T(phrase,n){n=n||1;if(!NT)NT=ntok(WORDS.words.filter(function(w){return w.type==='word';}).map(function(w){return {w:w.text,t:w.start};}));
+  var p=ntok(phrase.split(/\s+/).map(function(x){return {w:x,t:0};})).map(function(x){return x.w;});
+  for(var i=0;i+p.length<=NT.length;i++){var ok=true;for(var k=0;k<p.length;k++)if(NT[i+k].w!==p[k]){ok=false;break;}
+    if(ok&&--n===0)return TIMES.body+NT[i].t;}
   throw new Error('phrase not found: '+phrase);}
 /* captions: the narration's sentences */
 var CAPS=(function(){var W=WORDS.words.filter(function(w){return w.type==='word';}),out=[],cur=null;
@@ -54,23 +74,41 @@ function column(o){var P=Math.max(dp(o.a),dp(o.b),o.ans?dp(o.ans):0),W=Math.max(
   var n=W+P,cw=P>1?80:68,x0=70,Wd=x0+n*cw+40;
   function X(idx){return x0+idx*cw+(idx>=W?22:0)+cw/2;}
   function pos2idx(p){return n-1-p;}
-  var g='',A=cells(o.a),B=cells(o.b),R=o.ans!=null?cells(o.ans):null;
+  var g='',A=cells(o.a),B=cells(o.b).map(function(d){return (o.bareB&&d===null)?'':d;}),R=o.ans!=null?cells(o.ans):null;
   if(o.hl!=null){var hx=X(pos2idx(o.hl));g+='<rect x="'+(hx-cw/2+4)+'" y="10" width="'+(cw-8)+'" height="250" rx="10" fill="rgba(242,183,5,.18)"/>';}
   /* headers */
   var names=[];for(var i=0;i<n;i++){var d=i-(W-1);names.push(d===0?'ones':d===1?'tenths':d===2?'hundredths':d===-1?'tens':'');}
   for(i=0;i<n;i++)g+='<text x="'+X(i)+'" y="28" text-anchor="middle" font-size="13" font-weight="700" fill="#5E6C8C">'+names[i]+'</text>';
   for(var p in (o.carry||{}))g+='<text x="'+X(pos2idx(+p))+'" y="66" text-anchor="middle" font-size="28" font-weight="900" fill="#B5541F">'+o.carry[p]+'</text>';
   for(p in (o.tops||{}))g+='<text x="'+X(pos2idx(+p))+'" y="66" text-anchor="middle" font-size="26" font-weight="900" fill="#B5541F">'+o.tops[p]+'</text>';
-  function row(arr,y,col,isA){var s='';arr.forEach(function(d,i){var cx=X(i);
+  function row(arr,y,col,isA,nodot){var s='';arr.forEach(function(d,i){var cx=X(i);
       if(d===null){var pd=isA&&o.pad&&o.pad.indexOf(n-1-i)>=0;s+='<rect x="'+(cx-20)+'" y="'+(y-40)+'" width="40" height="48" rx="6" fill="none" stroke="'+RED+'" stroke-dasharray="5 4" stroke-width="2"/>'+(pd?'<text x="'+cx+'" y="'+y+'" text-anchor="middle" font-size="46" font-weight="900" fill="'+RED+'">0</text>':'');return;}
       s+='<text x="'+cx+'" y="'+y+'" text-anchor="middle" font-size="50" font-weight="900" fill="'+col+'">'+d+'</text>';
       if(isA&&o.strike&&o.strike.indexOf(n-1-i)>=0)s+='<line x1="'+(cx-20)+'" y1="'+(y-8)+'" x2="'+(cx+20)+'" y2="'+(y-30)+'" stroke="'+RED+'" stroke-width="4"/>';});
-    s+='<text x="'+(x0+W*cw+11)+'" y="'+y+'" text-anchor="middle" font-size="50" font-weight="900" fill="'+col+'">.</text>';return s;}
-  g+=row(A,124,NAVY,true)+row(B,190,NAVY,false);
-  g+='<text x="30" y="190" text-anchor="middle" font-size="46" font-weight="900" fill="'+NAVY+'">'+(o.op==='-'?'−':'+')+'</text>';
+    if(!nodot)s+='<text x="'+(x0+W*cw+11)+'" y="'+y+'" text-anchor="middle" font-size="50" font-weight="900" fill="'+col+'">.</text>';return s;}
+  g+=row(A,124,NAVY,true)+row(B,190,NAVY,false,o.bareB);
+  g+='<text x="30" y="190" text-anchor="middle" font-size="46" font-weight="900" fill="'+NAVY+'">'+(o.op==='-'?'−':o.op==='*'?'×':'+')+'</text>';
   g+='<line x1="14" y1="208" x2="'+(Wd-14)+'" y2="208" stroke="'+NAVY+'" stroke-width="4"/>';
   if(R)g+=row(R.map(function(d){return d===' '?'':d;}),262,BLUE,false);
   return '<svg width="'+Math.round(Wd*1.4)+'" height="392" viewBox="0 0 '+Wd+' 280">'+g+'</svg>';}
+/* Unit 14: the Group Builder's plates and mat, and a long-division bracket */
+function pieces(o){var h='';
+  for(var i=0;i<(o.w||0);i++)h+='<span style="display:inline-block;width:30px;height:30px;margin:2px;border-radius:5px;background:'+BLUE+';border:2px solid '+NAVY+'"></span>';
+  for(i=0;i<(o.t||0);i++)h+='<span style="display:inline-block;width:12px;height:30px;margin:2px;border-radius:3px;background:'+SKY+';border:1px solid '+BLUE+'"></span>';
+  for(i=0;i<(o.h||0);i++)h+='<span style="display:inline-block;width:11px;height:11px;margin:2px;border-radius:2px;background:'+GOLD+';border:1px solid #9A7400"></span>';
+  return h;}
+function plates(n,o,glow){var s='';for(var i=0;i<n;i++)s+='<div style="width:'+Math.min(210,Math.floor(760/n)-14)+'px;min-height:120px;background:#fff;border:3px solid '+(glow?GOLD:NAVY)+';border-radius:16px;padding:10px;text-align:center;line-height:1.1"><div style="font:800 16px Inter;color:'+NAVY+';margin-bottom:6px">plate '+(i+1)+'</div>'+pieces(o)+'</div>';
+  return '<div style="display:flex;gap:14px;align-items:flex-start">'+s+'</div>';}
+function mat(o){function col(t,inner,gl){return '<div style="flex:1;min-height:150px;background:#fff;border:3px solid '+(gl?GOLD:NAVY)+';border-radius:14px;padding:10px 12px;'+(gl?'box-shadow:0 0 0 5px rgba(242,183,5,.35)':'')+'"><div style="font:800 20px Inter;color:'+NAVY+';margin-bottom:8px">'+t+'</div>'+inner+'</div>';}
+  return '<div style="display:flex;gap:14px;width:780px">'+col('ones',pieces({w:o.w}),o.glow==='w')+col('tenths',pieces({t:o.t}),o.glow==='t')+col('hundredths',pieces({h:o.h}),o.glow==='h')+'</div>';}
+/* ldiv: {d:'3', n:'8.64', q:'2.88' (blanks = not written yet), hl:index} */
+function ldiv(o){var n=o.n,cw=76,x0=110,Wd=x0+n.length*cw+40,g='';
+  if(o.hl!=null)g+='<rect x="'+(x0+o.hl*cw+4)+'" y="60" width="'+(cw-8)+'" height="130" rx="10" fill="rgba(242,183,5,.2)"/>';
+  g+='<text x="50" y="158" text-anchor="middle" font-size="58" font-weight="900" fill="'+NAVY+'">'+o.d+'</text>';
+  g+='<path d="M'+(x0-16)+' 104 V176 M'+(x0-16)+' 104 H'+(Wd-20)+'" fill="none" stroke="'+NAVY+'" stroke-width="5" stroke-linecap="round"/>';
+  for(var i=0;i<n.length;i++){var cx=x0+i*cw+cw/2;g+='<text x="'+cx+'" y="158" text-anchor="middle" font-size="58" font-weight="900" fill="'+NAVY+'">'+n[i]+'</text>';
+    var qc=o.q&&o.q[i];if(qc&&qc!==' ')g+='<text x="'+cx+'" y="92" text-anchor="middle" font-size="58" font-weight="900" fill="'+BLUE+'">'+qc+'</text>';}
+  return '<svg width="'+Math.round(Wd*1.5)+'" height="'+Math.round(210*1.5)+'" viewBox="0 0 '+Wd+' 210">'+g+'</svg>';}
 function eq(html,u){return '<div class="eq">'+html+(u?'<span class="u">'+u+'</span>':'')+'</div>';}
 function lab(t){return '<div class="lab">'+t+'</div>';}
 function frac(n,d){return '<span style="display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 6px;line-height:1"><b>'+n+'</b><i style="display:block;width:100%;height:4px;background:'+NAVY+';margin:4px 0"></i><b>'+d+'</b></span>';}
