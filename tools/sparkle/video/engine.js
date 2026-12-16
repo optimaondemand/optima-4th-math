@@ -97,7 +97,7 @@ function pieces(o){var h='';
   for(i=0;i<(o.t||0);i++)h+='<span style="display:inline-block;width:12px;height:30px;margin:2px;border-radius:3px;background:'+SKY+';border:1px solid '+BLUE+'"></span>';
   for(i=0;i<(o.h||0);i++)h+='<span style="display:inline-block;width:11px;height:11px;margin:2px;border-radius:2px;background:'+GOLD+';border:1px solid #9A7400"></span>';
   return h;}
-function plates(n,o,glow){var s='';for(var i=0;i<n;i++)s+='<div style="width:'+Math.min(210,Math.floor(760/n)-14)+'px;min-height:120px;background:#fff;border:3px solid '+(glow?GOLD:NAVY)+';border-radius:16px;padding:10px;text-align:center;line-height:1.1"><div style="font:800 16px Inter;color:'+NAVY+';margin-bottom:6px">plate '+(i+1)+'</div>'+pieces(o)+'</div>';
+function plates(n,o,glow,label){var s='';for(var i=0;i<n;i++)s+='<div style="width:'+Math.min(210,Math.floor(760/n)-14)+'px;min-height:120px;background:#fff;border:3px solid '+(glow?GOLD:NAVY)+';border-radius:16px;padding:10px;text-align:center;line-height:1.1"><div style="font:800 16px Inter;color:'+NAVY+';margin-bottom:6px">plate '+(i+1)+'</div>'+pieces(o)+'</div>';
   return '<div style="display:flex;gap:14px;align-items:flex-start">'+s+'</div>';}
 function mat(o){function col(t,inner,gl){return '<div style="flex:1;min-height:150px;background:#fff;border:3px solid '+(gl?GOLD:NAVY)+';border-radius:14px;padding:10px 12px;'+(gl?'box-shadow:0 0 0 5px rgba(242,183,5,.35)':'')+'"><div style="font:800 20px Inter;color:'+NAVY+';margin-bottom:8px">'+t+'</div>'+inner+'</div>';}
   return '<div style="display:flex;gap:14px;width:780px">'+col('ones',pieces({w:o.w}),o.glow==='w')+col('tenths',pieces({t:o.t}),o.glow==='t')+col('hundredths',pieces({h:o.h}),o.glow==='h')+'</div>';}

@@ -1,0 +1,109 @@
+{
+ "sim": {
+  "voice_id": "f4WHi2drAY1SA5MBiG0R",
+  "lines": [
+   {
+    "who": "sim",
+    "t": "Goedemorgen. Yesterday every piece could go round. Today some wholes will be left over.",
+    "key": "0bc22e35"
+   },
+   {
+    "who": "sim",
+    "t": "Two pounds can't go to three coins. But two pounds are twenty tenths. Those can.",
+    "key": "348da237"
+   },
+   {
+    "who": "sim",
+    "t": "Maybe. Three coins of one pound is three. Three of two pounds is six.",
+    "key": "875b2fa9"
+   },
+   {
+    "who": "sim",
+    "t": "Hmm. Three coins of two pounds would be six. The bar is less.",
+    "key": "3e493833"
+   },
+   {
+    "who": "sim",
+    "t": "Good. Share it first, then you will see.",
+    "key": "e0d2e9c2"
+   },
+   {
+    "who": "sim",
+    "t": "The bake sale has leftover apples to share. Try it there.",
+    "key": "6b10201d"
+   },
+   {
+    "who": "sim",
+    "t": "Put the coins back on the scale. Three coins of two pounds and two tenths make six pounds and six tenths. The bar was seven and eight.",
+    "key": "98c8d512"
+   },
+   {
+    "who": "sim",
+    "t": "Break the leftover pound into ten tenths, and share those too. Then check by multiplying.",
+    "key": "4c00eb8f"
+   },
+   {
+    "who": "sim",
+    "t": "Strike that line, Joost, and write it again.",
+    "key": "4f5b0bf9"
+   },
+   {
+    "who": "sim",
+    "t": "Long division is older than my book. Merchants wrote their steps down the page long before me.",
+    "key": "78b02b57"
+   },
+   {
+    "who": "sim",
+    "t": "My book only adds this: divide as with whole numbers, then mark what you counted. Tenths shared stay tenths.",
+    "key": "9de618f4"
+   },
+   {
+    "who": "sim",
+    "t": "Then one more place to share, and one more break.",
+    "key": "c62d1d4c"
+   },
+   {
+    "who": "sim",
+    "t": "Every grain of silver is counted. None is thrown away.",
+    "key": "3f6c7b06"
+   },
+   {
+    "who": "sim",
+    "t": "The coins together must weigh what the bar weighed.",
+    "key": "a0571b07"
+   }
+  ],
+  "prompt": "Goedemorgen. Yesterday every piece could go round. Today some wholes will be left over. <break time=\"1.5s\" /> Two pounds can't go to three coins. But two pounds are twenty tenths. Those can. <break time=\"1.5s\" /> Maybe. Three coins of one pound is three. Three of two pounds is six. <break time=\"1.5s\" /> Hmm. Three coins of two pounds would be six. The bar is less. <break time=\"1.5s\" /> Good. Share it first, then you will see. <break time=\"1.5s\" /> The bake sale has leftover apples to share. Try it there. <break time=\"1.5s\" /> Put the coins back on the scale. Three coins of two pounds and two tenths make six pounds and six tenths. The bar was seven and eight. <break time=\"1.5s\" /> Break the leftover pound into ten tenths, and share those too. Then check by multiplying. <break time=\"1.5s\" /> Strike that line, Joost, and write it again. <break time=\"1.5s\" /> Long division is older than my book. Merchants wrote their steps down the page long before me. <break time=\"1.5s\" /> My book only adds this: divide as with whole numbers, then mark what you counted. Tenths shared stay tenths. <break time=\"1.5s\" /> Then one more place to share, and one more break. <break time=\"1.5s\" /> Every grain of silver is counted. None is thrown away. <break time=\"1.5s\" /> The coins together must weigh what the bar weighed."
+ },
+ "joost": {
+  "voice_id": "i1SCfu9gk40FOFi562G6",
+  "lines": [
+   {
+    "who": "joost",
+    "t": "Master, a bar of five pounds and seven tenths. Three coins. Each coin gets one pound, and then two pounds are left over.",
+    "key": "0bf6b039"
+   },
+   {
+    "who": "joost",
+    "t": "Seven pounds and eight tenths into three coins, Master. Seven divided by three is two. Eight divided by three is two. I wrote two point two.",
+    "key": "e682bf2c"
+   },
+   {
+    "who": "joost",
+    "t": "A pound and two tenths are missing. The pound left over after the wholes. I never broke it.",
+    "key": "158afc88"
+   },
+   {
+    "who": "joost",
+    "t": "The coins balance the bar, Master. Every leftover pound was broken and shared.",
+    "key": "c7a749af"
+   },
+   {
+    "who": "joost",
+    "t": "Tomorrow the mint-master weighs to the hundredth again.",
+    "key": "6b0b8d02"
+   }
+  ],
+  "prompt": "Master, a bar of five pounds and seven tenths. Three coins. Each coin gets one pound, and then two pounds are left over. <break time=\"1.5s\" /> Seven pounds and eight tenths into three coins, Master. Seven divided by three is two. Eight divided by three is two. I wrote two point two. <break time=\"1.5s\" /> A pound and two tenths are missing. The pound left over after the wholes. I never broke it. <break time=\"1.5s\" /> The coins balance the bar, Master. Every leftover pound was broken and shared. <break time=\"1.5s\" /> Tomorrow the mint-master weighs to the hundredth again."
+ }
+}

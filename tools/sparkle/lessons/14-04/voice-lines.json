@@ -1,0 +1,109 @@
+{
+ "sim": {
+  "voice_id": "f4WHi2drAY1SA5MBiG0R",
+  "lines": [
+   {
+    "who": "sim",
+    "t": "Goedemorgen. My book has a fourth rule: dividing. Today we share one amount into equal parts.",
+    "key": "cc64a8c2"
+   },
+   {
+    "who": "sim",
+    "t": "Six tenths, shared three ways. Deal them out like cards, one to each coin, around and around.",
+    "key": "0dd16953"
+   },
+   {
+    "who": "sim",
+    "t": "Maybe. Deal them out and count.",
+    "key": "63fb1e5e"
+   },
+   {
+    "who": "sim",
+    "t": "Hmm. The whole bar is less than one pound. Can a piece of it be more?",
+    "key": "494449f7"
+   },
+   {
+    "who": "sim",
+    "t": "Good. Share them first, then you will see.",
+    "key": "df561465"
+   },
+   {
+    "who": "sim",
+    "t": "The bake sale is packing up its nuts into bags. Try it there.",
+    "key": "5bbf1432"
+   },
+   {
+    "who": "sim",
+    "t": "Check it by putting the coins back together. Nine coins of five hundredths make forty-five hundredths. Is that the bar?",
+    "key": "9934bf29"
+   },
+   {
+    "who": "sim",
+    "t": "You shared tenths, so each coin holds tenths. Five tenths of a pound.",
+    "key": "1d391afe"
+   },
+   {
+    "who": "sim",
+    "t": "Strike that line, Joost, and multiply back every time.",
+    "key": "86df0946"
+   },
+   {
+    "who": "sim",
+    "t": "That is the check. Dividing undoes multiplying, so multiply back.",
+    "key": "f2987583"
+   },
+   {
+    "who": "sim",
+    "t": "In my book I divide as with whole numbers and then give the answer its mark. Tenths shared stay tenths.",
+    "key": "2812aeb4"
+   },
+   {
+    "who": "sim",
+    "t": "Then we share the wholes first, and write each step down the page.",
+    "key": "d8e8c184"
+   },
+   {
+    "who": "sim",
+    "t": "A bar is cut into coins, and every coin must weigh the same.",
+    "key": "722feba9"
+   },
+   {
+    "who": "sim",
+    "t": "Together, the coins must weigh what the bar weighed.",
+    "key": "76ebf5b1"
+   }
+  ],
+  "prompt": "Goedemorgen. My book has a fourth rule: dividing. Today we share one amount into equal parts. <break time=\"1.5s\" /> Six tenths, shared three ways. Deal them out like cards, one to each coin, around and around. <break time=\"1.5s\" /> Maybe. Deal them out and count. <break time=\"1.5s\" /> Hmm. The whole bar is less than one pound. Can a piece of it be more? <break time=\"1.5s\" /> Good. Share them first, then you will see. <break time=\"1.5s\" /> The bake sale is packing up its nuts into bags. Try it there. <break time=\"1.5s\" /> Check it by putting the coins back together. Nine coins of five hundredths make forty-five hundredths. Is that the bar? <break time=\"1.5s\" /> You shared tenths, so each coin holds tenths. Five tenths of a pound. <break time=\"1.5s\" /> Strike that line, Joost, and multiply back every time. <break time=\"1.5s\" /> That is the check. Dividing undoes multiplying, so multiply back. <break time=\"1.5s\" /> In my book I divide as with whole numbers and then give the answer its mark. Tenths shared stay tenths. <break time=\"1.5s\" /> Then we share the wholes first, and write each step down the page. <break time=\"1.5s\" /> A bar is cut into coins, and every coin must weigh the same. <break time=\"1.5s\" /> Together, the coins must weigh what the bar weighed."
+ },
+ "joost": {
+  "voice_id": "i1SCfu9gk40FOFi562G6",
+  "lines": [
+   {
+    "who": "joost",
+    "t": "Master, a small bar of six tenths of a pound. The mint-master wants it cut into three coins, all the same weight.",
+    "key": "ee740c2c"
+   },
+   {
+    "who": "joost",
+    "t": "A bigger bar, Master: four pounds and five tenths, cut into nine coins. Forty-five divided by nine is five. I wrote nought point nought five.",
+    "key": "a39bc1bb"
+   },
+   {
+    "who": "joost",
+    "t": "No. The bar was four pounds and five tenths. Forty-five tenths, not hundredths.",
+    "key": "9fff5e2f"
+   },
+   {
+    "who": "joost",
+    "t": "Every coin weighs the same, Master. And put back together, they weigh what the bar weighed.",
+    "key": "afbdb280"
+   },
+   {
+    "who": "joost",
+    "t": "Tomorrow the mint-master brings a bar with whole pounds and tenths, and a longer way to write it.",
+    "key": "0cdd25c0"
+   }
+  ],
+  "prompt": "Master, a small bar of six tenths of a pound. The mint-master wants it cut into three coins, all the same weight. <break time=\"1.5s\" /> A bigger bar, Master: four pounds and five tenths, cut into nine coins. Forty-five divided by nine is five. I wrote nought point nought five. <break time=\"1.5s\" /> No. The bar was four pounds and five tenths. Forty-five tenths, not hundredths. <break time=\"1.5s\" /> Every coin weighs the same, Master. And put back together, they weigh what the bar weighed. <break time=\"1.5s\" /> Tomorrow the mint-master brings a bar with whole pounds and tenths, and a longer way to write it."
+ }
+}

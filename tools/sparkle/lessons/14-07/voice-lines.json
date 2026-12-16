@@ -1,0 +1,109 @@
+{
+ "sim": {
+  "voice_id": "f4WHi2drAY1SA5MBiG0R",
+  "lines": [
+   {
+    "who": "sim",
+    "t": "Goedemorgen, though it is nearly evening. One last bar: six pounds and three tenths, cut into two coins.",
+    "key": "e2787090"
+   },
+   {
+    "who": "sim",
+    "t": "The bar has no hundredths digit, but it has hundredths. Six pounds and three tenths is six pounds and thirty hundredths.",
+    "key": "0c6c674b"
+   },
+   {
+    "who": "sim",
+    "t": "Maybe. Break it on the mat and see what it becomes.",
+    "key": "043fce79"
+   },
+   {
+    "who": "sim",
+    "t": "Hmm. Then a tenth of a pound of silver stays on the table. Look closer.",
+    "key": "2b453074"
+   },
+   {
+    "who": "sim",
+    "t": "Good. Share it first, then you will see.",
+    "key": "e0d2e9c2"
+   },
+   {
+    "who": "sim",
+    "t": "The bake sale has its last lemonade to share. Try it there.",
+    "key": "c097587a"
+   },
+   {
+    "who": "sim",
+    "t": "And the tenth that is left? Is it thrown in the river?",
+    "key": "55278b72"
+   },
+   {
+    "who": "sim",
+    "t": "Then write the nought, bring it down, and share the ten hundredths.",
+    "key": "72aabcf4"
+   },
+   {
+    "who": "sim",
+    "t": "Write it again, Joost, with nothing left over.",
+    "key": "e8c13bff"
+   },
+   {
+    "who": "sim",
+    "t": "Then my little book is finished. Adding, taking away, multiplying, dividing. Four rules for tenths.",
+    "key": "1e7f2eb3"
+   },
+   {
+    "who": "sim",
+    "t": "I asked for coins and measures cut in tens. I never saw it happen. About two hundred years later, a new country made its money in tens.",
+    "key": "b4977fc6"
+   },
+   {
+    "who": "sim",
+    "t": "And now you can share any amount of them, to the last hundredth. Goed gedaan.",
+    "key": "e265c67b"
+   },
+   {
+    "who": "sim",
+    "t": "Even a sliver of silver can be weighed here.",
+    "key": "cefbdcee"
+   },
+   {
+    "who": "sim",
+    "t": "At the end of the day, not one grain of silver may be left on the table.",
+    "key": "d90b0fd0"
+   }
+  ],
+  "prompt": "Goedemorgen, though it is nearly evening. One last bar: six pounds and three tenths, cut into two coins. <break time=\"1.5s\" /> The bar has no hundredths digit, but it has hundredths. Six pounds and three tenths is six pounds and thirty hundredths. <break time=\"1.5s\" /> Maybe. Break it on the mat and see what it becomes. <break time=\"1.5s\" /> Hmm. Then a tenth of a pound of silver stays on the table. Look closer. <break time=\"1.5s\" /> Good. Share it first, then you will see. <break time=\"1.5s\" /> The bake sale has its last lemonade to share. Try it there. <break time=\"1.5s\" /> And the tenth that is left? Is it thrown in the river? <break time=\"1.5s\" /> Then write the nought, bring it down, and share the ten hundredths. <break time=\"1.5s\" /> Write it again, Joost, with nothing left over. <break time=\"1.5s\" /> Then my little book is finished. Adding, taking away, multiplying, dividing. Four rules for tenths. <break time=\"1.5s\" /> I asked for coins and measures cut in tens. I never saw it happen. About two hundred years later, a new country made its money in tens. <break time=\"1.5s\" /> And now you can share any amount of them, to the last hundredth. Goed gedaan. <break time=\"1.5s\" /> Even a sliver of silver can be weighed here. <break time=\"1.5s\" /> At the end of the day, not one grain of silver may be left on the table."
+ },
+ "joost": {
+  "voice_id": "i1SCfu9gk40FOFi562G6",
+  "lines": [
+   {
+    "who": "joost",
+    "t": "Three pounds each, Master, then one tenth each. And one tenth is left over. There are no hundredths on the bar, so we stop?",
+    "key": "894d684a"
+   },
+   {
+    "who": "joost",
+    "t": "Nine pounds and three tenths into two coins, Master. Four pounds each, then six tenths each, and one tenth left over. I wrote four point six, one left.",
+    "key": "662f8ef0"
+   },
+   {
+    "who": "joost",
+    "t": "No, Master. It is ten hundredths. Nine point three is nine point three nought.",
+    "key": "ecd2183b"
+   },
+   {
+    "who": "joost",
+    "t": "The last bar is shared, Master, and not one grain is left on the table.",
+    "key": "251980ef"
+   },
+   {
+    "who": "joost",
+    "t": "Dollars, dimes and cents.",
+    "key": "11d45149"
+   }
+  ],
+  "prompt": "Three pounds each, Master, then one tenth each. And one tenth is left over. There are no hundredths on the bar, so we stop? <break time=\"1.5s\" /> Nine pounds and three tenths into two coins, Master. Four pounds each, then six tenths each, and one tenth left over. I wrote four point six, one left. <break time=\"1.5s\" /> No, Master. It is ten hundredths. Nine point three is nine point three nought. <break time=\"1.5s\" /> The last bar is shared, Master, and not one grain is left on the table. <break time=\"1.5s\" /> Dollars, dimes and cents."
+ }
+}

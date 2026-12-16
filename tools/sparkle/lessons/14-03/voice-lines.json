@@ -1,0 +1,109 @@
+{
+ "sim": {
+  "voice_id": "f4WHi2drAY1SA5MBiG0R",
+  "lines": [
+   {
+    "who": "sim",
+    "t": "Goedemorgen. Tenths are not fine enough for large coins. Today we weigh to the hundredth.",
+    "key": "a55fff80"
+   },
+   {
+    "who": "sim",
+    "t": "Three places now: wholes, tenths and hundredths. Begin with the smallest pieces.",
+    "key": "511d7150"
+   },
+   {
+    "who": "sim",
+    "t": "Maybe. Watch the tenths after the hundredths trade into them.",
+    "key": "4a3aff84"
+   },
+   {
+    "who": "sim",
+    "t": "Maybe. Fifteen tenths before the trade even comes. Count them.",
+    "key": "b28e6883"
+   },
+   {
+    "who": "sim",
+    "t": "Good. Build the groups first, then you will see.",
+    "key": "d9a8ebef"
+   },
+   {
+    "who": "sim",
+    "t": "The bake sale has three jars of honey, each the same weight. Try it there.",
+    "key": "abd3d6d9"
+   },
+   {
+    "who": "sim",
+    "t": "Three places after the point? The coins were weighed to the hundredth. Where did a thousandth come from?",
+    "key": "cbd17099"
+   },
+   {
+    "who": "sim",
+    "t": "One digit in each place. Trade the hundredths into tenths, then add the tenths.",
+    "key": "9b1693a9"
+   },
+   {
+    "who": "sim",
+    "t": "Strike that line, Joost, and write it again.",
+    "key": "4f5b0bf9"
+   },
+   {
+    "who": "sim",
+    "t": "In my book the rule is short. Multiply as with whole numbers, then give the product the right mark.",
+    "key": "a4c5ede0"
+   },
+   {
+    "who": "sim",
+    "t": "Hundredths times a whole number stay hundredths. You show it with two places after the point.",
+    "key": "ac5eab1e"
+   },
+   {
+    "who": "sim",
+    "t": "Then we turn it around. Not many groups into one amount, but one amount shared into equal groups.",
+    "key": "b38dfaec"
+   },
+   {
+    "who": "sim",
+    "t": "A little too much silver in every coin adds up fast.",
+    "key": "076d0bc1"
+   },
+   {
+    "who": "sim",
+    "t": "A coin over the door: money is made here.",
+    "key": "f7b0e922"
+   }
+  ],
+  "prompt": "Goedemorgen. Tenths are not fine enough for large coins. Today we weigh to the hundredth. <break time=\"1.5s\" /> Three places now: wholes, tenths and hundredths. Begin with the smallest pieces. <break time=\"1.5s\" /> Maybe. Watch the tenths after the hundredths trade into them. <break time=\"1.5s\" /> Maybe. Fifteen tenths before the trade even comes. Count them. <break time=\"1.5s\" /> Good. Build the groups first, then you will see. <break time=\"1.5s\" /> The bake sale has three jars of honey, each the same weight. Try it there. <break time=\"1.5s\" /> Three places after the point? The coins were weighed to the hundredth. Where did a thousandth come from? <break time=\"1.5s\" /> One digit in each place. Trade the hundredths into tenths, then add the tenths. <break time=\"1.5s\" /> Strike that line, Joost, and write it again. <break time=\"1.5s\" /> In my book the rule is short. Multiply as with whole numbers, then give the product the right mark. <break time=\"1.5s\" /> Hundredths times a whole number stay hundredths. You show it with two places after the point. <break time=\"1.5s\" /> Then we turn it around. Not many groups into one amount, but one amount shared into equal groups. <break time=\"1.5s\" /> A little too much silver in every coin adds up fast. <break time=\"1.5s\" /> A coin over the door: money is made here."
+ },
+ "joost": {
+  "voice_id": "i1SCfu9gk40FOFi562G6",
+  "lines": [
+   {
+    "who": "joost",
+    "t": "Master, three large coins. Each one weighs one ounce, five tenths and eight hundredths. The mint-master wants all three.",
+    "key": "2697c88a"
+   },
+   {
+    "who": "joost",
+    "t": "Three more coins, Master, one ounce, two tenths and seven hundredths each. Three, six, twenty-one. I wrote three point six two one.",
+    "key": "0f629d39"
+   },
+   {
+    "who": "joost",
+    "t": "Twenty-one hundredths. That is two tenths and one hundredth. I did not trade.",
+    "key": "2bf3eb16"
+   },
+   {
+    "who": "joost",
+    "t": "Every coin is in the ledger, Master. Hundredths, tenths, wholes, and a little number for each trade.",
+    "key": "947235a7"
+   },
+   {
+    "who": "joost",
+    "t": "Tomorrow the mint-master melts a bar and cuts it into equal coins.",
+    "key": "70408edd"
+   }
+  ],
+  "prompt": "Master, three large coins. Each one weighs one ounce, five tenths and eight hundredths. The mint-master wants all three. <break time=\"1.5s\" /> Three more coins, Master, one ounce, two tenths and seven hundredths each. Three, six, twenty-one. I wrote three point six two one. <break time=\"1.5s\" /> Twenty-one hundredths. That is two tenths and one hundredth. I did not trade. <break time=\"1.5s\" /> Every coin is in the ledger, Master. Hundredths, tenths, wholes, and a little number for each trade. <break time=\"1.5s\" /> Tomorrow the mint-master melts a bar and cuts it into equal coins."
+ }
+}

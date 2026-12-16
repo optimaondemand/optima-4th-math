@@ -1,0 +1,156 @@
+{
+ "13-05": {
+  "windows": {
+   "sim": 866,
+   "joost": 430
+  },
+  "window_lines": {
+   "sim": 12,
+   "joost": 5
+  },
+  "narration_chars": 769,
+  "ends_chars": 209,
+  "total": 2274,
+  "budget": 3800,
+  "takes": 4
+ },
+ "13-06": {
+  "windows": {
+   "sim": 992,
+   "joost": 511
+  },
+  "window_lines": {
+   "sim": 13,
+   "joost": 5
+  },
+  "narration_chars": 1105,
+  "ends_chars": 257,
+  "total": 2865,
+  "budget": 3800,
+  "takes": 4
+ },
+ "13-07": {
+  "windows": {
+   "sim": 897,
+   "joost": 543
+  },
+  "window_lines": {
+   "sim": 12,
+   "joost": 5
+  },
+  "narration_chars": 1125,
+  "ends_chars": 240,
+  "total": 2805,
+  "budget": 3800,
+  "takes": 4
+ },
+ "14-01": {
+  "windows": {
+   "sim": 1337,
+   "joost": 568
+  },
+  "window_lines": {
+   "sim": 14,
+   "joost": 5
+  },
+  "narration_chars": 827,
+  "ends_chars": 220,
+  "total": 2952,
+  "budget": 3800,
+  "takes": 4
+ },
+ "14-02": {
+  "windows": {
+   "sim": 1441,
+   "joost": 600
+  },
+  "window_lines": {
+   "sim": 14,
+   "joost": 5
+  },
+  "narration_chars": 879,
+  "ends_chars": 194,
+  "total": 3114,
+  "budget": 3800,
+  "takes": 4
+ },
+ "14-03": {
+  "windows": {
+   "sim": 1322,
+   "joost": 586
+  },
+  "window_lines": {
+   "sim": 14,
+   "joost": 5
+  },
+  "narration_chars": 822,
+  "ends_chars": 227,
+  "total": 2957,
+  "budget": 3800,
+  "takes": 4
+ },
+ "14-04": {
+  "windows": {
+   "sim": 1276,
+   "joost": 613
+  },
+  "window_lines": {
+   "sim": 14,
+   "joost": 5
+  },
+  "narration_chars": 934,
+  "ends_chars": 200,
+  "total": 3023,
+  "budget": 3800,
+  "takes": 4
+ },
+ "14-05": {
+  "windows": {
+   "sim": 1316,
+   "joost": 576
+  },
+  "window_lines": {
+   "sim": 14,
+   "joost": 5
+  },
+  "narration_chars": 932,
+  "ends_chars": 235,
+  "total": 3059,
+  "budget": 3800,
+  "takes": 4
+ },
+ "14-06": {
+  "windows": {
+   "sim": 1356,
+   "joost": 681
+  },
+  "window_lines": {
+   "sim": 14,
+   "joost": 5
+  },
+  "narration_chars": 827,
+  "ends_chars": 244,
+  "total": 3108,
+  "budget": 3800,
+  "takes": 4
+ },
+ "14-07": {
+  "windows": {
+   "sim": 1338,
+   "joost": 540
+  },
+  "window_lines": {
+   "sim": 14,
+   "joost": 5
+  },
+  "narration_chars": 758,
+  "ends_chars": 249,
+  "total": 2885,
+  "budget": 3800,
+  "takes": 4
+ },
+ "_total": {
+  "chars": 29042,
+  "takes": 40
+ }
+}

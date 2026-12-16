@@ -44,4 +44,7 @@ Needs: division facts (Grade 3, in Mental Math), tenths and hundredths, breaking
 multiplying tenths (4.14.01, for the check).
 
 ## Audio
-Q4 (week 27): scripts only, AUDIO PENDING.
+Q4 (week 26): voiced 16 Dec 2026 (Bethany asked for the Unit 13-14 audio).
+
+- Windows: one take each, Stevin and Joost (eleven_multilingual_v2), split with voice.py; every window line has its clip.
+- Learn video: Claire narration + Stevin open/close. The narration was sent in spoken form (times, divided by, equals, decimals digit by digit, units in full). Two earlier takes were replaced: the first read "x" for times; the second read "kg" as letters ("kay-gee"), so the third spells every unit out (approved by Bethany). Transcribed (eleven_scribe_v1) and compared to the script; rendered with tools/sparkle/video (assets/video/teacher/g4math-14-04-learn.mp4).
