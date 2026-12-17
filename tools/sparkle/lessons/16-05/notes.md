@@ -4,7 +4,7 @@ Fifth lesson of Unit 16. Guide: Abu'l-Wafa al-Buzjani; helper Layla (made up). S
 Baghdad, about 990 (a pictured scene). Beat: Layla cuts a paper pattern into two pieces of the same size and shape and
 thinks the cut is a line of symmetry; she folds her six-sided tile only up and down and across, and learns that a fold
 can lean; the carvers' half-finished panel leads to 16.06. The page thread is the model town's flags, signs, tiles and
-lots. Standard MA.3.GR.1.3 (Grade 3 review). Week 31 = Q4: **scripts only, AUDIO PENDING**. Dimensions 4B Ch 16 Lesson 5.
+lots. Standard MA.3.GR.1.3 (Grade 3 review). Week 31 = Q4: **voiced 17 Dec 2026**. Dimensions 4B Ch 16 Lesson 5.
 
 ## Tool
 - `OAOKit.lineBoard` mode `fold` (new), used like the real paper (Porter, 1 Dec 2026: no remote):
@@ -57,4 +57,7 @@ Walls from `u16-walls.txt` (kept off by hand: figures, letters and statements th
 Needs: right angles and equal sides (16.01, 16.04); halves and doubles (warm-up). Symmetry is a Grade 3 review.
 
 ## Audio
-Q4 (week 31): scripts only, AUDIO PENDING. Window lines and the Learn script go in claude/g4-math-unit16-scripts.md.
+Q4 (week 31): voiced 17 Dec 2026 (Bethany asked for the Unit 15-17 audio).
+
+- Windows: one take each for wafa and layla (eleven_multilingual_v2, with-timestamps endpoint), split with voice.py; every window line has its clip. Text sent in spoken form (numbers, degrees, units and angle letters written out).
+- Learn video: Claire narration + Abu'l-Wafa open/close (one take each). Word times come from the take's own character alignment, not a transcription; the same data was compared with the text sent (no differences). Rendered with tools/sparkle/video (assets/video/teacher/g4math-16-05-learn.mp4).

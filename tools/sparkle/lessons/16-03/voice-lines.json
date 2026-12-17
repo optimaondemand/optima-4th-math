@@ -1,0 +1,124 @@
+{
+ "wafa": {
+  "voice_id": "0pU6CHCsYfSw5Jdz8OMQ",
+  "lines": [
+   {
+    "who": "wafa",
+    "t": "Peace be with you. You have found square corners and lines that never meet. Today you draw them.",
+    "key": "b4d59d1a"
+   },
+   {
+    "who": "wafa",
+    "t": "Your eye will drift, Layla. But the squares will not. How can they help you?",
+    "key": "b1b0b10c"
+   },
+   {
+    "who": "wafa",
+    "t": "Yes. The same count makes the same slant.",
+    "key": "6e9cb075"
+   },
+   {
+    "who": "wafa",
+    "t": "An eye drifts a little with every square. Count instead.",
+    "key": "8f56eda2"
+   },
+   {
+    "who": "wafa",
+    "t": "Then count the squares the first line crosses. That will tell you.",
+    "key": "e7541f97"
+   },
+   {
+    "who": "wafa",
+    "t": "The model town's map is on dot paper. It has the same question. Try it there.",
+    "key": "0f753c10"
+   },
+   {
+    "who": "wafa",
+    "t": "The carpenters have a quick way. Lay a straightedge along your line, and hold it still.",
+    "key": "6b0dbdc4"
+   },
+   {
+    "who": "wafa",
+    "t": "Now set the square against it, and slide the square along the straightedge until its edge reaches your mark. Draw along that edge.",
+    "key": "8ca6e50a"
+   },
+   {
+    "who": "wafa",
+    "t": "And every line you draw along that same edge runs the same way. Slide and draw again, and you have parallels.",
+    "key": "b52a2b14"
+   },
+   {
+    "who": "wafa",
+    "t": "Swapping alone tips the line the wrong way. A square corner is a quarter turn. Swap the counts, and then flip one direction.",
+    "key": "a62bfc8f"
+   },
+   {
+    "who": "wafa",
+    "t": "Swap, then flip. Swapping alone only fools the eye.",
+    "key": "a54d29e8"
+   },
+   {
+    "who": "wafa",
+    "t": "Parallel sides and square corners. Put them together, and you make shapes.",
+    "key": "abb43966"
+   },
+   {
+    "who": "wafa",
+    "t": "A whole family of them. Soon.",
+    "key": "387feeba"
+   },
+   {
+    "who": "wafa",
+    "t": "Every line on these tiles was drawn before it was carved.",
+    "key": "e0e2ce5b"
+   },
+   {
+    "who": "wafa",
+    "t": "A tray of fine sand to draw in. Wipe it, and draw again.",
+    "key": "d707489b"
+   }
+  ],
+  "prompt": "Peace be with you. You have found square corners and lines that never meet. Today you draw them. <break time=\"1.5s\" /> Your eye will drift, Layla. But the squares will not. How can they help you? <break time=\"1.5s\" /> Yes. The same count makes the same slant. <break time=\"1.5s\" /> An eye drifts a little with every square. Count instead. <break time=\"1.5s\" /> Then count the squares the first line crosses. That will tell you. <break time=\"1.5s\" /> The model town's map is on dot paper. It has the same question. Try it there. <break time=\"1.5s\" /> The carpenters have a quick way. Lay a straightedge along your line, and hold it still. <break time=\"1.5s\" /> Now set the square against it, and slide the square along the straightedge until its edge reaches your mark. Draw along that edge. <break time=\"1.5s\" /> And every line you draw along that same edge runs the same way. Slide and draw again, and you have parallels. <break time=\"1.5s\" /> Swapping alone tips the line the wrong way. A square corner is a quarter turn. Swap the counts, and then flip one direction. <break time=\"1.5s\" /> Swap, then flip. Swapping alone only fools the eye. <break time=\"1.5s\" /> Parallel sides and square corners. Put them together, and you make shapes. <break time=\"1.5s\" /> A whole family of them. Soon. <break time=\"1.5s\" /> Every line on these tiles was drawn before it was carved. <break time=\"1.5s\" /> A tray of fine sand to draw in. Wipe it, and draw again."
+ },
+ "layla": {
+  "voice_id": "e69QIFnbVVXTRO1LrTN8",
+  "lines": [
+   {
+    "who": "layla",
+    "t": "Master, my tile is scratched into little squares, and one line is carved across it. I must carve a second line beside it, so they never meet.",
+    "key": "481adc07"
+   },
+   {
+    "who": "layla",
+    "t": "Master, this panel is plain wood. No squares to count. How do I draw a line square to this one?",
+    "key": "53277816"
+   },
+   {
+    "who": "layla",
+    "t": "Its edge stays square to the straightedge the whole way!",
+    "key": "689976eb"
+   },
+   {
+    "who": "layla",
+    "t": "Master, for a square corner I swapped the counts: the squares across became the squares up. But this corner is too narrow.",
+    "key": "2718dcc6"
+   },
+   {
+    "who": "layla",
+    "t": "So where it went up, I go down. Now the corner fits the square!",
+    "key": "8bdb0adf"
+   },
+   {
+    "who": "layla",
+    "t": "Master, my frame is done. Two pairs of parallel sides, and every corner square. I counted, swapped and flipped.",
+    "key": "870f0e4c"
+   },
+   {
+    "who": "layla",
+    "t": "Squares, and shapes like squares?",
+    "key": "dbd44f13"
+   }
+  ],
+  "prompt": "Master, my tile is scratched into little squares, and one line is carved across it. I must carve a second line beside it, so they never meet. <break time=\"1.5s\" /> Master, this panel is plain wood. No squares to count. How do I draw a line square to this one? <break time=\"1.5s\" /> Its edge stays square to the straightedge the whole way! <break time=\"1.5s\" /> Master, for a square corner I swapped the counts: the squares across became the squares up. But this corner is too narrow. <break time=\"1.5s\" /> So where it went up, I go down. Now the corner fits the square! <break time=\"1.5s\" /> Master, my frame is done. Two pairs of parallel sides, and every corner square. I counted, swapped and flipped. <break time=\"1.5s\" /> Squares, and shapes like squares?"
+ }
+}

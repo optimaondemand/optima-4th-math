@@ -1,0 +1,99 @@
+{
+ "wafa": {
+  "voice_id": "0pU6CHCsYfSw5Jdz8OMQ",
+  "lines": [
+   {
+    "who": "wafa",
+    "t": "Peace be with you. You have found lines of symmetry. Today you finish what is half done.",
+    "key": "1c35e1fb"
+   },
+   {
+    "who": "wafa",
+    "t": "The same, Layla, or a mirror image? Fold your paper on the line. Does each mark land on its twin?",
+    "key": "f18383b3"
+   },
+   {
+    "who": "wafa",
+    "t": "Yes. A mirror image flips. A slide keeps left on the left.",
+    "key": "df704044"
+   },
+   {
+    "who": "wafa",
+    "t": "The same marks, but in the wrong places. The near ones end up far. Fold it and see.",
+    "key": "adcb7070"
+   },
+   {
+    "who": "wafa",
+    "t": "Then fold it on the line. The paper will tell you.",
+    "key": "38b99eb4"
+   },
+   {
+    "who": "wafa",
+    "t": "The model town has a window with the same trouble. Try it there.",
+    "key": "e0494361"
+   },
+   {
+    "who": "wafa",
+    "t": "Where is the chalk line, Layla? In the middle of the panel?",
+    "key": "81314c57"
+   },
+   {
+    "who": "wafa",
+    "t": "Measure from the line, always. The line is the mirror, not the edge of the wood.",
+    "key": "4ce8679d"
+   },
+   {
+    "who": "wafa",
+    "t": "Square corners, lines that never meet, shapes and their names, and now symmetry. The craftsmen will use them all.",
+    "key": "5de168b2"
+   },
+   {
+    "who": "wafa",
+    "t": "Yes. Each can catch the other's mistakes. Peace be with you, Layla.",
+    "key": "097499e8"
+   },
+   {
+    "who": "wafa",
+    "t": "Look at the middle line. Each tile on one side has a twin on the other.",
+    "key": "d92851b0"
+   },
+   {
+    "who": "wafa",
+    "t": "A tray of fine sand to draw in. Wipe it, and draw again.",
+    "key": "d707489b"
+   }
+  ],
+  "prompt": "Peace be with you. You have found lines of symmetry. Today you finish what is half done. <break time=\"1.5s\" /> The same, Layla, or a mirror image? Fold your paper on the line. Does each mark land on its twin? <break time=\"1.5s\" /> Yes. A mirror image flips. A slide keeps left on the left. <break time=\"1.5s\" /> The same marks, but in the wrong places. The near ones end up far. Fold it and see. <break time=\"1.5s\" /> Then fold it on the line. The paper will tell you. <break time=\"1.5s\" /> The model town has a window with the same trouble. Try it there. <break time=\"1.5s\" /> Where is the chalk line, Layla? In the middle of the panel? <break time=\"1.5s\" /> Measure from the line, always. The line is the mirror, not the edge of the wood. <break time=\"1.5s\" /> Square corners, lines that never meet, shapes and their names, and now symmetry. The craftsmen will use them all. <break time=\"1.5s\" /> Yes. Each can catch the other's mistakes. Peace be with you, Layla. <break time=\"1.5s\" /> Look at the middle line. Each tile on one side has a twin on the other. <break time=\"1.5s\" /> A tray of fine sand to draw in. Wipe it, and draw again."
+ },
+ "layla": {
+  "voice_id": "e69QIFnbVVXTRO1LrTN8",
+  "lines": [
+   {
+    "who": "layla",
+    "t": "Master, I traced the finished half of the screen and slid my tracing across the line. Now both halves are the same!",
+    "key": "196bafdb"
+   },
+   {
+    "who": "layla",
+    "t": "Master, I measured each carving from the left edge, and its twin the same distance from the right edge. But the twins don't match!",
+    "key": "26bcd121"
+   },
+   {
+    "who": "layla",
+    "t": "No, it is nearer the left. So the edges don't help me.",
+    "key": "62d25d73"
+   },
+   {
+    "who": "layla",
+    "t": "Master, the screen is finished. Every carving has its twin, just as far from the line.",
+    "key": "ab8aec1a"
+   },
+   {
+    "who": "layla",
+    "t": "And the geometers learned from the craftsmen too.",
+    "key": "8930fc82"
+   }
+  ],
+  "prompt": "Master, I traced the finished half of the screen and slid my tracing across the line. Now both halves are the same! <break time=\"1.5s\" /> Master, I measured each carving from the left edge, and its twin the same distance from the right edge. But the twins don't match! <break time=\"1.5s\" /> No, it is nearer the left. So the edges don't help me. <break time=\"1.5s\" /> Master, the screen is finished. Every carving has its twin, just as far from the line. <break time=\"1.5s\" /> And the geometers learned from the craftsmen too."
+ }
+}

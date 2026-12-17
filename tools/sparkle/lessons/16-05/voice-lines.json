@@ -1,0 +1,99 @@
+{
+ "wafa": {
+  "voice_id": "0pU6CHCsYfSw5Jdz8OMQ",
+  "lines": [
+   {
+    "who": "wafa",
+    "t": "Peace be with you. You have named shapes by their clues. Today, a question of balance.",
+    "key": "6c2bffce"
+   },
+   {
+    "who": "wafa",
+    "t": "The same size and shape, Layla. But fold the paper along your cut. Will one half lie exactly on the other?",
+    "key": "53f8cbc4"
+   },
+   {
+    "who": "wafa",
+    "t": "Yes. A fold does not guess.",
+    "key": "1a69ab6a"
+   },
+   {
+    "who": "wafa",
+    "t": "Turn one piece around, and it fits. But a fold flips a piece over; it never turns it. Fold it and see.",
+    "key": "10748d59"
+   },
+   {
+    "who": "wafa",
+    "t": "Then fold it. The paper will tell you.",
+    "key": "b41baad0"
+   },
+   {
+    "who": "wafa",
+    "t": "The model town has the same question about a flag. Try it there.",
+    "key": "32dfeb17"
+   },
+   {
+    "who": "wafa",
+    "t": "Must a fold stand up straight, or lie flat? Lean it. Fold from one corner to the corner across from it.",
+    "key": "3e4f2897"
+   },
+   {
+    "who": "wafa",
+    "t": "Every fold that matches is a line of symmetry, however it leans. Try them all before you count.",
+    "key": "7d848091"
+   },
+   {
+    "who": "wafa",
+    "t": "Then every point on the carved side needs a partner on the plain side, just as far from the line.",
+    "key": "af4d796b"
+   },
+   {
+    "who": "wafa",
+    "t": "Yes. Next time, you finish the other half.",
+    "key": "3c3a591b"
+   },
+   {
+    "who": "wafa",
+    "t": "Each tile was drawn on paper first. A fold shows if it balances.",
+    "key": "9bca1eac"
+   },
+   {
+    "who": "wafa",
+    "t": "A tray of fine sand to draw in. Wipe it, and draw again.",
+    "key": "d707489b"
+   }
+  ],
+  "prompt": "Peace be with you. You have named shapes by their clues. Today, a question of balance. <break time=\"1.5s\" /> The same size and shape, Layla. But fold the paper along your cut. Will one half lie exactly on the other? <break time=\"1.5s\" /> Yes. A fold does not guess. <break time=\"1.5s\" /> Turn one piece around, and it fits. But a fold flips a piece over; it never turns it. Fold it and see. <break time=\"1.5s\" /> Then fold it. The paper will tell you. <break time=\"1.5s\" /> The model town has the same question about a flag. Try it there. <break time=\"1.5s\" /> Must a fold stand up straight, or lie flat? Lean it. Fold from one corner to the corner across from it. <break time=\"1.5s\" /> Every fold that matches is a line of symmetry, however it leans. Try them all before you count. <break time=\"1.5s\" /> Then every point on the carved side needs a partner on the plain side, just as far from the line. <break time=\"1.5s\" /> Yes. Next time, you finish the other half. <break time=\"1.5s\" /> Each tile was drawn on paper first. A fold shows if it balances. <break time=\"1.5s\" /> A tray of fine sand to draw in. Wipe it, and draw again."
+ },
+ "layla": {
+  "voice_id": "e69QIFnbVVXTRO1LrTN8",
+  "lines": [
+   {
+    "who": "layla",
+    "t": "Master, I cut my paper pattern into two pieces. They are exactly the same size and shape. So the cut is a line of symmetry!",
+    "key": "8beac4e6"
+   },
+   {
+    "who": "layla",
+    "t": "Master, I folded this tile up and down, and then across. Both folds match. So that is all of them.",
+    "key": "edd68539"
+   },
+   {
+    "who": "layla",
+    "t": "Corner to corner, the halves match too! A fold on a slant still counts.",
+    "key": "96c92469"
+   },
+   {
+    "who": "layla",
+    "t": "Master, the carvers finished one side of this panel. They want the other side to match, as if folded along the chalk line.",
+    "key": "75567365"
+   },
+   {
+    "who": "layla",
+    "t": "So the line of symmetry comes first, and the second half grows from it.",
+    "key": "d8d72aad"
+   }
+  ],
+  "prompt": "Master, I cut my paper pattern into two pieces. They are exactly the same size and shape. So the cut is a line of symmetry! <break time=\"1.5s\" /> Master, I folded this tile up and down, and then across. Both folds match. So that is all of them. <break time=\"1.5s\" /> Corner to corner, the halves match too! A fold on a slant still counts. <break time=\"1.5s\" /> Master, the carvers finished one side of this panel. They want the other side to match, as if folded along the chalk line. <break time=\"1.5s\" /> So the line of symmetry comes first, and the second half grows from it."
+ }
+}

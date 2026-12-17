@@ -1,0 +1,99 @@
+{
+ "wafa": {
+  "voice_id": "0pU6CHCsYfSw5Jdz8OMQ",
+  "lines": [
+   {
+    "who": "wafa",
+    "t": "Peace be with you. Yesterday, square corners. Today, lines that never meet.",
+    "key": "afc1d0e1"
+   },
+   {
+    "who": "wafa",
+    "t": "Look closely, Layla. If the border went on and on, across the whole wall, would its edges ever meet?",
+    "key": "9684beca"
+   },
+   {
+    "who": "wafa",
+    "t": "Yes. Measure, and trust the measuring.",
+    "key": "81b36658"
+   },
+   {
+    "who": "wafa",
+    "t": "Eyes are easily fooled. A tiny lean adds up over a long wall. Measure.",
+    "key": "45a4a3cf"
+   },
+   {
+    "who": "wafa",
+    "t": "Then measure the gap in two places. That will tell you.",
+    "key": "169bb8ce"
+   },
+   {
+    "who": "wafa",
+    "t": "The model town's railway has the same question. Try it there.",
+    "key": "7be6c5b2"
+   },
+   {
+    "who": "wafa",
+    "t": "The board ends. The lines do not. Measure the gap at this end, then at that end.",
+    "key": "27e2a182"
+   },
+   {
+    "who": "wafa",
+    "t": "So past the edge of the board, they meet. Not crossing on the board is not the same as never meeting.",
+    "key": "58bf7a39"
+   },
+   {
+    "who": "wafa",
+    "t": "Finding parallel lines is good. Drawing them yourself is better.",
+    "key": "a9987e23"
+   },
+   {
+    "who": "wafa",
+    "t": "Tomorrow: square corners and true rows, drawn by your own hand.",
+    "key": "a28d0625"
+   },
+   {
+    "who": "wafa",
+    "t": "Wooden bars side by side, the same gap all the way along.",
+    "key": "af24fef0"
+   },
+   {
+    "who": "wafa",
+    "t": "A tray of fine sand to draw in. Wipe it, and draw again.",
+    "key": "d707489b"
+   }
+  ],
+  "prompt": "Peace be with you. Yesterday, square corners. Today, lines that never meet. <break time=\"1.5s\" /> Look closely, Layla. If the border went on and on, across the whole wall, would its edges ever meet? <break time=\"1.5s\" /> Yes. Measure, and trust the measuring. <break time=\"1.5s\" /> Eyes are easily fooled. A tiny lean adds up over a long wall. Measure. <break time=\"1.5s\" /> Then measure the gap in two places. That will tell you. <break time=\"1.5s\" /> The model town's railway has the same question. Try it there. <break time=\"1.5s\" /> The board ends. The lines do not. Measure the gap at this end, then at that end. <break time=\"1.5s\" /> So past the edge of the board, they meet. Not crossing on the board is not the same as never meeting. <break time=\"1.5s\" /> Finding parallel lines is good. Drawing them yourself is better. <break time=\"1.5s\" /> Tomorrow: square corners and true rows, drawn by your own hand. <break time=\"1.5s\" /> Wooden bars side by side, the same gap all the way along. <break time=\"1.5s\" /> A tray of fine sand to draw in. Wipe it, and draw again."
+ },
+ "layla": {
+  "voice_id": "e69QIFnbVVXTRO1LrTN8",
+  "lines": [
+   {
+    "who": "layla",
+    "t": "Master, I cut a long strip of tile for a border. Its two edges look like they run side by side.",
+    "key": "ff94374d"
+   },
+   {
+    "who": "layla",
+    "t": "Master, these two lines don't cross anywhere on the board. So they must be parallel.",
+    "key": "ec74fe5c"
+   },
+   {
+    "who": "layla",
+    "t": "Here the gap is wide, and there it is narrow. They are leaning together!",
+    "key": "879f2abc"
+   },
+   {
+    "who": "layla",
+    "t": "Master, I measured my strip at both ends: the same gap. The border will run true across the whole wall.",
+    "key": "4f535997"
+   },
+   {
+    "who": "layla",
+    "t": "Will you show me how to draw them?",
+    "key": "8604bbdc"
+   }
+  ],
+  "prompt": "Master, I cut a long strip of tile for a border. Its two edges look like they run side by side. <break time=\"1.5s\" /> Master, these two lines don't cross anywhere on the board. So they must be parallel. <break time=\"1.5s\" /> Here the gap is wide, and there it is narrow. They are leaning together! <break time=\"1.5s\" /> Master, I measured my strip at both ends: the same gap. The border will run true across the whole wall. <break time=\"1.5s\" /> Will you show me how to draw them?"
+ }
+}

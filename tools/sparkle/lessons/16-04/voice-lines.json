@@ -1,0 +1,99 @@
+{
+ "wafa": {
+  "voice_id": "0pU6CHCsYfSw5Jdz8OMQ",
+  "lines": [
+   {
+    "who": "wafa",
+    "t": "Peace be with you. You can draw square corners and lines that never meet. Today, the shapes they make.",
+    "key": "26823b10"
+   },
+   {
+    "who": "wafa",
+    "t": "Can only one be right, Layla? Count what each name needs, then count what the tile has.",
+    "key": "1dfd8028"
+   },
+   {
+    "who": "wafa",
+    "t": "Yes. A tile can keep more than one promise.",
+    "key": "b2e1b418"
+   },
+   {
+    "who": "wafa",
+    "t": "A craftsman is a carpenter and a builder too. Count before you choose.",
+    "key": "f5337efc"
+   },
+   {
+    "who": "wafa",
+    "t": "Then count the clues first. They will settle the argument.",
+    "key": "7a5c644c"
+   },
+   {
+    "who": "wafa",
+    "t": "The model town has the same argument about a lot. Try it there.",
+    "key": "f6dd60c7"
+   },
+   {
+    "who": "wafa",
+    "t": "Looks are not lengths. Open the compass to one side, then swing it to the next.",
+    "key": "9faf875e"
+   },
+   {
+    "who": "wafa",
+    "t": "Then it keeps two of a rhombus's promises, not all of them. Count it, and name it truly.",
+    "key": "f3661600"
+   },
+   {
+    "who": "wafa",
+    "t": "Every piece still keeps its clues: its parallel sides, its square corners, its equal sides.",
+    "key": "562a0329"
+   },
+   {
+    "who": "wafa",
+    "t": "Folds that match. That is our next question.",
+    "key": "a6c82662"
+   },
+   {
+    "who": "wafa",
+    "t": "Many shapes, fitted together with no gaps. Each one has a name.",
+    "key": "4f58521e"
+   },
+   {
+    "who": "wafa",
+    "t": "A tray of fine sand to draw in. Wipe it, and draw again.",
+    "key": "d707489b"
+   }
+  ],
+  "prompt": "Peace be with you. You can draw square corners and lines that never meet. Today, the shapes they make. <break time=\"1.5s\" /> Can only one be right, Layla? Count what each name needs, then count what the tile has. <break time=\"1.5s\" /> Yes. A tile can keep more than one promise. <break time=\"1.5s\" /> A craftsman is a carpenter and a builder too. Count before you choose. <break time=\"1.5s\" /> Then count the clues first. They will settle the argument. <break time=\"1.5s\" /> The model town has the same argument about a lot. Try it there. <break time=\"1.5s\" /> Looks are not lengths. Open the compass to one side, then swing it to the next. <break time=\"1.5s\" /> Then it keeps two of a rhombus's promises, not all of them. Count it, and name it truly. <break time=\"1.5s\" /> Every piece still keeps its clues: its parallel sides, its square corners, its equal sides. <break time=\"1.5s\" /> Folds that match. That is our next question. <break time=\"1.5s\" /> Many shapes, fitted together with no gaps. Each one has a name. <break time=\"1.5s\" /> A tray of fine sand to draw in. Wipe it, and draw again."
+ },
+ "layla": {
+  "voice_id": "e69QIFnbVVXTRO1LrTN8",
+  "lines": [
+   {
+    "who": "layla",
+    "t": "Master, the tile-cutters argue. One calls this tile a trapezoid. Another calls it a parallelogram. Only one can be right!",
+    "key": "2e6f75cb"
+   },
+   {
+    "who": "layla",
+    "t": "Master, every side of this tile looks the same length. So it has four equal sides. A rhombus!",
+    "key": "23cb54d9"
+   },
+   {
+    "who": "layla",
+    "t": "The second side is a little shorter. They only looked equal.",
+    "key": "83a099d8"
+   },
+   {
+    "who": "layla",
+    "t": "Master, you cut three squares into pieces, and the pieces fit together into one big square!",
+    "key": "6e1a2b08"
+   },
+   {
+    "who": "layla",
+    "t": "And when I fold a tile, its halves sometimes match exactly.",
+    "key": "02737030"
+   }
+  ],
+  "prompt": "Master, the tile-cutters argue. One calls this tile a trapezoid. Another calls it a parallelogram. Only one can be right! <break time=\"1.5s\" /> Master, every side of this tile looks the same length. So it has four equal sides. A rhombus! <break time=\"1.5s\" /> The second side is a little shorter. They only looked equal. <break time=\"1.5s\" /> Master, you cut three squares into pieces, and the pieces fit together into one big square! <break time=\"1.5s\" /> And when I fold a tile, its halves sometimes match exactly."
+ }
+}

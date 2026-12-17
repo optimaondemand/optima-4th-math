@@ -1,0 +1,18 @@
+var META={pill:'Lesson 4.16.02'};
+var OPEN={em:'🛤️',h1:'Lines That Never Meet',h2:'Measure the gap to know.',p:'Lesson 4.16.02 · Parallel Lines · with Abu’l-Wafa'};
+var CLOSE={em:'📏',h1:'Your turn',h2:'Measure the gap in two places.',p:'Abu’l-Wafa'};
+at(0,function(S,b){S.title='Parallel Lines';setVis(S,g16aGap({lean:0}),b);chip(S,b,'Parallel','never meet','however far they go','gold');});
+at(T('You cannot draw forever'),function(S,b){setVis(S,g16aGap({lean:0,ext:1}),b,1);chip(S,b,'Cannot check','by drawing forever','','rust');});
+at(T('So measure the gap'),function(S,b){S.title='Measure the Gap';clearSide(S);setVis(S,g16aGap({lean:0}),b);chip(S,b,'Measure','the gap between the lines','');});
+at(T('Lay a ruler'),function(S,b){setVis(S,g16aGap({lean:0,r1:1}),b,1);chip(S,b,'Ruler','square to the first line','zero on the line','gold');});
+at(T('read where the second line crosses'),function(S,b){setVis(S,g16aGap({lean:0,r1:2}),b,1);chip(S,b,'Gap here','4 cm','');});
+at(T('Now move far along'),function(S,b){S.title='Measure Again';clearSide(S);setVis(S,g16aGap({lean:0,r1:1,r2:1}),b);chip(S,b,'Move along','far along the line','');});
+at(T('The same gap'),function(S,b){setVis(S,g16aGap({lean:0,r1:2,r2:2}),b,1);chip(S,b,'Gap there','4 cm','','gold');});
+at(T('Then the lines are parallel'),function(S,b){clearSide(S);chip(S,b,'4 cm = 4 cm','same gap, so parallel','A B ∥ C D','green');});
+at(T('A gap that grows'),function(S,b){S.title='Leaning Together';clearSide(S);setVis(S,g16aGap({lean:1,r1:2,r2:2}),b);chip(S,b,'Gap changes','4 cm, then 2 cm','','rust');});
+at(T('somewhere they meet'),function(S,b){setVis(S,g16aGap({lean:1,r1:2,r2:2,ext:1}),b,1);chip(S,b,'They meet','somewhere past the page','','rust');});
+at(T('Here is another way'),function(S,b){S.title='A Third Line';clearSide(S);setVis(S,g16aTrans({}),b);chip(S,b,'Third line','crosses both lines','');});
+at(T('square corners'),function(S,b){setVis(S,g16aTrans({m1:1,m2:1}),b,1);chip(S,b,'Both corners square','90° and 90°','','gold');});
+at(T('parallel to each other'),function(S,b){setVis(S,g16aTrans({m1:1,m2:1,arr:1}),b,1);chip(S,b,'So parallel','A B ∥ C D','','green');});
+at(T('We mark parallel sides'),function(S,b){S.title='Parallel Marks';clearSide(S);setVis(S,g16aPar({}),b);chip(S,b,'Matching arrows','mark parallel sides','','gold');});
+at(T('A B is parallel'),function(S,b){chip(S,b,'Write it','A B ∥ C D','A B is parallel to C D','green');});

@@ -2,8 +2,7 @@
 
 Second lesson of Unit 16. Guide: Abu'l-Wafa al-Buzjani; helper Layla (made up). Setting: the craftsmen's workshop in
 Baghdad, about 990 (a pictured scene). Beat: Layla's long tile strip for a border; will its edges ever meet? The page
-thread is the model town's railway (the same move). Standard MA.3.GR.1.1 (Grade 3 review). Week 30 = Q4: **scripts
-only, AUDIO PENDING**. Dimensions 4B Ch 16 Lesson 2. Added from Dimensions: the gap measured square to one line; two
+thread is the model town's railway (the same move). Standard MA.3.GR.1.1 (Grade 3 review). Week 30 = Q4: **voiced 17 Dec 2026**. Dimensions 4B Ch 16 Lesson 2. Added from Dimensions: the gap measured square to one line; two
 lines perpendicular to the same line are parallel; the ∥ symbol; arrow marks.
 
 ## Tools
@@ -35,4 +34,7 @@ no letters; Leo (not Kai) makes the mistake. The CC's rectangle and the SA's fig
 Needs: perpendicular lines (16.01), measuring in centimeters (Unit 10). Parallel lines are taught here.
 
 ## Audio
-Q4 (week 30): scripts only, AUDIO PENDING. Window lines and the Learn script go in claude/g4-math-unit16-scripts.md.
+Q4 (week 30): voiced 17 Dec 2026 (Bethany asked for the Unit 15-17 audio).
+
+- Windows: one take each for wafa and layla (eleven_multilingual_v2, with-timestamps endpoint), split with voice.py; every window line has its clip. Text sent in spoken form (numbers, degrees, units and angle letters written out).
+- Learn video: Claire narration + Abu'l-Wafa open/close (one take each). Word times come from the take's own character alignment, not a transcription; the same data was compared with the text sent (no differences). Rendered with tools/sparkle/video (assets/video/teacher/g4math-16-02-learn.mp4).

@@ -1,0 +1,99 @@
+{
+ "wafa": {
+  "voice_id": "0pU6CHCsYfSw5Jdz8OMQ",
+  "lines": [
+   {
+    "who": "wafa",
+    "t": "Peace be with you. The craftsmen ask me how to draw true shapes. Today: a true square corner.",
+    "key": "6ae4be58"
+   },
+   {
+    "who": "wafa",
+    "t": "Looks can fool you, Layla. Lay a corner you trust against it, and see if both strips lie along its edges.",
+    "key": "60235195"
+   },
+   {
+    "who": "wafa",
+    "t": "Yes. Test it, and trust the test.",
+    "key": "d4020534"
+   },
+   {
+    "who": "wafa",
+    "t": "Eyes are easily fooled, especially on a slant. Test it.",
+    "key": "2c016c9c"
+   },
+   {
+    "who": "wafa",
+    "t": "Then test it. That is what the square is for.",
+    "key": "8f667a80"
+   },
+   {
+    "who": "wafa",
+    "t": "The model town has crossing streets with the same question. Try it there.",
+    "key": "164549c5"
+   },
+   {
+    "who": "wafa",
+    "t": "A line does not stop where your stick stopped. Draw them on, and see where they meet.",
+    "key": "6ad357db"
+   },
+   {
+    "who": "wafa",
+    "t": "Then they are perpendicular. Not touching on the page is not the same as never meeting.",
+    "key": "1c895a77"
+   },
+   {
+    "who": "wafa",
+    "t": "A square corner first. Then lines that never meet, however far they go.",
+    "key": "4ccf1442"
+   },
+   {
+    "who": "wafa",
+    "t": "Exactly. Tomorrow.",
+    "key": "942ac491"
+   },
+   {
+    "who": "wafa",
+    "t": "Square tiles in straight rows. One crooked corner, and every row goes wrong.",
+    "key": "07e0635b"
+   },
+   {
+    "who": "wafa",
+    "t": "A tray of fine sand to draw in. Wipe it, and draw again.",
+    "key": "d707489b"
+   }
+  ],
+  "prompt": "Peace be with you. The craftsmen ask me how to draw true shapes. Today: a true square corner. <break time=\"1.5s\" /> Looks can fool you, Layla. Lay a corner you trust against it, and see if both strips lie along its edges. <break time=\"1.5s\" /> Yes. Test it, and trust the test. <break time=\"1.5s\" /> Eyes are easily fooled, especially on a slant. Test it. <break time=\"1.5s\" /> Then test it. That is what the square is for. <break time=\"1.5s\" /> The model town has crossing streets with the same question. Try it there. <break time=\"1.5s\" /> A line does not stop where your stick stopped. Draw them on, and see where they meet. <break time=\"1.5s\" /> Then they are perpendicular. Not touching on the page is not the same as never meeting. <break time=\"1.5s\" /> A square corner first. Then lines that never meet, however far they go. <break time=\"1.5s\" /> Exactly. Tomorrow. <break time=\"1.5s\" /> Square tiles in straight rows. One crooked corner, and every row goes wrong. <break time=\"1.5s\" /> A tray of fine sand to draw in. Wipe it, and draw again."
+ },
+ "layla": {
+  "voice_id": "e69QIFnbVVXTRO1LrTN8",
+  "lines": [
+   {
+    "who": "layla",
+    "t": "Master, I joined two strips for a tile frame. The corner looks square to me. Is it?",
+    "key": "fc406f22"
+   },
+   {
+    "who": "layla",
+    "t": "Master, these two lines in the sand don't touch. So they can't make a square corner.",
+    "key": "3edf697d"
+   },
+   {
+    "who": "layla",
+    "t": "If I draw them on, they cross. And the corner fits the square!",
+    "key": "7efcb641"
+   },
+   {
+    "who": "layla",
+    "t": "Master, will you write the square corner down for the craftsmen who were not here?",
+    "key": "3f05eb7b"
+   },
+   {
+    "who": "layla",
+    "t": "Like the two edges of a long tile strip?",
+    "key": "38705f69"
+   }
+  ],
+  "prompt": "Master, I joined two strips for a tile frame. The corner looks square to me. Is it? <break time=\"1.5s\" /> Master, these two lines in the sand don't touch. So they can't make a square corner. <break time=\"1.5s\" /> If I draw them on, they cross. And the corner fits the square! <break time=\"1.5s\" /> Master, will you write the square corner down for the craftsmen who were not here? <break time=\"1.5s\" /> Like the two edges of a long tile strip?"
+ }
+}

@@ -4,8 +4,7 @@ Last lesson of Unit 16 (16.SA follows). Guide: Abu'l-Wafa al-Buzjani; helper Lay
 workshop in Baghdad, about 990 (a pictured scene). Beat: Layla slides her tracing of a half-carved screen instead of
 flipping it; she measures carvings from the panel's edges when the chalk line isn't in the middle; the screen is
 finished and the meetings end (both had made mistakes with squares, he wrote). The page thread is the model
-town's last windows, flags, signs and tiles. Standard MA.3.GR.1.3 (Grade 3 review). Week 31 = Q4: **scripts only, AUDIO
-PENDING**. Dimensions 4B Ch 16 Lesson 6.
+town's last windows, flags, signs and tiles. Standard MA.3.GR.1.3 (Grade 3 review). Week 31 = Q4: **voiced 17 Dec 2026**. Dimensions 4B Ch 16 Lesson 6.
 
 ## Tool
 - `OAOKit.lineBoard` mode `mirror` (new), used like real grid paper and a pencil (Porter, 1 Dec 2026: no remote):
@@ -47,4 +46,7 @@ PENDING**. Dimensions 4B Ch 16 Lesson 6.
 Needs: lines of symmetry and folding (16.05); halves and doubles (warm-up).
 
 ## Audio
-Q4 (week 31): scripts only, AUDIO PENDING. Window lines and the Learn script go in claude/g4-math-unit16-scripts.md.
+Q4 (week 31): voiced 17 Dec 2026 (Bethany asked for the Unit 15-17 audio).
+
+- Windows: one take each for wafa and layla (eleven_multilingual_v2, with-timestamps endpoint), split with voice.py; every window line has its clip. Text sent in spoken form (numbers, degrees, units and angle letters written out).
+- Learn video: Claire narration + Abu'l-Wafa open/close (one take each). Word times come from the take's own character alignment, not a transcription; the same data was compared with the text sent (no differences). Rendered with tools/sparkle/video (assets/video/teacher/g4math-16-06-learn.mp4).

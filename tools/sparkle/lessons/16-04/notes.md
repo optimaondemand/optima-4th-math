@@ -4,7 +4,7 @@ Fourth lesson of Unit 16. Guide: Abu'l-Wafa al-Buzjani; helper Layla (made up). 
 Baghdad, about 990 (a pictured scene). Beat: Layla sorts four-sided tiles and learns that one tile can answer to more
 than one name; her nearly-equal tile is tested with the compass; Abu'l-Wafa cuts squares apart and fits the pieces
 together (his book's dissections of squares). The page thread is the model town's last lots. Standard MA.3.GR.1.2
-(Grade 3 review). Week 31 = Q4: **scripts only, AUDIO PENDING**. Dimensions 4B Ch 16 Lesson 4.
+(Grade 3 review). Week 31 = Q4: **voiced 17 Dec 2026**. Dimensions 4B Ch 16 Lesson 4.
 **The trapezoid is inclusive** (Porter, 1 Dec 2026): at least one pair of parallel sides, so every parallelogram is a
 trapezoid too. Flag for Porter to reword: IP 16.04 Q3(b) and SA Q3(a) say "exactly one pair".
 
@@ -55,4 +55,7 @@ trapezoid too. Flag for Porter to reword: IP 16.04 Q3(b) and SA Q3(a) say "exact
 Needs: perpendicular and parallel lines (16.01–16.02), steps on dot paper (16.03). The names are a Grade 3 review.
 
 ## Audio
-Q4 (week 31): scripts only, AUDIO PENDING. Window lines and the Learn script go in claude/g4-math-unit16-scripts.md.
+Q4 (week 31): voiced 17 Dec 2026 (Bethany asked for the Unit 15-17 audio).
+
+- Windows: one take each for wafa and layla (eleven_multilingual_v2, with-timestamps endpoint), split with voice.py; every window line has its clip. Text sent in spoken form (numbers, degrees, units and angle letters written out).
+- Learn video: Claire narration + Abu'l-Wafa open/close (one take each). Word times come from the take's own character alignment, not a transcription; the same data was compared with the text sent (no differences). Rendered with tools/sparkle/video (assets/video/teacher/g4math-16-04-learn.mp4).

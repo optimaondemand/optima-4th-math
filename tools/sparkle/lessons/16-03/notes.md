@@ -3,8 +3,7 @@
 Third lesson of Unit 16. Guide: Abu'l-Wafa al-Buzjani; helper Layla (made up). Setting: the craftsmen's workshop in
 Baghdad, about 990 (a pictured scene). Beat: Layla must carve lines on a squared tile (count the squares), then on a
 plain wooden panel with no squares (the carpenters' way: slide the square along a straightedge). The page thread is the
-model town's final map on dot paper (the same moves). Standard MA.3.GR.1.1 (Grade 3 review). Week 30 = Q4: **scripts
-only, AUDIO PENDING**. Dimensions 4B Ch 16 Lesson 3. Decided (Porter, 1 Dec 2026): both methods, dot-paper steps lead;
+model town's final map on dot paper (the same moves). Standard MA.3.GR.1.1 (Grade 3 review). Week 30 = Q4: **voiced 17 Dec 2026**. Dimensions 4B Ch 16 Lesson 3. Decided (Porter, 1 Dec 2026): both methods, dot-paper steps lead;
 every step pair new; the set square sliding along a ruler in one job (Job 2) and in one window (`slide`).
 
 ## Tools
@@ -43,4 +42,7 @@ The October page's steps (3/1, 2/3, 4/1, the tilted 4/1 park, the readiness "ove
 Needs: perpendicular lines (16.01), parallel lines (16.02), counting on a grid. Steps are taught here.
 
 ## Audio
-Q4 (week 30): scripts only, AUDIO PENDING. Window lines and the Learn script go in claude/g4-math-unit16-scripts.md.
+Q4 (week 30): voiced 17 Dec 2026 (Bethany asked for the Unit 15-17 audio).
+
+- Windows: one take each for wafa and layla (eleven_multilingual_v2, with-timestamps endpoint), split with voice.py; every window line has its clip. Text sent in spoken form (numbers, degrees, units and angle letters written out).
+- Learn video: Claire narration + Abu'l-Wafa open/close (one take each). Word times come from the take's own character alignment, not a transcription; the same data was compared with the text sent (no differences). Rendered with tools/sparkle/video (assets/video/teacher/g4math-16-03-learn.mp4).
