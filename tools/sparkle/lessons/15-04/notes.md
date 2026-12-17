@@ -3,7 +3,7 @@
 Guide: al-Biruni; helper Nasir. Beat: two sightings of the fort's tower, to its foot (twelve) and to its top
 (twenty-nine), both from the flat line of the ground: the tower's own angle is the difference; the page thread is the
 skate park's support beams (125° split by a beam, 48° known: the same move). Standard MA.4.GR.1.3. Week 29 = Q4:
-**scripts only, AUDIO PENDING**. Dimensions 4B Ch 15 Lesson 4 (file_017c, file_2450). Added from Dimensions: a
+**voiced 17 Dec 2026**. Dimensions 4B Ch 15 Lesson 4 (file_017c, file_2450). Added from Dimensions: a
 rectangle's corner as an unlabeled 90° (Job 2). Set-square sums were left out: every one of them is a guide item.
 
 ## Tools
@@ -34,4 +34,7 @@ parts and wholes.
 Needs: measuring angles (4.15.02), 90° and 180° (4.15.01–02), two-digit addition and subtraction. Adding angles is taught here.
 
 ## Audio
-Q4 (week 29): scripts only, AUDIO PENDING. Window lines and the Learn script are in claude/g4-math-unit15-scripts.md.
+Q4 (week 29): voiced 17 Dec 2026 (Bethany asked for the Unit 15-17 audio).
+
+- Windows: one take each for bir and nasir (eleven_multilingual_v2, with-timestamps endpoint), split with voice.py; every window line has its clip. Text sent in spoken form (numbers, degrees, units and angle letters written out).
+- Learn video: Claire narration + al-Biruni open/close (one take each). Word times come from the take's own character alignment, not a transcription; the same data was compared with the text sent (no differences). Rendered with tools/sparkle/video (assets/video/teacher/g4math-15-04-learn.mp4).

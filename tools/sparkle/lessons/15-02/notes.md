@@ -2,7 +2,7 @@
 
 Guide: al-Biruni; helper Nasir. Beat: Nasir reads his sighting from the wrong row of marks (153 for a small turn); the page
 thread is the skate park (Kai's 155° and Wren's 25° for the beginners' ramp: the same move). Standard MA.4.GR.1.2.
-Week 28 = Q4: **scripts only, AUDIO PENDING**. Dimensions 4B Ch 15 Lesson 2 (file_36f8, 18258, 18259).
+Week 28 = Q4: **voiced 17 Dec 2026**. Dimensions 4B Ch 15 Lesson 2 (file_36f8, 18258, 18259).
 Added from Dimensions (Porter, 1 Dec): angles named with three letters (vertex in the middle) and tilted angles.
 
 ## Tools
@@ -33,4 +33,7 @@ the other row) · Job 2 ∠DEF 65°, ∠XYZ 150°, ∠GHJ 42° (tilted) · Fix 9
 Needs: the four kinds of angles and the square corner (4.15.01), counting by tens. Degrees are taught here.
 
 ## Audio
-Q4 (week 28): scripts only, AUDIO PENDING. Window lines and the Learn script are in claude/g4-math-unit15-scripts.md.
+Q4 (week 28): voiced 17 Dec 2026 (Bethany asked for the Unit 15-17 audio).
+
+- Windows: one take each for bir and nasir (eleven_multilingual_v2, with-timestamps endpoint), split with voice.py; every window line has its clip. Text sent in spoken form (numbers, degrees, units and angle letters written out).
+- Learn video: Claire narration + al-Biruni open/close (one take each). Word times come from the take's own character alignment, not a transcription; the same data was compared with the text sent (no differences). Rendered with tools/sparkle/video (assets/video/teacher/g4math-15-02-learn.mp4).

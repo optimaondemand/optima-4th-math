@@ -1,0 +1,99 @@
+{
+ "bir": {
+  "voice_id": "xdH5mKGPjxLdbGcuj2kJ",
+  "lines": [
+   {
+    "who": "bir",
+    "t": "Peace be with you. Some angles I can sight directly. Others I find by putting angles together.",
+    "key": "76a6d745"
+   },
+   {
+    "who": "bir",
+    "t": "Both sightings start at the same line. The tower's own angle sits between them.",
+    "key": "7af81c07"
+   },
+   {
+    "who": "bir",
+    "t": "Yes. The whole, minus the part you know.",
+    "key": "9d0f78fd"
+   },
+   {
+    "who": "bir",
+    "t": "Look again: the tower's part sits inside the bigger angle. Can a part be bigger than the whole?",
+    "key": "ba60fe06"
+   },
+   {
+    "who": "bir",
+    "t": "Picture the bigger angle as a fan, with one blade you know.",
+    "key": "57277e2a"
+   },
+   {
+    "who": "bir",
+    "t": "The skate park has a beam that splits an angle the same way. Try it there.",
+    "key": "70631f19"
+   },
+   {
+    "who": "bir",
+    "t": "Ninety-five, inside an angle of seventy? Look: the part sits inside the whole.",
+    "key": "88b3c348"
+   },
+   {
+    "who": "bir",
+    "t": "And then check by adding the two parts back up. They must make the whole.",
+    "key": "9dadab78"
+   },
+   {
+    "who": "bir",
+    "t": "Angles I could sight, put together, told me what I could not reach.",
+    "key": "027762ed"
+   },
+   {
+    "who": "bir",
+    "t": "Keep turning the arm and see. All the way round is 360. Tomorrow.",
+    "key": "b8be2fea"
+   },
+   {
+    "who": "bir",
+    "t": "Sight the foot of the tower, then its top. The tower sits between.",
+    "key": "660226da"
+   },
+   {
+    "who": "bir",
+    "t": "Two readings, both counted from the same flat line.",
+    "key": "deb694be"
+   }
+  ],
+  "prompt": "Peace be with you. Some angles I can sight directly. Others I find by putting angles together. <break time=\"1.5s\" /> Both sightings start at the same line. The tower's own angle sits between them. <break time=\"1.5s\" /> Yes. The whole, minus the part you know. <break time=\"1.5s\" /> Look again: the tower's part sits inside the bigger angle. Can a part be bigger than the whole? <break time=\"1.5s\" /> Picture the bigger angle as a fan, with one blade you know. <break time=\"1.5s\" /> The skate park has a beam that splits an angle the same way. Try it there. <break time=\"1.5s\" /> Ninety-five, inside an angle of seventy? Look: the part sits inside the whole. <break time=\"1.5s\" /> And then check by adding the two parts back up. They must make the whole. <break time=\"1.5s\" /> Angles I could sight, put together, told me what I could not reach. <break time=\"1.5s\" /> Keep turning the arm and see. All the way round is 360. Tomorrow. <break time=\"1.5s\" /> Sight the foot of the tower, then its top. The tower sits between. <break time=\"1.5s\" /> Two readings, both counted from the same flat line."
+ },
+ "nasir": {
+  "voice_id": "h6G7yiqbmOBlRUdbXNdu",
+  "lines": [
+   {
+    "who": "nasir",
+    "t": "Master, from the flat line of the ground, the foot of the tower is twelve marks up. The top is twenty-nine.",
+    "key": "fa78eba3"
+   },
+   {
+    "who": "nasir",
+    "t": "Master, the whole angle is seventy, and one part is twenty-five. I added: the other part is ninety-five.",
+    "key": "69323d4e"
+   },
+   {
+    "who": "nasir",
+    "t": "Oh. A part can't be bigger than the whole. I should take twenty-five away from seventy.",
+    "key": "c7daffc7"
+   },
+   {
+    "who": "nasir",
+    "t": "Master, today we found angles without sighting them at all.",
+    "key": "a7ab10aa"
+   },
+   {
+    "who": "nasir",
+    "t": "A straight line is 180. Does anything turn past a straight line?",
+    "key": "0acb86ce"
+   }
+  ],
+  "prompt": "Master, from the flat line of the ground, the foot of the tower is twelve marks up. The top is twenty-nine. <break time=\"1.5s\" /> Master, the whole angle is seventy, and one part is twenty-five. I added: the other part is ninety-five. <break time=\"1.5s\" /> Oh. A part can't be bigger than the whole. I should take twenty-five away from seventy. <break time=\"1.5s\" /> Master, today we found angles without sighting them at all. <break time=\"1.5s\" /> A straight line is 180. Does anything turn past a straight line?"
+ }
+}

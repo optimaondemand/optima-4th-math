@@ -1,0 +1,109 @@
+{
+ "bir": {
+  "voice_id": "xdH5mKGPjxLdbGcuj2kJ",
+  "lines": [
+   {
+    "who": "bir",
+    "t": "Peace be with you. I study the stars and the Earth. My favorite tool is the astrolabe.",
+    "key": "42258d2a"
+   },
+   {
+    "who": "bir",
+    "t": "Each time the arm turned away from where it started. That turn is an angle: two rays from one point.",
+    "key": "f79494f3"
+   },
+   {
+    "who": "bir",
+    "t": "Perhaps. Keep that idea. Test it on two angles.",
+    "key": "467af58c"
+   },
+   {
+    "who": "bir",
+    "t": "Perhaps. Test it: put one angle on top of the other.",
+    "key": "e1901de6"
+   },
+   {
+    "who": "bir",
+    "t": "Good. Test it first, then decide.",
+    "key": "e913879d"
+   },
+   {
+    "who": "bir",
+    "t": "The skate park has the same question about its rails. Try it there.",
+    "key": "e1743fee"
+   },
+   {
+    "who": "bir",
+    "t": "Lay one on top of the other, vertex on vertex. What do you see?",
+    "key": "8aafd9e3"
+   },
+   {
+    "who": "bir",
+    "t": "Then they turned the same. A long arm does not make a bigger turn.",
+    "key": "cbe9c141"
+   },
+   {
+    "who": "bir",
+    "t": "Look at the opening near the vertex, Nasir, not at the length of the arm.",
+    "key": "5f9a1c3e"
+   },
+   {
+    "who": "bir",
+    "t": "Yes. Look at the rim of the astrolabe. It is marked in tiny equal turns, all the way around.",
+    "key": "bad34db9"
+   },
+   {
+    "who": "bir",
+    "t": "A quarter turn, a square corner, is a set number of those marks. Tomorrow you count them.",
+    "key": "e030fd34"
+   },
+   {
+    "who": "bir",
+    "t": "Exactly. It is called a protractor.",
+    "key": "daaf43cf"
+   },
+   {
+    "who": "bir",
+    "t": "A brass circle with an arm across it. Look along the arm, and it turns.",
+    "key": "381ca4ea"
+   },
+   {
+    "who": "bir",
+    "t": "From a hill near this fort, al-Biruni measured the Earth with angles.",
+    "key": "0d10660b"
+   }
+  ],
+  "prompt": "Peace be with you. I study the stars and the Earth. My favorite tool is the astrolabe. <break time=\"1.5s\" /> Each time the arm turned away from where it started. That turn is an angle: two rays from one point. <break time=\"1.5s\" /> Perhaps. Keep that idea. Test it on two angles. <break time=\"1.5s\" /> Perhaps. Test it: put one angle on top of the other. <break time=\"1.5s\" /> Good. Test it first, then decide. <break time=\"1.5s\" /> The skate park has the same question about its rails. Try it there. <break time=\"1.5s\" /> Lay one on top of the other, vertex on vertex. What do you see? <break time=\"1.5s\" /> Then they turned the same. A long arm does not make a bigger turn. <break time=\"1.5s\" /> Look at the opening near the vertex, Nasir, not at the length of the arm. <break time=\"1.5s\" /> Yes. Look at the rim of the astrolabe. It is marked in tiny equal turns, all the way around. <break time=\"1.5s\" /> A quarter turn, a square corner, is a set number of those marks. Tomorrow you count them. <break time=\"1.5s\" /> Exactly. It is called a protractor. <break time=\"1.5s\" /> A brass circle with an arm across it. Look along the arm, and it turns. <break time=\"1.5s\" /> From a hill near this fort, al-Biruni measured the Earth with angles."
+ },
+ "nasir": {
+  "voice_id": "h6G7yiqbmOBlRUdbXNdu",
+  "lines": [
+   {
+    "who": "nasir",
+    "t": "Master, I turned the arm a little to look at the fort. Then I turned it far, to look at the top of the sky.",
+    "key": "fcf038ea"
+   },
+   {
+    "who": "nasir",
+    "t": "Master, I turned the big arm and the small arm. The big arm made the bigger angle. Look how long it is!",
+    "key": "65146d46"
+   },
+   {
+    "who": "nasir",
+    "t": "The rays line up. The long one only sticks out farther.",
+    "key": "5c820f39"
+   },
+   {
+    "who": "nasir",
+    "t": "Today I only said smaller, the same, or bigger than a square corner. Can we say exactly how big a turn is?",
+    "key": "e02d6a49"
+   },
+   {
+    "who": "nasir",
+    "t": "With a half circle of brass, like half of the astrolabe's rim?",
+    "key": "26e0aa58"
+   }
+  ],
+  "prompt": "Master, I turned the arm a little to look at the fort. Then I turned it far, to look at the top of the sky. <break time=\"1.5s\" /> Master, I turned the big arm and the small arm. The big arm made the bigger angle. Look how long it is! <break time=\"1.5s\" /> The rays line up. The long one only sticks out farther. <break time=\"1.5s\" /> Today I only said smaller, the same, or bigger than a square corner. Can we say exactly how big a turn is? <break time=\"1.5s\" /> With a half circle of brass, like half of the astrolabe's rim?"
+ }
+}

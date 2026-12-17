@@ -1,0 +1,99 @@
+{
+ "bir": {
+  "voice_id": "xdH5mKGPjxLdbGcuj2kJ",
+  "lines": [
+   {
+    "who": "bir",
+    "t": "Peace be with you. Yesterday we read numbers off the rim. Today the number comes first.",
+    "key": "67a842e6"
+   },
+   {
+    "who": "bir",
+    "t": "Look at your arm. Thirty-six is much less than a square corner. Your arm opens far wider than that.",
+    "key": "d8fb92b0"
+   },
+   {
+    "who": "bir",
+    "t": "Yes. Start from the 0 on your own starting line.",
+    "key": "6a562cf4"
+   },
+   {
+    "who": "bir",
+    "t": "The number was right. Look where he started counting.",
+    "key": "a0b0a426"
+   },
+   {
+    "who": "bir",
+    "t": "Look at where his count began. Then you will see.",
+    "key": "5c31440e"
+   },
+   {
+    "who": "bir",
+    "t": "Kai made the same slip with a ramp. Try it there.",
+    "key": "0e345188"
+   },
+   {
+    "who": "bir",
+    "t": "Nothing changes. The center on the point, the flat edge along your line, the curve on the side where the angle opens.",
+    "key": "a956ba6e"
+   },
+   {
+    "who": "bir",
+    "t": "Then estimate before you draw. If the number is small, your angle must look small.",
+    "key": "43762734"
+   },
+   {
+    "who": "bir",
+    "t": "A drawing keeps the plan. Anyone can check it later with their own protractor.",
+    "key": "235517a2"
+   },
+   {
+    "who": "bir",
+    "t": "If you know both parts, yes. That is the next step: angles add up.",
+    "key": "ce774b60"
+   },
+   {
+    "who": "bir",
+    "t": "Set the arm to a number first. Then look along it.",
+    "key": "767931aa"
+   },
+   {
+    "who": "bir",
+    "t": "Drawings of lines and angles, set out from numbers.",
+    "key": "fd4daef8"
+   }
+  ],
+  "prompt": "Peace be with you. Yesterday we read numbers off the rim. Today the number comes first. <break time=\"1.5s\" /> Look at your arm. Thirty-six is much less than a square corner. Your arm opens far wider than that. <break time=\"1.5s\" /> Yes. Start from the 0 on your own starting line. <break time=\"1.5s\" /> The number was right. Look where he started counting. <break time=\"1.5s\" /> Look at where his count began. Then you will see. <break time=\"1.5s\" /> Kai made the same slip with a ramp. Try it there. <break time=\"1.5s\" /> Nothing changes. The center on the point, the flat edge along your line, the curve on the side where the angle opens. <break time=\"1.5s\" /> Then estimate before you draw. If the number is small, your angle must look small. <break time=\"1.5s\" /> A drawing keeps the plan. Anyone can check it later with their own protractor. <break time=\"1.5s\" /> If you know both parts, yes. That is the next step: angles add up. <break time=\"1.5s\" /> Set the arm to a number first. Then look along it. <break time=\"1.5s\" /> Drawings of lines and angles, set out from numbers."
+ },
+ "nasir": {
+  "voice_id": "h6G7yiqbmOBlRUdbXNdu",
+  "lines": [
+   {
+    "who": "nasir",
+    "t": "Master, you told me to set the arm to thirty-six. I counted along the rim and stopped at thirty-six.",
+    "key": "5ec6ddaf"
+   },
+   {
+    "who": "nasir",
+    "t": "Master, this time the starting line points left, and the point of the angle is on the right. I am lost.",
+    "key": "4f06b104"
+   },
+   {
+    "who": "nasir",
+    "t": "And the 0 sits on my line, on the left. So I count on the row that starts on the left.",
+    "key": "a97a408e"
+   },
+   {
+    "who": "nasir",
+    "t": "Master, why draw the angles on paper? You already measured them.",
+    "key": "2297b6fe"
+   },
+   {
+    "who": "nasir",
+    "t": "This angle is two sightings side by side. Could I find the whole without measuring it?",
+    "key": "29ab2d8e"
+   }
+  ],
+  "prompt": "Master, you told me to set the arm to thirty-six. I counted along the rim and stopped at thirty-six. <break time=\"1.5s\" /> Master, this time the starting line points left, and the point of the angle is on the right. I am lost. <break time=\"1.5s\" /> And the 0 sits on my line, on the left. So I count on the row that starts on the left. <break time=\"1.5s\" /> Master, why draw the angles on paper? You already measured them. <break time=\"1.5s\" /> This angle is two sightings side by side. Could I find the whole without measuring it?"
+ }
+}

@@ -113,6 +113,15 @@ function eq(html,u){return '<div class="eq">'+html+(u?'<span class="u">'+u+'</sp
 function lab(t){return '<div class="lab">'+t+'</div>';}
 function frac(n,d){return '<span style="display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 6px;line-height:1"><b>'+n+'</b><i style="display:block;width:100%;height:4px;background:'+NAVY+';margin:4px 0"></i><b>'+d+'</b></span>';}
 
+
+/* ── shared SVG helpers for the geometry films (Units 15-17): drawn in a 780 x 470 box; put the result straight into setVis ── */
+function svg(inner,w,h){w=w||780;h=h||470;return '<svg width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'" style="display:block;overflow:visible">'+inner+'</svg>';}
+function rad(d){return d*Math.PI/180;}
+function pol(cx,cy,r,deg){return [cx+r*Math.cos(rad(deg)),cy-r*Math.sin(rad(deg))];}   /* math angle: 0 = right, counter-clockwise */
+function arcp(cx,cy,r,a1,a2,col,w,dash){var p=pol(cx,cy,r,a1),q=pol(cx,cy,r,a2),span=((a2-a1)%360+360)%360;return '<path d="M'+p[0].toFixed(1)+' '+p[1].toFixed(1)+' A'+r+' '+r+' 0 '+(span>180?1:0)+' 0 '+q[0].toFixed(1)+' '+q[1].toFixed(1)+'" fill="none" stroke="'+col+'" stroke-width="'+(w||5)+'"'+(dash?' stroke-dasharray="'+dash+'"':'')+' stroke-linecap="round"/>';}
+function seg(x1,y1,x2,y2,col,w,dash){return '<line x1="'+x1.toFixed(1)+'" y1="'+y1.toFixed(1)+'" x2="'+x2.toFixed(1)+'" y2="'+y2.toFixed(1)+'" stroke="'+col+'" stroke-width="'+(w||6)+'" stroke-linecap="round"'+(dash?' stroke-dasharray="'+dash+'"':'')+'/>';}
+function txt(x,y,s,sz,col,anchor,wt){return '<text x="'+x+'" y="'+y+'" font-size="'+(sz||26)+'" font-weight="'+(wt||800)+'" fill="'+(col||NAVY)+'" text-anchor="'+(anchor||'middle')+'">'+s+'</text>';}
+var ORANGE='#E0703A';
 /* ── render ── */
 var $=function(s){return document.querySelector(s);};
 function fade(b,t){var a=Math.max(0,Math.min(1,(t-b)/0.35));return 'opacity:'+a+';transform:translateY('+((1-a)*10)+'px)';}

@@ -1,0 +1,99 @@
+{
+ "bir": {
+  "voice_id": "xdH5mKGPjxLdbGcuj2kJ",
+  "lines": [
+   {
+    "who": "bir",
+    "t": "Peace be with you. So far our angles stopped at a straight line. Today they keep turning.",
+    "key": "176657c7"
+   },
+   {
+    "who": "bir",
+    "t": "Both are right. Two rays always make two angles: the short way round and the long way round.",
+    "key": "cc4a5b28"
+   },
+   {
+    "who": "bir",
+    "t": "Yes. Back to where you started: 360 marks.",
+    "key": "c979bc43"
+   },
+   {
+    "who": "bir",
+    "t": "Trace both with your finger. You end up back where you began.",
+    "key": "ccdc4aa7"
+   },
+   {
+    "who": "bir",
+    "t": "Trace one way round, then keep going the other way. Where do you end up?",
+    "key": "702b3406"
+   },
+   {
+    "who": "bir",
+    "t": "The skate park has two friends who each found one of the two angles. Try it there.",
+    "key": "ecdd1a89"
+   },
+   {
+    "who": "bir",
+    "t": "One hundred thirty is less than a straight line. Can the long way round be less than halfway?",
+    "key": "75d57a77"
+   },
+   {
+    "who": "bir",
+    "t": "So take the inside angle from three hundred sixty, the whole way round.",
+    "key": "295571b5"
+   },
+   {
+    "who": "bir",
+    "t": "A half turn is a straight line. Past it, the angle is reflex, until it comes all the way round.",
+    "key": "04984a52"
+   },
+   {
+    "who": "bir",
+    "t": "Next, lines: where they cross at square corners, and where they never meet at all.",
+    "key": "477bef0e"
+   },
+   {
+    "who": "bir",
+    "t": "The rim goes all the way round. The arm can keep turning past halfway.",
+    "key": "5870c5ab"
+   },
+   {
+    "who": "bir",
+    "t": "Turn all the way round and the plain still runs to the edge of the sky.",
+    "key": "4c7c0a18"
+   }
+  ],
+  "prompt": "Peace be with you. So far our angles stopped at a straight line. Today they keep turning. <break time=\"1.5s\" /> Both are right. Two rays always make two angles: the short way round and the long way round. <break time=\"1.5s\" /> Yes. Back to where you started: 360 marks. <break time=\"1.5s\" /> Trace both with your finger. You end up back where you began. <break time=\"1.5s\" /> Trace one way round, then keep going the other way. Where do you end up? <break time=\"1.5s\" /> The skate park has two friends who each found one of the two angles. Try it there. <break time=\"1.5s\" /> One hundred thirty is less than a straight line. Can the long way round be less than halfway? <break time=\"1.5s\" /> So take the inside angle from three hundred sixty, the whole way round. <break time=\"1.5s\" /> A half turn is a straight line. Past it, the angle is reflex, until it comes all the way round. <break time=\"1.5s\" /> Next, lines: where they cross at square corners, and where they never meet at all. <break time=\"1.5s\" /> The rim goes all the way round. The arm can keep turning past halfway. <break time=\"1.5s\" /> Turn all the way round and the plain still runs to the edge of the sky."
+ },
+ "nasir": {
+  "voice_id": "h6G7yiqbmOBlRUdbXNdu",
+  "lines": [
+   {
+    "who": "nasir",
+    "t": "Master, two lines from one point. You said the angle between them is sixty-two. But going the other way, it is huge!",
+    "key": "801482bf"
+   },
+   {
+    "who": "nasir",
+    "t": "Master, the inside angle is fifty. So the long way round is one hundred eighty take away fifty: one hundred thirty.",
+    "key": "278cb989"
+   },
+   {
+    "who": "nasir",
+    "t": "No. I took it from a half turn. The two angles together make a full turn.",
+    "key": "ec5e3993"
+   },
+   {
+    "who": "nasir",
+    "t": "Master, now I know every kind: acute, right, obtuse, straight, reflex, and the full turn.",
+    "key": "4f180987"
+   },
+   {
+    "who": "nasir",
+    "t": "And next? More angles?",
+    "key": "29421787"
+   }
+  ],
+  "prompt": "Master, two lines from one point. You said the angle between them is sixty-two. But going the other way, it is huge! <break time=\"1.5s\" /> Master, the inside angle is fifty. So the long way round is one hundred eighty take away fifty: one hundred thirty. <break time=\"1.5s\" /> No. I took it from a half turn. The two angles together make a full turn. <break time=\"1.5s\" /> Master, now I know every kind: acute, right, obtuse, straight, reflex, and the full turn. <break time=\"1.5s\" /> And next? More angles?"
+ }
+}

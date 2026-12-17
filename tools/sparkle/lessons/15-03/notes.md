@@ -2,7 +2,7 @@
 
 Guide: al-Biruni; helper Nasir. Beat: al-Biruni sets the astrolabe's arm to a number before he looks; Nasir counts from
 the 0 at the other end (thirty-six comes out wide); the page thread is the skate park plans (Kai's 138° came out as
-the partner 42°: the same move). Standard MA.4.GR.1.2. Week 29 = Q4: **scripts only, AUDIO PENDING**. Dimensions 4B Ch 15
+the partner 42°: the same move). Standard MA.4.GR.1.2. Week 29 = Q4: **voiced 17 Dec 2026**. Dimensions 4B Ch 15
 Lesson 3 (file_0cc8, file_6590). Added from Dimensions (Porter, 1 Dec): the vertex on the right, other orientations
 (a tilted ray), and the arc mark.
 
@@ -35,4 +35,7 @@ Prove 33° on a ray tilted 200°. No page draws 30°, 45°, 90° or 180° as a t
 Needs: measuring with a protractor (4.15.02), partners of 180 (the warm-up). Drawing is taught here.
 
 ## Audio
-Q4 (week 29): scripts only, AUDIO PENDING. Window lines and the Learn script are in claude/g4-math-unit15-scripts.md.
+Q4 (week 29): voiced 17 Dec 2026 (Bethany asked for the Unit 15-17 audio).
+
+- Windows: one take each for bir and nasir (eleven_multilingual_v2, with-timestamps endpoint), split with voice.py; every window line has its clip. Text sent in spoken form (numbers, degrees, units and angle letters written out).
+- Learn video: Claire narration + al-Biruni open/close (one take each). Word times come from the take's own character alignment, not a transcription; the same data was compared with the text sent (no differences). Rendered with tools/sparkle/video (assets/video/teacher/g4math-15-03-learn.mp4).

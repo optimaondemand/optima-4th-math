@@ -2,7 +2,7 @@
 
 Last lesson of Unit 15. Guide: al-Biruni; helper Nasir. Beat: two lines from one point make the short way (sixty-two)
 and the long way round the rim; the page thread is the skate park's spin plans (Kai's 80° and Wren's 280° for the same
-rays: the same move). Standard MA.4.GR.1.1 (+ GR.1.3). Week 29 = Q4: **scripts only, AUDIO PENDING**. Dimensions 4B
+rays: the same move). Standard MA.4.GR.1.1 (+ GR.1.3). Week 29 = Q4: **voiced 17 Dec 2026**. Dimensions 4B
 Ch 15 Lesson 5 (file_0194, file_3a00, 18267). Added from Dimensions (Porter, 1 Dec): Method 2, extend a ray and add
 180° to the extra part; the optional bonus draws a reflex angle by drawing its inside angle.
 
@@ -40,4 +40,7 @@ inside 152 → 208 · Fix inside 72 → 288 (Leo's 108) · SWYK 87 → 273, is 1
 Needs: 90°, 180°, measuring and drawing (4.15.01–03), adding and subtracting angles (4.15.04). Reflex angles are taught here.
 
 ## Audio
-Q4 (week 29): scripts only, AUDIO PENDING. Window lines and the Learn script are in claude/g4-math-unit15-scripts.md.
+Q4 (week 29): voiced 17 Dec 2026 (Bethany asked for the Unit 15-17 audio).
+
+- Windows: one take each for bir and nasir (eleven_multilingual_v2, with-timestamps endpoint), split with voice.py; every window line has its clip. Text sent in spoken form (numbers, degrees, units and angle letters written out).
+- Learn video: Claire narration + al-Biruni open/close (one take each). Word times come from the take's own character alignment, not a transcription; the same data was compared with the text sent (no differences). The bir take was first split on its pauses and one pause came out short, so the clips were wrong; they were re-cut from the take's word times (no new generation). Rendered with tools/sparkle/video (assets/video/teacher/g4math-15-05-learn.mp4).

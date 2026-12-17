@@ -1,0 +1,109 @@
+{
+ "bir": {
+  "voice_id": "xdH5mKGPjxLdbGcuj2kJ",
+  "lines": [
+   {
+    "who": "bir",
+    "t": "Peace be with you. Yesterday we said smaller, the same, or bigger. Today we count the turn exactly.",
+    "key": "41ee1825"
+   },
+   {
+    "who": "bir",
+    "t": "Look at your sighting. A little turn, much smaller than a square corner. Can it be one hundred fifty-three?",
+    "key": "17650caf"
+   },
+   {
+    "who": "bir",
+    "t": "Yes. So Nasir read the wrong row of marks. Start from the 0 on your own ray.",
+    "key": "d3360c72"
+   },
+   {
+    "who": "bir",
+    "t": "Look again: it is smaller than a square corner. Then it must be less than 90.",
+    "key": "a7442ccb"
+   },
+   {
+    "who": "bir",
+    "t": "Compare it to a square corner first. That tells you.",
+    "key": "0f159008"
+   },
+   {
+    "who": "bir",
+    "t": "The skate park has a ramp with the same puzzle. Try it there.",
+    "key": "36f50a39"
+   },
+   {
+    "who": "bir",
+    "t": "Almost. Lay a square corner on it. Is the ray inside the corner, or just outside?",
+    "key": "b60b3caf"
+   },
+   {
+    "who": "bir",
+    "t": "Then eighty-three was the other row. When an angle is close to a square corner, look very carefully first.",
+    "key": "84f6bb1a"
+   },
+   {
+    "who": "bir",
+    "t": "Read it again from the 0 on your ray, Nasir.",
+    "key": "0b225743"
+   },
+   {
+    "who": "bir",
+    "t": "I did not invent the degree. I used it every day, and I wrote a whole book on reading the astrolabe.",
+    "key": "d0d81b1d"
+   },
+   {
+    "who": "bir",
+    "t": "A square corner is 90 of those marks. Half of the rim, like a protractor, is 180.",
+    "key": "bf739b0c"
+   },
+   {
+    "who": "bir",
+    "t": "Yes. Reading an angle is measuring. Starting from a number is drawing.",
+    "key": "b01e8284"
+   },
+   {
+    "who": "bir",
+    "t": "Look at the rim: equal marks all the way around. 360 of them make a full turn.",
+    "key": "7b3be5e2"
+   },
+   {
+    "who": "bir",
+    "t": "Every reading goes in the notebook at once.",
+    "key": "541e2e6c"
+   }
+  ],
+  "prompt": "Peace be with you. Yesterday we said smaller, the same, or bigger. Today we count the turn exactly. <break time=\"1.5s\" /> Look at your sighting. A little turn, much smaller than a square corner. Can it be one hundred fifty-three? <break time=\"1.5s\" /> Yes. So Nasir read the wrong row of marks. Start from the 0 on your own ray. <break time=\"1.5s\" /> Look again: it is smaller than a square corner. Then it must be less than 90. <break time=\"1.5s\" /> Compare it to a square corner first. That tells you. <break time=\"1.5s\" /> The skate park has a ramp with the same puzzle. Try it there. <break time=\"1.5s\" /> Almost. Lay a square corner on it. Is the ray inside the corner, or just outside? <break time=\"1.5s\" /> Then eighty-three was the other row. When an angle is close to a square corner, look very carefully first. <break time=\"1.5s\" /> Read it again from the 0 on your ray, Nasir. <break time=\"1.5s\" /> I did not invent the degree. I used it every day, and I wrote a whole book on reading the astrolabe. <break time=\"1.5s\" /> A square corner is 90 of those marks. Half of the rim, like a protractor, is 180. <break time=\"1.5s\" /> Yes. Reading an angle is measuring. Starting from a number is drawing. <break time=\"1.5s\" /> Look at the rim: equal marks all the way around. 360 of them make a full turn. <break time=\"1.5s\" /> Every reading goes in the notebook at once."
+ },
+ "nasir": {
+  "voice_id": "h6G7yiqbmOBlRUdbXNdu",
+  "lines": [
+   {
+    "who": "nasir",
+    "t": "Master, I sighted the hilltop across the plain. The arm turned a little. I read the rim and wrote one hundred fifty-three.",
+    "key": "b564d0c7"
+   },
+   {
+    "who": "nasir",
+    "t": "Master, the angle to the fort's tower: I read eighty-three. It looks almost like a square corner.",
+    "key": "12cc3423"
+   },
+   {
+    "who": "nasir",
+    "t": "Just outside. So it is a little more than 90.",
+    "key": "027cc730"
+   },
+   {
+    "who": "nasir",
+    "t": "Master, why 360 marks in a full turn? Why not 100?",
+    "key": "da32d02b"
+   },
+   {
+    "who": "nasir",
+    "t": "Tomorrow can I set the arm to a number first, and then look?",
+    "key": "9364b09c"
+   }
+  ],
+  "prompt": "Master, I sighted the hilltop across the plain. The arm turned a little. I read the rim and wrote one hundred fifty-three. <break time=\"1.5s\" /> Master, the angle to the fort's tower: I read eighty-three. It looks almost like a square corner. <break time=\"1.5s\" /> Just outside. So it is a little more than 90. <break time=\"1.5s\" /> Master, why 360 marks in a full turn? Why not 100? <break time=\"1.5s\" /> Tomorrow can I set the arm to a number first, and then look?"
+ }
+}

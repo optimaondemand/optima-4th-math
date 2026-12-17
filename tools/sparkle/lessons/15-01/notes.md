@@ -3,7 +3,7 @@
 First lesson of Unit 15. Guide: al-Biruni (973–1048) and his astrolabe; helper Nasir (made up, like Joost). Setting: a
 hilltop near Nandana fort in the Punjab, about 1020, where he measured the Earth with angles (a pictured visit: the first
 window says "Picture…"). Beat: the astrolabe's arm turned a little and turned far; the page thread is the skate park
-(Wren's two rails K and M: the same move). Standard MA.4.GR.1.1. Week 28 = Q4: **scripts only, AUDIO PENDING**.
+(Wren's two rails K and M: the same move). Standard MA.4.GR.1.1. Week 28 = Q4: **voiced 17 Dec 2026**.
 Dimensions 4B Ch 15 Lesson 1 (photos 18254, 18255, file_09d8). **No degrees** in this lesson (Porter, 1 Dec 2026).
 
 ## Tools
@@ -39,4 +39,7 @@ No degree numbers appear anywhere on the page.
 Needs: square corners (Grade 3 shapes), quarter and half turns (the fact warm-up). Angles are taught here.
 
 ## Audio
-Q4 (week 28): scripts only, AUDIO PENDING. Window lines and the Learn script go in claude/g4-math-unit15-scripts.md.
+Q4 (week 28): voiced 17 Dec 2026 (Bethany asked for the Unit 15-17 audio).
+
+- Windows: one take each for bir and nasir (eleven_multilingual_v2, with-timestamps endpoint), split with voice.py; every window line has its clip. Text sent in spoken form (numbers, degrees, units and angle letters written out).
+- Learn video: Claire narration + al-Biruni open/close (one take each). Word times come from the take's own character alignment, not a transcription; the same data was compared with the text sent (no differences). Rendered with tools/sparkle/video (assets/video/teacher/g4math-15-01-learn.mp4).
