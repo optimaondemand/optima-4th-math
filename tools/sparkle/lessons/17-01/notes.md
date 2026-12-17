@@ -4,7 +4,7 @@ First lesson of Unit 17, the last unit of the year. Guide: Albrecht Dürer (1471
 up). Setting: Dürer's workshop in Nuremberg in 1525, the year he printed *Instruction in Measurement* with the first
 published nets of solids (a pictured scene). Beat: Hans counts only the sides of a printing block he can see; he counts
 corners face by face (24); the book's flat paper solids lead to nets. Page thread: the class toy drive (Cora leads the
-Crew). Standard MA.5.GR.1.2 (Grade 5 preview, as the October page tags it). Week 32 = Q4: **scripts only, AUDIO PENDING**.
+Crew). Standard MA.5.GR.1.2 (Grade 5 preview, as the October page tags it). Week 32 = Q4: **voiced 17 Dec 2026**.
 Built without the Dimensions Ch 17 Teacher's Guide notes (Porter, 1 Dec 2026: "make it without the guide").
 
 ## Tool
@@ -41,4 +41,7 @@ Built without the Dimensions Ch 17 Teacher's Guide notes (Porter, 1 Dec 2026: "m
 | Q5 draw a cube | the dashed hidden edges on every box | — |
 
 ## Audio
-Q4 (week 32): scripts only, AUDIO PENDING. Window lines and the Learn script go in claude/g4-math-unit17-scripts.md.
+Q4 (week 32): voiced 17 Dec 2026 (Bethany asked for the Unit 15-17 audio).
+
+- Windows: one take each for durer and hans (eleven_multilingual_v2, with-timestamps endpoint), split with voice.py; every window line has its clip. Text sent in spoken form (numbers, degrees, units and angle letters written out).
+- Learn video: Claire narration + Dürer open/close (one take each). Word times come from the take's own character alignment, not a transcription; the same data was compared with the text sent (no differences). Rendered with tools/sparkle/video (assets/video/teacher/g4math-17-01-learn.mp4).

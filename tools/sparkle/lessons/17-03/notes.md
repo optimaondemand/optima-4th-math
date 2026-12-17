@@ -1,7 +1,7 @@
 # 4.17.03 Faces and Edges of Cuboids — notes (the year's finale; classical layer, Albrecht Dürer, Nuremberg, 1525)
 
 The last lesson of 4th grade math. Guide: Albrecht Dürer; helper Hans (made up). Page thread: the class toy drive (Cora
-leads the Crew). Standard MA.5.GR.1.2 (Grade 5 preview, the October tag). Week 32 = Q4: **scripts only, AUDIO PENDING**.
+leads the Crew). Standard MA.5.GR.1.2 (Grade 5 preview, the October tag). Week 32 = Q4: **voiced 17 Dec 2026**.
 Built without the Dimensions Ch 17 Teacher's Guide notes (Porter, 1 Dec 2026).
 
 ## The finale (Porter's decisions, bible §8–9)
@@ -56,4 +56,7 @@ Built without the Dimensions Ch 17 Teacher's Guide notes (Porter, 1 Dec 2026).
 | Q5 work backward | — | — |
 
 ## Audio
-Q4 (week 32): scripts only, AUDIO PENDING. Window lines and the Learn script go in claude/g4-math-unit17-scripts.md.
+Q4 (week 32): voiced 17 Dec 2026 (Bethany asked for the Unit 15-17 audio).
+
+- Windows: one take each for durer and hans (plus Leonardo, Simon Stevin, al-Biruni and Abu'l-Wafa in the send-off, and Dürer with Hans) (eleven_multilingual_v2, with-timestamps endpoint), split with voice.py; every window line has its clip. Text sent in spoken form (numbers, degrees, units and angle letters written out).
+- Learn video: Claire narration + Dürer open/close (one take each). Word times come from the take's own character alignment, not a transcription; the same data was compared with the text sent (no differences). The year-end window is the heaviest of the year (six voices, 36 lines, 3,172 characters), so the Learn film script was shortened to fit the 3,800 budget (open, two ideas, close; about 44 s). No window line was changed. Rendered with tools/sparkle/video (assets/video/teacher/g4math-17-03-learn.mp4).

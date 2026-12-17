@@ -1,0 +1,99 @@
+{
+ "durer": {
+  "voice_id": "k9IoIFgHU1p8OEu6LGem",
+  "lines": [
+   {
+    "who": "durer",
+    "t": "Good day. A printer in Venice wants one of our paper boxes. We must send it to him flat.",
+    "key": "f7744e37"
+   },
+   {
+    "who": "durer",
+    "t": "Every edge, Hans? Then what will you send to Venice: a box, or a pile of pieces?",
+    "key": "d1616544"
+   },
+   {
+    "who": "durer",
+    "t": "Yes. With every edge cut, nothing holds the faces together. A net stays in one piece.",
+    "key": "ce8ad55b"
+   },
+   {
+    "who": "durer",
+    "t": "Picture it: with every edge cut, what holds one face to the next? Nothing at all.",
+    "key": "1622d6ce"
+   },
+   {
+    "who": "durer",
+    "t": "Then cut one edge at a time, and watch what happens.",
+    "key": "2e3c2039"
+   },
+   {
+    "who": "durer",
+    "t": "The toy drive has a box to flatten too. Try it there.",
+    "key": "401390d1"
+   },
+   {
+    "who": "durer",
+    "t": "Six is the right number. Now fold it on its lines, one square at a time.",
+    "key": "1e09095f"
+   },
+   {
+    "who": "durer",
+    "t": "Then it is not a net of a cube. When it folds, every face needs its own spot.",
+    "key": "c42393bf"
+   },
+   {
+    "who": "durer",
+    "t": "A good net keeps a promise: every face, in its own place.",
+    "key": "62380ce0"
+   },
+   {
+    "who": "durer",
+    "t": "Next, a box made of nothing but its edges: a frame. And I think some old friends may come to see it.",
+    "key": "6916ce4c"
+   },
+   {
+    "who": "durer",
+    "t": "Some of my pages are drawn to be cut out and folded.",
+    "key": "9fe9ed4d"
+   },
+   {
+    "who": "durer",
+    "t": "Every one of these folds up into a solid, if you fold it on its lines.",
+    "key": "fc5c05b5"
+   }
+  ],
+  "prompt": "Good day. A printer in Venice wants one of our paper boxes. We must send it to him flat. <break time=\"1.5s\" /> Every edge, Hans? Then what will you send to Venice: a box, or a pile of pieces? <break time=\"1.5s\" /> Yes. With every edge cut, nothing holds the faces together. A net stays in one piece. <break time=\"1.5s\" /> Picture it: with every edge cut, what holds one face to the next? Nothing at all. <break time=\"1.5s\" /> Then cut one edge at a time, and watch what happens. <break time=\"1.5s\" /> The toy drive has a box to flatten too. Try it there. <break time=\"1.5s\" /> Six is the right number. Now fold it on its lines, one square at a time. <break time=\"1.5s\" /> Then it is not a net of a cube. When it folds, every face needs its own spot. <break time=\"1.5s\" /> A good net keeps a promise: every face, in its own place. <break time=\"1.5s\" /> Next, a box made of nothing but its edges: a frame. And I think some old friends may come to see it. <break time=\"1.5s\" /> Some of my pages are drawn to be cut out and folded. <break time=\"1.5s\" /> Every one of these folds up into a solid, if you fold it on its lines."
+ },
+ "hans": {
+  "voice_id": "zNGIoP4Eckj0qRgP1Z9z",
+  "lines": [
+   {
+    "who": "hans",
+    "t": "Master, I will cut every edge of the box. Then it will lie flat.",
+    "key": "16996f68"
+   },
+   {
+    "who": "hans",
+    "t": "Master, I pinned six paper squares together. A cube has six faces, so this will fold into a cube!",
+    "key": "a92c4b14"
+   },
+   {
+    "who": "hans",
+    "t": "These two squares at the top both want to be the same side! And over here, one side is left open.",
+    "key": "09eb2904"
+   },
+   {
+    "who": "hans",
+    "t": "Master, the printer in Venice wrote back. The box came flat, and it folded up perfectly!",
+    "key": "3e693f5a"
+   },
+   {
+    "who": "hans",
+    "t": "What do we make next, Master?",
+    "key": "9584457c"
+   }
+  ],
+  "prompt": "Master, I will cut every edge of the box. Then it will lie flat. <break time=\"1.5s\" /> Master, I pinned six paper squares together. A cube has six faces, so this will fold into a cube! <break time=\"1.5s\" /> These two squares at the top both want to be the same side! And over here, one side is left open. <break time=\"1.5s\" /> Master, the printer in Venice wrote back. The box came flat, and it folded up perfectly! <break time=\"1.5s\" /> What do we make next, Master?"
+ }
+}

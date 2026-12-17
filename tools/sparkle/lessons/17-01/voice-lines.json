@@ -1,0 +1,99 @@
+{
+ "durer": {
+  "voice_id": "k9IoIFgHU1p8OEu6LGem",
+  "lines": [
+   {
+    "who": "durer",
+    "t": "Good day. I am printing a book of measuring for artists and craftsmen. Today we look closely at a box.",
+    "key": "46196627"
+   },
+   {
+    "who": "durer",
+    "t": "Can you, Hans? Lift it. Turn it over. Is anything hiding underneath, or in back?",
+    "key": "cd95687c"
+   },
+   {
+    "who": "durer",
+    "t": "Yes. A box never shows you all of itself at once.",
+    "key": "c0909d78"
+   },
+   {
+    "who": "durer",
+    "t": "Turn it over and count again. The table hides one side, and the back hides more.",
+    "key": "61e9d7df"
+   },
+   {
+    "who": "durer",
+    "t": "Then turn it in your hand. That is how you find out.",
+    "key": "dd90ad1c"
+   },
+   {
+    "who": "durer",
+    "t": "The toy drive has a box with the same question. Try it there.",
+    "key": "efccbfa1"
+   },
+   {
+    "who": "durer",
+    "t": "Put your finger on one corner. Now count the sides that touch it.",
+    "key": "8a7e72dd"
+   },
+   {
+    "who": "durer",
+    "t": "Then count the corners themselves, one at a time. Mark each one as you go.",
+    "key": "1bd792b4"
+   },
+   {
+    "who": "durer",
+    "t": "Cut it out and fold it on its lines. Every face of the solid is there, lying flat.",
+    "key": "28084ec6"
+   },
+   {
+    "who": "durer",
+    "t": "If the faces are in the right places. Next time, we find out which flat shapes fold into a box.",
+    "key": "7a7a21cb"
+   },
+   {
+    "who": "durer",
+    "t": "The press prints a page from a carved wooden block.",
+    "key": "fdbc4312"
+   },
+   {
+    "who": "durer",
+    "t": "Flat paper that folds into solids. You will see more of these.",
+    "key": "942f3ec4"
+   }
+  ],
+  "prompt": "Good day. I am printing a book of measuring for artists and craftsmen. Today we look closely at a box. <break time=\"1.5s\" /> Can you, Hans? Lift it. Turn it over. Is anything hiding underneath, or in back? <break time=\"1.5s\" /> Yes. A box never shows you all of itself at once. <break time=\"1.5s\" /> Turn it over and count again. The table hides one side, and the back hides more. <break time=\"1.5s\" /> Then turn it in your hand. That is how you find out. <break time=\"1.5s\" /> The toy drive has a box with the same question. Try it there. <break time=\"1.5s\" /> Put your finger on one corner. Now count the sides that touch it. <break time=\"1.5s\" /> Then count the corners themselves, one at a time. Mark each one as you go. <break time=\"1.5s\" /> Cut it out and fold it on its lines. Every face of the solid is there, lying flat. <break time=\"1.5s\" /> If the faces are in the right places. Next time, we find out which flat shapes fold into a box. <break time=\"1.5s\" /> The press prints a page from a carved wooden block. <break time=\"1.5s\" /> Flat paper that folds into solids. You will see more of these."
+ },
+ "hans": {
+  "voice_id": "zNGIoP4Eckj0qRgP1Z9z",
+  "lines": [
+   {
+    "who": "hans",
+    "t": "Master, I must paint every side of this printing block. I can see 3 sides from here, so I need 3 colors.",
+    "key": "1c81a9fb"
+   },
+   {
+    "who": "hans",
+    "t": "Master, each side has 4 corners, and the block has 6 sides. So it has 24 corners!",
+    "key": "b2970f28"
+   },
+   {
+    "who": "hans",
+    "t": "One, two, three. Three sides share this one corner. So I counted it three times!",
+    "key": "86206762"
+   },
+   {
+    "who": "hans",
+    "t": "Master, this page in your new book has a strange flat shape printed on it.",
+    "key": "f2f33c7e"
+   },
+   {
+    "who": "hans",
+    "t": "So a box can be made from one flat piece of paper?",
+    "key": "5f2a2d96"
+   }
+  ],
+  "prompt": "Master, I must paint every side of this printing block. I can see 3 sides from here, so I need 3 colors. <break time=\"1.5s\" /> Master, each side has 4 corners, and the block has 6 sides. So it has 24 corners! <break time=\"1.5s\" /> One, two, three. Three sides share this one corner. So I counted it three times! <break time=\"1.5s\" /> Master, this page in your new book has a strange flat shape printed on it. <break time=\"1.5s\" /> So a box can be made from one flat piece of paper?"
+ }
+}

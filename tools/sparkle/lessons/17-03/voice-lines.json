@@ -1,0 +1,218 @@
+{
+ "durer": {
+  "voice_id": "k9IoIFgHU1p8OEu6LGem",
+  "lines": [
+   {
+    "who": "durer",
+    "t": "Good day. Today we build a box out of nothing but its edges: a frame, like the wire one on my bench.",
+    "key": "914b0a70"
+   },
+   {
+    "who": "durer",
+    "t": "Three straws, Hans? Count the edges of my wire frame.",
+    "key": "3a097ba3"
+   },
+   {
+    "who": "durer",
+    "t": "Yes. Every edge of the frame needs its own straw.",
+    "key": "326ffa35"
+   },
+   {
+    "who": "durer",
+    "t": "Then where do the other edges come from? Count them on the wire frame.",
+    "key": "2f8c7507"
+   },
+   {
+    "who": "durer",
+    "t": "Then count the edges of the wire frame, one at a time.",
+    "key": "d9860b79"
+   },
+   {
+    "who": "durer",
+    "t": "The toy drive has a frame to build too. Try it there.",
+    "key": "a8cc1cdb"
+   },
+   {
+    "who": "durer",
+    "t": "Hold one up to a short edge, Hans.",
+    "key": "f67583a6"
+   },
+   {
+    "who": "durer",
+    "t": "Twelve straws, yes. But only 4 of them are as long as the box. Measure each group.",
+    "key": "cc7597c3"
+   },
+   {
+    "who": "durer",
+    "t": "Welcome, friends! Look: the display box is finished, and every part came from one of you.",
+    "key": "1e61cb97"
+   },
+   {
+    "who": "durer",
+    "t": "The student did. Every part, all year long.",
+    "key": "294e3bc0"
+   },
+   {
+    "who": "durer",
+    "t": "Thank you for a wonderful year of math. Now make a box of your own to keep.",
+    "key": "41af1154"
+   },
+   {
+    "who": "durer",
+    "t": "A box with nothing but its edges. Every wire is one edge.",
+    "key": "e2b3c3fc"
+   }
+  ],
+  "prompt": "Good day. Today we build a box out of nothing but its edges: a frame, like the wire one on my bench. <break time=\"1.5s\" /> Three straws, Hans? Count the edges of my wire frame. <break time=\"1.5s\" /> Yes. Every edge of the frame needs its own straw. <break time=\"1.5s\" /> Then where do the other edges come from? Count them on the wire frame. <break time=\"1.5s\" /> Then count the edges of the wire frame, one at a time. <break time=\"1.5s\" /> The toy drive has a frame to build too. Try it there. <break time=\"1.5s\" /> Hold one up to a short edge, Hans. <break time=\"1.5s\" /> Twelve straws, yes. But only 4 of them are as long as the box. Measure each group. <break time=\"1.5s\" /> Welcome, friends! Look: the display box is finished, and every part came from one of you. <break time=\"1.5s\" /> The student did. Every part, all year long. <break time=\"1.5s\" /> Thank you for a wonderful year of math. Now make a box of your own to keep. <break time=\"1.5s\" /> A box with nothing but its edges. Every wire is one edge."
+ },
+ "hans": {
+  "voice_id": "zNGIoP4Eckj0qRgP1Z9z",
+  "lines": [
+   {
+    "who": "hans",
+    "t": "Master, I will make one from straws. A box is long, wide and tall, so I need three straws.",
+    "key": "905704de"
+   },
+   {
+    "who": "hans",
+    "t": "Master, I cut 12 straws, all as long as the longest edge. One straw for every edge!",
+    "key": "44c2c691"
+   },
+   {
+    "who": "hans",
+    "t": "It sticks out past the corner! The short edges need short straws.",
+    "key": "9cbe5e9b"
+   },
+   {
+    "who": "hans",
+    "t": "Master, but who did all the measuring?",
+    "key": "e762ca83"
+   }
+  ],
+  "prompt": "Master, I will make one from straws. A box is long, wide and tall, so I need three straws. <break time=\"1.5s\" /> Master, I cut 12 straws, all as long as the longest edge. One straw for every edge! <break time=\"1.5s\" /> It sticks out past the corner! The short edges need short straws. <break time=\"1.5s\" /> Master, but who did all the measuring?"
+ },
+ "leo": {
+  "voice_id": "2M8sfMv1t4KO4fxA9oFP",
+  "lines": [
+   {
+    "who": "leo",
+    "t": "Hello again, my friend! I hear you are building a box to hold the whole year.",
+    "key": "36ea720f"
+   },
+   {
+    "who": "leo",
+    "t": "Every box needs a window. Here is glass for the top and the front. How much glass is each pane?",
+    "key": "7bfe98f6"
+   },
+   {
+    "who": "leo",
+    "t": "Measure it the way we measured my floors and gardens: square by square, row by row.",
+    "key": "f1ec9e84"
+   },
+   {
+    "who": "leo",
+    "t": "Arrivederci! It was a joy to measure with you.",
+    "key": "a88dc661"
+   },
+   {
+    "who": "leo",
+    "t": "The glass is mine. Look how it shines.",
+    "key": "b06e89af"
+   }
+  ],
+  "prompt": "Hello again, my friend! I hear you are building a box to hold the whole year. <break time=\"1.5s\" /> Every box needs a window. Here is glass for the top and the front. How much glass is each pane? <break time=\"1.5s\" /> Measure it the way we measured my floors and gardens: square by square, row by row. <break time=\"1.5s\" /> Arrivederci! It was a joy to measure with you. <break time=\"1.5s\" /> The glass is mine. Look how it shines."
+ },
+ "sim": {
+  "voice_id": "f4WHi2drAY1SA5MBiG0R",
+  "lines": [
+   {
+    "who": "sim",
+    "t": "Goedendag! I printed a little book to teach everyone decimals. Your box can use them.",
+    "key": "2eee3c1a"
+   },
+   {
+    "who": "sim",
+    "t": "The display box is 0.5 meters long, 0.3 meters wide and 0.2 meters tall. Gold trim goes on every edge.",
+    "key": "98b863f2"
+   },
+   {
+    "who": "sim",
+    "t": "Three groups of four, then add them. Keep your tenths lined up.",
+    "key": "fd6ff61a"
+   },
+   {
+    "who": "sim",
+    "t": "Tot ziens! Keep every tenth in its place.",
+    "key": "46934ba0"
+   },
+   {
+    "who": "sim",
+    "t": "And the trim, every tenth of it.",
+    "key": "3831b26a"
+   }
+  ],
+  "prompt": "Goedendag! I printed a little book to teach everyone decimals. Your box can use them. <break time=\"1.5s\" /> The display box is zero point five meters long, zero point three meters wide and zero point two meters tall. Gold trim goes on every edge. <break time=\"1.5s\" /> Three groups of four, then add them. Keep your tenths lined up. <break time=\"1.5s\" /> Tot ziens! Keep every tenth in its place. <break time=\"1.5s\" /> And the trim, every tenth of it."
+ },
+ "bir": {
+  "voice_id": "xdH5mKGPjxLdbGcuj2kJ",
+  "lines": [
+   {
+    "who": "bir",
+    "t": "Peace be with you. From this hill I measured the size of the whole Earth. A good measurer always checks a second way.",
+    "key": "ee06b0ff"
+   },
+   {
+    "who": "bir",
+    "t": "Measure the wooden frame in centimeters: 50, 30 and 20 cm. Then change it to meters.",
+    "key": "653f7120"
+   },
+   {
+    "who": "bir",
+    "t": "Does it match Stevin's trim? Two ways that agree are a measure you can trust.",
+    "key": "bc225744"
+   },
+   {
+    "who": "bir",
+    "t": "Farewell. Measure twice, and trust what agrees.",
+    "key": "26243e86"
+   },
+   {
+    "who": "bir",
+    "t": "Measured twice, and the two ways agree.",
+    "key": "7e9029f8"
+   }
+  ],
+  "prompt": "Peace be with you. From this hill I measured the size of the whole Earth. A good measurer always checks a second way. <break time=\"1.5s\" /> Measure the wooden frame in centimeters: 50, 30 and 20 centimeters. Then change it to meters. <break time=\"1.5s\" /> Does it match Stevin's trim? Two ways that agree are a measure you can trust. <break time=\"1.5s\" /> Farewell. Measure twice, and trust what agrees. <break time=\"1.5s\" /> Measured twice, and the two ways agree."
+ },
+ "wafa": {
+  "voice_id": "0pU6CHCsYfSw5Jdz8OMQ",
+  "lines": [
+   {
+    "who": "wafa",
+    "t": "Welcome back. I wrote a book of arithmetic for the clerks and merchants of Baghdad, so they could share things fairly.",
+    "key": "81d73f0e"
+   },
+   {
+    "who": "wafa",
+    "t": "Here is 0.8 meters of gold cord for the 4 edges that stand up. Cut it into 4 equal pieces.",
+    "key": "b1882ac3"
+   },
+   {
+    "who": "wafa",
+    "t": "Fair shares, my friend. Then see if each piece fits an edge that stands up.",
+    "key": "6bcbc9bb"
+   },
+   {
+    "who": "wafa",
+    "t": "Go in peace. Every line you draw, draw it true.",
+    "key": "fd4487c2"
+   },
+   {
+    "who": "wafa",
+    "t": "And the gold cord, shared fairly.",
+    "key": "6befd67c"
+   }
+  ],
+  "prompt": "Welcome back. I wrote a book of arithmetic for the clerks and merchants of Baghdad, so they could share things fairly. <break time=\"1.5s\" /> Here is zero point eight meters of gold cord for the 4 edges that stand up. Cut it into 4 equal pieces. <break time=\"1.5s\" /> Fair shares, my friend. Then see if each piece fits an edge that stands up. <break time=\"1.5s\" /> Go in peace. Every line you draw, draw it true. <break time=\"1.5s\" /> And the gold cord, shared fairly."
+ }
+}
